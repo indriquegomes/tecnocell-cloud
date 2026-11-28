@@ -22,6 +22,12 @@ export default async function FinanceiroPage({
   searchParams: Promise<{ tipo?: string; busca?: string; ordem?: string; dir?: string; status?: string; de?: string; ate?: string; pessoa?: string; forma?: string; conta?: string; categoria?: string; grupo?: string; tudo?: string; valor_min?: string; valor_max?: string; campo?: string; erro?: string; ok?: string; msg?: string; loja?: string; pagina?: string; setor?: string; subcategoria?: string; origem?: string; vence?: string; agrupar?: string }>
 }) {
   const params = await searchParams
+  // O nome da aba é a regra: "A Pagar"/"A Receber" = o que FALTA pagar/receber.
+  // Sem status explícito na URL, aplicar `pendente` — vale também para links
+  // antigos e para o chip que remove filtro (o padrão da aba é o aberto).
+  if ((params.tipo === 'pagar' || params.tipo === 'receber') && !params.status) {
+    params.status = 'pendente'
+  }
   const supabase = await createServiceClient()
   // Loja ativa rege o default: financeiro mostra UMA loja por vez (contas fixas e
   // novas de cada loja são separadas). 'sem' = despesas antigas ainda sem loja.
