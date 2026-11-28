@@ -273,6 +273,11 @@ export async function marcarPago(id: string, formData?: FormData) {
   // De onde a baixa foi acionada: o Financeiro manda para a própria tela; o
   // painel financeiro passa `_voltar` e recebe o usuário de volta com a mensagem.
   const destino = ((formData?.get('_voltar') as string) ?? '').trim() || '/painel/financeiro'
+  // Quem chamou pode voltar com filtros na URL (`_voltar` com query) — os redirects
+  // emendam com & quando já existe '?'. Sem isso a URL viraria `?busca=x?erro=` e o
+  // aviso sumia; foi o que fez a baixa parecer "não gravada" em 28/11/2026.
+  const com = (chave: 'msg' | 'erro', v: string) =>
+    `${destino}${destino.includes('?') ? '&' : '?'}${chave}=${encodeURIComponent(v)}`
   const { data: antes, error: erroAntes } = await supabase
     .from('lancamentos')
     .select('valor, valor_pago, forma_pagamento, pessoa_nome, tipo, data_vencimento, conta_id, loja_id, descricao, categoria')
@@ -283,12 +288,12 @@ export async function marcarPago(id: string, formData?: FormData) {
   // como se tivesse sido pago, mas nada entrava na gaveta.
   // redirect (não throw): marcarPago é chamado por um <form action={...}> sem
   // error boundary (financeiro/page.tsx) — throw derruba a tela inteira.
-  if (erroAntes) redirect(`${destino}?erro=${encodeURIComponent(erroAntes.message)}`)
+  if (erroAntes) redirect(com('erro', erroAntes.message))
 
   // Trava de mês fechado: não marca pago (nem desfaz) lançamento de mês já fechado —
   // baixar uma despesa antiga mudaria o resultado do passado auditado.
   const erroTrava = await travarSeMesFechado(supabase, (antes as { data_vencimento?: string | null } | null)?.data_vencimento?.slice(0, 10) ?? null, 'marcar este lançamento como pago')
-  if (erroTrava) redirect(`${destino}?erro=${encodeURIComponent(erroTrava)}`)
+  if (erroTrava) redirect(com('erro', erroTrava))
 
   // COMO foi pago — vem do select ao lado do botão "Pago".
   // Antes isto assumia 'Dinheiro' quando o lançamento não tinha forma, e fiado
@@ -301,7 +306,7 @@ export async function marcarPago(id: string, formData?: FormData) {
   const formaInformada = ((formData?.get('forma_pagamento') as string) ?? '').trim()
   const forma = formaInformada || (antes?.forma_pagamento ?? '')
   if (!forma) {
-    redirect(`${destino}?erro=${encodeURIComponent('Escolha a forma de pagamento (dinheiro ou banco/pix) antes de marcar como pago.')}`)
+    redirect(com('erro', 'Escolha a forma de pagamento (dinheiro ou banco/pix) antes de marcar como pago.'))
   }
 
   // Comprovante do Pix (opcional) — vai pro bucket privado `pagamentos`, caminho
@@ -370,11 +375,11 @@ export async function marcarPago(id: string, formData?: FormData) {
     ...(contaDaBaixa ? { conta_id: contaDaBaixa } : {}),
     updated_at: new Date().toISOString(),
   }).eq('id', id).eq('status', 'pendente').select('id')
-  if (error) redirect(`${destino}?erro=${encodeURIComponent(error.message)}`)
+  if (error) redirect(com('erro', error.message))
   // Duplo clique: se já estava pago, o filtro 'pendente' não achou linha pra
   // atualizar — para aqui (senão registraria o recebimento 2x na gaveta).
   if (!(linhaAtualizada?.length)) {
-    redirect(`${destino}?erro=` + encodeURIComponent('Este lançamento já estava pago (talvez outro clique). Recarregue a tela.'))
+    redirect(com('erro', 'Este lançamento já estava pago (talvez outro clique). Recarregue a tela.'))
   }
 
   // O dinheiro precisa aparecer na gaveta — mas só quando é RECEBER (fiado sendo
@@ -418,7 +423,7 @@ export async function marcarPago(id: string, formData?: FormData) {
     // Gaveta sem saldo para a saída: avisa e manda desmarcar em vez de deixar a
     // gaveta negativa no fechamento (dinheiro de envelope não passa por ela).
     if (!ret.ok && ret.erro && ret.erro.startsWith('A gaveta tem')) {
-      redirect(`${destino}?erro=${encodeURIComponent(ret.erro)}`)
+      redirect(com('erro', ret.erro))
     }
   }
 
@@ -459,7 +464,7 @@ export async function marcarPago(id: string, formData?: FormData) {
     )
     // Falha aqui não desfaz o pagamento (o dinheiro saiu de verdade). Avisa o operador
     // para conferir a nota na mão, em vez de a dívida ficar errada em silêncio.
-    if (!r.ok) redirect(`${destino}?erro=${encodeURIComponent('Pagamento registrado, mas a baixa na nota não foi aplicada: ' + (r.erro ?? 'erro desconhecido'))}`)
+    if (!r.ok) redirect(com('erro', 'Pagamento registrado, mas a baixa na nota não foi aplicada: ' + (r.erro ?? 'erro desconhecido')))
   }
 
   revalidatePath('/painel/financeiro')
@@ -469,8 +474,7 @@ export async function marcarPago(id: string, formData?: FormData) {
   // o usuário de volta com o resultado na linha de status.
   if (formData?.get('_voltar')) {
     const quem = antes?.pessoa_nome ?? antes?.descricao ?? 'conta'
-    redirect(`${destino}?msg=${encodeURIComponent(
-      (antes?.tipo === 'receber' ? 'Recebimento de ' : 'Pagamento de ') + quem + ' registrado.')}`)
+    redirect(com('msg', (antes?.tipo === 'receber' ? 'Recebimento de ' : 'Pagamento de ') + quem + ' registrado.'))
   }
 }
 

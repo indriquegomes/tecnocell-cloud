@@ -129,6 +129,10 @@ export function LinhaEditable({
           {msg && <span className="text-xs text-gray-500" title={msg}>{msg}</span>}
           {!pago && (
             <form action={marcarPago.bind(null, lanc.id)} className="flex items-center gap-1">
+              {/* Volta para a MESMA tela filtrada e mostra a confirmação (msg). Sem
+                  isso a página voltava sem aviso e a baixa parecia "não gravada" —
+                  a pessoa clicava de novo e vinha "já estava pago". */}
+              <input type="hidden" name="_voltar" value={'/painel/financeiro' + (filtroBase ? '?' + filtroBase : '')} />
               <input name="forma_pagamento" required list="formas-lista" defaultValue={lanc.forma_pagamento ?? ''} placeholder="Forma…" title="Como foi pago (dinheiro, PIX…). Obrigatório para dar baixa."
                 className="max-w-[7rem] rounded-lg border border-gray-200 px-1.5 py-1 text-xs text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-400" />
               {/* Saiu da gaveta: DESMARCADO por padrão — na operação do dono o

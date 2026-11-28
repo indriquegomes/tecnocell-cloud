@@ -19,7 +19,7 @@ import { semODoDono, CATEGORIAS_SO_DO_MASTER } from '@/lib/visibilidade-dono'
 export default async function FinanceiroPage({
   searchParams,
 }: {
-  searchParams: Promise<{ tipo?: string; busca?: string; ordem?: string; dir?: string; status?: string; de?: string; ate?: string; pessoa?: string; forma?: string; conta?: string; categoria?: string; grupo?: string; tudo?: string; valor_min?: string; valor_max?: string; campo?: string; erro?: string; ok?: string; loja?: string; pagina?: string; setor?: string; subcategoria?: string; origem?: string; vence?: string; agrupar?: string }>
+  searchParams: Promise<{ tipo?: string; busca?: string; ordem?: string; dir?: string; status?: string; de?: string; ate?: string; pessoa?: string; forma?: string; conta?: string; categoria?: string; grupo?: string; tudo?: string; valor_min?: string; valor_max?: string; campo?: string; erro?: string; ok?: string; msg?: string; loja?: string; pagina?: string; setor?: string; subcategoria?: string; origem?: string; vence?: string; agrupar?: string }>
 }) {
   const params = await searchParams
   const supabase = await createServiceClient()
@@ -250,6 +250,12 @@ export default async function FinanceiroPage({
 
       {params.ok && (
         <div className="rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700">{params.ok}</div>
+      )}
+
+      {params.msg && (
+        <div className="rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm font-semibold text-green-700">
+          ✓ {params.msg}
+        </div>
       )}
 
       <FinanceiroTabs active={params.tipo === 'receber' ? 'receber' : params.tipo === 'pagar' ? 'pagar' : 'lancamentos'} />
