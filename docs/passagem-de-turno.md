@@ -40,11 +40,20 @@
   só existe com **cadastro**. Nome que não resolve ficha → recusa ("cadastre primeiro"); busca ignora
   maiúscula/acento; abatimento de dívida só por `pessoa_id`; trava no banco recusa linha `pagar`/`receber`
   com nome e sem cadastro. Executar depois do conserto do caso H2O.
-- **Salários de novembro duplicados (Gerar folha × manual):** Leticia, Rodrigo e Vitória com 1.621 ×2
-  (28/11 gerada + 30/11 manual); Maria Julia com 700 ×2 (28/11 pago + 30/11 pendente); Isabella
-  resolvida (pago 28/11 = 1.726,02; bruto 1.870 − INSS 143,99, INSS pago em linha separada de Impostos).
-  João Vítor: 2.150 (28/11) + complemento 110 (30/11, "2.040 adiantados no mês") — verificar
-  adiantamentos antes de mexer. Correção pendente de "passa": cancelar as 4 pendentes de 30/11 (backup).
+- **Salários de novembro duplicados (Gerar folha × manual):** Leticia, Rodrigo e Vitória com
+  1.621 ×2 (28/11 gerada + 30/11 manual); Maria Julia com 700 ×2 (28/11 pago + 30/11 pendente);
+  Isabella resolvida (pago 28/11 = 1.726,02; bruto 1.870 − INSS 143,99, INSS pago em linha
+  separada de Impostos). João Vítor: 2.150 (28/11) + complemento 110 (30/11, "2.040 adiantados
+  no mês") — verificar adiantamentos antes de mexer. Correção pendente de "passa": cancelar as
+  4 pendentes de 30/11 (backup). **Feito em 28/11:** as 3 duplicatas de Tere (salario-leticia/
+  rodrigo/vitoria-2026-11, linhas manuais de 30/10 22:42 com venc 30/11) foram **apagadas**
+  com backup (`docs/registros-banco/2026-11/deletar-duplicatas-salario-tere-*.json`); ficaram
+  as de 28/11. A Pagar (Salários nov Tere) caiu de 10.266,00 para **5.403,00**; o total
+  "pagar pendente nov" (2 lojas) caiu de 123.430,86 para **118.567,86** (−R$ 4.863).
+  **Causa raiz corrigida no código:** `gerarFolha` agora olha o MÊS do vencimento
+  (`lib/folha.ts` — soma das linhas Salários do mês ≥ salário do cadastro = mês coberto;
+  semanais/adiantamentos parciais não bloqueiam; VT entra na soma porque é categoria
+  Salários). Teste `test/gerar-folha.test.ts` (5/5).
 - **Regra de valor da folha (dono):** conta do funcionário nasce no **líquido**; INSS/FGTS em linha
   separada. Hoje "Gerar folha" usa o valor cru de `perfis.salario` (bruto).
 - **Tela:** "Marcar pago" pede só a **forma** (conta resolvida pela forma: PIX → banco da loja,

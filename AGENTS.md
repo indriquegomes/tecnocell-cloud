@@ -335,13 +335,15 @@ bater com o total, senão a venda inteira é recusada.
   vira linha de crédito solta: a tela (por nome) desconta, o painel (por id) não. Foi
   assim que a H2O ganhou R$ 609,60 de crédito fantasma em 27/11/2026. Antes de lançar
   pagamento de mercadoria à mão, conferir o `caixas.pix_resolucao` do fechamento do dia.
-- **"Gerar folha" duplica quando o vencimento muda de dia.** A action só pula funcionário
-  que já tem salário **na mesma data** — a folha manual de 30/11 e a gerada de 28/11
-  convivem, e a conta a pagar do mês dobra (11/2026: ~R$ 7.300 duplicados em Leticia,
-  Rodrigo, Vitória e Maria Julia). Antes de gerar, procurar o salário do mês de cada
-  funcionário, não só do dia. E o valor do cadastro (`perfis.salario`) é o **bruto**: a
-  conta do funcionário deve nascer no **líquido** (INSS/FGTS em linha separada de
-  Impostos).
+- **"Gerar folha" duplica quando o vencimento muda de dia.** A action só pulava funcionário
+  que já tinha salário **na mesma data** — a folha manual de 30/11 e a gerada de 28/11
+  conviviam, e a conta a pagar do mês dobrava (11/2026: ~R$ 7.300 duplicados em Leticia,
+  Rodrigo, Vitória e Maria Julia). **Desde 28/11/2026 a action olha o MÊS** (`lib/folha.ts`:
+  soma das linhas `Salários` do mês, status ≠ cancelado; se fecha o salário do cadastro, o
+  mês está coberto e não gera de novo — semanais/adiantamentos parciais não bloqueiam).
+  Verificação: `test/gerar-folha.test.ts`. E o valor do cadastro (`perfis.salario`) é o
+  **bruto**: a conta do funcionário deve nascer no **líquido** (INSS/FGTS em linha separada
+  de Impostos).
 - **Coluna nova no código sem a migration aplicada = falha silenciosa na escrita.**
   O desconto no fiado grava a despesa ("Desconto concedido"/"Perda com fiado") com
   `lancamentos.criado_por` — coluna que só existia no código, não no banco. O insert

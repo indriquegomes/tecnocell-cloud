@@ -10,6 +10,7 @@ import { validarEntradaLancamento, ehCategoriaAceita } from '@/lib/validacao-lan
 import { abaterNaDivida } from '@/lib/abater-divida'
 import { planejarEstornoNota } from '@/lib/estorno-abatimento'
 import { pessoaIdPorNome } from '@/lib/pessoa-por-nome'
+import { inicioDoMes, fimDoMes, salarioJaCoberto } from '@/lib/folha'
 import { vinculoEncerrado } from '@/lib/vinculo'
 import { travarSeMesFechado } from '@/lib/fechamento'
 import { formatBRL, hojeSP } from '@/lib/utils'
@@ -809,20 +810,33 @@ export async function gerarFolha(formData: FormData) {
     lojas_permitidas: string[] | null; vinculo: string | null; data_demissao: string | null
   }[]).filter((p) => !p.is_master && p.vinculo !== 'treinamento' && !vinculoEncerrado(p.data_demissao, hojeFolha))
 
-  // Evita duplicar se clicar 2x no mesmo vencimento: pula quem já tem salário
-  // naquela data (pago ou pendente).
-  const { data: jaGerados } = await supabase
+  // Evita duplicar a conta do mês: o salário é obrigação MENSAL, não de um dia.
+  // Comparar só a DATA (o que era antes) deixava conviver a folha manual de 30/11
+  // com a gerada aqui em 28/11 — salário contado em dobro (11/2026: Leticia,
+  // Rodrigo, Vitória e Maria Julia). Agora olha o MÊS do vencimento: se as linhas
+  // 'Salários' do mês (qualquer status exceto cancelado) já somam o salário do
+  // cadastro, o mês está coberto e a linha não é criada de novo.
+  const mesIni = inicioDoMes(vencimento)
+  const mesFim = fimDoMes(vencimento)
+  const { data: linhasDoMes } = await supabase
     .from('lancamentos')
-    .select('pessoa_nome')
+    .select('pessoa_nome, pessoa_id, valor')
     .eq('tipo', 'pagar')
     .eq('categoria', 'Salários')
-    .eq('data_vencimento', vencimento)
-  const jaTem = new Set(((jaGerados ?? []) as { pessoa_nome: string | null }[]).map((x) => x.pessoa_nome))
+    .neq('status', 'cancelado')
+    .gte('data_vencimento', mesIni)
+    .lte('data_vencimento', mesFim)
+  const linhasDaFolha = (linhasDoMes ?? []) as { pessoa_nome: string | null; pessoa_id: string | null; valor: number | null }[]
+  const normaliza = (s: string | null | undefined) => (s ?? '').trim().toLowerCase()
 
   const criados: string[] = []
   const pulados: string[] = []
   for (const p of perfis) {
-    if (jaTem.has(p.nome)) continue
+    const pessoaId = await pessoaIdPorNome(supabase, p.nome)
+    const somaDoMes = linhasDaFolha
+      .filter((l) => (pessoaId && l.pessoa_id === pessoaId) || (!l.pessoa_id && normaliza(l.pessoa_nome) === normaliza(p.nome)))
+      .reduce((s, l) => s + Number(l.valor ?? 0), 0)
+    if (salarioJaCoberto(somaDoMes, Number(p.salario ?? 0))) { pulados.push(p.nome); continue }
     const lojaId = p.pdv_loja_id ?? (p.lojas_permitidas && p.lojas_permitidas.length === 1 ? p.lojas_permitidas[0] : null)
     if (!lojaId) { pulados.push(p.nome); continue }
     if (lojasPermitidasUser && !lojasPermitidasUser.has(lojaId)) continue
@@ -835,7 +849,7 @@ export async function gerarFolha(formData: FormData) {
       pessoa_nome: p.nome,
       // sem o vínculo o salário fica sem ficha: não aparece na tela da pessoa e o
       // abatimento (que casa pelo cadastro) não enxerga a dívida
-      pessoa_id: await pessoaIdPorNome(supabase, p.nome),
+      pessoa_id: pessoaId,
       loja_id: lojaId,
       data_competencia: hojeSP(),
       data_vencimento: vencimento,
@@ -849,9 +863,9 @@ export async function gerarFolha(formData: FormData) {
 
   revalidatePath('/painel/financeiro')
   if (criados.length === 0) {
-    redirect(`/painel/financeiro?erro=${encodeURIComponent('Nenhum salário a gerar (funcionários sem salário, já gerados nesta data, ou sem loja definida).')}`)
+    redirect(`/painel/financeiro?erro=${encodeURIComponent('Nenhum salário a gerar (funcionários sem salário, com o mês já coberto, ou sem loja definida).')}`)
   }
-  const msg = `${criados.length} salário(s) gerado(s)` + (pulados.length ? ` — sem loja definida: ${pulados.join(', ')}` : '')
+  const msg = `${criados.length} salário(s) gerado(s)` + (pulados.length ? ` — pulados (mês coberto/sem loja): ${pulados.join(', ')}` : '')
   redirect(`/painel/financeiro?ok=${encodeURIComponent(msg)}`)
 }
 
