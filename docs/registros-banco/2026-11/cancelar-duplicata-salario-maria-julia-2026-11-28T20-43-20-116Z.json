@@ -1,0 +1,107 @@
+{
+  "antes": [
+    {
+      "id": "65d469e5-5524-4414-b85b-fc6ddd936927",
+      "descricao": "Salário — Maria Julia de Souza Ferreira Carvalho",
+      "valor": "700.00",
+      "valor_pago": "700.00",
+      "status": "pago",
+      "venc": "2026-11-28 00:00:00+00",
+      "pag": "2026-11-28 20:17:51.302+00",
+      "forma_pagamento": "PIX",
+      "conta_id": "24bff81f-9728-4e10-9b1b-9aad26a2952d",
+      "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+      "categoria": "Salários",
+      "subcategoria": null,
+      "pessoa_nome": "Maria Julia de Souza Ferreira Carvalho",
+      "pessoa_id": "cacf47b0-cd57-47a3-a492-2bda0cf54661"
+    },
+    {
+      "id": "salario-mariajulia-2026-11",
+      "descricao": "Bolsa estágio novembro/2026 — Maria Julia",
+      "valor": "700.00",
+      "valor_pago": "0.00",
+      "status": "pendente",
+      "venc": "2026-11-30 00:00:00+00",
+      "pag": null,
+      "forma_pagamento": null,
+      "conta_id": null,
+      "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+      "categoria": "Salários",
+      "subcategoria": null,
+      "pessoa_nome": "Maria Julia de Souza Ferreira Carvalho",
+      "pessoa_id": "cacf47b0-cd57-47a3-a492-2bda0cf54661"
+    },
+    {
+      "id": "vt-maria-julia-2026-12",
+      "descricao": "Vale transporte dezembro/2026 — 25 dias × R$ 11,80 (Petrópolis)",
+      "valor": "295.00",
+      "valor_pago": "0.00",
+      "status": "pendente",
+      "venc": "2026-11-30 00:00:00+00",
+      "pag": null,
+      "forma_pagamento": null,
+      "conta_id": null,
+      "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+      "categoria": "Salários",
+      "subcategoria": "Vale transporte",
+      "pessoa_nome": "Maria Julia de Souza Ferreira Carvalho",
+      "pessoa_id": "cacf47b0-cd57-47a3-a492-2bda0cf54661"
+    }
+  ],
+  "ts_registro": "2026-11-28T20-43-20-116Z",
+  "motivo": "Salário de novembro/2026 da Maria Julia duplicado: linha pendente 'Bolsa estágio novembro/2026 — Maria Julia' (30/11) repetia o salário pago em 28/11. Ela recebe 700 + VT."
+}
+// DEPOIS
+[
+  {
+    "id": "65d469e5-5524-4414-b85b-fc6ddd936927",
+    "descricao": "Salário — Maria Julia de Souza Ferreira Carvalho",
+    "valor": "700.00",
+    "status": "pago",
+    "venc": "2026-11-28 00:00:00+00"
+  },
+  {
+    "id": "salario-mariajulia-2026-11",
+    "descricao": "Bolsa estágio novembro/2026 — Maria Julia (CANCELADA — duplicata: salário de nov/2026 pago em 28/11 na linha \"Salário — Maria Julia de Souza Ferreira Carvalho\")",
+    "valor": "700.00",
+    "status": "cancelado",
+    "venc": "2026-11-30 00:00:00+00"
+  },
+  {
+    "id": "vt-maria-julia-2026-12",
+    "descricao": "Vale transporte dezembro/2026 — 25 dias × R$ 11,80 (Petrópolis)",
+    "valor": "295.00",
+    "status": "pendente",
+    "venc": "2026-11-30 00:00:00+00"
+  }
+]
+// EXCLUIDA (a pedido do dono: 'ainda esta no sistema') 2026-11-28T20:50:31.595Z
+[
+  {
+    "id": "salario-mariajulia-2026-11",
+    "codigo": null,
+    "descricao": "Bolsa estágio novembro/2026 — Maria Julia (CANCELADA — duplicata: salário de nov/2026 pago em 28/11 na linha \"Salário — Maria Julia de Souza Ferreira Carvalho\")",
+    "valor": "700.00",
+    "data_competencia": "2026-11-01 00:00:00+00",
+    "data_vencimento": "2026-11-30 00:00:00+00",
+    "data_pagamento": null,
+    "tipo": "pagar",
+    "status": "cancelado",
+    "forma_pagamento": null,
+    "pessoa_nome": "Maria Julia de Souza Ferreira Carvalho",
+    "created_at": "2026-10-30 22:42:22.835912+00",
+    "updated_at": "2026-11-28 20:43:21.034947+00",
+    "venda_id": null,
+    "valor_pago": "0.00",
+    "historico_pagamentos": [],
+    "conta_id": null,
+    "categoria": "Salários",
+    "pessoa_id": "cacf47b0-cd57-47a3-a492-2bda0cf54661",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "comprovante_url": null,
+    "devolucao_id": null,
+    "subcategoria": null,
+    "criado_por": null
+  }
+]

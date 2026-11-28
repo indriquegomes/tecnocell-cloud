@@ -6,7 +6,7 @@
 >
 > Regras do projeto: `AGENTS.md`. Como o sistema funciona: `docs/mapa/`.
 
-**Última atualização:** 27/11/2026 — manhã (campanha Black Friday: preços na aba Promoções + brinde de tela→película e brinde único no PDV).
+**Última atualização:** 28/11/2026 — noite (H2O R$ 609,60 identificado como duplicata; regra de cadastro obrigatório acordada; folha de novembro com duplicatas 28/11 × 30/11).
 
 ## Rodada de 27/11/2026 (manhã) — campanha Black Friday
 
@@ -24,6 +24,32 @@
   trava de custo; reserva de brinde órfã).
 - **Deploy autorizado por instrução direta do dono nesta sessão** ("pode commitar e subir"),
   sem palavra-chave de deploy. Fica registrado aqui por ser mudança de banco/PDV.
+
+## Rodada de 28/11/2026 (noite) — H2O R$ 609,60, regra de cadastro e folha duplicada
+
+- **H2O R$ 609,60 (por ID 33.606,62 × por nome 32.997,02) é DUPLICATA, não pagamento duplo.**
+  O PIX do cliente foi abatido no fechamento de caixa de Teresópolis em 27/11 21:41 (`caixas.pix_resolucao`:
+  H2O resolvido 609,60, abatido 609,60, crédito 0, 5 comprovantes — abateu a Nota 138). Seis minutos
+  depois (21:47) lançaram à mão "PAGAMENTO DE MERCADORIA 609,60" com o nome digitado **"h2o" minúsculo**;
+  a busca de cadastro é exata (case-sensitive), não achou a ficha, não abateu nota e o valor virou o
+  crédito fantasma `682865cc` (−609,60, pendente, sem `pessoa_id`). Gêmeo de 26/11: fechamento resolveu
+  612,00 pra H2O e 11 min depois entrou manual "PAGAMENTO DE MERCADORIA 612,00" (`63da603a`).
+  Dívida real da H2O = **R$ 33.606,62** (17.172,80 + 24.462,39 + 215,00 − 37,82 − 6.897,75 − 1.293,00 − 15,00).
+  Correção pendente de "passa": cancelar `5c2a54e6` + apagar `682865cc` + cancelar `63da603a`, com backup.
+- **Regra pedida pelo dono (faz sentido; não implementada ainda):** dinheiro que entra/sai e cita nome
+  só existe com **cadastro**. Nome que não resolve ficha → recusa ("cadastre primeiro"); busca ignora
+  maiúscula/acento; abatimento de dívida só por `pessoa_id`; trava no banco recusa linha `pagar`/`receber`
+  com nome e sem cadastro. Executar depois do conserto do caso H2O.
+- **Salários de novembro duplicados (Gerar folha × manual):** Leticia, Rodrigo e Vitória com 1.621 ×2
+  (28/11 gerada + 30/11 manual); Maria Julia com 700 ×2 (28/11 pago + 30/11 pendente); Isabella
+  resolvida (pago 28/11 = 1.726,02; bruto 1.870 − INSS 143,99, INSS pago em linha separada de Impostos).
+  João Vítor: 2.150 (28/11) + complemento 110 (30/11, "2.040 adiantados no mês") — verificar
+  adiantamentos antes de mexer. Correção pendente de "passa": cancelar as 4 pendentes de 30/11 (backup).
+- **Regra de valor da folha (dono):** conta do funcionário nasce no **líquido**; INSS/FGTS em linha
+  separada. Hoje "Gerar folha" usa o valor cru de `perfis.salario` (bruto).
+- **Tela:** "Marcar pago" pede só a **forma** (conta resolvida pela forma: PIX → banco da loja,
+  Dinheiro → cofre); a lista mostra linhas pagas por padrão (depois da baixa a linha continua na tela
+  com etiqueta "Pago" — parece que "voltou").
 
 ## ESTADO ATUAL — leia isto antes de qualquer outra coisa
 

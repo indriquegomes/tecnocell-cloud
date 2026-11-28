@@ -199,6 +199,10 @@ bater com o total, senão a venda inteira é recusada.
 - **Fuso horário:** nunca `toISOString()` para data — o servidor roda em UTC e
   depois das 21h vira o dia seguinte. Usar `hojeSP()` e
   `timeZone: 'America/Sao_Paulo'`. Para data-only, `new Date(d + 'T12:00:00')`.
+  **Quem reporta hora ao dono converte SEMPRE para America/Sao_Paulo.** O banco
+  guarda instante em UTC de propósito (e a tela converte), então ler o campo cru
+  e dizer "20:53" quando a loja marcou 17:53 é erro de comunicação — aconteceu
+  várias vezes em 28/11/2026 e o dono cobrou: hora falada é hora de Brasília.
 - **Data de vencimento chega como meia-noite UTC, não como `YYYY-MM-DD`.**
   `lancamentos.data_vencimento` e `data_competencia` são `timestamptz`: quem grava
   data pura recebe de volta `2026-11-02T00:00:00+00:00`, que em São Paulo é 21h do dia
@@ -324,6 +328,20 @@ bater com o total, senão a venda inteira é recusada.
   de manhã o número sempre parece menor. Conferir com
   `scripts/conferir-divida-fornecedor.mjs` e `scripts/pix-x-divida-fornecedor.mjs`
   (os dois só leem) antes de dizer que a dívida está errada.
+- **Lançar à mão o mesmo PIX que o fechamento já abateu cria crédito fantasma.** Quem
+  registra "PAGAMENTO DE MERCADORIA" com o valor do PIX do cliente (no mesmo dia, minutos
+  depois do fechamento) e grafou o nome diferente da ficha — ex. `"h2o"` minúsculo, e a
+  busca de cadastro é exata (case-sensitive) — não acha nota, não abate nada e o valor
+  vira linha de crédito solta: a tela (por nome) desconta, o painel (por id) não. Foi
+  assim que a H2O ganhou R$ 609,60 de crédito fantasma em 27/11/2026. Antes de lançar
+  pagamento de mercadoria à mão, conferir o `caixas.pix_resolucao` do fechamento do dia.
+- **"Gerar folha" duplica quando o vencimento muda de dia.** A action só pula funcionário
+  que já tem salário **na mesma data** — a folha manual de 30/11 e a gerada de 28/11
+  convivem, e a conta a pagar do mês dobra (11/2026: ~R$ 7.300 duplicados em Leticia,
+  Rodrigo, Vitória e Maria Julia). Antes de gerar, procurar o salário do mês de cada
+  funcionário, não só do dia. E o valor do cadastro (`perfis.salario`) é o **bruto**: a
+  conta do funcionário deve nascer no **líquido** (INSS/FGTS em linha separada de
+  Impostos).
 - **Coluna nova no código sem a migration aplicada = falha silenciosa na escrita.**
   O desconto no fiado grava a despesa ("Desconto concedido"/"Perda com fiado") com
   `lancamentos.criado_por` — coluna que só existia no código, não no banco. O insert
