@@ -9,12 +9,15 @@
 // Regras que continuam valendo aqui:
 //  - sem filtro de data, o recorte é o MÊS ATUAL (tudo=1 abre o histórico);
 //  - a loja é a loja ativa da sessão, salvo 'todas' ou 'sem';
-//  - 'pendente' significa "diferente de pago" (inclui linha sem status);
+//  - 'pendente' = status 'pendente' (a linha que FALTA pagar/receber). Cancelado
+//    NÃO é pendente — conta cancelada não é dívida e não pode entrar na aba
+//    A Receber/A Pagar (antes o filtro era `<> 'pago'` e 762 canceladas de
+//    nov/2026 apareciam como conta a pagar);
 //  - busca é sem frescura de acento (cada vogal e cada c vira curinga '_').
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { categoriasDoSetor } from './financeiro-setores'
-import { hojeSP } from './utils'
+import { categoriasDoSetor } from '@/lib/financeiro-setores'
+import { hojeSP } from '@/lib/utils'
 
 export type ParamsFinanceiro = {
   tipo?: string; busca?: string; ordem?: string; dir?: string; status?: string
@@ -101,8 +104,8 @@ export function aplicarFiltros(q: any, params: ParamsFinanceiro, ctx: { lojaEfet
   else if (params.vence === 'mes') q = q.gte('data_vencimento', mesIni).lte('data_vencimento', mesFim)
 
   if (params.status === 'pago') q = q.eq('status', 'pago')
-  else if (params.status === 'pendente') q = q.neq('status', 'pago')
-  else if (params.status === 'vencido') q = q.neq('status', 'pago').lt('data_vencimento', hojeSP())
+  else if (params.status === 'pendente') q = q.eq('status', 'pendente')
+  else if (params.status === 'vencido') q = q.eq('status', 'pendente').lt('data_vencimento', hojeSP())
 
   if (de) q = q.gte(campoData, de)
   if (ate) q = q.lte(campoData, ate)

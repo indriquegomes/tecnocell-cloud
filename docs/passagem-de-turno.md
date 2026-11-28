@@ -48,8 +48,13 @@
 - **Regra de valor da folha (dono):** conta do funcionário nasce no **líquido**; INSS/FGTS em linha
   separada. Hoje "Gerar folha" usa o valor cru de `perfis.salario` (bruto).
 - **Tela:** "Marcar pago" pede só a **forma** (conta resolvida pela forma: PIX → banco da loja,
-  Dinheiro → cofre); a lista mostra linhas pagas por padrão (depois da baixa a linha continua na tela
-  com etiqueta "Pago" — parece que "voltou").
+  Dinheiro → cofre); a lista mostra linhas pagas por padrão — depois de dar baixa a linha
+  continua na tela com etiqueta "Pago" (parece que "voltou"). **Corrigido no mesmo dia:** a
+  baixa volta pra mesma tela filtrada com aviso verde de confirmação (`?msg=`), e as abas
+  **A Receber/A Pagar agora abrem com `status=pendente`** — mostram só o que falta pagar/receber;
+  o filtro "pendente" passou a excluir cancelado (762 canceladas de nov/2026 entravam como
+  conta a pagar). O histórico (pago/cancelado) fica em "Todos" ou no filtro Status. Links das
+  abas em `lib/abas-financeiro.ts`; teste `test/filtros-financeiro.test.ts` (5/5 verdes).
 
 ## ESTADO ATUAL — leia isto antes de qualquer outra coisa
 
