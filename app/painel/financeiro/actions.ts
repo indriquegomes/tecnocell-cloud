@@ -6,7 +6,7 @@ import { lojasDoUsuario } from '@/lib/lojas-usuario'
 import { logAtividade } from '@/lib/log-atividade'
 import { registrarNoCaixa, retirarDoCaixa, lojaDoLancamento } from '@/lib/caixa'
 import { contaDaForma } from '@/lib/conta-da-forma'
-import { validarEntradaLancamento, ehCategoriaAceita } from '@/lib/validacao-lancamento'
+import { validarEntradaLancamento, ehCategoriaAceita, erroCategoriaSoReceita } from '@/lib/validacao-lancamento'
 import { abaterNaDivida } from '@/lib/abater-divida'
 import { planejarEstornoNota } from '@/lib/estorno-abatimento'
 import { pessoaIdPorNome } from '@/lib/pessoa-por-nome'
@@ -247,6 +247,7 @@ export async function editarLancamento(id: string, formData: FormData) {
   // está (grafia antiga inclusive) e só recusa categoria inventada nova.
   const categoriaNova = ((formData.get('categoria') as string) || '').trim()
   const categoriaAntes = ((atual as { categoria?: string | null } | null)?.categoria ?? '').trim()
+  const tipoNovo = (formData.get('tipo') as string) || ''
   if (categoriaNova.toLowerCase() !== categoriaAntes.toLowerCase() && !ehCategoriaAceita(categoriaNova)) {
     redirect(`/painel/financeiro/${id}/editar?erro=${encodeURIComponent(
       categoriaNova
@@ -254,11 +255,15 @@ export async function editarLancamento(id: string, formData: FormData) {
         : 'Escolha a categoria do lançamento.',
     )}`)
   }
+  // E a categoria de venda não pode ser regravada numa conta a pagar: foi por edição
+  // livre que "Vendas" continuava disponível como despesa (caso do WF CELL).
+  const erroReceita = erroCategoriaSoReceita(categoriaNova, tipoNovo, categoriaAntes)
+  if (erroReceita) redirect(`/painel/financeiro/${id}/editar?erro=${encodeURIComponent(erroReceita)}`)
 
   const { error } = await supabase.from('lancamentos').update({
     descricao: formData.get('descricao') as string,
     valor: valorEditado,
-    tipo: formData.get('tipo') as string,
+    tipo: tipoNovo,
     data_competencia: (formData.get('data_competencia') as string) || null,
     data_vencimento: (formData.get('data_vencimento') as string) || null,
     forma_pagamento: (formData.get('forma_pagamento') as string) || null,
@@ -890,10 +895,20 @@ export async function editarLancamentoInline(id: string, formData: FormData) {
   const categoria = ((formData.get('categoria') as string) || '').trim() || null
 
   // Trava de mês fechado (inline não redirect: devolve {ok:false} pra linha não sumir).
-  const { data: atualInline } = await supabase.from('lancamentos').select('data_vencimento').eq('id', id).maybeSingle()
+  const { data: atualInline } = await supabase.from('lancamentos').select('data_vencimento, categoria, tipo').eq('id', id).maybeSingle()
   const erroTrava = (await travarSeMesFechado(supabase, vencimento, 'editar este lançamento'))
     ?? (await travarSeMesFechado(supabase, (atualInline as { data_vencimento?: string | null } | null)?.data_vencimento?.slice(0, 10) ?? null, 'editar este lançamento'))
   if (erroTrava) return { ok: false, erro: erroTrava }
+
+  // A edição na própria linha troca categoria e forma sem passar pelo formulário:
+  // sem esta checagem ela era a porta dos fundos do porteiro (categoria inventada ou
+  // categoria de venda virando despesa).
+  const { categoria: categoriaAntesInline, tipo: tipoInline } = (atualInline ?? {}) as { categoria?: string | null; tipo?: string | null }
+  if (categoria && categoria.toLowerCase() !== (categoriaAntesInline ?? '').trim().toLowerCase() && !ehCategoriaAceita(categoria)) {
+    return { ok: false, erro: `A categoria "${categoria}" não existe na lista do financeiro.` }
+  }
+  const erroReceita = erroCategoriaSoReceita(categoria, tipoInline ?? '', categoriaAntesInline)
+  if (erroReceita) return { ok: false, erro: erroReceita }
 
   const { error } = await supabase.from('lancamentos').update({
     valor,

@@ -3,7 +3,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 
-import { validarEntradaLancamento, ehCategoriaAceita, categoriasAceitas } from '@/lib/validacao-lancamento'
+import { validarEntradaLancamento, ehCategoriaAceita, categoriasAceitas, CATEGORIAS_SO_RECEITA } from '@/lib/validacao-lancamento'
 
 const formas = ['Dinheiro', 'PIX', 'Débito PagBank', 'Crédito PagBank', 'Vale Crédito', 'Crédito Loja (Fiado)']
 
@@ -101,4 +101,30 @@ test('despesa comum com a palavra devolução no meio do texto passa', () => {
   // Só o COMEÇO da descrição identifica devolução; "Frete da devolução" é despesa.
   assert.deepEqual(validarEntradaLancamento({ ...base, descricao: 'Frete da devolução — transportadora' }), { ok: true })
   assert.deepEqual(validarEntradaLancamento({ ...base, descricao: 'Desconto concedido — fiado #12' }), { ok: true })
+})
+
+test('categoria de receita não entra em conta a pagar — foi assim que o desconto do cliente virou despesa da loja', () => {
+  // Outubro/2026: desconto de cliente lançado à mão como conta a pagar com categoria
+  // "Vendas" (oficial, do setor de vendas) passou pelo porteiro e entrou no DRE como
+  // despesa. Categoria de receita numa conta a pagar é sempre erro de lançamento.
+  for (const categoria of CATEGORIAS_SO_RECEITA) {
+    const r = validarEntradaLancamento({ ...base, categoria, quitado: false })
+    assert.equal(r.ok, false, `${categoria} deveria ser recusada como conta a pagar`)
+    if (!r.ok) assert.match(r.erro, /Desconto concedido/)
+  }
+})
+
+test('categoria de receita continua valendo no lado que recebe', () => {
+  for (const categoria of CATEGORIAS_SO_RECEITA) {
+    assert.deepEqual(validarEntradaLancamento({ ...base, categoria, tipo: 'receber' }), { ok: true })
+  }
+})
+
+test('linha antiga gravada com categoria de receita pode ser editada sem trocar a categoria', () => {
+  // Saída para o dado histórico: editar valor/conta de uma linha já gravada assim
+  // (sem trocar a categoria) não pode travar o salvamento.
+  assert.deepEqual(
+    validarEntradaLancamento({ ...base, categoria: 'Vendas', categoriaAtual: 'Vendas', quitado: false }),
+    { ok: true },
+  )
 })

@@ -7,6 +7,13 @@ import Link from 'next/link'
 import { CampoDinheiro } from '@/components/CampoDinheiro'
 import { ClienteFornecedorField } from '../ClienteFornecedorField'
 import { SETORES, TODAS_SUBCATEGORIAS } from '@/lib/financeiro-setores'
+import { CATEGORIAS_SO_RECEITA } from '@/lib/validacao-lancamento'
+
+// Categoria de VENDA não é oferecida quando o formulário abre como conta a pagar:
+// foi escolhendo "Vendas" na lista que um desconto de cliente virou despesa da loja
+// (caso do WF CELL, outubro/2026). O servidor recusa de qualquer forma — aqui é só
+// para a opção errada não ficar à vista.
+const SO_ENTRADA = new Set(CATEGORIAS_SO_RECEITA.map((c) => c.toLowerCase()))
 
 export default async function NovoLancamentoPage({
   searchParams,
@@ -25,6 +32,11 @@ export default async function NovoLancamentoPage({
     return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib) || a.nome.localeCompare(b.nome)
   })
   const hoje = hojeSP()
+  const ehContaAPagar = params.tipo === 'pagar'
+  const setoresDoTipo = SETORES
+    .filter((s) => !s.semCategoria && s.categorias.length > 0)
+    .map((s) => ({ ...s, categorias: ehContaAPagar ? s.categorias.filter((c) => !SO_ENTRADA.has(c.toLowerCase())) : s.categorias }))
+    .filter((s) => s.categorias.length > 0)
 
   return (
     <div className="mx-auto max-w-2xl space-y-6">
@@ -96,7 +108,7 @@ export default async function NovoLancamentoPage({
                 servidor recusa categoria fora desta lista (lib/validacao-lancamento.ts). */}
             <select name="categoria" defaultValue={params.categoria ?? ''} className="field" required>
               <option value="">Escolha a categoria…</option>
-              {SETORES.filter((s) => !s.semCategoria && s.categorias.length > 0).map((s) => (
+              {setoresDoTipo.map((s) => (
                 <optgroup key={s.chave} label={`${s.emoji} ${s.label}`}>
                   {s.categorias.map((c) => <option key={c} value={c}>{c}</option>)}
                 </optgroup>

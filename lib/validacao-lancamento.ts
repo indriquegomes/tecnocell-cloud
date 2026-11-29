@@ -46,7 +46,44 @@ export const categoriasAceitas = (): string[] => [
 const semAcentoBarras = (t: string | null | undefined) =>
   (t ?? '').trim().toLowerCase().replace(/\s*\/\s*/g, '/')
 
+/**
+ * Categorias de RECEITA — dinheiro que entra. Não fazem sentido numa conta a pagar.
+ *
+ * Nasceu de um caso real (outubro/2026, pego em 29/11): um desconto de cliente foi
+ * lançado à mão como conta a pagar com categoria "Vendas" e subcategoria "Loja", e
+ * passou pelo porteiro porque "Vendas" É uma categoria oficial do catálogo (do setor
+ * "Vendas e entregas"). Resultado: desconto de cliente contado como despesa da loja.
+ * `ehCompraDeMercadoria('Vendas')` é false, então a linha também entrava nas despesas
+ * do DRE — R$ 192,00 no caso do WF CELL.
+ *
+ * Para cada uma existe a categoria certa do lado da despesa: desconto de cliente é
+ * "Desconto concedido"; dinheiro que volta para quem comprou é "Devolução ao cliente".
+ */
+export const CATEGORIAS_SO_RECEITA = ['Vendas', 'Estorno']
+
 const OFICIAIS = new Set(categoriasAceitas().map(semAcentoBarras))
+
+/**
+ * Categoria de RECEITA numa conta a pagar: devolve o erro, ou `null` se está tudo bem.
+ *
+ * Exportada porque a edição (formulário e edição na linha) não passa por
+ * `validarEntradaLancamento` inteiro — mas também não pode regravar a linha com a
+ * categoria errada. `categoriaAtual` é a saída para o dado histórico: editar outro
+ * campo de uma linha antiga já gravada assim continua valendo.
+ */
+export function erroCategoriaSoReceita(
+  categoria: string | null | undefined,
+  tipo: string,
+  categoriaAtual?: string | null,
+): string | null {
+  if (tipo === 'receber') return null
+  const alvo = normaliza(categoria ?? '')
+  if (!alvo) return null
+  if (categoriaAtual && normaliza(String(categoriaAtual)) === alvo) return null
+  const soReceita = CATEGORIAS_SO_RECEITA.find((c) => normaliza(c) === alvo)
+  if (!soReceita) return null
+  return `"${soReceita}" é categoria de venda — dinheiro que ENTRA. Numa conta a pagar use a categoria de despesa certa: desconto de cliente é "Desconto concedido", dinheiro que volta para quem comprou é "Devolução ao cliente".`
+}
 
 export const ehCategoriaAceita = (categoria: string | null | undefined): boolean => {
   const alvo = semAcentoBarras(categoria)
@@ -89,6 +126,13 @@ export function validarEntradaLancamento(e: EntradaLancamento): ResultadoValidac
   if (!ehCategoriaAceita(categoria) && !mantemCategoriaAtual) {
     return { ok: false, erro: `A categoria "${categoria}" não existe na lista do financeiro. Escolha uma das opções (Aluguel, Mercadoria, Salários, Particular…).` }
   }
+
+  // Categoria de RECEITA numa conta a pagar: dinheiro que entra não é conta a pagar.
+  // (O caso do WF CELL em outubro: um desconto de cliente virou despesa da loja.)
+  // `categoriaAtual` dá a saída para linha antiga já gravada assim: editar outro
+  // campo sem trocar a categoria continua valendo.
+  const erroReceita = erroCategoriaSoReceita(categoria, e.tipo, e.categoriaAtual)
+  if (erroReceita) return { ok: false, erro: erroReceita }
 
   const forma = (e.forma ?? '').trim()
 

@@ -356,6 +356,18 @@ bater com o total, senão a venda inteira é recusada.
   Verificação: `test/gerar-folha.test.ts`. E o valor do cadastro (`perfis.salario`) é o
   **bruto**: a conta do funcionário deve nascer no **líquido** (INSS/FGTS em linha separada
   de Impostos).
+- **Categoria do catálogo não diz de que LADO é o dinheiro.** O formulário do
+  Financeiro oferece todas as categorias para os dois tipos, e algumas do catálogo
+  são de **entrada** (`Vendas`, `Estorno`). Em outubro/2026 um desconto de cliente
+  foi lançado como conta a pagar com categoria `Vendas` e subcategoria `Loja`:
+  passou pelo porteiro (é categoria oficial) e entrou no DRE como **despesa da
+  loja** — R$ 192,00 no caso do WF CELL, entre 8 linhas do mesmo tipo. Desde
+  29/11/2026 `lib/validacao-lancamento.ts` (`CATEGORIAS_SO_RECEITA` +
+  `erroCategoriaSoReceita`) recusa categoria de entrada em conta a pagar nos três
+  caminhos de escrita manual (novo, editar, editar na linha) e a tela nem oferece
+  a opção. O lugar certo: desconto de cliente é "Desconto concedido", dinheiro que
+  volta para quem comprou é "Devolução ao cliente". Teste:
+  `test/validacao-lancamento.test.ts`.
 - **Coluna nova no código sem a migration aplicada = falha silenciosa na escrita.**
   O desconto no fiado grava a despesa ("Desconto concedido"/"Perda com fiado") com
   `lancamentos.criado_por` — coluna que só existia no código, não no banco. O insert
