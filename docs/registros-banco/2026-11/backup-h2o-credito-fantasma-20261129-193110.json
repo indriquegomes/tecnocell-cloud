@@ -1,0 +1,98 @@
+﻿{
+    "gerado_em":  "2026-11-29T19:31:10.0734268-03:00",
+    "motivo":  "credito fantasma H2O: lancamento manual duplicado depois do fechamento que ja abateu a nota",
+    "linhas":  {
+                   "value":  [
+                                 {
+                                     "id":  "5c2a54e6-655c-4844-aed0-8ae225519b27",
+                                     "codigo":  null,
+                                     "descricao":  "PAGAMENTO DE MERCADORIA ",
+                                     "valor":  "609.60",
+                                     "data_competencia":  "2026-11-27 00:00:00+00",
+                                     "data_vencimento":  "2026-11-27 00:00:00+00",
+                                     "data_pagamento":  "2026-11-27 21:47:19.793+00",
+                                     "tipo":  "pagar",
+                                     "status":  "pago",
+                                     "forma_pagamento":  "PIX",
+                                     "pessoa_nome":  "h2o",
+                                     "created_at":  "2026-11-27 21:47:19.835885+00",
+                                     "updated_at":  "2026-11-27 21:47:19.793+00",
+                                     "venda_id":  null,
+                                     "valor_pago":  "609.60",
+                                     "historico_pagamentos":  [
+
+                                                              ],
+                                     "conta_id":  "24bff81f-9728-4e10-9b1b-9aad26a2952d",
+                                     "categoria":  "Mercadoria",
+                                     "pessoa_id":  null,
+                                     "loja_id":  "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+                                     "comprovante_url":  null,
+                                     "devolucao_id":  null,
+                                     "subcategoria":  null,
+                                     "criado_por":  "8c34ac90-26ac-4fa2-97e1-6f87dec3e446"
+                                 },
+                                 {
+                                     "id":  "63da603a-2731-4808-abc6-fb19f7663665",
+                                     "codigo":  null,
+                                     "descricao":  "PAGAMENTO DE MERCADORIA ",
+                                     "valor":  "612.00",
+                                     "data_competencia":  "2026-11-26 00:00:00+00",
+                                     "data_vencimento":  "2026-11-26 00:00:00+00",
+                                     "data_pagamento":  "2026-11-26 22:17:59.904+00",
+                                     "tipo":  "pagar",
+                                     "status":  "pago",
+                                     "forma_pagamento":  "PIX",
+                                     "pessoa_nome":  "H2O",
+                                     "created_at":  "2026-11-26 22:17:59.941491+00",
+                                     "updated_at":  "2026-11-26 22:17:59.904+00",
+                                     "venda_id":  null,
+                                     "valor_pago":  "612.00",
+                                     "historico_pagamentos":  [
+
+                                                              ],
+                                     "conta_id":  "24bff81f-9728-4e10-9b1b-9aad26a2952d",
+                                     "categoria":  "Vendas",
+                                     "pessoa_id":  null,
+                                     "loja_id":  "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+                                     "comprovante_url":  null,
+                                     "devolucao_id":  null,
+                                     "subcategoria":  null,
+                                     "criado_por":  "8c34ac90-26ac-4fa2-97e1-6f87dec3e446"
+                                 },
+                                 {
+                                     "id":  "682865cc-024e-4865-bc15-4eb81eaee903",
+                                     "codigo":  null,
+                                     "descricao":  "CrÃ©dito de pagamento â PAGAMENTO DE MERCADORIA ",
+                                     "valor":  "-609.60",
+                                     "data_competencia":  "2026-11-27 00:00:00+00",
+                                     "data_vencimento":  "2026-11-27 00:00:00+00",
+                                     "data_pagamento":  null,
+                                     "tipo":  "pagar",
+                                     "status":  "pendente",
+                                     "forma_pagamento":  null,
+                                     "pessoa_nome":  "h2o",
+                                     "created_at":  "2026-11-27 21:47:20.200536+00",
+                                     "updated_at":  "2026-11-27 21:47:20.168+00",
+                                     "venda_id":  null,
+                                     "valor_pago":  "0.00",
+                                     "historico_pagamentos":  [
+                                                                  {
+                                                                      "data":  "2026-11-27T21:47:20.168Z",
+                                                                      "forma":  "pagamento",
+                                                                      "valor":  609.6,
+                                                                      "lancamento_id":  "5c2a54e6-655c-4844-aed0-8ae225519b27"
+                                                                  }
+                                                              ],
+                                     "conta_id":  null,
+                                     "categoria":  "Mercadoria",
+                                     "pessoa_id":  null,
+                                     "loja_id":  "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+                                     "comprovante_url":  null,
+                                     "devolucao_id":  null,
+                                     "subcategoria":  null,
+                                     "criado_por":  null
+                                 }
+                             ],
+                   "Count":  3
+               }
+}

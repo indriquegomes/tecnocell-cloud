@@ -65,6 +65,28 @@
   conta a pagar). O histórico (pago/cancelado) fica em "Todos" ou no filtro Status. Links das
   abas em `lib/abas-financeiro.ts`; teste `test/filtros-financeiro.test.ts` (5/5 verdes).
 
+## Rodada de 29/11/2026 (domingo, loja fechada) — limpeza do crédito fantasma da H2O
+
+- **Crédito fantasma da H2O fechado.** As três linhas de 26–27/11 que contavam o mesmo
+  PIX duas vezes foram **canceladas** (`status = 'cancelado'`), uma por uma, com backup
+  integral em `docs/registros-banco/2026-11/backup-h2o-credito-fantasma-20261129-193110.json`:
+  - `63da603a` 612,00 (duplicata manual de 26/11)
+  - `5c2a54e6` 609,60 (duplicata manual de 27/11)
+  - `682865cc` −609,60 (o crédito fantasma que nasceu junto)
+  Nenhuma movimentação de caixa estava ligada a elas, então o conserto foi só em
+  `lancamentos`. `historico_pagamentos` das três foi preservado.
+- **Conferido com o script oficial** (`node --env-file=.env.local scripts/conferir-divida-fornecedor.mjs`):
+  H2O **por ID R$ 33.472,62 = por NOME R$ 33.472,62, diferença R$ 0,00**. Antes da
+  correção a leitura por nome mostrava R$ 612,00 a mais. Continua com **3 linhas
+  pendentes sem cadastro**, que são do caso "nome sem ficha" (regra do cadastro
+  obrigatório, ainda não implementada).
+- **Folhas duplicadas de 30/11: já não existiam.** Conferido linha por linha —
+  14 pessoas com salário em novembro, **nenhuma linha cheia repetida**. O que aparece
+  repetido são os pagamentos semanais (mesma pessoa, mesmo valor, 5× no mês), que é o
+  combinado. A pendência de 28/11 está encerrada; não reabrir sem novo fato.
+- Efeito no número: o "já pago" da H2O caiu R$ 609,60 (de 373.901,35 para 373.291,75)
+  e a dívida não mudou (o par de 609,60 se anulava).
+
 ## ESTADO ATUAL — leia isto antes de qualquer outra coisa
 
 **Onde a gente está:** o mês **ainda está aberto** (fecha em **30/11**) e falta a contagem de
