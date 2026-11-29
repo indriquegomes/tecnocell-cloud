@@ -112,16 +112,22 @@ ela toca, seguir o fluxo real de ponta a ponta, e só aí subir.
 ## 5. Verificação (o que rodar antes de dizer "pronto")
 
 ```
-npx tsc --noEmit                                   # type-check; exit 0 antes de commitar
-npm run dev                                        # servidor local (porta 3000)
-node --import ./test/alias.mjs test/logica.test.ts  # testes de lógica (um por vez)
-npx playwright test                                # e2e (UI e banco)
+npm run verificar          # O COMANDO: tsc --noEmit + todos os testes. exit 0 = pode commitar
+npm run verificar:banco    # 50 invariantes no banco (só leitura; precisa SUPABASE_ACCESS_TOKEN)
+npm run dev                # servidor local (porta 3000)
+npx playwright test        # e2e (UI e banco)
 ```
 
-- **Testes de lógica:** `test/*.test.ts` cobrem lógica pura (escala/ponto,
-  Pix, robustez, avisos de caixa, fuso horário). Hoje são **186 testes** em 5
-  arquivos. O `test/alias.mjs` resolve o alias `@/` do tsconfig — sem ele não
-  rodam (`ERR_MODULE_NOT_FOUND`); não há `tsx` instalado.
+- **`npm run verificar` é portão, não sugestão.** Nenhuma sessão termina com ele em
+  vermelho. Um comando só existe para não haver desculpa de "rodei metade".
+- **Testes de lógica:** rodam todos pelo `npm test` (a lista está no
+  `package.json` → `test:logica`). **Ao criar teste novo, adicione à lista** —
+  teste que não está na lista não roda no portão. O `test/alias.mjs` resolve o
+  alias `@/` do tsconfig; sem ele é `ERR_MODULE_NOT_FOUND` (não há `tsx`).
+- **Bug de dinheiro corrigido vira teste.** Todo defeito que mexeu com caixa,
+  fiado, devolução, vale-crédito, folha ou estoque deixa **um** teste em `test/`
+  que falha se o defeito voltar. O `test/gerar-folha.test.ts` é o exemplo: a folha
+  duplicada virou teste e não voltou.
 - **E2E:** 31 arquivos em `e2e/` (`.spec.ts` = Playwright; `.cjs` = scripts de
   banco/PGlite). Dados de teste usam prefixo `__QA__` e o próprio teste apaga.
 - **`tsc` não pega erro de lógica.** Em caminho de dinheiro (PDV, caixa,
@@ -129,6 +135,10 @@ npx playwright test                                # e2e (UI e banco)
   roda antes de usar no balcão.
 - Lógica não-trivial deixa **UMA** verificação rodável. Uma linha trivial não
   precisa de teste.
+- **Sessão termina com `git status` limpo.** Arquivo alterado fica commitado ou
+  revertido — nunca "para depois". Trabalho solto no working tree é trabalho que
+  o próximo agente não encontra e reescreve.
+
 
 ## 6. Ambientes
 
@@ -138,7 +148,7 @@ npx playwright test                                # e2e (UI e banco)
 - **Migrations do Supabase NÃO são aplicadas automaticamente.** O arquivo entra
   em `supabase/migrations/` (nome `AAAA-MM-DD-nome.sql`) e o SQL é colado no SQL
   Editor. Sempre avisar quando uma mudança depende de migration não aplicada.
-  Hoje são 230 migrations — as antigas do SIGE ficam como registro histórico de
+  Hoje são 262 migrations — as antigas do SIGE ficam como registro histórico de
   como o banco chegou aqui: **não apagar**.
 - **Git neste PC:** o backend TLS padrão (`schannel`) falha em qualquer acesso
   ao GitHub com `schannel: AcquireCredentialsHandle failed:
@@ -161,6 +171,8 @@ lib/                     regra de negócio pura + acesso a dados
 supabase/migrations/     SQL versionado por data
 proxy.ts                 middleware (Next 16 renomeou "middleware" → "proxy")
 bot/  bot-whatsapp/      bots avulsos (Node, .mjs)
+scripts/                 ferramenta que se repete (conferir-*, qa-*)
+scripts/arquivo/         script de caso único que já cumpriu o papel (ver README de lá)
 e2e/  test/              testes
 docs/                    ver seção 12
 ```
@@ -459,6 +471,7 @@ bater com o total, senão a venda inteira é recusada.
 | **Onde a gente está agora** / o que falta | `docs/passagem-de-turno.md` — bloco **ESTADO ATUAL** no topo |
 | Como o sistema funciona (telas, fluxos, banco) | `docs/mapa/` |
 | **Régua de perda, devolução e troca** | `docs/mapa/regra-perda-e-devolucao.md` |
+| **Qual migration tem a versão de uma RPC** | `docs/mapa/rpcs.md` (índice RPC → última migration) |
 | Promoção de preço × brinde de campanha (tela→película, brinde único) | `docs/mapa/brindes-de-campanha.md` |
 | Ideias esperando decisão (nada em andamento) | `docs/futuras-opcoes.md` |
 | Um nome oficial por processo | `docs/mapa/glossario.md` |
