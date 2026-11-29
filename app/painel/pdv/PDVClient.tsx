@@ -17,6 +17,9 @@ import { mensagemPagamentoCrediario } from '@/lib/mensagem-crediario'
 import { VendaConcluida, type VendaSnapshot } from './pdv-venda-concluida'
 import { ModalReceberOS } from './pdv-modal-receber-os'
 import { ModalConsultarProdutos } from './pdv-modal-consultar-produtos'
+import { ModalBuscarVendas } from './pdv-modal-buscar-vendas'
+import { ModalBuscarOrcamentos } from './pdv-modal-orcamentos'
+import { ModalDescontoSegundaPeca } from './pdv-modal-beneficio'
 import { DESCONTO_ID, AVISO_CUSTO, VALE_RECEB_ID, precoFaixa, descontoDaPromo, labelPromo, iconeForma } from './pdv-helpers'
 import { authToken, getJSON, supabaseBrowser } from './pdv-api'
 import type { Produto, FormaPagamento, Maquina, Pessoa, Deposito, Loja, TabelaPreco, ItemCarrinho, PagamentoItem, VinculoPedidoApp, PedidoParaPDV, Props } from './pdv-tipos'
@@ -4363,66 +4366,17 @@ export function PDVClient({ produtos: produtosIniciais, formas, pessoas: pessoas
       )}
 
       {/* Modal Buscar Vendas (#9) */}
-      {mostrarVendas && (
-        <div className="animate-fade-in fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-          <div className="flex max-h-[80vh] w-full max-w-2xl flex-col rounded-2xl bg-white shadow-xl">
-            <div className="flex items-center justify-between border-b border-gray-100 px-6 py-4">
-              <h3 className="text-lg font-bold text-gray-900">Buscar Vendas</h3>
-              <button type="button" onClick={() => setMostrarVendas(false)}
-                className="text-gray-400 hover:text-gray-600 text-sm">✕</button>
-            </div>
-
-            <div className="border-b border-gray-100 px-6 py-3">
-              <input
-                value={buscaVenda}
-                onChange={(e) => setBuscaVenda(e.target.value)}
-                placeholder="Filtrar por número, código ou cliente..."
-                className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-              />
-            </div>
-
-            <div className="flex-1 overflow-y-auto px-6 py-4">
-              {carregandoVendas ? (
-                <p className="py-10 text-center text-sm text-gray-400">Carregando...</p>
-              ) : vendasFiltradas.length === 0 ? (
-                <p className="py-10 text-center text-sm text-gray-400">Nenhuma venda encontrada.</p>
-              ) : (
-                <table className="min-w-full divide-y divide-gray-100 text-sm">
-                  <thead>
-                    <tr className="text-left text-xs font-semibold uppercase text-gray-400">
-                      <th className="pb-2 pr-3">Código</th>
-                      <th className="pb-2 pr-3">Data</th>
-                      <th className="pb-2 pr-3">Cliente</th>
-                      <th className="pb-2 pr-3">Pagamento</th>
-                      <th className="pb-2 text-right">Total</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-gray-50">
-                    {vendasFiltradas.map((v) => (
-                      <tr key={v.id} onClick={() => handleVerVenda(v.id)} className="cursor-pointer hover:bg-blue-50/60 transition">
-                        <td className="py-2.5 pr-3 font-mono text-xs text-gray-500">#{v.numero ?? v.id.slice(0, 8).toUpperCase()}{v.observacoes?.startsWith('Origem: Aplicativo · Pedido ') && <span className="ml-2 rounded bg-orange-100 px-1.5 py-0.5 font-sans text-orange-800">App</span>}</td>
-                        <td className="py-2.5 pr-3 text-gray-600">
-                          {new Date(v.created_at).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' })}{' '}
-                          <span className="text-gray-400">{new Date(v.created_at).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' })}</span>
-                        </td>
-                        <td className="py-2.5 pr-3 text-gray-800">{nomeCliente(v.pessoa_id)}</td>
-                        <td className="py-2.5 pr-3 text-gray-600">{nomeFormaPg(v.forma_pagamento_id)}</td>
-                        <td className="py-2.5 text-right font-semibold text-gray-900">{formatBRL(v.total)}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              )}
-            </div>
-
-            <div className="border-t border-gray-100 px-6 py-3 text-right">
-              <button type="button" onClick={() => setMostrarVendas(false)}
-                className="rounded-xl border border-gray-200 px-5 py-2 text-sm font-medium text-gray-600 hover:bg-gray-50 transition">
-                Fechar
-              </button>
-            </div>
-          </div>
-        </div>
+{mostrarVendas && (
+        <ModalBuscarVendas
+          buscaVenda={buscaVenda}
+          setBuscaVenda={setBuscaVenda}
+          carregandoVendas={carregandoVendas}
+          vendasFiltradas={vendasFiltradas}
+          nomeCliente={nomeCliente}
+          nomeFormaPg={nomeFormaPg}
+          onVerVenda={(id) => { void handleVerVenda(id) }}
+          onFechar={() => setMostrarVendas(false)}
+        />
       )}
 
       {/* Modal Consultar Produtos (F1 / botão ℹ) — busca própria + ficha rica */}
@@ -4445,130 +4399,35 @@ export function PDVClient({ produtos: produtosIniciais, formas, pessoas: pessoas
       )}
 
       {/* Modal F3 — Buscar Orçamentos e Pedidos */}
-      {mostrarOrcamentos && (
-        <div className="animate-fade-in fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-          <div className="flex max-h-[80vh] w-full max-w-2xl flex-col rounded-2xl bg-white shadow-xl">
-            <div className="flex items-center justify-between border-b border-gray-100 px-6 py-4">
-              <h3 className="text-lg font-bold text-gray-900">Buscar Orçamentos e Pedidos</h3>
-              <button type="button" onClick={() => setMostrarOrcamentos(false)}
-                className="text-gray-400 hover:text-gray-600 text-sm">✕</button>
-            </div>
-
-            <div className="border-b border-gray-100 px-6 py-3">
-              <input
-                value={buscaOrcamento}
-                onChange={(e) => setBuscaOrcamento(e.target.value)}
-                placeholder="Filtrar por código ou cliente..."
-                autoFocus
-                className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-              />
-            </div>
-
-            <div className="flex-1 overflow-y-auto px-6 py-4">
-              {carregandoOrcamentos ? (
-                <p className="py-10 text-center text-sm text-gray-400">Carregando...</p>
-              ) : orcamentosFiltrados.length === 0 ? (
-                <p className="py-10 text-center text-sm text-gray-400">
-                  {orcamentos.length === 0 ? 'Nenhum orçamento ou pedido em aberto.' : 'Nenhum resultado.'}
-                </p>
-              ) : (
-                <div className="space-y-2">
-                  {orcamentosFiltrados.map((o) => (
-                    <button
-                      key={o.id}
-                      type="button"
-                      onClick={() => carregarOrcamento(o)}
-                      className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-left hover:border-blue-300 hover:bg-blue-50 transition"
-                    >
-                      <div className="flex items-center justify-between mb-1">
-                        <div className="flex items-center gap-2">
-                          <span className="font-mono text-xs font-semibold text-gray-500">{o.id.slice(0, 8).toUpperCase()}</span>
-                          <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
-                            o.tipo === 'orcamento' ? 'bg-yellow-100 text-yellow-700' : 'bg-blue-100 text-blue-700'
-                          }`}>
-                            {o.tipo === 'orcamento' ? 'Orçamento' : 'Pedido'}
-                          </span>
-                          <span className="rounded-full bg-gray-100 px-2 py-0.5 text-xs text-gray-500">{o.status}</span>
-                        </div>
-                        <span className="font-bold text-green-600 text-sm">{formatBRL(o.total)}</span>
-                      </div>
-                      <div className="flex items-center justify-between text-xs text-gray-500">
-                        <span>👤 {o.pessoa_nome ?? 'Cliente Final'}</span>
-                        <span>{new Date(o.created_at).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' })}</span>
-                      </div>
-                      {o.itens.length > 0 && (
-                        <p className="mt-1.5 text-xs text-gray-400 truncate">
-                          {o.itens.map((i) => `${i.quantidade}x ${i.nome}`).join(' · ')}
-                        </p>
-                      )}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            <div className="border-t border-gray-100 px-6 py-3 text-right">
-              <button type="button" onClick={() => setMostrarOrcamentos(false)}
-                className="rounded-xl border border-gray-200 px-5 py-2 text-sm font-medium text-gray-600 hover:bg-gray-50 transition">
-                Fechar
-              </button>
-            </div>
-          </div>
-        </div>
+{mostrarOrcamentos && (
+        <ModalBuscarOrcamentos
+          buscaOrcamento={buscaOrcamento}
+          setBuscaOrcamento={setBuscaOrcamento}
+          carregandoOrcamentos={carregandoOrcamentos}
+          orcamentos={orcamentos}
+          orcamentosFiltrados={orcamentosFiltrados}
+          carregarOrcamento={carregarOrcamento}
+          onFechar={() => setMostrarOrcamentos(false)}
+        />
       )}
 
       {/* Modal — desconto 2ª peça (garantia). O carimbo perdido da peça vira registro
           por cliente: aqui confere as regras e aplica o desconto na peça. */}
-      {beneficioItem && (
-        <div className="animate-fade-in fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
-          onClick={(e) => { if (e.target === e.currentTarget) setBeneficioItem(null) }}>
-          <div className="w-full max-w-md rounded-2xl bg-white shadow-xl">
-            <div className="flex items-center justify-between border-b border-gray-100 px-5 py-3">
-              <h3 className="text-base font-bold text-gray-900">🎁 Desconto 2ª peça (garantia)</h3>
-              <button type="button" onClick={() => setBeneficioItem(null)} className="text-gray-400 hover:text-gray-600 text-lg leading-none">✕</button>
-            </div>
-            <div className="px-5 py-4 space-y-3 text-sm">
-              <div className="rounded-xl border border-gray-200 bg-gray-50 px-3 py-2">
-                <p className="font-medium text-gray-800">{beneficioItem.nome}</p>
-                <p className="text-xs text-gray-500">
-                  {formatBRL(beneficioItem.preco_unitario)} × {beneficioItem.quantidade} · cliente:{' '}
-                  {clienteSelecionado?.nome ?? <span className="font-semibold text-red-600">nenhum — selecione o cliente na venda</span>}
-                </p>
-              </div>
-              <label className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2.5 cursor-pointer">
-                <input type="checkbox" checked={beneficioQuebrada} onChange={(e) => setBeneficioQuebrada(e.target.checked)}
-                  className="mt-0.5 h-4 w-4 rounded border-amber-300 text-amber-600 focus:ring-amber-500" />
-                <span className="text-xs text-amber-800">O cliente trouxe a tela quebrada comprada <b>dentro da garantia (3 meses)</b>.</span>
-              </label>
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-gray-600">Desconto na 2ª peça</span>
-                <div className="flex items-center gap-1.5">
-                  <input type="number" min="1" max="100" step="0.01" value={beneficioPct}
-                    onChange={(e) => setBeneficioPct(e.target.value)}
-                    className="w-20 rounded-lg border border-gray-200 px-2 py-1 text-right text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
-                  <span className="text-gray-500">%</span>
-                  <button type="button" onClick={() => setBeneficioPct('40')}
-                    className="rounded-lg border border-orange-200 bg-orange-50 px-2 py-1 text-xs font-semibold text-orange-700 hover:bg-orange-100 transition">40%</button>
-                </div>
-              </div>
-              <div>
-                <label className="mb-1 block text-xs font-medium text-gray-500">Senha do gerente (só se o cliente já usou ou acima de 40%)</label>
-                <input type="password" autoComplete="off" value={beneficioSenha}
-                  onChange={(e) => setBeneficioSenha(e.target.value)} placeholder="senha"
-                  className="w-full rounded-lg border border-gray-200 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
-              </div>
-              {beneficioErro && <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs font-medium text-red-700">{beneficioErro}</p>}
-            </div>
-            <div className="flex gap-2 border-t border-gray-100 px-5 py-3">
-              <button type="button" onClick={() => setBeneficioItem(null)}
-                className="rounded-xl border border-gray-200 px-4 py-2 text-sm font-medium text-gray-600 hover:bg-gray-50 transition">Cancelar</button>
-              <button type="button" onClick={aplicarBeneficio} disabled={beneficioConferindo}
-                className="flex-1 rounded-xl bg-amber-600 px-4 py-2 text-sm font-bold text-white hover:bg-amber-700 transition disabled:opacity-50">
-                {beneficioConferindo ? 'Conferindo…' : 'Aplicar desconto'}
-              </button>
-            </div>
-          </div>
-        </div>
+{beneficioItem && (
+        <ModalDescontoSegundaPeca
+          item={beneficioItem}
+          cliente={clienteSelecionado}
+          quebrada={beneficioQuebrada}
+          setQuebrada={setBeneficioQuebrada}
+          pct={beneficioPct}
+          setPct={setBeneficioPct}
+          senha={beneficioSenha}
+          setSenha={setBeneficioSenha}
+          erro={beneficioErro}
+          conferindo={beneficioConferindo}
+          aplicar={() => { void aplicarBeneficio() }}
+          onFechar={() => setBeneficioItem(null)}
+        />
       )}
 
       {/* Toast de aviso — discreto, canto inferior direito, some sozinho */}
