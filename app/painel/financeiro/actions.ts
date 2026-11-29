@@ -116,6 +116,15 @@ export async function criarLancamento(formData: FormData) {
     redirect(`/painel/financeiro/novo?erro=${encodeURIComponent('Pagamento de mercadoria sem fornecedor: escolha o fornecedor para a dívida ser abatida na nota dele.')}`)
   }
   const pessoaId = ehBaixaDeMercadoria ? await pessoaIdPorNome(supabase, nomePessoa) : null
+  // Cadastro obrigatório (regra do dono, 28/11/2026): pagamento de mercadoria só existe
+  // ligado a uma ficha. Sem `pessoa_id` o valor não abate nota nenhuma e vira crédito
+  // solto — foi assim que "h2o" minúsculo criou R$ 609,60 de dinheiro fantasma em 27/11.
+  // Recusar ANTES do insert: gravar e recusar depois deixaria a linha paga no banco.
+  if (ehBaixaDeMercadoria && !pessoaId) {
+    redirect(`/painel/financeiro/novo?tipo=pagar&erro=${encodeURIComponent(
+      `Fornecedor "${nomePessoa}" não tem cadastro. Cadastre primeiro: sem a ficha o pagamento não abate a nota e o valor vira crédito solto.`
+    )}`)
+  }
 
   const linhas = Array.from({ length: vezes }, (_, i) => ({
     id: crypto.randomUUID(),
