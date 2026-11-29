@@ -1,44 +1,44 @@
 {
   "mes": "2026-11",
-  "gerado_em": "2026-11-23T13:43:29.426Z",
+  "gerado_em": "2026-11-29T23:16:49.267Z",
   "janela": {
     "de": "2026-11-01",
     "ate": "2026-12-01"
   },
   "por_loja": {
     "Petrópolis": {
-      "entradas": 37486.69,
-      "dinheiroEntrou": 26275.24,
-      "fiadoCobrado": 87612.08,
+      "entradas": 50877.19,
+      "dinheiroEntrou": 32818.34,
+      "fiadoCobrado": 121906.27,
       "compras": 132272.81,
-      "despesas": 145633.07,
-      "despesasDinheiro": 19552.41,
+      "despesas": 185892.06,
+      "despesasDinheiro": 19670.41,
       "porForma": {
-        "PIX": 33206.39,
-        "Dinheiro": 2796.7,
-        "Crédito PagBank": 240,
-        "Débito PagBank": 1170.6,
-        "Crédito TON": 49,
-        "Débito TON": 24
+        "PIX": 44523.19,
+        "Dinheiro": 4222.1,
+        "Crédito PagBank": 331,
+        "Débito PagBank": 1189.1,
+        "Crédito TON": 407,
+        "Débito TON": 204.8
       },
-      "resultado": -152807.11,
-      "dinheiroEmMaos": 6722.83
+      "resultado": -145381.41,
+      "dinheiroEmMaos": 13147.93
     },
     "Teresópolis": {
-      "entradas": 8596.3,
-      "dinheiroEntrou": 26728.9,
-      "fiadoCobrado": 103686.4,
+      "entradas": 11726.2,
+      "dinheiroEntrou": 34902.8,
+      "fiadoCobrado": 137533.8,
       "compras": 110068.89,
-      "despesas": 116413.11,
+      "despesas": 138877.12,
       "despesasDinheiro": 14555.5,
       "porForma": {
-        "PIX": 5784.8,
-        "Dinheiro": 2730.8,
+        "PIX": 7966.6,
+        "Dinheiro": 3678.9,
         "Crédito TON": 72.2,
         "Débito PagBank": 8.5
       },
-      "resultado": -114199.3,
-      "dinheiroEmMaos": 12173.4
+      "resultado": -99686.01,
+      "dinheiroEmMaos": 20347.3
     }
   },
   "caixas": [
@@ -453,18 +453,186 @@
     {
       "loja": "Teresópolis",
       "aberto_em": "2026-11-23T11:01:21.212059+00:00",
-      "fechado_em": null,
-      "status": "aberto",
+      "fechado_em": "2026-11-23T21:47:23.692+00:00",
+      "status": "fechado",
       "abertura": 200,
-      "fechamento": null
+      "fechamento": 1832
     },
     {
       "loja": "Petrópolis",
       "aberto_em": "2026-11-23T11:01:50.723374+00:00",
-      "fechado_em": null,
-      "status": "aberto",
+      "fechado_em": "2026-11-23T21:43:41.722+00:00",
+      "status": "fechado",
       "abertura": 200,
-      "fechamento": null
+      "fechamento": 1436
+    },
+    {
+      "loja": "Teresópolis",
+      "aberto_em": "2026-11-24T10:53:40.574681+00:00",
+      "fechado_em": "2026-11-24T21:59:23.503+00:00",
+      "status": "fechado",
+      "abertura": 200,
+      "fechamento": 2088.2
+    },
+    {
+      "loja": "Petrópolis",
+      "aberto_em": "2026-11-24T11:00:47.622569+00:00",
+      "fechado_em": "2026-11-24T19:11:27.943+00:00",
+      "status": "fechado",
+      "abertura": 200,
+      "fechamento": 945
+    },
+    {
+      "loja": "Petrópolis",
+      "aberto_em": "2026-11-24T19:18:36.507333+00:00",
+      "fechado_em": "2026-11-24T21:34:31.156+00:00",
+      "status": "fechado",
+      "abertura": 200,
+      "fechamento": 434
+    },
+    {
+      "loja": "Teresópolis",
+      "aberto_em": "2026-11-25T10:51:15.779496+00:00",
+      "fechado_em": "2026-11-25T22:00:55.674+00:00",
+      "status": "fechado",
+      "abertura": 200,
+      "fechamento": 1659.55
+    },
+    {
+      "loja": "Petrópolis",
+      "aberto_em": "2026-11-25T10:59:11.168446+00:00",
+      "fechado_em": "2026-11-25T21:45:10.045+00:00",
+      "status": "fechado",
+      "abertura": 200,
+      "fechamento": 1589.5
+    },
+    {
+      "loja": "Teresópolis",
+      "aberto_em": "2026-11-26T10:48:41.626273+00:00",
+      "fechado_em": "2026-11-26T22:06:49.02+00:00",
+      "status": "fechado",
+      "abertura": 200,
+      "fechamento": 1337
+    },
+    {
+      "loja": "Petrópolis",
+      "aberto_em": "2026-11-26T10:59:03.668688+00:00",
+      "fechado_em": "2026-11-26T21:33:03.418+00:00",
+      "status": "fechado",
+      "abertura": 200,
+      "fechamento": 407
+    },
+    {
+      "loja": "Teresópolis",
+      "aberto_em": "2026-11-27T10:56:21.486356+00:00",
+      "fechado_em": "2026-11-27T21:41:15.36+00:00",
+      "status": "fechado",
+      "abertura": 200,
+      "fechamento": 1786.5
+    },
+    {
+      "loja": "Petrópolis",
+      "aberto_em": "2026-11-27T11:01:36.272965+00:00",
+      "fechado_em": "2026-11-27T21:54:10.713+00:00",
+      "status": "fechado",
+      "abertura": 200,
+      "fechamento": 2263.2
+    },
+    {
+      "loja": "Teresópolis",
+      "aberto_em": "2026-11-28T10:41:41.171269+00:00",
+      "fechado_em": "2026-11-28T20:07:21.227+00:00",
+      "status": "fechado",
+      "abertura": 200,
+      "fechamento": 942.6
+    },
+    {
+      "loja": "Petrópolis",
+      "aberto_em": "2026-11-28T11:01:54.177109+00:00",
+      "fechado_em": "2026-11-28T19:37:18.943+00:00",
+      "status": "fechado",
+      "abertura": 200,
+      "fechamento": 1208.4
+    },
+    {
+      "loja": "Petrópolis",
+      "aberto_em": "2026-11-29T21:24:08.024789+00:00",
+      "fechado_em": null,
+      "status": "fechado",
+      "abertura": 0,
+      "fechamento": 0
+    },
+    {
+      "loja": "Petrópolis",
+      "aberto_em": "2026-11-29T21:25:04.475624+00:00",
+      "fechado_em": null,
+      "status": "fechado",
+      "abertura": 0,
+      "fechamento": 0
+    },
+    {
+      "loja": "Petrópolis",
+      "aberto_em": "2026-11-29T21:38:28.132624+00:00",
+      "fechado_em": null,
+      "status": "fechado",
+      "abertura": 0,
+      "fechamento": 0
+    },
+    {
+      "loja": "Petrópolis",
+      "aberto_em": "2026-11-29T21:48:32.096029+00:00",
+      "fechado_em": null,
+      "status": "fechado",
+      "abertura": 0,
+      "fechamento": 0
+    },
+    {
+      "loja": "Petrópolis",
+      "aberto_em": "2026-11-29T21:51:43.713561+00:00",
+      "fechado_em": null,
+      "status": "fechado",
+      "abertura": 0,
+      "fechamento": 0
+    },
+    {
+      "loja": "Petrópolis",
+      "aberto_em": "2026-11-29T22:07:28.477811+00:00",
+      "fechado_em": null,
+      "status": "fechado",
+      "abertura": 0,
+      "fechamento": 0
+    },
+    {
+      "loja": "Petrópolis",
+      "aberto_em": "2026-11-29T22:09:35.517578+00:00",
+      "fechado_em": null,
+      "status": "fechado",
+      "abertura": 0,
+      "fechamento": 0
+    },
+    {
+      "loja": "Petrópolis",
+      "aberto_em": "2026-11-29T22:13:37.658321+00:00",
+      "fechado_em": null,
+      "status": "fechado",
+      "abertura": 0,
+      "fechamento": 0
+    },
+    {
+      "loja": "Petrópolis",
+      "aberto_em": "2026-11-29T22:22:17.341128+00:00",
+      "fechado_em": null,
+      "status": "fechado",
+      "abertura": 0,
+      "fechamento": 0
+    },
+    {
+      "loja": "Petrópolis",
+      "aberto_em": "2026-11-29T23:05:35.70263+00:00",
+      "fechado_em": null,
+      "status": "fechado",
+      "abertura": 0,
+      "fechamento": 0
     }
   ],
   "compras_por_fornecedor": {
@@ -544,81 +712,83 @@
     }
   },
   "despesas_por_categoria": {
-    "Mercadoria": 95104.77,
-    "Fornecedor / Mercadoria": 41099.09,
-    "fornecedor/mercadoria": 38849.79,
-    "Vale crédito usado": 26397.92,
-    "Salários": 24887.95,
-    "Devolução ao cliente": 6509.3,
+    "Mercadoria": 107955.48,
+    "Fornecedor / Mercadoria": 60351.99,
+    "fornecedor/mercadoria": 44662.79,
+    "Salários": 37324.59,
+    "Vale crédito usado": 33360.52,
+    "Devolução ao cliente": 6529.3,
     "Pró-labore": 5976,
+    "Aluguel": 5200,
     "Comissão": 4290,
-    "Aluguel": 2600,
+    "Desconto concedido": 2795.61,
+    "motoboy": 2152.5,
     "Confraternização": 2106,
     "Particular": 2096.47,
-    "Desconto concedido": 2012.11,
-    "motoboy": 1872.5,
     "Perda de troca": 1424.83,
     "Impostos": 1155.95,
-    "Uso interno": 1118.33,
+    "Uso interno": 1126.66,
+    "Outras despesas": 880.88,
     "Jurídico": 810.5,
     "Gastos em São Paulo": 751.44,
     "Perda com fiado": 709.5,
+    "Estorno de crédito": 668,
     "despesas loja": 631,
+    "Vale transporte": 590,
     "Energia/Luz": 549.43,
-    "Outras despesas": 544.88,
+    "(sem categoria)": 460,
+    "Perda": 440.68,
     "Combustível": 413.47,
-    "Estorno de crédito": 353,
-    "Perda": 253.3,
     "Alimentação": 191.35,
     "Manutenção": 174.5,
     "Serviços": 70,
     "Tarifas bancárias": 32.8
   },
   "contas_a_pagar_aberto": {
-    "total": 244894.29,
-    "notas": 90
+    "total": 221098.18,
+    "notas": 85
   },
   "fiado_aberto": {
-    "total": 46004.21,
-    "notas": 541,
+    "total": 47260.26,
+    "notas": 502,
     "por_loja": {
-      "Petrópolis": 31183.56,
-      "Teresópolis": 14621.65
+      "Petrópolis": 29213.52,
+      "Teresópolis": 17847.74
     }
   },
   "estoque": {
     "por_deposito": {
       "PETRÓPOLIS LOJA": {
-        "qtd": 28735,
-        "custo": 251287.09,
-        "venda": 1094083.88
+        "qtd": 27863,
+        "custo": 227622.98,
+        "venda": 1025680.97
       },
       "PETRÓPOLIS ESTOQUE": {
-        "qtd": 741,
-        "custo": 51677.04,
-        "venda": 136641.72
+        "qtd": 521,
+        "custo": 36584.07,
+        "venda": 96782.23
       },
       "TERESÓPOLIS LOJA": {
-        "qtd": 13943,
-        "custo": 202774.6,
-        "venda": 662890.49
+        "qtd": 12794,
+        "custo": 165822.96,
+        "venda": 560750.07
       },
       "TERESÓPOLIS ESTOQUE": {
-        "qtd": 100,
-        "custo": 8674.72,
-        "venda": 23452.3
+        "qtd": 212,
+        "custo": 12565.2,
+        "venda": 32944.3
       }
     },
     "por_loja": {
       "Petrópolis": {
-        "qtd": 29476,
-        "custo": 302964.13,
-        "venda": 1230725.6
+        "qtd": 28384,
+        "custo": 264207.05,
+        "venda": 1122463.2
       },
       "Teresópolis": {
-        "qtd": 14043,
-        "custo": 211449.32,
-        "venda": 686342.79
+        "qtd": 13006,
+        "custo": 178388.16,
+        "venda": 593694.37
       }
     }
   }
