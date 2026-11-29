@@ -21,6 +21,8 @@ import { ModalBuscarVendas } from './pdv-modal-buscar-vendas'
 import { ModalBuscarOrcamentos } from './pdv-modal-orcamentos'
 import { ModalDescontoSegundaPeca } from './pdv-modal-beneficio'
 import { ModalConfirmarVenda } from './pdv-modal-confirmar-venda'
+import { ModalNovoCliente } from './pdv-modal-novo-cliente'
+import { ModalDetalheVenda } from './pdv-modal-detalhe-venda'
 import { DESCONTO_ID, AVISO_CUSTO, VALE_RECEB_ID, precoFaixa, descontoDaPromo, labelPromo, iconeForma } from './pdv-helpers'
 import { authToken, getJSON, supabaseBrowser } from './pdv-api'
 import type { Produto, FormaPagamento, Maquina, Pessoa, Deposito, Loja, TabelaPreco, ItemCarrinho, PagamentoItem, VinculoPedidoApp, PedidoParaPDV, Props } from './pdv-tipos'
@@ -4066,217 +4068,42 @@ export function PDVClient({ produtos: produtosIniciais, formas, pessoas: pessoas
       })()}
 
       {/* Modal Novo Cliente — cadastro completo pelo PDV (foto no topo + endereço, estilo SIGE) */}
-      {mostrarNovoCliente && (
-        <div className="animate-fade-in fixed inset-0 z-[60] flex items-center justify-center bg-black/50 p-4">
-          <div className="flex max-h-[92vh] w-full max-w-lg flex-col rounded-2xl bg-white shadow-2xl">
-            <div className="flex items-center justify-between border-b border-gray-100 px-6 py-4">
-              <h3 className="text-base font-bold text-gray-900">Novo Cliente</h3>
-              <button type="button" onClick={() => setMostrarNovoCliente(false)} className="text-lg text-gray-400 hover:text-gray-600">✕</button>
-            </div>
-            <div className="space-y-4 overflow-y-auto px-6 py-5">
-              {/* Foto circular no topo (Escolher imagem) */}
-              <label className="mx-auto flex w-fit cursor-pointer flex-col items-center gap-1.5">
-                <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border-2 border-dashed border-gray-300 bg-gray-50 transition hover:border-[#1B6CA8]">
-                  {novoFotoPreview ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={novoFotoPreview} alt="Foto do cliente" className="h-full w-full object-cover" />
-                  ) : (
-                    <svg className="h-10 w-10 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                    </svg>
-                  )}
-                </div>
-                <span className="text-xs font-semibold text-[#1B6CA8]">{novoFotoPreview ? 'Trocar imagem' : 'Escolher imagem'}</span>
-                <input type="file" accept="image/*" capture="environment" className="hidden"
-                  onChange={(e) => handleFotoNovo(e.target.files?.[0] ?? null)} />
-              </label>
-              <p className="-mt-1 text-center text-[11px] text-gray-400">Foto de comprovação (técnico/lojista) — opcional</p>
-
-              <PoliticaCadastro compacto />
-
-              <div>
-                <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-gray-500">Nome *</label>
-                <input value={novoNome} onChange={(e) => setNovoNome(e.target.value)} autoFocus placeholder="Nome do cliente"
-                  className="w-full rounded-xl border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-gray-500">CPF / CNPJ</label>
-                  <input value={novoCpf} onChange={(e) => setNovoCpf(e.target.value)} placeholder="000.000.000-00"
-                    className="w-full rounded-xl border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
-                </div>
-                <div>
-                  <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-gray-500">RG</label>
-                  <input value={novoRg} onChange={(e) => setNovoRg(e.target.value)} placeholder="00.000.000-0"
-                    className="w-full rounded-xl border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-gray-500">Telefone</label>
-                  <input value={novoTel} onChange={(e) => setNovoTel(e.target.value)} placeholder="(24) 99999-9999"
-                    className="w-full rounded-xl border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
-                </div>
-                <div>
-                  <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-gray-500">Nascimento</label>
-                  <input type="date" value={novoNasc} onChange={(e) => setNovoNasc(e.target.value)}
-                    className="w-full rounded-xl border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
-                </div>
-              </div>
-
-              <div>
-                <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-gray-500">E-mail</label>
-                <input type="email" value={novoEmail} onChange={(e) => setNovoEmail(e.target.value)} placeholder="email@exemplo.com"
-                  className="w-full rounded-xl border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
-              </div>
-
-              {/* Endereço (CEP autopreenche) */}
-              <div className="grid grid-cols-6 gap-3">
-                <div className="col-span-3">
-                  <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-gray-500">CEP</label>
-                  <div className="relative">
-                    <input value={novoCep} onChange={(e) => setNovoCep(e.target.value)} onBlur={buscarCepNovo} placeholder="00000-000"
-                      className="w-full rounded-xl border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
-                    {buscandoCepNovo && <span className="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] text-gray-400">buscando…</span>}
-                  </div>
-                </div>
-                <div className="col-span-1">
-                  <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-gray-500">UF</label>
-                  <input value={novoUf} onChange={(e) => setNovoUf(e.target.value.toUpperCase().slice(0, 2))} placeholder="RJ"
-                    className="w-full rounded-xl border border-gray-200 px-2 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
-                </div>
-                <div className="col-span-2">
-                  <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-gray-500">Número</label>
-                  <input value={novoNumero} onChange={(e) => setNovoNumero(e.target.value)} placeholder="123"
-                    className="w-full rounded-xl border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
-                </div>
-              </div>
-              <div>
-                <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-gray-500">Logradouro</label>
-                <input value={novoLogradouro} onChange={(e) => setNovoLogradouro(e.target.value)} placeholder="Rua / Avenida"
-                  className="w-full rounded-xl border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
-              </div>
-              <div className="grid grid-cols-3 gap-3">
-                <div>
-                  <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-gray-500">Cidade</label>
-                  <input value={novoCidade} onChange={(e) => setNovoCidade(e.target.value)}
-                    className="w-full rounded-xl border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
-                </div>
-                <div>
-                  <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-gray-500">Bairro</label>
-                  <input value={novoBairro} onChange={(e) => setNovoBairro(e.target.value)}
-                    className="w-full rounded-xl border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
-                </div>
-                <div>
-                  <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-gray-500">Complemento</label>
-                  <input value={novoComplemento} onChange={(e) => setNovoComplemento(e.target.value)} placeholder="Apto, sala…"
-                    className="w-full rounded-xl border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
-                </div>
-              </div>
-
-              <div>
-                <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-gray-500">Tabela de preço</label>
-                <select value={novoTabela} onChange={(e) => setNovoTabela(e.target.value)}
-                  className="w-full rounded-xl border border-gray-200 px-2 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                  <option value="">Padrão</option>
-                  {tabelas.map((t) => <option key={t.id} value={t.id}>{t.nome}</option>)}
-                </select>
-              </div>
-
-              <button type="button" disabled={salvandoNovoCliente || !novoNome.trim()} onClick={handleCriarCliente}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 py-3 text-sm font-bold text-white transition hover:bg-blue-700 disabled:opacity-50">
-                {salvandoNovoCliente && <Spinner />}{salvandoNovoCliente ? 'Salvando…' : 'Cadastrar e usar na venda'}
-              </button>
-            </div>
-          </div>
-        </div>
+{mostrarNovoCliente && (
+        <ModalNovoCliente
+          onFechar={() => setMostrarNovoCliente(false)}
+          fotoPreview={novoFotoPreview}
+          onFoto={handleFotoNovo}
+          nome={novoNome} setNome={setNovoNome}
+          cpf={novoCpf} setCpf={setNovoCpf}
+          rg={novoRg} setRg={setNovoRg}
+          tel={novoTel} setTel={setNovoTel}
+          nasc={novoNasc} setNasc={setNovoNasc}
+          email={novoEmail} setEmail={setNovoEmail}
+          cep={novoCep} setCep={setNovoCep}
+          buscarCep={() => { void buscarCepNovo() }}
+          buscandoCep={buscandoCepNovo}
+          uf={novoUf} setUf={setNovoUf}
+          numero={novoNumero} setNumero={setNovoNumero}
+          logradouro={novoLogradouro} setLogradouro={setNovoLogradouro}
+          cidade={novoCidade} setCidade={setNovoCidade}
+          bairro={novoBairro} setBairro={setNovoBairro}
+          complemento={novoComplemento} setComplemento={setNovoComplemento}
+          tabela={novoTabela} setTabela={setNovoTabela}
+          tabelas={tabelas}
+          salvando={salvandoNovoCliente}
+          onSalvar={() => { void handleCriarCliente() }}
+        />
       )}
 
       {/* Modal Detalhe da Venda */}
-      {(detalheVenda || carregandoDetalhe) && (
-        <div className="animate-fade-in fixed inset-0 z-[60] flex items-center justify-center bg-black/50 p-4">
-          <div className="flex max-h-[85vh] w-full max-w-lg flex-col rounded-2xl bg-white shadow-2xl">
-            <div className="flex items-center justify-between border-b border-gray-100 px-6 py-4">
-              <h3 className="text-lg font-bold text-gray-900">
-                {detalheVenda ? `Venda ${detalheVenda.numero ? `#${detalheVenda.numero}` : ''}` : 'Carregando...'}
-              </h3>
-              <button type="button" onClick={() => setDetalheVenda(null)} className="text-gray-400 hover:text-gray-600">✕</button>
-            </div>
-
-            {carregandoDetalhe && <p className="py-16 text-center text-sm text-gray-400">Carregando...</p>}
-
-            {detalheVenda && (
-              <div className="flex-1 overflow-y-auto px-6 py-4 space-y-5">
-                {/* Cabeçalho */}
-                <div className="grid grid-cols-2 gap-3 text-sm">
-                  <div>
-                    <p className="text-xs text-gray-500 uppercase tracking-wide">Data / Hora</p>
-                    <p className="font-semibold text-gray-900">
-                      {new Date(detalheVenda.created_at).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' })}
-                    </p>
-                  </div>
-                  <div>
-                    <p className="text-xs text-gray-500 uppercase tracking-wide">Vendedor</p>
-                    <p className="font-semibold text-gray-900">{detalheVenda.vendedor_nome ?? '—'}</p>
-                  </div>
-                  <div>
-                    <p className="text-xs text-gray-500 uppercase tracking-wide">Depósito</p>
-                    <p className="font-semibold text-gray-900">{detalheVenda.deposito_nome ?? '—'}</p>
-                  </div>
-                  <div>
-                    <p className="text-xs text-gray-500 uppercase tracking-wide">Forma de Pagamento</p>
-                    <p className="font-semibold text-gray-900">{detalheVenda.forma_pagamento_nome ?? '—'}</p>
-                  </div>
-                </div>
-
-                {/* Produtos */}
-                <div>
-                  <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-500">Itens</p>
-                  <div className="divide-y divide-gray-100 rounded-xl border border-gray-200">
-                    {detalheVenda.itens.length === 0 ? (
-                      <p className="py-4 text-center text-sm text-gray-400">Sem itens</p>
-                    ) : detalheVenda.itens.map((it, i) => (
-                      <div key={i} className="flex items-center justify-between px-4 py-3">
-                        <div>
-                          <p className="text-sm font-medium text-gray-900">{it.nome}</p>
-                          <p className="text-xs text-gray-500">{it.quantidade}x · {formatBRL(it.preco_unitario)} cada</p>
-                        </div>
-                        <p className="text-sm font-bold text-gray-900">{formatBRL(it.total_item)}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Totais */}
-                <div className="rounded-xl border border-gray-200 divide-y divide-gray-100">
-                  {detalheVenda.desconto > 0 && (
-                    <div className="flex justify-between px-4 py-2 text-sm">
-                      <span className="text-gray-500">Desconto</span>
-                      <span className="text-red-600">- {formatBRL(detalheVenda.desconto)}</span>
-                    </div>
-                  )}
-                  <div className="flex justify-between px-4 py-3 text-sm font-bold">
-                    <span>Total</span>
-                    <span className="text-green-700">{formatBRL(detalheVenda.total)}</span>
-                  </div>
-                </div>
-
-                {detalheVenda.observacoes && (
-                  <div>
-                    <p className="text-xs text-gray-500 uppercase tracking-wide mb-1">Observações</p>
-                    <p className="text-sm text-gray-700 italic">{detalheVenda.observacoes}</p>
-                  </div>
-                )}
-                <button type="button" onClick={() => reimprimirCupom(detalheVenda.id)} disabled={reimprimindo}
-                  className="w-full rounded-xl border border-blue-200 bg-blue-50 px-4 py-2.5 text-sm font-semibold text-blue-700 hover:bg-blue-100 transition disabled:opacity-60">
-                  {reimprimindo ? 'Gerando…' : '🖨️ Imprimir 2ª via'}
-                </button>
-              </div>
-            )}
-          </div>
-        </div>
+{(detalheVenda || carregandoDetalhe) && (
+        <ModalDetalheVenda
+          detalhe={detalheVenda}
+          carregando={carregandoDetalhe}
+          reimprimindo={reimprimindo}
+          onReimprimir={(id) => { void reimprimirCupom(id) }}
+          onFechar={() => setDetalheVenda(null)}
+        />
       )}
 
       {/* Modal Buscar Vendas (#9) */}
