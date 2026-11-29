@@ -165,6 +165,11 @@ test('Fluxo completo de venda: login → PDV → estoque → caixa', async ({ pa
   // valor_fechamento: 0 — rodar no expediente zerava a gaveta de quem estava
   // trabalhando. Caixa de terceiro o teste usa, não mexe.
   let caixaCriadoPeloTeste: string | null = null
+  // Registra se o teste ADOTOU um caixa que já existia: nesse caso não encosta nele
+  // no fim. Serve também para a limpeza saber que qualquer caixa aberto na janela
+  // do teste é obra do próprio teste.
+  let caixaAdotado = false
+  const inicioJanelaCaixa = new Date().toISOString()
   if (lojaId) {
     const { data: cxAberto } = await supabase
       .from('caixas').select('id').eq('loja_id', lojaId).eq('status', 'aberto').limit(1).maybeSingle()
@@ -172,6 +177,9 @@ test('Fluxo completo de venda: login → PDV → estoque → caixa', async ({ pa
       const { data: novoCaixa } = await supabase
         .from('caixas').insert({ loja_id: lojaId, status: 'aberto', valor_abertura: 0 }).select('id').single()
       caixaCriadoPeloTeste = novoCaixa?.id ?? null
+    } else {
+      caixaAdotado = true
+      console.warn('⚠️ já havia caixa aberto nesta loja — o teste vai usar e NÃO fechar')
     }
   }
 
@@ -209,11 +217,11 @@ test('Fluxo completo de venda: login → PDV → estoque → caixa', async ({ pa
     }
 
     // Etapa 1 → 2: carrinho → tela de pagamento
-    // Antes disso é preciso dizer se é retirada ou entrega: o "Confirmar venda"
-    // recusa em silêncio quando `tipoEntrega` está vazio (a mensagem fica atrás
-    // do modal e o teste parecia travar sem motivo).
-    await page.getByRole('button', { name: /Retirada/ }).click()
     await page.getByRole('button', { name: /Ir para pagamento/ }).click()
+    // "Retirada ou entrega?" fica NA TELA DE PAGAMENTO. Sem escolher, o
+    // handleFinalizar recusa em silêncio (setErro atrás do modal) e a venda
+    // nunca acontece — era o que fazia este teste parecer travar.
+    await page.getByRole('button', { name: /Retirada/ }).click()
     // Escolhe "Dinheiro" no grid de formas
     await page.locator('button:has-text("Dinheiro")').first().click()
     // Abre a confirmação
@@ -314,6 +322,14 @@ test('Fluxo completo de venda: login → PDV → estoque → caixa', async ({ pa
       const { error } = await supabase
         .from('caixas').update({ status: 'fechado', valor_fechamento: 0 }).eq('id', caixaCriadoPeloTeste)
       if (error) { console.error('⚠️ fechar caixa falhou:', error.message); errosLimpeza.push(`fechar caixa: ${error.message}`) }
+    } else if (!caixaAdotado) {
+      // O insert não devolveu id, mas o teste abriu um caixa (aberto, valor 0, dentro
+      // da janela dele). Fechar por critério evita caixa fantasma órfão no banco real —
+      // foi o que aconteceu em 29/11/2026, num teste que passou e deixou caixa aberto.
+      const { error } = await supabase
+        .from('caixas').update({ status: 'fechado', valor_fechamento: 0 })
+        .eq('status', 'aberto').eq('valor_abertura', 0).gte('aberto_em', inicioJanelaCaixa)
+      if (error) { console.error('⚠️ fechar caixa por critério falhou:', error.message); errosLimpeza.push(`fechar caixa (critério): ${error.message}`) }
     }
   }
 
