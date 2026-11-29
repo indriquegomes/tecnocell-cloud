@@ -1,0 +1,227 @@
+﻿{
+    "vendas":  {
+                   "value":  [
+                                 {
+                                     "id":  "e8e90c7f-5bee-40ab-9271-dbee2dbd18de",
+                                     "status":  "cancelada",
+                                     "total":  "27.00",
+                                     "caixa_id":  "ca86b104-62ef-48b9-8656-f6a016d2128d",
+                                     "observacoes":  "CANCELADA: __QA__ e2e pdv â venda de teste, cancelada pelo prÃ³prio teste"
+                                 },
+                                 {
+                                     "id":  "55cab905-3537-4d38-942c-cdc8144d73b6",
+                                     "status":  "cancelada",
+                                     "total":  "27.00",
+                                     "caixa_id":  "ca86b104-62ef-48b9-8656-f6a016d2128d",
+                                     "observacoes":  "CANCELADA: __QA__ e2e pdv â venda de teste, cancelada pelo prÃ³prio teste"
+                                 },
+                                 {
+                                     "id":  "c0a649f3-c355-4a34-8d2f-5d118edd656b",
+                                     "status":  "cancelada",
+                                     "total":  "27.00",
+                                     "caixa_id":  "38365660-c465-4553-b4f7-60ddb681bdb7",
+                                     "observacoes":  "CANCELADA: __QA__ e2e pdv â venda de teste, cancelada pelo prÃ³prio teste"
+                                 },
+                                 {
+                                     "id":  "2da2156a-e0f2-40e6-97ca-d49066d68aec",
+                                     "status":  "cancelada",
+                                     "total":  "27.00",
+                                     "caixa_id":  "eeabc9a0-d68a-4ead-8afd-8c88e068fea3",
+                                     "observacoes":  "CANCELADA: __QA__ e2e pdv â venda de teste, cancelada pelo prÃ³prio teste"
+                                 },
+                                 {
+                                     "id":  "7d7e3ce1-e486-48b9-91f4-e6bd3a5e5f33",
+                                     "status":  "cancelada",
+                                     "total":  "27.00",
+                                     "caixa_id":  "ef9212fb-4f26-433f-992d-0d11ce308d97",
+                                     "observacoes":  "CANCELADA: __QA__ e2e pdv â venda de teste, cancelada pelo prÃ³prio teste"
+                                 },
+                                 {
+                                     "id":  "f96814c3-d688-4a17-abf4-df7fcac789fc",
+                                     "status":  "cancelada",
+                                     "total":  "27.00",
+                                     "caixa_id":  "e34ec8d5-f765-4d69-95aa-104cdf0aef43",
+                                     "observacoes":  "CANCELADA: __QA__ e2e pdv â venda de teste, cancelada pelo prÃ³prio teste"
+                                 },
+                                 {
+                                     "id":  "8c201417-e0ca-4a07-a0e6-d5d8c17cd961",
+                                     "status":  "cancelada",
+                                     "total":  "27.00",
+                                     "caixa_id":  "b20d0314-e952-40b6-84cb-3e1aebf26f41",
+                                     "observacoes":  "CANCELADA: __QA__ e2e pdv â venda de teste, cancelada pelo prÃ³prio teste"
+                                 },
+                                 {
+                                     "id":  "4c606a82-8ecf-47e2-b4de-b8e200fc214f",
+                                     "status":  "cancelada",
+                                     "total":  "27.00",
+                                     "caixa_id":  "ce057dc9-2c07-4cc3-8637-2477b601d43b",
+                                     "observacoes":  "CANCELADA: __QA__ e2e pdv â venda de teste, cancelada pelo prÃ³prio teste"
+                                 },
+                                 {
+                                     "id":  "49762e83-4243-4028-8f25-a5c26cd107c1",
+                                     "status":  "cancelada",
+                                     "total":  "27.00",
+                                     "caixa_id":  "4158b959-c63c-4a2a-942d-2ebf59433891",
+                                     "observacoes":  "CANCELADA: __QA__ e2e pdv â venda de teste, cancelada pelo prÃ³prio teste"
+                                 }
+                             ],
+                   "Count":  9
+               },
+    "gerado_em":  "2026-11-29T20:18:19.6244895-03:00",
+    "caixas":  {
+                   "value":  [
+                                 {
+                                     "id":  "38365660-c465-4553-b4f7-60ddb681bdb7",
+                                     "status":  "fechado",
+                                     "valor_abertura":  "0.00",
+                                     "valor_fechamento":  "0.00",
+                                     "obs_abertura":  null,
+                                     "obs_fechamento":  null,
+                                     "usuario_id":  null,
+                                     "aberto_em":  "2026-11-29 21:48:32.096029+00",
+                                     "fechado_em":  null,
+                                     "loja_id":  "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+                                     "sige_caixa_id":  null,
+                                     "aberto_por":  null,
+                                     "pix_resolucao":  null
+                                 },
+                                 {
+                                     "id":  "ef9212fb-4f26-433f-992d-0d11ce308d97",
+                                     "status":  "fechado",
+                                     "valor_abertura":  "0.00",
+                                     "valor_fechamento":  "0.00",
+                                     "obs_abertura":  null,
+                                     "obs_fechamento":  null,
+                                     "usuario_id":  null,
+                                     "aberto_em":  "2026-11-29 22:07:28.477811+00",
+                                     "fechado_em":  null,
+                                     "loja_id":  "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+                                     "sige_caixa_id":  null,
+                                     "aberto_por":  null,
+                                     "pix_resolucao":  null
+                                 },
+                                 {
+                                     "id":  "b20d0314-e952-40b6-84cb-3e1aebf26f41",
+                                     "status":  "fechado",
+                                     "valor_abertura":  "0.00",
+                                     "valor_fechamento":  "0.00",
+                                     "obs_abertura":  null,
+                                     "obs_fechamento":  null,
+                                     "usuario_id":  null,
+                                     "aberto_em":  "2026-11-29 22:13:37.658321+00",
+                                     "fechado_em":  null,
+                                     "loja_id":  "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+                                     "sige_caixa_id":  null,
+                                     "aberto_por":  null,
+                                     "pix_resolucao":  null
+                                 },
+                                 {
+                                     "id":  "e724d330-a8d7-4c61-abe3-f71fcc537a74",
+                                     "status":  "fechado",
+                                     "valor_abertura":  "0.00",
+                                     "valor_fechamento":  "0.00",
+                                     "obs_abertura":  null,
+                                     "obs_fechamento":  null,
+                                     "usuario_id":  null,
+                                     "aberto_em":  "2026-11-29 21:24:08.024789+00",
+                                     "fechado_em":  null,
+                                     "loja_id":  "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+                                     "sige_caixa_id":  null,
+                                     "aberto_por":  null,
+                                     "pix_resolucao":  null
+                                 },
+                                 {
+                                     "id":  "e6caa11f-5740-48e7-a75d-4ff7b7a8ef36",
+                                     "status":  "fechado",
+                                     "valor_abertura":  "0.00",
+                                     "valor_fechamento":  "0.00",
+                                     "obs_abertura":  null,
+                                     "obs_fechamento":  null,
+                                     "usuario_id":  null,
+                                     "aberto_em":  "2026-11-29 21:25:04.475624+00",
+                                     "fechado_em":  null,
+                                     "loja_id":  "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+                                     "sige_caixa_id":  null,
+                                     "aberto_por":  null,
+                                     "pix_resolucao":  null
+                                 },
+                                 {
+                                     "id":  "ca86b104-62ef-48b9-8656-f6a016d2128d",
+                                     "status":  "fechado",
+                                     "valor_abertura":  "0.00",
+                                     "valor_fechamento":  "0.00",
+                                     "obs_abertura":  null,
+                                     "obs_fechamento":  null,
+                                     "usuario_id":  null,
+                                     "aberto_em":  "2026-11-29 21:38:28.132624+00",
+                                     "fechado_em":  null,
+                                     "loja_id":  "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+                                     "sige_caixa_id":  null,
+                                     "aberto_por":  null,
+                                     "pix_resolucao":  null
+                                 },
+                                 {
+                                     "id":  "eeabc9a0-d68a-4ead-8afd-8c88e068fea3",
+                                     "status":  "fechado",
+                                     "valor_abertura":  "0.00",
+                                     "valor_fechamento":  "0.00",
+                                     "obs_abertura":  null,
+                                     "obs_fechamento":  null,
+                                     "usuario_id":  null,
+                                     "aberto_em":  "2026-11-29 21:51:43.713561+00",
+                                     "fechado_em":  null,
+                                     "loja_id":  "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+                                     "sige_caixa_id":  null,
+                                     "aberto_por":  null,
+                                     "pix_resolucao":  null
+                                 },
+                                 {
+                                     "id":  "e34ec8d5-f765-4d69-95aa-104cdf0aef43",
+                                     "status":  "fechado",
+                                     "valor_abertura":  "0.00",
+                                     "valor_fechamento":  "0.00",
+                                     "obs_abertura":  null,
+                                     "obs_fechamento":  null,
+                                     "usuario_id":  null,
+                                     "aberto_em":  "2026-11-29 22:09:35.517578+00",
+                                     "fechado_em":  null,
+                                     "loja_id":  "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+                                     "sige_caixa_id":  null,
+                                     "aberto_por":  null,
+                                     "pix_resolucao":  null
+                                 },
+                                 {
+                                     "id":  "ce057dc9-2c07-4cc3-8637-2477b601d43b",
+                                     "status":  "fechado",
+                                     "valor_abertura":  "0.00",
+                                     "valor_fechamento":  "0.00",
+                                     "obs_abertura":  null,
+                                     "obs_fechamento":  null,
+                                     "usuario_id":  null,
+                                     "aberto_em":  "2026-11-29 22:22:17.341128+00",
+                                     "fechado_em":  null,
+                                     "loja_id":  "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+                                     "sige_caixa_id":  null,
+                                     "aberto_por":  null,
+                                     "pix_resolucao":  null
+                                 },
+                                 {
+                                     "id":  "4158b959-c63c-4a2a-942d-2ebf59433891",
+                                     "status":  "fechado",
+                                     "valor_abertura":  "0.00",
+                                     "valor_fechamento":  "0.00",
+                                     "obs_abertura":  null,
+                                     "obs_fechamento":  null,
+                                     "usuario_id":  null,
+                                     "aberto_em":  "2026-11-29 23:05:35.70263+00",
+                                     "fechado_em":  null,
+                                     "loja_id":  "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+                                     "sige_caixa_id":  null,
+                                     "aberto_por":  null,
+                                     "pix_resolucao":  null
+                                 }
+                             ],
+                   "Count":  10
+               },
+    "motivo":  "caixas e vendas criados pelas execucoes do e2e do PDV em 29/11 (domingo, loja fechada)"
+}

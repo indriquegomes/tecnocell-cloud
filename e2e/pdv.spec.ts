@@ -317,19 +317,35 @@ test('Fluxo completo de venda: login → PDV → estoque → caixa', async ({ pa
       // console.error além do push: quando o try já falhou, os expect lá embaixo
       // nunca rodam e a falha de limpeza ficaria MUDA justo quando sobrou dado.
       if (error) { console.error('⚠️ cancelar_venda falhou:', error.message); errosLimpeza.push(`cancelar_venda: ${error.message}`) }
+      else {
+        // Cancelar devolve o estoque, mas deixa a venda cancelada contando nas
+        // "canceladas do mês" — e o fechamento lê isso. A venda é 100% do teste,
+        // então some com ela: itens primeiro (FK), depois a venda.
+        const { error: eItens } = await supabase.from('itens_venda').delete().eq('venda_id', vendaCriadaId)
+        if (eItens) { console.error('⚠️ apagar itens do teste falhou:', eItens.message); errosLimpeza.push(`itens_venda: ${eItens.message}`) }
+        const { error: eVenda } = await supabase.from('vendas').delete().eq('id', vendaCriadaId)
+        if (eVenda) { console.error('⚠️ apagar venda do teste falhou:', eVenda.message); errosLimpeza.push(`vendas: ${eVenda.message}`) }
+      }
     }
     if (caixaCriadoPeloTeste) {
       const { error } = await supabase
         .from('caixas').update({ status: 'fechado', valor_fechamento: 0 }).eq('id', caixaCriadoPeloTeste)
       if (error) { console.error('⚠️ fechar caixa falhou:', error.message); errosLimpeza.push(`fechar caixa: ${error.message}`) }
+      // Depois de fechar, apaga: caixa de teste com 0/0 e sem operador fica contando
+      // como "caixa do mês" no fechamento (em 29/11 o teste deixou 10 assim).
+      const { error: eDel } = await supabase.from('caixas').delete().eq('id', caixaCriadoPeloTeste)
+      if (eDel) { console.error('⚠️ apagar caixa do teste falhou:', eDel.message); errosLimpeza.push(`apagar caixa: ${eDel.message}`) }
     } else if (!caixaAdotado) {
       // O insert não devolveu id, mas o teste abriu um caixa (aberto, valor 0, dentro
-      // da janela dele). Fechar por critério evita caixa fantasma órfão no banco real —
-      // foi o que aconteceu em 29/11/2026, num teste que passou e deixou caixa aberto.
+      // da janela dele). Fecha por critério e apaga — caixa fantasma órfão no banco real
+      // foi o que aconteceu em 29/11/2026, num teste que passou.
       const { error } = await supabase
         .from('caixas').update({ status: 'fechado', valor_fechamento: 0 })
         .eq('status', 'aberto').eq('valor_abertura', 0).gte('aberto_em', inicioJanelaCaixa)
       if (error) { console.error('⚠️ fechar caixa por critério falhou:', error.message); errosLimpeza.push(`fechar caixa (critério): ${error.message}`) }
+      const { error: eDel2 } = await supabase
+        .from('caixas').delete().eq('status', 'fechado').eq('valor_abertura', 0).is('aberto_por', null).gte('aberto_em', inicioJanelaCaixa)
+      if (eDel2) { console.error('⚠️ apagar caixa por critério falhou:', eDel2.message); errosLimpeza.push(`apagar caixa (critério): ${eDel2.message}`) }
     }
   }
 
