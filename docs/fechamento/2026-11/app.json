@@ -1,44 +1,44 @@
 {
   "mes": "2026-11",
-  "gerado_em": "2026-11-23T12:24:51.612Z",
+  "gerado_em": "2026-11-23T13:43:29.426Z",
   "janela": {
     "de": "2026-11-01",
     "ate": "2026-12-01"
   },
   "por_loja": {
     "Petrópolis": {
-      "entradas": 36863.69,
-      "dinheiroEntrou": 26102.24,
-      "fiadoCobrado": 87439.08,
+      "entradas": 37486.69,
+      "dinheiroEntrou": 26275.24,
+      "fiadoCobrado": 87612.08,
       "compras": 132272.81,
-      "despesas": 145423.07,
+      "despesas": 145633.07,
       "despesasDinheiro": 19552.41,
       "porForma": {
-        "PIX": 32583.39,
+        "PIX": 33206.39,
         "Dinheiro": 2796.7,
         "Crédito PagBank": 240,
         "Débito PagBank": 1170.6,
         "Crédito TON": 49,
         "Débito TON": 24
       },
-      "resultado": -153393.11,
-      "dinheiroEmMaos": 6549.83
+      "resultado": -152807.11,
+      "dinheiroEmMaos": 6722.83
     },
     "Teresópolis": {
-      "entradas": 8531.3,
-      "dinheiroEntrou": 26663.9,
-      "fiadoCobrado": 103309,
+      "entradas": 8596.3,
+      "dinheiroEntrou": 26728.9,
+      "fiadoCobrado": 103686.4,
       "compras": 110068.89,
-      "despesas": 116406.61,
+      "despesas": 116413.11,
       "despesasDinheiro": 14555.5,
       "porForma": {
         "PIX": 5784.8,
-        "Dinheiro": 2665.8,
+        "Dinheiro": 2730.8,
         "Crédito TON": 72.2,
         "Débito PagBank": 8.5
       },
-      "resultado": -114635.2,
-      "dinheiroEmMaos": 12108.4
+      "resultado": -114199.3,
+      "dinheiroEmMaos": 12173.4
     }
   },
   "caixas": [
@@ -547,7 +547,7 @@
     "Mercadoria": 95104.77,
     "Fornecedor / Mercadoria": 41099.09,
     "fornecedor/mercadoria": 38849.79,
-    "Vale crédito usado": 26187.92,
+    "Vale crédito usado": 26397.92,
     "Salários": 24887.95,
     "Devolução ao cliente": 6509.3,
     "Pró-labore": 5976,
@@ -555,7 +555,7 @@
     "Aluguel": 2600,
     "Confraternização": 2106,
     "Particular": 2096.47,
-    "Desconto concedido": 2005.61,
+    "Desconto concedido": 2012.11,
     "motoboy": 1872.5,
     "Perda de troca": 1424.83,
     "Impostos": 1155.95,
@@ -568,9 +568,9 @@
     "Outras despesas": 544.88,
     "Combustível": 413.47,
     "Estorno de crédito": 353,
+    "Perda": 253.3,
     "Alimentação": 191.35,
     "Manutenção": 174.5,
-    "Perda": 165.79,
     "Serviços": 70,
     "Tarifas bancárias": 32.8
   },
@@ -579,19 +579,19 @@
     "notas": 90
   },
   "fiado_aberto": {
-    "total": 44386.71,
-    "notas": 529,
+    "total": 46004.21,
+    "notas": 541,
     "por_loja": {
-      "Petrópolis": 30834.16,
-      "Teresópolis": 13353.55
+      "Petrópolis": 31183.56,
+      "Teresópolis": 14621.65
     }
   },
   "estoque": {
     "por_deposito": {
       "PETRÓPOLIS LOJA": {
-        "qtd": 28769,
-        "custo": 252395.88,
-        "venda": 1097124.24
+        "qtd": 28735,
+        "custo": 251287.09,
+        "venda": 1094083.88
       },
       "PETRÓPOLIS ESTOQUE": {
         "qtd": 741,
@@ -599,26 +599,26 @@
         "venda": 136641.72
       },
       "TERESÓPOLIS LOJA": {
-        "qtd": 13958,
-        "custo": 203630.71,
-        "venda": 665483.19
+        "qtd": 13943,
+        "custo": 202774.6,
+        "venda": 662890.49
       },
       "TERESÓPOLIS ESTOQUE": {
-        "qtd": 105,
-        "custo": 9294.35,
-        "venda": 24997.3
+        "qtd": 100,
+        "custo": 8674.72,
+        "venda": 23452.3
       }
     },
     "por_loja": {
       "Petrópolis": {
-        "qtd": 29510,
-        "custo": 304072.92,
-        "venda": 1233765.96
+        "qtd": 29476,
+        "custo": 302964.13,
+        "venda": 1230725.6
       },
       "Teresópolis": {
-        "qtd": 14063,
-        "custo": 212925.06,
-        "venda": 690480.49
+        "qtd": 14043,
+        "custo": 211449.32,
+        "venda": 686342.79
       }
     }
   }

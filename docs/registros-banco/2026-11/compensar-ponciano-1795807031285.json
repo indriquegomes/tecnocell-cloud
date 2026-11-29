@@ -1,0 +1,45 @@
+{
+  "quando": "2026-11-27T19:17:11.285Z",
+  "antes": [
+    {
+      "id": "06147c2b-5260-4d6e-b550-6faed9f11609",
+      "descricao": "Parcela 09/10 — parte TERESÓPOLIS (R$ 96,00) — R$ 5.000 − R$ 4.680 abatidos (2.080 Alan + 600 impressora + 2.000 adiantado)",
+      "valor": "96.00",
+      "valor_pago": "0.00",
+      "status": "pendente",
+      "tipo": ""
+    },
+    {
+      "id": "39e0a5fd-42b1-4629-b504-c8dc5f0a34e6",
+      "descricao": "Parcela 09/10 — parte PETRÓPOLIS (R$ 224,00) — R$ 5.000 − R$ 4.680 abatidos (2.080 Alan + 600 impressora + 2.000 adiantado)",
+      "valor": "224.00",
+      "valor_pago": "0.00",
+      "status": "pendente",
+      "tipo": ""
+    },
+    {
+      "id": "7498c104-e1cf-4513-b5e9-8881bb00184e",
+      "descricao": "A Receber — itens diversos da venda #247909 (Isabela Ponciano Camara) — VALOR A SER PAGO APÓS DESCONTO — vence 20/12/2026 — 29 itens: Depilador Inova 3x1 R$66,63; Smartwatch Kapbom 49mm R$63,00; Powerbank Basike 20k R$60,00; Microfone lapela R$59,08; Smartwatch Basike S10 Ultra+ R$55,00; Fone Basike TWS R$38,50; Rádio/caixa som c/ relógio R$36,81; Fone Kapbom P9 R$36,00; Fone Inova 11109 R$32,34; Luminária/bastão Inova R$31,00; Copo 1200ml Neymar R$30,00; Fone Kapbom 960 R$30,00; Powerbank Pineng 10k R$28,00; Copo 600ml WU-492 R$28,00; Fone Kapbom 980 gatinho R$25,00; Powerbank Kapbom 5k R$25,00; Copo 710ml WU-211 R$23,50; Garrafa 800ml LE-WU022 R$20,00; Fone Kapbom 916 R$20,00; Caixa som Kapbom 8002 R$18,00; Carregador 27W Basike R$16,00; Fone Kapbom M20 Pro R$15,02; 4x Fone P2 KA-733B R$7,20; Carregador Kapbom 5.1A R$7,00; Fone Inova FON009 R$5,80; Fone Inova FON008 R$5,80; Carregador Basike 3.1A R$4,00; Cabo lightning MD-13478 R$1,90; Cabo tipo C MD-13477 R$1,70",
+      "valor": "790.28",
+      "valor_pago": "0.00",
+      "status": "pendente",
+      "tipo": ""
+    },
+    {
+      "id": "ab4c8e16-9115-4ad0-aebc-46afcb041039",
+      "descricao": "Parcela 08/10 — parte TERESÓPOLIS (R$ 1.500,00)",
+      "valor": "1500.00",
+      "valor_pago": "0.00",
+      "status": "pendente",
+      "tipo": ""
+    },
+    {
+      "id": "b875d805-5ef1-4a8c-8a98-f3be5a7ef9d5",
+      "descricao": "Parcela 08/10 — parte PETRÓPOLIS (R$ 3.500,00)",
+      "valor": "3500.00",
+      "valor_pago": "0.00",
+      "status": "pendente",
+      "tipo": ""
+    }
+  ]
+}

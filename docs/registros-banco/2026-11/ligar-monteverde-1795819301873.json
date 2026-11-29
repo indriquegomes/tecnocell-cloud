@@ -1,0 +1,29 @@
+{
+  "quando": "2026-11-27T22:41:41.873Z",
+  "antes": [
+    {
+      "id": "e8cef69a-8d56-4ce5-a4b5-250a36c50fa2",
+      "descricao": "Honorários advogado",
+      "valor": "892.09",
+      "status": "pago",
+      "pessoa_id": "73989fce-2de8-4db1-acef-4c712750e064",
+      "pessoa_nome": "Monteverde & Miller Sociedade De Advogados"
+    },
+    {
+      "id": "1e233c2e-401f-4e81-b706-9f2f0baf438d",
+      "descricao": "Honorários advogado — Monteverde & Miller — outubro/2026",
+      "valor": "810.50",
+      "status": "pago",
+      "pessoa_id": null,
+      "pessoa_nome": "Monteverde & Miller Sociedade De Advogados"
+    },
+    {
+      "id": "85c48463-2c13-466d-adfa-2569bb494b11",
+      "descricao": "Honorários advogado — Monteverde & Miller — novembro/2026",
+      "valor": "810.50",
+      "status": "pendente",
+      "pessoa_id": null,
+      "pessoa_nome": "Monteverde & Miller Sociedade De Advogados"
+    }
+  ]
+}

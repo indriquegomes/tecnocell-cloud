@@ -1,0 +1,21 @@
+{
+  "quando": "2026-11-27T22:44:58.142Z",
+  "antes": [
+    {
+      "id": "7704baaf-c688-4113-ba5b-a37be0ec06dc",
+      "descricao": "COMPRA MERCADORIA - NOTA 133",
+      "valor": "118.00",
+      "valor_pago": "0.00",
+      "status": "pendente",
+      "historico_pagamentos": []
+    },
+    {
+      "id": "82bda99e-6aa3-491d-973c-fe1a6c691325",
+      "descricao": "PAGAMENTO DE MERCADORIA",
+      "valor": "118.00",
+      "valor_pago": "0.00",
+      "status": "pendente",
+      "historico_pagamentos": []
+    }
+  ]
+}

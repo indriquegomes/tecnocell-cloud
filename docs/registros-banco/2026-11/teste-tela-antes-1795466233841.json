@@ -1,0 +1,28 @@
+{
+  "quando": "2026-11-23T20:37:13.841Z",
+  "cliente": {
+    "id": "cacf47b0-cd57-47a3-a492-2bda0cf54661",
+    "nome": "Maria Julia de Souza Ferreira Carvalho",
+    "ativo": true
+  },
+  "dividas": [
+    {
+      "id": "dc4f2bf6-437d-43e7-a240-4d303ce6a9af",
+      "descricao": "A Receber — Fiado #14425",
+      "valor": 5,
+      "valor_pago": 0,
+      "status": "pendente",
+      "data_pagamento": null,
+      "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946"
+    },
+    {
+      "id": "3e4c8f24-e8f6-4579-a957-cfa47933bdc0",
+      "descricao": "A Receber — Fiado #11213",
+      "valor": 7.9,
+      "valor_pago": 0,
+      "status": "pendente",
+      "data_pagamento": null,
+      "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946"
+    }
+  ]
+}

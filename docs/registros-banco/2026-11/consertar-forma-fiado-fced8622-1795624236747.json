@@ -1,0 +1,35 @@
+{
+  "quando": "2026-11-25T16:30:36.747Z",
+  "lancamento": {
+    "id": "fced8622-62b1-4dd4-99a7-36698d9d4409",
+    "descricao": "A Receber — Fiado #15330",
+    "valor": 295,
+    "valor_pago": 295,
+    "status": "pago",
+    "forma_pagamento": "Dinheiro",
+    "data_pagamento": "2026-11-25T16:14:28.166118+00:00",
+    "historico_pagamentos": [
+      {
+        "data": "2026-11-25T16:14:28.142Z",
+        "forma": "Dinheiro",
+        "valor": 295
+      }
+    ],
+    "pessoa_nome": "CARIOCA CELL GUAPI",
+    "pessoa_id": "69284420cf0b93523d777940",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c"
+  },
+  "movimentos": [
+    {
+      "id": "638dc777-27c6-46a6-b48e-eb85f3a24023",
+      "tipo": "recebimento",
+      "valor": 295,
+      "forma_pagamento": "Dinheiro",
+      "origem": "pdv",
+      "motivo": "Fiado recebido — CARIOCA CELL GUAPI",
+      "lancamento_id": "fced8622-62b1-4dd4-99a7-36698d9d4409",
+      "caixa_id": "ee4068e8-32fd-4d7c-a97c-73fbce7c918f",
+      "created_at": "2026-11-25T16:14:28.35131+00:00"
+    }
+  ]
+}
