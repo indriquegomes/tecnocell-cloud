@@ -180,7 +180,12 @@ async function deepseekLe(parte: GPart, prompt: string): Promise<string | null> 
           { type: 'text', text: prompt },
           { type: 'image_url', image_url: { url: `data:${parte.inline.mime};base64,${parte.inline.b64}` } },
         ] }],
-        max_tokens: 80,
+        // A 2ª opinião só precisa de um JSON curto, então o teto é baixo — mas sem
+        // desligar o raciocínio interno o modelo gasta o teto inteiro pensando e
+        // devolve VAZIO (medido em 29/11/2026: 80, 300, 900 e 2500 tokens davam
+        // content vazio). Com `thinking: disabled`: 1,3s, 2 tokens, resposta certa.
+        thinking: { type: 'disabled' },
+        max_tokens: 200,
       }),
     }, 30000)
     if (!r.ok) return null

@@ -92,7 +92,17 @@ async function chamaDeepSeek(fotos: FotoNota[], texto: string, maxTokens: number
       const r = await fetch('https://api.deepseek.com/chat/completions', {
         method: 'POST',
         headers: { 'content-type': 'application/json', authorization: 'Bearer ' + key },
-        body: JSON.stringify({ model: DEEPSEEK_MODELO, max_tokens: maxTokens, messages: [{ role: 'user', content }] }),
+        body: JSON.stringify({
+          model: DEEPSEEK_MODELO,
+          max_tokens: maxTokens,
+          // SEM raciocínio interno: este modelo gasta centenas de tokens "pensando"
+          // antes de responder e, com `max_tokens` baixo, devolve CONTEÚDO VAZIO —
+          // a leitura falhava em silêncio. Medido em 29/11/2026 na mesma imagem:
+          //   thinking ligado  -> 6,9s a 17,4s e content vazio (com 300, 900 e 2500 tokens)
+          //   thinking desligado -> 1,3s, 2 tokens, resposta correta
+          thinking: { type: 'disabled' },
+          messages: [{ role: 'user', content }],
+        }),
         signal: AbortSignal.timeout(40000),
       })
       if (r.ok) {
