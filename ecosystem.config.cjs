@@ -12,6 +12,10 @@ module.exports = {
   apps: [{
     name: 'tecnocell-bot',
     script: 'bot-whatsapp/pix.mjs',
+    // Caminho relativo sozinho não basta: no boot o PM2 sobe com o diretório em
+    // C:\Windows\system32 e o script vira "C:\Windows\system32\bot-whatsapp\pix.mjs"
+    // (Error: Script not found) — por isso o bot nunca voltava depois de reiniciar.
+    cwd: __dirname,
     env: {
       BOT_WHATSAPP_LOJA: 'petropolis',
     },
