@@ -106,6 +106,10 @@ test.describe('PDV', () => {
 
 // ── Teste de fluxo completo: login → venda → estoque → caixa ─────────────────
 test('Fluxo completo de venda: login → PDV → estoque → caixa', async ({ page }) => {
+  // O fluxo é longo de propósito (login, busca, venda, conferência de estoque e
+  // caixa no banco, limpeza). 30s do config global não cobrem: o teste morria por
+  // tempo e parecia falha de venda.
+  test.setTimeout(180_000)
 
   // PASSO 1: Login
   await page.goto('/login')
@@ -205,6 +209,10 @@ test('Fluxo completo de venda: login → PDV → estoque → caixa', async ({ pa
     }
 
     // Etapa 1 → 2: carrinho → tela de pagamento
+    // Antes disso é preciso dizer se é retirada ou entrega: o "Confirmar venda"
+    // recusa em silêncio quando `tipoEntrega` está vazio (a mensagem fica atrás
+    // do modal e o teste parecia travar sem motivo).
+    await page.getByRole('button', { name: /Retirada/ }).click()
     await page.getByRole('button', { name: /Ir para pagamento/ }).click()
     // Escolhe "Dinheiro" no grid de formas
     await page.locator('button:has-text("Dinheiro")').first().click()
