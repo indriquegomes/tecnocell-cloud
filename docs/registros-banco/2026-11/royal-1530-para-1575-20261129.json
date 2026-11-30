@@ -1,0 +1,31 @@
+{
+    "quando":  "2026-11-29",
+    "efeito":  "PagBank Petropolis: -45,00 no saldo (a conta e derivada de lancamentos pagos). DRE de novembro/2026: +45,00 de despesa (Contabilidade).",
+    "desfazer_sql":  "update lancamentos set valor = 1530.00, valor_pago = 1530.00 where id = \u00274224c967-e74f-44f5-bc88-31427fa004e4\u0027;",
+    "depois":  {
+                   "valor":  1575,
+                   "valor_pago":  1575
+               },
+    "antes":  {
+                  "value":  [
+                                {
+                                    "id":  "4224c967-e74f-44f5-bc88-31427fa004e4",
+                                    "descricao":  "Contabilidade â Royal Contabilidade â novembro/2026",
+                                    "tipo":  "pagar",
+                                    "categoria":  "Contabilidade",
+                                    "valor":  "1530.00",
+                                    "valor_pago":  "1530.00",
+                                    "status":  "pago",
+                                    "data_vencimento":  "2026-11-30 00:00:00+00",
+                                    "data_pagamento":  "2026-11-30 00:01:16.087+00",
+                                    "forma_pagamento":  "PIX",
+                                    "conta_id":  "24bff81f-9728-4e10-9b1b-9aad26a2952d",
+                                    "loja_id":  "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+                                    "pessoa_nome":  "Royal Contabilidade",
+                                    "pessoa_id":  null
+                                }
+                            ],
+                  "Count":  1
+              },
+    "motivo":  "Royal Contabilidade novembro/2026: valor correto e 1.575,00 (estava 1.530,00). Dono informou que pagou 1.575,00."
+}
