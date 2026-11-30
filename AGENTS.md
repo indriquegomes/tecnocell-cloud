@@ -385,6 +385,16 @@ bater com o total, senão a venda inteira é recusada.
   `saida` com observação `Venda #<numero>`. Ao conferir estoque, lembre: venda **antes**
   dessa data não tem movimento, então o histórico de período antigo não fecha por
   movimento — fecha por `estoque` + vendas.
+- **O bot do Pix do Telegram vive num projeto do Google Cloud — não apagar.** A conta de
+  serviço `automacao-financeira-tecnocell@tecnocell-hermes-ollama.iam.gserviceaccount.com`
+  (projeto `tecnocell-hermes-ollama`, número 363565257684) é a dona de `GOOGLE_SA_JSON` e
+  escreve na planilha do controle Pix (`COMPROVANTES_SHEET_ID`). Em 30/11/2026 esse projeto
+  foi apagado numa limpeza de projetos "órfãos" e o bot parou de escrever na planilha — o log
+  só dizia `TypeError: ... (reading '0')` porque o status HTTP do Google não era conferido.
+  Restaurado com `gcloud projects undelete 363565257684` (só dá até 30 dias depois).
+  Ao investigar o bot: `npx vercel logs --since 15m --json`; planilha quebrada não perde dado
+  (o comprovante fica em `comprovantes_pix` — a planilha é espelho). Registro em
+  `docs/registros/2026-11/bot-pix-projeto-google-apagado.md`.
 - **Coluna nova no código sem a migration aplicada = falha silenciosa na escrita.**
   O desconto no fiado grava a despesa ("Desconto concedido"/"Perda com fiado") com
   `lancamentos.criado_por` — coluna que só existia no código, não no banco. O insert
