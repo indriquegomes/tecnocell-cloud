@@ -473,13 +473,29 @@ const lerJsonGoogle = async (url: string, opts: RequestInit = {}, ms = 12000) =>
 }
 
 async function garanteAba(token: string, aba: string): Promise<number> {
-  const meta = await lerJsonGoogle(`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}?fields=sheets.properties(title,sheetId)`, { headers: gh(token) })
-  const found = (meta.sheets || []).find((s: any) => s.properties?.title === aba)
+  const url = `https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}?fields=sheets.properties(title,sheetId)`
+  // Compara sem acento, sem espaço e sem caixa: o Google recusa criar aba com nome
+  // equivalente, então "Petropolis" achado vale como "Petrópolis".
+  const chave = (s: unknown) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, '').toLowerCase()
+  const mesmaAba = (s: any) => chave(s?.properties?.title) === chave(aba)
+  const meta = await lerJsonGoogle(url, { headers: gh(token) })
+  const found = (meta.sheets || []).find(mesmaAba)
   if (found) return found.properties.sheetId
-  const add = await lerJsonGoogle(`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}:batchUpdate`, { method: 'POST', headers: { ...gh(token), 'content-type': 'application/json' }, body: JSON.stringify({ requests: [{ addSheet: { properties: { title: aba } } }] }) })
-  const id = add.replies?.[0]?.addSheet?.properties?.sheetId
-  if (id == null) throw new Error('Google não devolveu a aba criada "' + aba + '": ' + JSON.stringify(add).slice(0, 200))
-  return id
+
+  // Não achou pelo nome exato (pode ser diferença de acento/maiúscula/espaço). O Google
+  // compara nome de aba SEM diferenciar maiúscula e recusa criar uma "igual" — era o que
+  // virava o TypeError mudo. Aqui: tenta criar e, se recusar, relê e casa de novo.
+  try {
+    const add = await lerJsonGoogle(`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}:batchUpdate`, { method: 'POST', headers: { ...gh(token), 'content-type': 'application/json' }, body: JSON.stringify({ requests: [{ addSheet: { properties: { title: aba } } }] }) })
+    const id = add.replies?.[0]?.addSheet?.properties?.sheetId
+    if (id == null) throw new Error('Google não devolveu a aba criada "' + aba + '": ' + JSON.stringify(add).slice(0, 200))
+    return id
+  } catch (e) {
+    const meta2 = await lerJsonGoogle(url, { headers: gh(token) })
+    const achou = (meta2.sheets || []).find(mesmaAba)
+    if (achou) return achou.properties.sheetId
+    throw e
+  }
 }
 async function periodoAberto(grupo: number) {
   const { data } = await sb().from('pix_periodos').select('*').eq('telegram_chat_id', grupo).is('fechado_em', null).order('aberto_em', { ascending: false }).limit(1)
