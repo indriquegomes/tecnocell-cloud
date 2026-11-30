@@ -1,0 +1,72 @@
+{
+    "quando":  "2026-11-30",
+    "desfazer":  [
+                     "update lancamentos set forma_pagamento=\u0027fora_do_app\u0027, conta_id=null where id=\u00279e07b837-a76e-45e9-ab27-2f4713530950\u0027;",
+                     "update devolucoes set tipo_credito=\u0027fora_do_app\u0027, reembolsos=jsonb_set(reembolsos,\u0027{0,tipo}\u0027,\u0027\"fora_do_app\"\u0027::jsonb) where id=\u00279e863bfc-e99a-4a8b-a7d3-b56d5fdc4f9b\u0027;"
+                 ],
+    "lancamento_antes":  {
+                             "value":  [
+                                           {
+                                               "id":  "9e07b837-a76e-45e9-ab27-2f4713530950",
+                                               "codigo":  null,
+                                               "descricao":  "DevoluÃ§Ã£o â MIGUEL ANGEL PAIXAO BORGES",
+                                               "valor":  "51.00",
+                                               "data_competencia":  "2026-11-30 00:00:00+00",
+                                               "data_vencimento":  "2026-11-30 00:00:00+00",
+                                               "data_pagamento":  "2026-11-30 00:00:00+00",
+                                               "tipo":  "pagar",
+                                               "status":  "pago",
+                                               "forma_pagamento":  "fora_do_app",
+                                               "pessoa_nome":  "MIGUEL ANGEL PAIXAO BORGES",
+                                               "created_at":  "2026-11-30 11:26:19.768525+00",
+                                               "updated_at":  "2026-11-30 11:26:19.768525+00",
+                                               "venda_id":  null,
+                                               "valor_pago":  "51.00",
+                                               "historico_pagamentos":  [
+
+                                                                        ],
+                                               "conta_id":  null,
+                                               "categoria":  null,
+                                               "pessoa_id":  null,
+                                               "loja_id":  "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+                                               "comprovante_url":  null,
+                                               "devolucao_id":  "9e863bfc-e99a-4a8b-a7d3-b56d5fdc4f9b",
+                                               "subcategoria":  null,
+                                               "criado_por":  null
+                                           }
+                                       ],
+                             "Count":  1
+                         },
+    "depois":  {
+                   "conta_id":  "24bff81f-9728-4e10-9b1b-9aad26a2952d",
+                   "forma_pagamento":  "pix",
+                   "devolucao_tipo_credito":  "pix"
+               },
+    "motivo":  "Devolucao do MIGUEL ANGEL PAIXAO BORGES (R$ 51,00) foi registrada como reembolso fora_do_app (PIX de conta pessoal), mas o comprovante mostra o PIX saindo da conta da loja (CNPJ 38.216.415). Com fora_do_app o app nao baixa o PagBank: saldo ficava 51 acima.",
+    "devolucao_antes":  {
+                            "value":  [
+                                          {
+                                              "id":  "9e863bfc-e99a-4a8b-a7d3-b56d5fdc4f9b",
+                                              "venda_id":  "904eee3c-60f2-48a7-b487-d5391a510a7a",
+                                              "deposito_id":  "63d9054d59a9c829747233d4",
+                                              "pessoa_nome":  "MIGUEL ANGEL PAIXAO BORGES",
+                                              "vendedor_nome":  "Maria Julia de Souza Ferreira Carvalho",
+                                              "motivo":  null,
+                                              "valor_total":  "51.00",
+                                              "tipo_credito":  "fora_do_app",
+                                              "status":  "concluida",
+                                              "created_at":  "2026-11-30 11:26:19.768525+00",
+                                              "motivo_tipo":  "teste",
+                                              "caixa_id":  "8fc232aa-e398-4ba9-83a5-e34a701bcae3",
+                                              "abate_fiado":  "0",
+                                              "reembolsos":  [
+                                                                 {
+                                                                     "tipo":  "fora_do_app",
+                                                                     "valor":  51
+                                                                 }
+                                                             ]
+                                          }
+                                      ],
+                            "Count":  1
+                        }
+}
