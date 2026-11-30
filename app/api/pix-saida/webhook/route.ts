@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { ehContaPropria, normNome, type DestinoPix } from '@/lib/pix-destinos'
-import { conciliarPixSaida, diaDoCampo, ehLinhaDeDevolucao, ehSaidaPix, type LancamentoPagar, type PixSaida } from '@/lib/pix-saida'
+import { conciliarPixSaida, diaDoCampo, ehLinhaDeDevolucao, ehSaidaPix, STATUS_SEM_PROVA, type LancamentoPagar, type PixSaida } from '@/lib/pix-saida'
 import { clienteDoLancamento, lerCartaoDevolucao, normalizarLeituras, mensagemDoPix, PROMPT_COMPROVANTE, PROMPT_FOCO, type CartaoDevolucao } from '@/lib/pix-saida-bot'
 import { baixarContaPendente } from '@/lib/baixar-conta-pendente'
 import { lerSegredo } from '@/lib/segredos'
@@ -679,16 +679,26 @@ export async function POST(req: Request) {
 
     // Mesmo PIX reenviado: o ID E2E é a prova de que é o mesmo dinheiro.
     if (leitura.transacaoId) {
-      // Qualquer linha já LIGADA com este mesmo ID de transação é repetição —
-      // não importa se veio de import ("conciliado") ou deste robô ("casado").
-      // Antes eu filtrava só por status='conciliado' e o robô, que grava 'casado',
-      // deixava passar o mesmo print duas vezes.
+      // Qualquer OUTRA linha com este mesmo ID é repetição — não importa o status.
+      // Antes o filtro exigia 'conciliado'/'casado'/lançamento ligado, então o mesmo
+      // Pix mandado 3× ficava 3× em 'sem_par' (27/11/2026: msg 16, 17 e 20, todos
+      // R$ 77,00 do ID ...YGRRN) e podia ser conciliado mais de uma vez depois.
+      // Ficam de fora só as linhas que não provam nada — as próprias cópias, o print
+      // de entrada, o apagado do grupo (ver STATUS_SEM_PROVA em lib/pix-saida.ts).
       const { data: repetido } = await supabase.from('pix_saidas')
-        .select('id').eq('transacao_id', leitura.transacaoId).neq('id', pixSaidaId)
-        .or('status.eq.conciliado,status.eq.casado,lancamento_id.not.is.null').maybeSingle()
+        .select('id, status, telegram_message_id, destinatario, valor')
+        .eq('transacao_id', leitura.transacaoId).neq('id', pixSaidaId)
+        .not('status', 'in', `(${STATUS_SEM_PROVA.join(',')})`)
+        .order('recebido_em').limit(1).maybeSingle()
       if (repetido) {
+        const r = repetido as { telegram_message_id?: number; status?: string; valor?: number | null }
         await supabase.from('pix_saidas').update({ status: 'duplicado', extraido_raw: leitura, valor: leitura.valor, dia: leitura.dia, transacao_id: leitura.transacaoId, pagador: leitura.pagador, destinatario: leitura.destinatario }).eq('id', pixSaidaId)
-        await tgSend(tk, chatId, `ℹ️ Este PIX (ID ${leitura.transacaoId}) já foi conciliado antes. Nada feito.`, messageId)
+        await tgSend(tk, chatId,
+          `ℹ️ Este PIX já está no controle (ID ${leitura.transacaoId}`
+          + (r.telegram_message_id ? `, mensagem ${r.telegram_message_id}` : '')
+          + (r.valor != null ? `, ${formatBRL(Number(r.valor))}` : '')
+          + `, situação "${r.status ?? '?'}").\nNão conta de novo — só a primeira vez vale.`,
+          messageId)
         continue
       }
     }
@@ -782,8 +792,14 @@ export async function POST(req: Request) {
     }
 
     const cabecalho = fila.length > 1 ? `(${ordem} de ${fila.length} comprovantes neste print)\n` : ''
+    // Sem o ID do PIX não existe prova de repetição: o mesmo print reenviado viraria
+    // outra linha e poderia ser conciliado duas vezes. Avisar é melhor que silêncio —
+    // quem manda pode reenviar com o print inteiro.
+    const avisoSemId = leitura.transacaoId
+      ? ''
+      : '\n\n⚠️ Não consegui ler o **ID do PIX** (E2E) neste print. Sem ele eu não sei se este Pix já foi lançado antes. Se a imagem estiver cortada, manda de novo mostrando o ID.'
     await tgSend(
-      tk, chatId, cabecalho + resposta, messageId,
+      tk, chatId, cabecalho + resposta + avisoSemId, messageId,
       candidatosParaBotao ? botoesDaEscolha(resultado.tipo === 'escolher' ? resultado.candidatos : []) : undefined,
     )
     respondidos++

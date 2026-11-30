@@ -104,9 +104,50 @@ export function diaDoCampo(campo: string | null | undefined): string | null {
   if (!s) return null
   if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s
   if (/^\d{4}-\d{2}-\d{2}T00:00:00(\.000)?(Z|\+00:00)$/.test(s)) return s.slice(0, 10)
+  // 28/11/2026 — a IA às vezes devolve a data como está no print. `new Date()` do
+  // JavaScript NÃO entende dia/mês/ano e devolvia null (o dia virava "hoje").
+  const br = s.match(/^(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})$/)
+  if (br) {
+    const dia = +br[1], mes = +br[2], ano = +br[3]
+    if (ano >= 2020 && ano <= 2035 && mes >= 1 && mes <= 12 && dia >= 1 && dia <= 31) {
+      return `${ano}-${String(mes).padStart(2, '0')}-${String(dia).padStart(2, '0')}`
+    }
+    return null
+  }
   const d = new Date(s)
   if (Number.isNaN(d.getTime())) return null
   return d.toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' })
+}
+
+/**
+ * Data do Pix EMBUTIDA no ID E2E: `E` + ISPB (8) + AAAAMMDD (8) + HHMM (4) + resto.
+ *
+ * É a única fonte de data que não depende da IA: o print pode chegar cortado, com
+ * data de outro lugar na tela, ou a leitura pode trocar mês/ano. Em 28/11/2026 o
+ * robô de estorno leu `2026-01-20` num Pix cujo ID era `...20261128...`. Quando o
+ * ID não tem o formato esperado (número copiado torto), devolve null e a leitura
+ * da imagem volta a valer.
+ */
+export function diaDoIdE2E(id: string | null | undefined): string | null {
+  const m = String(id ?? '').trim().toUpperCase().match(/^E\d{8}(\d{8})\d{4}/)
+  if (!m) return null
+  const d = m[1]
+  const ano = +d.slice(0, 4), mes = +d.slice(4, 6), dia = +d.slice(6, 8)
+  if (ano < 2020 || ano > 2035 || mes < 1 || mes > 12 || dia < 1 || dia > 31) return null
+  return `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6, 8)}`
+}
+
+/**
+ * Status em que a linha serve de PROVA de que aquele Pix já entrou no controle.
+ *
+ * Quem está nesta lista não prova nada: é a própria cópia, foi apagada do grupo,
+ * era print de entrada (não de saída), ou nem era comprovante.
+ */
+export const STATUS_SEM_PROVA = ['duplicado', 'apagado', 'entrada_ignorada', 'nao_comprovante', 'cartao_incompleto'] as const
+
+/** Essa linha pode servir de prova do mesmo Pix? (`false` = é cópia/ruído) */
+export function statusServeDeProva(status: string | null | undefined): boolean {
+  return !STATUS_SEM_PROVA.includes(String(status ?? '').toLowerCase() as typeof STATUS_SEM_PROVA[number])
 }
 
 /** Diferença em dias entre dois dias AAAA-MM-DD (meio-dia local, sem fuso no meio). */

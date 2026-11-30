@@ -7,7 +7,7 @@
 
 import { formatBRL } from '@/lib/utils'
 import { normNome } from '@/lib/pix-destinos'
-import { diaDoCampo, type ConciliacaoPixSaida, type PixSaida } from '@/lib/pix-saida'
+import { diaDoCampo, diaDoIdE2E, type ConciliacaoPixSaida, type PixSaida } from '@/lib/pix-saida'
 
 export type LeituraComprovante = {
   ehComprovante: boolean
@@ -168,15 +168,19 @@ export function normalizarLeitura(raw: unknown): LeituraComprovante {
   }
   if (Array.isArray(j)) j = { comprovantes: j }
   const doc = (v: unknown) => { const d = soDigitos(v); return d.length >= 11 ? d : null }
+  const transacaoId = texto(j.transacao_id)
   return {
     ehComprovante: j.eh_comprovante !== false,
     valor: parseValor(j.valor),
-    dia: diaDoCampo(texto(j.data)),
+    // Data do ID E2E manda: é o próprio Pix dizendo o dia. A leitura da imagem só
+    // vale quando o ID não veio ou veio torto (a IA já trocou mês/ano de um print
+    // legível — 28/11 lido como 20/01 em 30/11/2026).
+    dia: diaDoIdE2E(transacaoId) ?? diaDoCampo(texto(j.data)),
     pagador: texto(j.pagador),
     pagadorDoc: doc(j.pagador_doc),
     destinatario: texto(j.destinatario),
     destinatarioDoc: doc(j.destinatario_doc),
-    transacaoId: texto(j.transacao_id),
+    transacaoId,
     clienteSistema: texto(j.cliente_sistema),
   }
 }
