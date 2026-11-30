@@ -11,6 +11,10 @@
 **Compensa sempre o MENOR dos dois valores.** O que sobrar segue como está: nota
 maior deixa saldo com o cliente; crédito maior deixa saldo a pagar ao entregador.
 
+**Forma de pagamento: `Compensação`** (existe no cadastro desde 30/11/2026). Ela não
+mexe em conta nem em gaveta — é o único jeito de registrar isso sem inventar dinheiro.
+Não use PIX nem Dinheiro aqui: as duas gravam movimento e o caixa acaba acusando sobra.
+
 ## Valor IGUAL (ex.: 130,00 e 130,00)
 
 1. **Registrar o crédito do entregador** — Financeiro → **+ A Pagar**
@@ -18,12 +22,12 @@ maior deixa saldo com o cliente; crédito maior deixa saldo a pagar ao entregado
    - Cliente/Fornecedor: **EVANIR DE SOUZA** · Categoria: **Frete / Entrega**
    - Valor **130,00** · vencimento **hoje** · deixar **pendente**
 2. **Baixar a nota do cliente** — F9 do PDV (ou Financeiro → A Receber → Marcar pago)
-   - Forma **PIX** · valor **130,00** · histórico: `Recebido em compensação — Evanir de Souza`
+   - Forma **Compensação** · valor **130,00** · histórico: `Recebido em compensação — Evanir de Souza`
 3. **Baixar a linha do entregador** — Financeiro → A Pagar → Marcar pago
-   - Forma **PIX** · **gaveta desmarcada** · descrição: `Compensado com a nota do cliente <NOME>`
+   - Forma **Compensação** · valor **130,00**
 
-Resultado: nota fora do A Receber, A Pagar do entregador fechado, PagBank igual
-(entra 130 e sai 130), gaveta intocada, despesa de entrega 130 + recebimento 130.
+Resultado: nota fora do A Receber, A Pagar do entregador fechado, PagBank igual,
+gaveta intocada, nada aparecendo como "PIX sem comprovante".
 
 ## Valor DIFERENTE
 

@@ -23,6 +23,8 @@ dinheiro — ele vai abater a nota pelo Financeiro.
   no fechamento — aparece PIX sem comprovante.
 - ❌ **Não baixa como Dinheiro.** Inventa cédula na gaveta e a contagem do caixa
   acaba acusando diferença.
+- ✅ Existe a forma **Compensação** no Financeiro (criada em 30/11/2026). Se o dono
+  pedir para você dar baixa, é ela que se escolhe — não PIX, não Dinheiro.
 - ❌ **Não usa "Desconto concedido".** Isso perdoa a dívida do cliente e a loja
   continua devendo o entregador.
 - ❌ **Não lança pagamento "quitado" no formulário** achando que resolve: só o botão
