@@ -28,8 +28,3 @@ Teresópolis, ____ de ________________ de 2026.
 ____________________________________________________
 Leticia de Oliveira Amaro
 CPF: ___.___.___-__
-
-
-____________________________________________________
-Indrique Gomes França
-J V M FRANCA ELETRONICOS
