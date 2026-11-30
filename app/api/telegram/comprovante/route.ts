@@ -459,12 +459,27 @@ async function googleToken(): Promise<string> {
 }
 const gh = (token: string) => ({ Authorization: 'Bearer ' + token })
 // garante a ABA por nome (cria se faltar) → retorna sheetId
+//
+// 30/11/2026: a planilha era o único passo que falhava e o log só dizia
+// "TypeError: Cannot read properties of undefined (reading '0')" — o `[0]` de
+// `add.replies[0]`, porque TODA resposta de erro do Google (planilha apagada,
+// service account sem acesso, ID errado) veio silenciosa: `fetch` não lança em 4xx/5xx.
+// Agora o erro do Google aparece escrito no log, com o status e o começo do corpo.
+const lerJsonGoogle = async (url: string, opts: RequestInit = {}, ms = 12000) => {
+  const r = await fetchT(url, opts, ms)
+  const corpo = await r.text()
+  if (!r.ok) throw new Error(`Google Sheets ${r.status}: ${corpo.slice(0, 240)}`)
+  try { return JSON.parse(corpo) } catch { throw new Error('Google Sheets devolveu resposta que não é JSON: ' + corpo.slice(0, 120)) }
+}
+
 async function garanteAba(token: string, aba: string): Promise<number> {
-  const meta = await (await fetchT(`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}?fields=sheets.properties(title,sheetId)`, { headers: gh(token) })).json()
+  const meta = await lerJsonGoogle(`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}?fields=sheets.properties(title,sheetId)`, { headers: gh(token) })
   const found = (meta.sheets || []).find((s: any) => s.properties?.title === aba)
   if (found) return found.properties.sheetId
-  const add = await (await fetchT(`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}:batchUpdate`, { method: 'POST', headers: { ...gh(token), 'content-type': 'application/json' }, body: JSON.stringify({ requests: [{ addSheet: { properties: { title: aba } } }] }) })).json()
-  return add.replies[0].addSheet.properties.sheetId
+  const add = await lerJsonGoogle(`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}:batchUpdate`, { method: 'POST', headers: { ...gh(token), 'content-type': 'application/json' }, body: JSON.stringify({ requests: [{ addSheet: { properties: { title: aba } } }] }) })
+  const id = add.replies?.[0]?.addSheet?.properties?.sheetId
+  if (id == null) throw new Error('Google não devolveu a aba criada "' + aba + '": ' + JSON.stringify(add).slice(0, 200))
+  return id
 }
 async function periodoAberto(grupo: number) {
   const { data } = await sb().from('pix_periodos').select('*').eq('telegram_chat_id', grupo).is('fechado_em', null).order('aberto_em', { ascending: false }).limit(1)
@@ -673,9 +688,9 @@ async function gravaHistorico(loja: Loja, cs: Comp[], fechadoEm: string) {
     linhas.push(['', 'TOTAL DO FECHAMENTO', '', total, '', cs.length + ' comprovantes'])
     linhas.push(['', '', '', '', '', ''])
 
-    const resp = await (await fetchT(`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${encodeURIComponent(aba + '!A1')}:append?valueInputOption=RAW`, {
+    const resp = await lerJsonGoogle(`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${encodeURIComponent(aba + '!A1')}:append?valueInputOption=RAW`, {
       method: 'POST', headers: { ...gh(token), 'content-type': 'application/json' }, body: JSON.stringify({ values: linhas }),
-    })).json()
+    })
     const startRow = Number(((resp.updates?.updatedRange as string) || '').match(/!A(\d+)/)?.[1] || '1') - 1
 
     // CORES das separações: barra azul no "FECHADO EM", cabeçalho cinza, total em negrito
