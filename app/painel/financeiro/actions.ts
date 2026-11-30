@@ -355,18 +355,15 @@ export async function marcarPago(id: string, formData?: FormData) {
   // entrou no banco de verdade, mas sem conta o visor do PagBank ficava curto —
   // foram 6 linhas entre 04 e 11/11 (R$ 327,49). Mesma régua da saída.
   let contaDaBaixa = (antes as { conta_id?: string | null } | null)?.conta_id ?? null
-  if (!contaDaBaixa && (antes?.tipo === 'pagar' || antes?.tipo === 'receber')) {
-    const alvo = forma.toLowerCase().includes('pix')
-      ? 'banco'
-      : forma.toLowerCase().includes('dinheiro') ? 'cofre' : null
-    if (alvo) {
-      const lojaId = (antes as { loja_id?: string | null } | null)?.loja_id ?? (await lojaDoLancamento(supabase, id))
-      const { data: contasAlvo } = await supabase
-        .from('contas').select('id, nome, loja_id, tipo').eq('ativa', true).eq('tipo', alvo)
-      const daLoja = (contasAlvo ?? []).find((c) => (c as { loja_id?: string | null }).loja_id === lojaId)
-      const escolhida = daLoja ?? ((contasAlvo ?? []).length === 1 ? contasAlvo![0] : null)
-      contaDaBaixa = (escolhida as { id?: string } | null)?.id ?? null
-    }
+  // "Saiu da gaveta" marcado = cédula que saiu do caixa aberto: quem registra é
+  // `retirarDoCaixa` (movimentos_caixa), não uma conta. Resolver conta aqui também
+  // tiraria o mesmo dinheiro duas vezes (do cofre e da gaveta).
+  const ehPagarDaGaveta = antes?.tipo === 'pagar'
+    && ((formData?.get('saiu_gaveta') as string) ?? '') === '1'
+    && forma.toLowerCase().includes('dinheiro')
+  if (!contaDaBaixa && !ehPagarDaGaveta && (antes?.tipo === 'pagar' || antes?.tipo === 'receber')) {
+    const lojaId = (antes as { loja_id?: string | null } | null)?.loja_id ?? (await lojaDoLancamento(supabase, id))
+    contaDaBaixa = await contaDaForma(supabase, forma, lojaId)
   }
 
   await logAtividade('pagamento.marcar_pago', {

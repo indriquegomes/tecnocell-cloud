@@ -13,6 +13,7 @@ import type { BrindeOpcao, BrindesDoCarrinho } from '@/lib/brinde'
 import { formaFoiEscolhida } from '@/lib/formas-pagamento'
 import { erroDepositoDaVenda } from '@/lib/pdv-deposito'
 import { ehCompensacao } from '@/lib/formas-pagamento'
+import { contaDaForma as contaDaFormaComum } from '@/lib/conta-da-forma'
 import { carregarPedidoAppPDV, finalizarPedidoAppPDV } from '../pedidos-app/actions'
 
 // Itens de UMA tabela de preço, sob demanda (o PDV não embute mais os 45k itens
@@ -1214,27 +1215,12 @@ export async function buscarCupomVenda(accessToken: string, vendaId: string): Pr
   }
 }
 
-// Resolve em qual conta o dinheiro do fiado recebido cai, a partir do texto da forma
-// (ex: 'dinheiro' → forma "Dinheiro" → conta_destino_id). Assim o saldo da conta é atualizado.
+// Resolve em qual conta o dinheiro do fiado recebido cai, a partir do texto da forma.
+// A regra é UMA no sistema (lib/conta-da-forma.ts) — antes havia uma cópia aqui e
+// outra na OS, e as duas divergiam do Financeiro: dinheiro ia para a conta "Caixa"
+// aqui e para lugar nenhum lá.
 async function contaDaFormaTexto(supabase: Awaited<ReturnType<typeof createServiceClient>>, texto: string, lojaId?: string | null): Promise<string | null> {
-  // A forma pode vir com sufixo de parcelas ("Crédito TON 3x") — a conta é a da
-  // forma, não importa o nº de parcelas. Tira o " Nx" antes de casar.
-  const t = (texto || '').trim().toLowerCase().replace(/\s+\d+x$/, '')
-  if (!t) return null
-  // Compensação: as dívidas se anulam, o dinheiro não passa por conta nenhuma.
-  if (ehCompensacao(texto)) return null
-  const { data } = await supabase.from('formas_pagamento').select('nome, tipo, conta_destino_id')
-  const f = (data ?? []).find((x) => (x.nome ?? '').toLowerCase() === t || (x.tipo ?? '').toLowerCase() === t)
-  if (!f) return null
-  // Dinheiro sempre cai no CAIXA DA LOJA — mesma regra que toda venda em
-  // dinheiro já segue (ver lib/saldos-contas.ts). Sem isto, fiado recebido em
-  // dinheiro caía em formas_pagamento.conta_destino_id, que aponta pra uma
-  // conta bancária inativa ("Dinheiro (antigo)"), em vez do caixa de verdade.
-  if (f.tipo === 'dinheiro' && lojaId) {
-    const { data: caixa } = await supabase.from('contas').select('id').eq('tipo', 'caixa').eq('loja_id', lojaId).maybeSingle()
-    if (caixa) return caixa.id
-  }
-  return (f.conta_destino_id as string | null) ?? null
+  return contaDaFormaComum(supabase, texto, lojaId)
 }
 
 

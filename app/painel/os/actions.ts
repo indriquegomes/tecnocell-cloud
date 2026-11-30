@@ -2,6 +2,7 @@
 
 import { createServiceClient, requirePermissao } from '@/lib/supabase/server'
 import { registrarNoCaixa } from '@/lib/caixa'
+import { contaDaForma as contaDaFormaComum } from '@/lib/conta-da-forma'
 import { hojeSP } from '@/lib/utils'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
@@ -125,20 +126,11 @@ export async function atualizarValoresOS(osId: string, total: number, custo: num
 // Recebimento da OS: dinheiro entra no caixa da loja + lançamento pago na conta
 // da forma (mesma mecânica do recebimento de fiado). Trava contra receber 2x.
 type SBOS = Awaited<ReturnType<typeof createServiceClient>>
+// Regra ÚNICA de forma → conta (lib/conta-da-forma.ts). Antes havia uma cópia aqui,
+// igual à do PDV e diferente do Financeiro — dinheiro caía em contas diferentes
+// conforme a tela e as contas do app não fechavam.
 async function contaDaFormaOS(supabase: SBOS, texto: string, lojaId?: string | null): Promise<string | null> {
-  const t = (texto || '').trim().toLowerCase()
-  if (!t) return null
-  const { data } = await supabase.from('formas_pagamento').select('nome, tipo, conta_destino_id')
-  const f = (data ?? []).find((x) => (x.nome ?? '').toLowerCase() === t || (x.tipo ?? '').toLowerCase() === t)
-  if (!f) return null
-  // Dinheiro sempre cai no CAIXA DA LOJA, mesma regra de contaDaFormaTexto
-  // (pdv/actions.ts) e de lib/saldos-contas.ts — sem isto caía na conta
-  // bancária inativa "Dinheiro (antigo)".
-  if (f.tipo === 'dinheiro' && lojaId) {
-    const { data: caixa } = await supabase.from('contas').select('id').eq('tipo', 'caixa').eq('loja_id', lojaId).maybeSingle()
-    if (caixa) return caixa.id
-  }
-  return (f.conta_destino_id as string | null) ?? null
+  return contaDaFormaComum(supabase, texto, lojaId)
 }
 
 // Busca OS por número pra receber no PDV (Opção B). Só as ainda NÃO recebidas.
