@@ -35,7 +35,7 @@ import { aplicarDescontoItem, criarControleUltimaTroca, distribuirRecebimento, t
 import { MOTIVOS_DESCONTO, ehPerdaoDeDivida } from '@/lib/desconto-fiado'
 import { ehTela, type BrindeOpcao, type BrindesDoCarrinho } from '@/lib/brinde'
 
-export function PDVClient({ produtos: produtosIniciais, formas, pessoas: pessoasIniciais, depositos, lojas, maquinas, tabelas, precosPorTabela, tabelasUsadas = [], promosPorProduto, seriesPorProduto: seriesIniciais, depositoInicial, bairrosPorLoja = {}, horariosEntregas = {}, pedidoEntrada = null, erroPedidoEntrada = null, brindeCampanha = false }: Props) {
+export function PDVClient({ produtos: produtosIniciais, formas, pessoas: pessoasIniciais, depositos, lojas, maquinas, tabelas, precosPorTabela, tabelasUsadas = [], promosPorProduto, seriesPorProduto: seriesIniciais, depositoInicial, podeTrocarDeposito = true, bairrosPorLoja = {}, horariosEntregas = {}, pedidoEntrada = null, erroPedidoEntrada = null, brindeCampanha = false }: Props) {
   // produtos/pessoas/IMEIs viram CACHE acumulável: começam vazios (não vêm mais no HTML)
   // e vão sendo preenchidos pela busca sob demanda. Os `.find()` do carrinho leem daqui,
   // e como só entra no carrinho o que veio da busca, o item sempre está no cache.
@@ -408,8 +408,9 @@ export function PDVClient({ produtos: produtosIniciais, formas, pessoas: pessoas
   // entre lojas, então cada PC fica na sua loja. Sem loja chumbada.
   // Depósito padrão vem da configuração da loja; senão cai no 1º dela.
   function depoDefaultDaLoja(lj: string): string {
-    // 1º: depósito padrão do USUÁRIO (config PDV do perfil), se for desta loja
-    if (depositoInicial && depositos.some((d) => d.id === depositoInicial && d.loja_id === lj)) return depositoInicial
+    // 1º: depósito padrão do USUÁRIO (config PDV do perfil), se for desta loja —
+    // só vale para quem pode trocar de depósito; os demais vendem pelo da loja.
+    if (podeTrocarDeposito && depositoInicial && depositos.some((d) => d.id === depositoInicial && d.loja_id === lj)) return depositoInicial
     const loja = lojas.find((l) => l.id === lj)
     if (loja?.deposito_padrao_id && depositos.some((d) => d.id === loja.deposito_padrao_id && d.loja_id === lj)) return loja.deposito_padrao_id
     return depositos.find((d) => d.loja_id === lj)?.id ?? ''
@@ -1029,8 +1030,13 @@ export function PDVClient({ produtos: produtosIniciais, formas, pessoas: pessoas
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  // Trocar de depósito: revalida o carrinho contra o saldo do novo local
+  // Trocar de depósito: revalida o carrinho contra o saldo do novo local.
+  // Só o master troca: venda de balcão sai do depósito da loja (ver lib/pdv-deposito.ts).
   const trocarDeposito = (novoId: string) => {
+    if (!podeTrocarDeposito) {
+      setErro('A venda sai do depósito da loja. Peça guardada no estoque precisa ser transferida para a loja antes (Estoque → Remessas).')
+      return
+    }
     if (pedidoAtualRef.current) {
       if (!depositos.some(d => d.id === novoId && d.loja_id === lojaId)) return
       setDepositoId(novoId)
@@ -2407,14 +2413,22 @@ export function PDVClient({ produtos: produtosIniciais, formas, pessoas: pessoas
           </div>
           <div className="flex flex-1 basis-52 min-w-0 items-center gap-3 rounded-xl border border-gray-200 bg-white px-4 py-3 shadow-sm transition focus-within:border-blue-300 focus-within:ring-2 focus-within:ring-blue-500/40">
             <label className="text-xs font-semibold text-emerald-600 uppercase tracking-wide shrink-0">Estoque</label>
-            <select
-              value={depositoId}
-              onChange={(e) => trocarDeposito(e.target.value)}
-              className="flex-1 min-w-0 cursor-pointer bg-transparent text-sm font-medium text-gray-800 focus:outline-none"
-            >
-              {depositosDaLoja.length === 0 && <option value="">Sem depósito nesta loja</option>}
-              {depositosDaLoja.map((d) => <option key={d.id} value={d.id}>{d.nome}</option>)}
-            </select>
+            {/* Só o master troca o depósito. Venda de balcão sai do depósito da loja:
+                vender do depósito de guarda pulava a remessa (24 peças em nov/2026). */}
+            {podeTrocarDeposito ? (
+              <select
+                value={depositoId}
+                onChange={(e) => trocarDeposito(e.target.value)}
+                className="flex-1 min-w-0 cursor-pointer bg-transparent text-sm font-medium text-gray-800 focus:outline-none"
+              >
+                {depositosDaLoja.length === 0 && <option value="">Sem depósito nesta loja</option>}
+                {depositosDaLoja.map((d) => <option key={d.id} value={d.id}>{d.nome}</option>)}
+              </select>
+            ) : (
+              <span className="flex-1 min-w-0 truncate text-sm font-medium text-gray-800" title="Venda sai sempre do depósito da loja">
+                {nomeDeposito || 'Depósito da loja'}
+              </span>
+            )}
           </div>
           <div className="flex flex-1 basis-52 min-w-0 items-center gap-3 rounded-xl border border-gray-200 bg-white px-4 py-3 shadow-sm transition focus-within:border-blue-300 focus-within:ring-2 focus-within:ring-blue-500/40">
             <label className="text-xs font-semibold text-violet-600 uppercase tracking-wide shrink-0">Tabela</label>

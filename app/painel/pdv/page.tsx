@@ -1,5 +1,5 @@
 import { headers } from 'next/headers'
-import { createServiceClient, fetchAll, requirePermissao } from '@/lib/supabase/server'
+import { createServiceClient, fetchAll, requirePermissao, permissoesEfetivas } from '@/lib/supabase/server'
 import { hojeSP } from '@/lib/utils'
 import { PDVClient } from './PDVClient'
 import { NovaEncomenda } from '../encomendas/NovaEncomenda'
@@ -38,7 +38,10 @@ export type PromoInfo = {
 
 export default async function PDVPage({ searchParams }: { searchParams?: Promise<{ [key: string]: string | string[] | undefined }> }) {
   const params = await searchParams
-  await requirePermissao('pdv')
+  const usuario = await requirePermissao('pdv')
+  // Quem não é master vende pelo depósito padrão da loja (trava também no servidor,
+  // em finalizarVenda → lib/pdv-deposito.ts).
+  const souMaster = await permissoesEfetivas(usuario.id).then((p) => p.isMaster).catch(() => false)
   const pedidoEntrada = typeof params?.pedidoApp === 'string' && typeof params.unidade === 'string'
     && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(params.pedidoApp)
     && process.env.PEDIDOS_APP_PDV_ENABLED === 'true'
@@ -204,6 +207,7 @@ export default async function PDVPage({ searchParams }: { searchParams?: Promise
         depositos={depositosVisiveis}
         lojas={lojasVisiveis.map(({ senha_desconto, ...l }) => ({ ...l, exige_senha_desconto: !!senha_desconto }))}
         depositoInicial={cfg?.pdvDepositoId ?? undefined}
+        podeTrocarDeposito={souMaster}
         maquinas={maquinas ?? []}
         tabelas={tabelasVisiveis}
         precosPorTabela={precosPorTabela}

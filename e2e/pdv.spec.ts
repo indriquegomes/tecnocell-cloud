@@ -325,6 +325,13 @@ test('Fluxo completo de venda: login → PDV → estoque → caixa', async ({ pa
         if (eItens) { console.error('⚠️ apagar itens do teste falhou:', eItens.message); errosLimpeza.push(`itens_venda: ${eItens.message}`) }
         const { error: eVenda } = await supabase.from('vendas').delete().eq('id', vendaCriadaId)
         if (eVenda) { console.error('⚠️ apagar venda do teste falhou:', eVenda.message); errosLimpeza.push(`vendas: ${eVenda.message}`) }
+        // Desde 29/11 a venda deixa rastro em `movimentacoes_estoque` (saída "Venda #N",
+        // e o cancelamento devolve). O produto é do teste (`__QA__`), então apagar as
+        // linhas da janela do teste não encosta em movimento real — sem isso o histórico
+        // do produto guarda venda que não existe mais.
+        const { error: eMov } = await supabase.from('movimentacoes_estoque').delete()
+          .eq('produto_id', produtoId).gte('created_at', inicioDoTeste)
+        if (eMov) { console.error('⚠️ apagar movimentos do teste falhou:', eMov.message); errosLimpeza.push(`movimentacoes_estoque: ${eMov.message}`) }
       }
     }
     if (caixaCriadoPeloTeste) {

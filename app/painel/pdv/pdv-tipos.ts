@@ -135,6 +135,12 @@ export interface Props {
   promosPorProduto: Record<string, PromoInfo[]>
   seriesPorProduto: Record<string, Record<string, string[]>>  // produto_id → deposito_id → [IMEIs em_estoque]
   depositoInicial?: string   // depósito padrão do usuário (config PDV do perfil)
+  /**
+   * Pode vender por um depósito que não é o da loja? Só o master.
+   * Venda de balcão sai do depósito da loja; peça guardada tem que ser transferida antes
+   * (a trava real está no servidor, em lib/pdv-deposito.ts — aqui é só a tela).
+   */
+  podeTrocarDeposito?: boolean
   bairrosPorLoja?: Record<string, string[]>   // loja_id → bairros que a loja entrega
   horariosEntregas?: Record<string, { semana?: string; sabado?: string }>   // rota → horários (Configurações)
   /** Existe promoção de brinde (película e/ou brinde único) viva hoje? Liga o painel de brinde. */

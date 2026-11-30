@@ -128,7 +128,7 @@ npx playwright test        # e2e (UI e banco)
   fiado, devolução, vale-crédito, folha ou estoque deixa **um** teste em `test/`
   que falha se o defeito voltar. O `test/gerar-folha.test.ts` é o exemplo: a folha
   duplicada virou teste e não voltou.
-- **E2E:** 31 arquivos em `e2e/` (`.spec.ts` = Playwright; `.cjs` = scripts de
+- **E2E:** 33 arquivos em `e2e/` (`.spec.ts` = Playwright; `.cjs` = scripts de
   banco/PGlite). Dados de teste usam prefixo `__QA__` e o próprio teste apaga.
 - **`tsc` não pega erro de lógica.** Em caminho de dinheiro (PDV, caixa,
   devolução, vale-crédito), descrever o teste manual passo a passo que o dono
@@ -148,7 +148,7 @@ npx playwright test        # e2e (UI e banco)
 - **Migrations do Supabase NÃO são aplicadas automaticamente.** O arquivo entra
   em `supabase/migrations/` (nome `AAAA-MM-DD-nome.sql`) e o SQL é colado no SQL
   Editor. Sempre avisar quando uma mudança depende de migration não aplicada.
-  Hoje são 262 migrations — as antigas do SIGE ficam como registro histórico de
+  Hoje são 263 migrations — as antigas do SIGE ficam como registro histórico de
   como o banco chegou aqui: **não apagar**.
 - **Git neste PC:** o backend TLS padrão (`schannel`) falha em qualquer acesso
   ao GitHub com `schannel: AcquireCredentialsHandle failed:
@@ -368,6 +368,23 @@ bater com o total, senão a venda inteira é recusada.
   a opção. O lugar certo: desconto de cliente é "Desconto concedido", dinheiro que
   volta para quem comprou é "Devolução ao cliente". Teste:
   `test/validacao-lancamento.test.ts`.
+- **Venda de balcão sai do depósito da LOJA — o de guarda não vende.** O PDV tem campo
+  de depósito no cabeçalho, e trocar para o `ESTOQUE` vendia a peça sem passar pela
+  remessa. Em novembro/2026, em Teresópolis, foram **22 vendas / 24 peças / R$ 2.348,00**
+  saindo do depósito de guarda (03/11 a 25/11); em Petrópolis, zero no mês (só em
+  setembro). O dinheiro estava certo; o lugar não: o guarda baixava sem documento e o
+  balcão ficava com saldo que não existia. Desde 29/11/2026 quem não é master vende pelo
+  depósito padrão da loja — trava dupla: a tela não deixa escolher outro e o servidor
+  recusa (`lib/pdv-deposito.ts`, chamado em `finalizarVenda`). Regra de operação em
+  `docs/mapa/venda-e-estoque.md`.
+- **A venda não deixava rastro em `movimentacoes_estoque`.** Até 29/11/2026 o
+  `finalizar_venda` só alterava a quantidade em `estoque`: o histórico do produto ficava
+  sem a saída por venda, a conferência por movimento nunca fechava e virava ajuste
+  manual ("corrigido através da conferência"). Desde a migration
+  `2026-11-29-venda-grava-saida-no-estoque.sql` cada peça vendida grava uma linha
+  `saida` com observação `Venda #<numero>`. Ao conferir estoque, lembre: venda **antes**
+  dessa data não tem movimento, então o histórico de período antigo não fecha por
+  movimento — fecha por `estoque` + vendas.
 - **Coluna nova no código sem a migration aplicada = falha silenciosa na escrita.**
   O desconto no fiado grava a despesa ("Desconto concedido"/"Perda com fiado") com
   `lancamentos.criado_por` — coluna que só existia no código, não no banco. O insert
@@ -485,6 +502,7 @@ bater com o total, senão a venda inteira é recusada.
 | **Régua de perda, devolução e troca** | `docs/mapa/regra-perda-e-devolucao.md` |
 | **Qual migration tem a versão de uma RPC** | `docs/mapa/rpcs.md` (índice RPC → última migration) |
 | Promoção de preço × brinde de campanha (tela→película, brinde único) | `docs/mapa/brindes-de-campanha.md` |
+| **Regra de venda × depósito de estoque** (texto para a equipe) | `docs/mapa/venda-e-estoque.md` |
 | Ideias esperando decisão (nada em andamento) | `docs/futuras-opcoes.md` |
 | Um nome oficial por processo | `docs/mapa/glossario.md` |
 | O que fazer agora / o que ficou pendente | `docs/passagem-de-turno.md` |

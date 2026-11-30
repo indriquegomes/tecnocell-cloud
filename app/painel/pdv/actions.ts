@@ -11,6 +11,7 @@ import { aplicaBusca } from '@/lib/busca-produtos'
 import { ehCategoriaPelicula, ehTela, palavrasModelo, peliculaServeParaTela, pontuacaoModelo } from '@/lib/brinde'
 import type { BrindeOpcao, BrindesDoCarrinho } from '@/lib/brinde'
 import { formaFoiEscolhida } from '@/lib/formas-pagamento'
+import { erroDepositoDaVenda } from '@/lib/pdv-deposito'
 import { carregarPedidoAppPDV, finalizarPedidoAppPDV } from '../pedidos-app/actions'
 
 // Itens de UMA tabela de preço, sob demanda (o PDV não embute mais os 45k itens
@@ -719,6 +720,33 @@ export async function finalizarVenda(
     supabase = await createServiceClient()
   } catch (e) {
     return { erro: 'Erro ao conectar ao banco: ' + String(e) }
+  }
+
+  // TRAVA DO DEPÓSITO (29/11/2026): venda de balcão sai do depósito da LOJA.
+  // Em novembro/2026, em Teresópolis, 22 vendas (24 peças) saíram direto do depósito
+  // ESTOQUE — o de guarda — porque o PDV deixa trocar o depósito no cabeçalho. A peça
+  // vendida essa vez saía sem remessa: o guarda baixava sem documento e o balcão ficava
+  // com saldo que não existe. Quem não é master vende pelo depósito padrão da loja.
+  {
+    const { data: depoVenda } = await supabase
+      .from('depositos').select('nome, loja_id').eq('id', deposito_id).maybeSingle()
+    const lojaDaVenda = (depoVenda as { nome?: string | null; loja_id?: string | null } | null)?.loja_id ?? null
+    const { data: lojaVenda } = lojaDaVenda
+      ? await supabase.from('lojas').select('deposito_padrao_id').eq('id', lojaDaVenda).maybeSingle()
+      : { data: null }
+    const padraoId = (lojaVenda as { deposito_padrao_id?: string | null } | null)?.deposito_padrao_id ?? null
+    const { data: depoPadrao } = padraoId
+      ? await supabase.from('depositos').select('nome').eq('id', padraoId).maybeSingle()
+      : { data: null }
+    const { isMaster } = await permissoesEfetivas(usuario.id).catch(() => ({ isMaster: false }))
+    const erroDeposito = erroDepositoDaVenda({
+      depositoId: deposito_id,
+      depositoPadraoLoja: padraoId,
+      nomeDeposito: (depoVenda as { nome?: string | null } | null)?.nome ?? null,
+      nomeDepositoPadrao: (depoPadrao as { nome?: string | null } | null)?.nome ?? null,
+      isMaster,
+    })
+    if (erroDeposito) return { erro: erroDeposito }
   }
 
   // TRAVA (equipe): o caixa DESTA LOJA precisa estar aberto pra vender. Escopo por
