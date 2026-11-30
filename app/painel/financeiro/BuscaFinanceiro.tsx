@@ -81,6 +81,31 @@ export function BuscaFinanceiro({ params, lojaEfetiva, operaveis, formasOpc, set
     return () => document.removeEventListener('mousedown', fechar)
   }, [])
 
+  // A URL é a dona do filtro. "Limpar tudo" e o ✕ de uma etiqueta mudam só a URL —
+  // e o estado daqui continuava com o valor antigo: o campo seguia mostrando (e
+  // reenviando no próximo Filtrar) o filtro que o dono tinha acabado de tirar.
+  // Por isso o estado volta a espelhar a URL sempre que ela muda.
+  const assinatura = JSON.stringify(params)
+  useEffect(() => {
+    setBusca(params.busca ?? '')
+    setPessoa(params.pessoa ?? '')
+    setSetor(params.setor ?? '')
+    setCategoria(params.categoria ?? '')
+    setSubcategoria(params.subcategoria ?? '')
+    setForma(params.forma ?? '')
+    setOrigem(params.origem ?? '')
+    setVence(params.vence ?? '')
+    setAgrupar(params.agrupar ?? '')
+    setStatus(params.status ?? '')
+    setLoja(params.loja ?? lojaEfetiva)
+    setValorMin(params.valor_min ?? '')
+    setValorMax(params.valor_max ?? '')
+    setDe(params.de ?? '')
+    setAte(params.ate ?? '')
+    setTudo(params.tudo === '1' ? '1' : '')
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [assinatura])
+
   const NOMES_MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez']
   const meses = useMemo(() => {
     const lista: { label: string; de: string; ate: string }[] = []
@@ -130,6 +155,11 @@ export function BuscaFinanceiro({ params, lojaEfetiva, operaveis, formasOpc, set
     const qs = sp.toString()
     return '/painel/financeiro' + (qs ? '?' + qs : '')
   }
+
+  // "Limpar tudo" volta ao retrato do dia (a loja ativa, o mês atual, o que está em
+  // aberto) mas SEM sair da aba: antes o link ia para /painel/financeiro e o dono
+  // perdia o A Pagar/A Receber só por querer tirar um filtro.
+  const LIMPAR_TUDO = ['busca', 'pessoa', 'loja', 'status', 'forma', 'setor', 'categoria', 'subcategoria', 'valor_min', 'valor_max', 'origem', 'vence', 'agrupar', 'de', 'ate', 'tudo']
 
   type Etiqueta = { chave: string; label: string; href: string }
   const etiquetas: Etiqueta[] = []
@@ -258,8 +288,24 @@ export function BuscaFinanceiro({ params, lojaEfetiva, operaveis, formasOpc, set
         <button type="button" onClick={() => setFiltrosAbertos((v) => !v)}
           className="rounded-lg border border-gray-200 px-3 py-[9px] text-sm text-gray-600 hover:bg-gray-50 transition">+ Filtros</button>
         <button type="submit" className="rounded-lg bg-blue-600 px-5 py-[9px] text-sm font-semibold text-white hover:bg-blue-700 transition">Filtrar</button>
-        {temFiltro && <Link href="/painel/financeiro" className="rounded-lg border border-gray-200 px-4 py-[9px] text-sm text-gray-500 hover:bg-gray-50 transition">Limpar tudo</Link>}
+        {temFiltro && <Link href={semFiltro(LIMPAR_TUDO)} className="rounded-lg border border-gray-200 px-4 py-[9px] text-sm text-gray-500 hover:bg-gray-50 transition">Limpar tudo</Link>}
       </div>
+
+      {/* Os campos do painel fechado não existem no DOM — e aí o Período e a etiqueta
+          "Vence hoje" eram escolhidos e NÃO iam junto no Filtrar (o filtro parecia não
+          pegar). Guardados em escondido, eles sobrevivem ao painel fechado. */}
+      {!filtrosAbertos && (
+        <>
+          <input type="hidden" name="valor_min" value={valorMin} />
+          <input type="hidden" name="valor_max" value={valorMax} />
+          <input type="hidden" name="forma" value={forma} />
+          <input type="hidden" name="origem" value={origem} />
+          <input type="hidden" name="vence" value={vence} />
+          <input type="hidden" name="de" value={de} />
+          <input type="hidden" name="ate" value={ate} />
+          <input type="hidden" name="agrupar" value={agrupar} />
+        </>
+      )}
 
       {filtrosAbertos && (
         <div className="grid gap-3 rounded-xl border border-gray-200 bg-gray-50/60 p-3 sm:grid-cols-2 lg:grid-cols-4">
