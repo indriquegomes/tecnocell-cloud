@@ -12,6 +12,13 @@
    (peça boa). Nunca os dois; nunca nenhum.
 3. **Toda saída de estoque tem motivo, autor, data e vínculo** (venda, devolução, troca,
    perda, uso interno, transferência, nota). Saída sem vínculo é furo e vira alerta.
+4. **Estorno pago depois do dia da compra sai SEMPRE do PagBank.** Nem toda venda em PIX
+   entra no PagBank (chave pessoal, outra conta), mas o reembolso ao cliente é sempre pago
+   da reserva que fica lá — por isso o PIX do estorno tem de sair da conta do banco da
+   loja, não da conta por onde a venda entrou. Regra do dono, 30/11/2026. No banco:
+   `conta_estorno_da_loja()` (migration `2026-11-30-estorno-sai-do-pagbank.sql`) substitui
+   a conta da venda pelo banco ativo da loja em todo reembolso em PIX. Só o reembolso em
+   **dinheiro no mesmo dia** sai da gaveta; abaixo disso, PIX.
 
 ## 2. Matriz — o que é o certo em cada caso
 
