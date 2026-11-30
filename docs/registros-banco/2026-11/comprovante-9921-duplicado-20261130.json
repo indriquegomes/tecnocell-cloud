@@ -1,0 +1,29 @@
+﻿{
+    "id":  "ff90314c-d6c0-4568-9229-dec5bc154a34",
+    "telegram_chat_id":  -5388974048,
+    "telegram_message_id":  9921,
+    "recebido_em":  "2026-11-30T11:11:30+00:00",
+    "formato":  "foto",
+    "arquivo_file_id":  "AgACAgEAAxkBAAImtmsNWOV-88qHDlyuR2Un6I0pipdFAALODGsbtM9xRKPQJGp5CLpEAQADAgADeQADPQQ",
+    "arquivo_url":  null,
+    "valor":  110.00,
+    "data_pix":  "2026-11-28",
+    "pagador":  "54.877.404 MATHEUS BOAVENTURA BITTENCOURT ASSIS",
+    "nome_digitado":  null,
+    "cliente_id":  null,
+    "status":  "extraido",
+    "extraido_raw":  {
+                         "data":  "2026-11-28",
+                         "valor":  110,
+                         "cliente":  "54.877.404 MATHEUS BOAVENTURA BITTENCOURT ASSIS",
+                         "forcado":  true,
+                         "dup_origem":  "2026-11-30T11:07:18+00:00",
+                         "destinatario":  "38.216.415 JOAO VITOR MAXIMIANO FRANCA",
+                         "transacao_id":  "E18236120202611281935s17e07a0644",
+                         "eh_comprovante":  true,
+                         "destinatario_doc":  "38216415000170"
+                     },
+    "destinatario":  "38.216.415 JOAO VITOR MAXIMIANO FRANCA",
+    "transacao_id":  "E18236120202611281935s17e07a0644",
+    "cliente_sistema":  "boaventuraa"
+}
