@@ -274,7 +274,9 @@ begin
         v_tipo_r  := v_r->>'tipo';
         v_valor_r := (v_r->>'valor')::numeric;
         v_conta_r := nullif(v_r->>'conta_id', '')::uuid;
-        if v_tipo_r = 'pix' and v_conta_r is null then
+        -- Estorno em PIX sai SEMPRE do banco da loja, mesmo que a tela tenha mandado
+        -- outra conta: a reserva do PagBank é que paga devolução de outro dia.
+        if v_tipo_r = 'pix' then
           v_conta_r := public.conta_estorno_da_loja(p_venda_id);
         end if;
         if v_conta_r is not null and not exists(select 1 from public.contas where id=v_conta_r and ativa is true) then
