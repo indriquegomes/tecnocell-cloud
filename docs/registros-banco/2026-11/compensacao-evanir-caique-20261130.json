@@ -1,0 +1,95 @@
+{
+    "quando":  "2026-11-30",
+    "desfazer":  [
+                     "insert into movimentos_caixa (id, caixa_id, tipo, motivo, forma_pagamento, valor, created_at, lancamento_id, origem) values (\u0027499636ab-e4eb-4274-b24c-d9ae5884a86e\u0027,\u00278fc232aa-e398-4ba9-83a5-e34a701bcae3\u0027,\u0027recebimento\u0027,\u0027Fiado recebido - CAIQUE DA SILVA DE JESUS\u0027,\u0027PIX\u0027,130, now(),\u002773c18bf9-9e3b-4f9d-bcb4-6521d32e2838\u0027,\u0027pdv\u0027);",
+                     "update lancamentos set conta_id=\u002724bff81f-9728-4e10-9b1b-9aad26a2952d\u0027, forma_pagamento=\u0027PIX\u0027 where id=\u0027a931f4ce-e09a-450e-937e-48248be88344\u0027;",
+                     "update lancamentos set forma_pagamento=\u0027PIX\u0027 where id=\u002773c18bf9-9e3b-4f9d-bcb4-6521d32e2838\u0027;"
+                 ],
+    "movimento_apagado":  {
+                              "value":  [
+                                            {
+                                                "id":  "499636ab-e4eb-4274-b24c-d9ae5884a86e",
+                                                "caixa_id":  "8fc232aa-e398-4ba9-83a5-e34a701bcae3",
+                                                "tipo":  "recebimento",
+                                                "motivo":  "Fiado recebido â CAIQUE DA SILVA DE JESUS",
+                                                "forma_pagamento":  "PIX",
+                                                "valor":  "130.00",
+                                                "created_at":  "2026-11-30 13:30:18.338438+00",
+                                                "lancamento_id":  "73c18bf9-9e3b-4f9d-bcb4-6521d32e2838",
+                                                "origem":  "pdv"
+                                            }
+                                        ],
+                              "Count":  1
+                          },
+    "pagar_evanir":  {
+                         "value":  [
+                                       {
+                                           "id":  "a931f4ce-e09a-450e-937e-48248be88344",
+                                           "codigo":  null,
+                                           "descricao":  "Entregas â Evanir de Souza â compensado na nota do cliente  CAIQUE DA SIILVA",
+                                           "valor":  "130.00",
+                                           "data_competencia":  "2026-11-30 00:00:00+00",
+                                           "data_vencimento":  "2026-11-30 00:00:00+00",
+                                           "data_pagamento":  "2026-11-30 13:30:54.943+00",
+                                           "tipo":  "pagar",
+                                           "status":  "pago",
+                                           "forma_pagamento":  "PIX",
+                                           "pessoa_nome":  "EVANIR DE SOUZA",
+                                           "created_at":  "2026-11-30 13:29:06.026015+00",
+                                           "updated_at":  "2026-11-30 13:30:54.943+00",
+                                           "venda_id":  null,
+                                           "valor_pago":  "130.00",
+                                           "historico_pagamentos":  [
+
+                                                                    ],
+                                           "conta_id":  "24bff81f-9728-4e10-9b1b-9aad26a2952d",
+                                           "categoria":  "Frete / Entrega",
+                                           "pessoa_id":  null,
+                                           "loja_id":  "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+                                           "comprovante_url":  null,
+                                           "devolucao_id":  null,
+                                           "subcategoria":  null,
+                                           "criado_por":  "c6093774-8d38-4bea-8f42-10cca2189e3c"
+                                       }
+                                   ],
+                         "Count":  1
+                     },
+    "motivo":  "Compensacao entregador x nota de cliente: a baixa em PIX criou recebimento fantasma de 130 no caixa e deixou o PagBank 130 abaixo (o pagamento ao entregador saiu com conta e a entrada da nota nao entrou em conta nenhuma).",
+    "nota_caique":  {
+                        "value":  [
+                                      {
+                                          "id":  "73c18bf9-9e3b-4f9d-bcb4-6521d32e2838",
+                                          "codigo":  null,
+                                          "descricao":  "A Receber â Fiado #14211",
+                                          "valor":  "185.00",
+                                          "data_competencia":  "2026-11-18 00:00:00+00",
+                                          "data_vencimento":  "2026-11-18 00:00:00+00",
+                                          "data_pagamento":  null,
+                                          "tipo":  "receber",
+                                          "status":  "pendente",
+                                          "forma_pagamento":  "PIX",
+                                          "pessoa_nome":  "CAIQUE DA SILVA DE JESUS",
+                                          "created_at":  "2026-11-18 19:58:28.801775+00",
+                                          "updated_at":  "2026-11-30 13:30:18.198874+00",
+                                          "venda_id":  "f95091cf-59a5-436f-98b4-5f4c4e0d49fb",
+                                          "valor_pago":  "130.00",
+                                          "historico_pagamentos":  [
+                                                                       {
+                                                                           "data":  "2026-11-30T13:30:18.162Z",
+                                                                           "forma":  "PIX",
+                                                                           "valor":  130
+                                                                       }
+                                                                   ],
+                                          "conta_id":  null,
+                                          "categoria":  "Combinado na entrega",
+                                          "pessoa_id":  "66b29cef7e03f742f270fe95",
+                                          "loja_id":  "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+                                          "comprovante_url":  null,
+                                          "devolucao_id":  null,
+                                          "subcategoria":  null,
+                                          "criado_por":  null
+                                      }
+                                  ],
+                        "Count":  1
+                    }
+}
