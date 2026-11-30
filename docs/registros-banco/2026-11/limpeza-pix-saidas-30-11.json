@@ -1,0 +1,32 @@
+[
+    {
+        "id":  "72afd308-8184-461c-8345-9b644f9f9b5d",
+        "msg":  17,
+        "ordem":  1,
+        "status":  "sem_par",
+        "v":  "77.00",
+        "tx":  "",
+        "formato":  "foto",
+        "raw":  "{\"dia\": null, \"bruto\": \"```json\\n{\\n  \\\"eh_comprovante\\\": true,\\n  \\\"valor\\\": 77.00,\\n  \\\"data\\\": null,\\n  \\\"pagador\\\": null,\\n  \\\"pagador_doc\\\": null,\\n  \\\"destinatario\\\": \\\"LARISSA DA ROCHA CARVALHO\\\",\\n  \\\"destinatario_doc\\\": \\\"14068464731\\\",\\n  \\\"transacao_id\\\": null,\\n  \\\"cliente_sistema\\\": \\\"LARISSA DA ROCHA CARVALHO (PLAYTEC)\\\",\\n  \\\"motivo\\\": \\\"CLIENTE DESISTIU\\\"\\n}\\n``` | FOCO: {\\\"valor\\\": null, \\\"data\\\": null, \\\"transacao_id\\\": null, \\\"pagador\\\": null, \\\"destinatario\\\": null}\", \"valor\": 77, \"pagador\": null, \"pagadorDoc\": null, \"transacaoId\": null, \"destinatario\": \"LARISSA DA ROCHA CARVALHO\", \"ehComprovante\": true, \"clienteSistema\": \"LARISSA DA ROCHA CARVALHO (PLAYTEC)\", \"destinatarioDoc\": \"14068464731\"}"
+    },
+    {
+        "id":  "1003ccfe-7191-48bd-9cc5-5a6028f51102",
+        "msg":  20,
+        "ordem":  2,
+        "status":  "sem_par",
+        "v":  "77.00",
+        "tx":  "E08561701202611272324ZZ5M5YHGRRN",
+        "formato":  "foto",
+        "raw":  "{\"dia\": \"2026-11-27\", \"bruto\": \"```json\\n{\\n  \\\"eh_comprovante\\\": true,\\n  \\\"comprovantes\\\": [\\n    {\\n      \\\"valor\\\": 15.00,\\n      \\\"data\\\": \\\"2026-11-27\\\",\\n      \\\"pagador\\\": \\\"38.216.415 JOAO VITOR MAXIMIANO FRANCA\\\",\\n      \\\"pagador_doc\\\": \\\"38216415000170\\\",\\n      \\\"destinatario\\\": \\\"CAUE GUILHERME DA SILVA FELICIO\\\",\\n      \\\"destinatario_doc\\\": null,\\n      \\\"transacao_id\\\": \\\"E085617012026112723235WAO4ZU3BYG\\\"\\n    },\\n    {\\n      \\\"valor\\\": 77.00,\\n      \\\"data\\\": \\\"2026-11-27\\\",\\n      \\\"pagador\\\": \\\"38.216.415 JOAO VITOR MAXIMIANO FRANCA\\\",\\n      \\\"pagador_doc\\\": \\\"38216415000170\\\",\\n      \\\"destinatario\\\": \\\"Larissa da Rocha Carvalho\\\",\\n      \\\"destinatario_doc\\\": null,\\n\", \"valor\": 77, \"pagador\": \"38.216.415 JOAO VITOR MAXIMIANO FRANCA\", \"pagadorDoc\": \"38216415000170\", \"transacaoId\": \"E08561701202611272324ZZ5M5YHGRRN\", \"destinatario\": \"Larissa da Rocha Carvalho\", \"ehComprovante\": true, \"clienteSistema\": null, \"destinatarioDoc\": null, \"comprovante_no_print\": \"2 de 2\"}"
+    },
+    {
+        "id":  "f2885df9-64d2-4034-a90a-2cd5970e8fc2",
+        "msg":  26,
+        "ordem":  0,
+        "status":  "recebido",
+        "v":  "210.00",
+        "tx":  "",
+        "formato":  "cartao",
+        "raw":  "{\"cartao\": {\"valor\": 210, \"motivo\": \"CLIENTE DESISTIU\", \"chavePix\": null, \"nomeConta\": \"LUIS AMERICO\", \"temRotulo\": true, \"clienteSistema\": \"luis americo\"}, \"cartao_usado_por\": 26}"
+    }
+]
