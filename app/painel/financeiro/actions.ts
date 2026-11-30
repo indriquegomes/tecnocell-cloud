@@ -6,6 +6,7 @@ import { lojasDoUsuario } from '@/lib/lojas-usuario'
 import { logAtividade } from '@/lib/log-atividade'
 import { registrarNoCaixa, retirarDoCaixa, lojaDoLancamento } from '@/lib/caixa'
 import { contaDaForma } from '@/lib/conta-da-forma'
+import { ehCompensacao } from '@/lib/formas-pagamento'
 import { validarEntradaLancamento, ehCategoriaAceita, erroCategoriaSoReceita } from '@/lib/validacao-lancamento'
 import { abaterNaDivida } from '@/lib/abater-divida'
 import { planejarEstornoNota } from '@/lib/estorno-abatimento'
@@ -425,7 +426,9 @@ export async function marcarPago(id: string, formData?: FormData) {
   // Só vale para dinheiro: PIX/cartão não são gaveta.
   const saiuGaveta = ((formData?.get('saiu_gaveta') as string) ?? '') === '1'
   const ehDinheiroTexto = (forma || '').trim().toLowerCase().includes('dinheiro')
-  if (faltava > 0 && antes?.tipo === 'pagar' && saiuGaveta && ehDinheiroTexto) {
+  // Compensação não é gaveta nem conta: as dívidas se anulam e nada se move.
+  const formaEhCompensacao = ehCompensacao(forma)
+  if (faltava > 0 && antes?.tipo === 'pagar' && saiuGaveta && ehDinheiroTexto && !formaEhCompensacao) {
     const lojaId = await lojaDoLancamento(supabase, id)
     const ret = await retirarDoCaixa(
       supabase,

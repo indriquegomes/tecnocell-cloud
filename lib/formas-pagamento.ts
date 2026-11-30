@@ -8,6 +8,7 @@ export const TIPOS_PAGAMENTO = [
   { key: 'cartao_debito',  label: 'Cartão de Débito',      desc: 'Máquina + taxa' },
   { key: 'fiado',          label: 'Crédito Loja (A Receber)', desc: 'Vira pendência a receber' },
   { key: 'vale_credito',   label: 'Vale Crédito',          desc: 'Abate do saldo do cliente' },
+  { key: 'compensacao',    label: 'Compensação',            desc: 'Dívidas que se anulam — não mexe em banco nem gaveta' },
   { key: 'outro',          label: 'Outro',                 desc: 'Sem regra especial' },
 ] as const
 
@@ -15,6 +16,25 @@ export type TipoPagamento = typeof TIPOS_PAGAMENTO[number]['key']
 
 export function formaFoiEscolhida(forma: string | null | undefined): boolean {
   return !!forma?.trim()
+}
+
+// COMPENSAÇÃO — dívidas que se anulam (o crédito de um entregador abatendo a nota de
+// um cliente, por exemplo). Não é PIX nem dinheiro: nada entra na conta e nada passa
+// pela gaveta.
+//
+// Sem esta forma, TODA baixa obriga um movimento, e o resultado é dinheiro fantasma:
+// em 30/11/2026 uma compensação de R$ 130,00 baixada como PIX deixou o PIX do dia
+// "sobrado" em 130 na tela do caixa e o PagBank 130 abaixo do extrato (a saída para o
+// entregador tinha conta e a entrada da nota não tinha).
+//
+// Compara pelo NOME, sem acento e sem caixa, porque a forma também pode ser digitada à
+// mão no campo de texto livre do botão "Pago".
+export function ehCompensacao(forma: string | null | undefined): boolean {
+  const t = String(forma ?? '')
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-zA-Z ]+/g, ' ')
+    .trim().toLowerCase()
+  return t.startsWith('compensa')
 }
 
 export function labelTipoPagamento(tipo: string | null): string {

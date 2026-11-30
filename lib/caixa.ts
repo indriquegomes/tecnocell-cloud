@@ -1,4 +1,5 @@
 import type { createServiceClient } from '@/lib/supabase/server'
+import { ehCompensacao } from '@/lib/formas-pagamento'
 
 type SB = Awaited<ReturnType<typeof createServiceClient>>
 
@@ -27,6 +28,10 @@ export async function registrarNoCaixa(
   lancamentoId?: string | null,
   origem?: string | null,
 ): Promise<void> {
+  // Compensação não é dinheiro: as dívidas se anulam e nada entra na gaveta. Sem esta
+  // saída, baixar uma nota abatida com o crédito de um entregador virava recebimento
+  // de PIX/dinheiro que nunca existiu (30/11/2026: R$ 130,00 fantasma no caixa).
+  if (ehCompensacao(formaTexto)) return
   if (!lojaId || !(valor > 0)) return
   const { data: caixa, error: erroCaixa } = await supabase
     .from('caixas')

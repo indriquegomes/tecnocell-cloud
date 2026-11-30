@@ -19,6 +19,7 @@
 // conhecida.
 
 import { TODAS_CATEGORIAS } from '@/lib/financeiro-setores'
+import { ehCompensacao } from '@/lib/formas-pagamento'
 
 /** Categorias que só o código/RPC escreve — nunca oferecidas no formulário. */
 export const CATEGORIAS_AUTOMATICAS = [
@@ -148,10 +149,12 @@ export function validarEntradaLancamento(e: EntradaLancamento): ResultadoValidac
       return { ok: false, erro: `A forma "${forma}" não está no cadastro de formas de pagamento. Escolha uma da lista.` }
     }
     // Saída de dinheiro: ou sai de uma conta (banco/cofre) ou da gaveta (dinheiro).
+    // Compensação entra na mesma lista: as dívidas se anulam e o dinheiro não sai de
+    // lugar nenhum (crédito do entregador abatendo a nota de um cliente).
     if (e.tipo === 'pagar' && !e.contaId) {
       const dinheiro = e.ehDinheiro ? e.ehDinheiro(forma) : normaliza(forma).includes('dinheiro')
-      if (!dinheiro) {
-        return { ok: false, erro: `Pagamento em ${forma} sem conta: escolha de qual conta o dinheiro saiu (ou use "Dinheiro" se saiu da gaveta).` }
+      if (!dinheiro && !ehCompensacao(forma)) {
+        return { ok: false, erro: `Pagamento em ${forma} sem conta: escolha de qual conta o dinheiro saiu (ou use "Dinheiro" se saiu da gaveta, ou "Compensação" quando as dívidas se anulam).` }
       }
     }
   }

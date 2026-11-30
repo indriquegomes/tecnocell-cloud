@@ -12,6 +12,7 @@ import { ehCategoriaPelicula, ehTela, palavrasModelo, peliculaServeParaTela, pon
 import type { BrindeOpcao, BrindesDoCarrinho } from '@/lib/brinde'
 import { formaFoiEscolhida } from '@/lib/formas-pagamento'
 import { erroDepositoDaVenda } from '@/lib/pdv-deposito'
+import { ehCompensacao } from '@/lib/formas-pagamento'
 import { carregarPedidoAppPDV, finalizarPedidoAppPDV } from '../pedidos-app/actions'
 
 // Itens de UMA tabela de preço, sob demanda (o PDV não embute mais os 45k itens
@@ -1220,6 +1221,8 @@ async function contaDaFormaTexto(supabase: Awaited<ReturnType<typeof createServi
   // forma, não importa o nº de parcelas. Tira o " Nx" antes de casar.
   const t = (texto || '').trim().toLowerCase().replace(/\s+\d+x$/, '')
   if (!t) return null
+  // Compensação: as dívidas se anulam, o dinheiro não passa por conta nenhuma.
+  if (ehCompensacao(texto)) return null
   const { data } = await supabase.from('formas_pagamento').select('nome, tipo, conta_destino_id')
   const f = (data ?? []).find((x) => (x.nome ?? '').toLowerCase() === t || (x.tipo ?? '').toLowerCase() === t)
   if (!f) return null

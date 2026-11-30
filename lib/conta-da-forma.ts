@@ -1,4 +1,5 @@
 import type { createServiceClient } from '@/lib/supabase/server'
+import { ehCompensacao } from '@/lib/formas-pagamento'
 
 type SB = Awaited<ReturnType<typeof createServiceClient>>
 
@@ -26,6 +27,8 @@ export async function contaDaForma(
   // "Crédito TON 3x" → "crédito ton": a conta é da forma, não importa o parcelamento
   const texto = (formaTexto ?? '').trim().toLowerCase().replace(/\s+\d+x$/, '')
   if (!texto) return null
+  // Compensação não sai nem entra de conta nenhuma: as dívidas se anulam.
+  if (ehCompensacao(formaTexto)) return null
 
   const { data } = await supabase.from('formas_pagamento').select('nome, tipo, conta_destino_id')
   const forma = (data ?? []).find(
