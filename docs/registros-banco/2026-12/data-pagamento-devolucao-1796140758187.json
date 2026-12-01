@@ -1,0 +1,162 @@
+[
+  {
+    "lancamento_id": "0e612bf9-80cc-4722-85ad-84d64338ed38",
+    "valor": 210,
+    "pessoa": "LUIS AMERICO LOPES DE BARROS",
+    "devolucao_id": "59df1017-c716-4c4b-bfb5-7289175ac061",
+    "antes": "2026-11-28T00:00:00+00:00",
+    "depois": "2026-11-28T12:47:11.664718+00:00"
+  },
+  {
+    "lancamento_id": "1ab63734-322f-46f0-afb7-40e5ecd542cd",
+    "valor": 4,
+    "pessoa": "CRISTIAN EDUARDO SOUZA",
+    "devolucao_id": "35ea106d-f9b7-45f2-bda1-cbbd33d3a533",
+    "antes": "2026-11-12T00:00:00+00:00",
+    "depois": "2026-11-12T18:39:04.054586+00:00"
+  },
+  {
+    "lancamento_id": "1c61b135-86bb-491d-a321-193dbd08c136",
+    "valor": 77,
+    "pessoa": "LARISSA DA ROCHA CARVALHO (PLAYTEC)",
+    "devolucao_id": "cfef0bd7-f448-41c8-aeb7-2a41867d84a1",
+    "antes": "2026-11-30T00:00:00+00:00",
+    "depois": "2026-11-30T10:59:30.393554+00:00"
+  },
+  {
+    "lancamento_id": "35ba3017-87a6-40dc-906a-e8a7d3f916da",
+    "valor": 66,
+    "pessoa": "ALVARO GARCIA",
+    "devolucao_id": "53238168-2db0-47c2-ae91-c98d730cb65d",
+    "antes": "2026-10-26T00:00:00+00:00",
+    "depois": "2026-10-26T17:31:32.493355+00:00"
+  },
+  {
+    "lancamento_id": "5eebb7a4-3cb0-49e4-880e-3c57c0db50f7",
+    "valor": 45,
+    "pessoa": "SERGIO CELULARES",
+    "devolucao_id": "08b6e380-950c-4803-a6fc-74e79dff3456",
+    "antes": "2026-10-29T00:00:00+00:00",
+    "depois": "2026-10-29T16:27:01.343758+00:00"
+  },
+  {
+    "lancamento_id": "608918f6-bc32-4a75-9b00-06916fd60ed2",
+    "valor": 205,
+    "pessoa": "2DU 16 DE MARÇO",
+    "devolucao_id": "72645fd4-6e8d-47ab-bb1d-bb706b24cd00",
+    "antes": "2026-11-06T00:00:00+00:00",
+    "depois": "2026-11-06T17:50:04.690209+00:00"
+  },
+  {
+    "lancamento_id": "6db2f6d2-91a0-4b5c-93e8-28e0ca77bd1a",
+    "valor": 76,
+    "pessoa": "ALBERT BARBOSA DA SILVA",
+    "devolucao_id": "b2665623-bdc7-4d68-b994-66df49791c8a",
+    "antes": "2026-11-30T00:00:00+00:00",
+    "depois": "2026-11-30T11:25:54.099111+00:00"
+  },
+  {
+    "lancamento_id": "70134c8f-0596-4f79-9e16-ad6d4ab124fd",
+    "valor": 53.5,
+    "pessoa": "GUILHERME ARAUJO PEIXOTO",
+    "devolucao_id": "abb7fa65-4f23-4726-9fe9-c9e76550086b",
+    "antes": "2026-10-27T00:00:00+00:00",
+    "depois": "2026-10-27T17:00:41.994884+00:00"
+  },
+  {
+    "lancamento_id": "7b0e4245-ee25-40d5-b97b-c4dc51908c5a",
+    "valor": 58,
+    "pessoa": "RR CELULARES",
+    "devolucao_id": "5eb229f9-f465-4490-a73d-3f988d548573",
+    "antes": "2026-11-28T00:00:00+00:00",
+    "depois": "2026-11-28T14:37:48.158051+00:00"
+  },
+  {
+    "lancamento_id": "7c68c510-6dc4-457f-9d67-373a668734a2",
+    "valor": 77,
+    "pessoa": "CENTRAL TECH / UP CELL / PAC TEC",
+    "devolucao_id": "91621291-911c-428b-a62a-01f3355d6e57",
+    "antes": "2026-10-31T00:00:00+00:00",
+    "depois": "2026-10-31T15:44:18.678928+00:00"
+  },
+  {
+    "lancamento_id": "7f4a1344-bcb6-4a48-a34d-d50881185cb2",
+    "valor": 70,
+    "pessoa": "ALVARO GARCIA",
+    "devolucao_id": "7566ee78-cfd2-44a5-9b02-4714b9fe2b12",
+    "antes": "2026-10-26T00:00:00+00:00",
+    "depois": "2026-10-26T17:43:16.036164+00:00"
+  },
+  {
+    "lancamento_id": "94204c31-e4b5-4716-8742-b0c675c5c776",
+    "valor": 66,
+    "pessoa": "EDSON ANTONIO DA CRUZ",
+    "devolucao_id": "a19aa7db-01b0-4c04-90f5-1531de2aaac4",
+    "antes": "2026-11-25T00:00:00+00:00",
+    "depois": "2026-11-25T13:02:46.097216+00:00"
+  },
+  {
+    "lancamento_id": "9b6dfdae-5d32-46df-bd84-46b8a53f6971",
+    "valor": 45,
+    "pessoa": "DAVID DOS SANTOS MORTES",
+    "devolucao_id": "7bfaf38a-3626-400c-8ca2-a83b81537d3f",
+    "antes": "2026-11-21T00:00:00+00:00",
+    "depois": "2026-11-21T16:41:01.078558+00:00"
+  },
+  {
+    "lancamento_id": "9e07b837-a76e-45e9-ab27-2f4713530950",
+    "valor": 51,
+    "pessoa": "MIGUEL ANGEL PAIXAO BORGES",
+    "devolucao_id": "9e863bfc-e99a-4a8b-a7d3-b56d5fdc4f9b",
+    "antes": "2026-11-30T00:00:00+00:00",
+    "depois": "2026-11-30T11:26:19.768525+00:00"
+  },
+  {
+    "lancamento_id": "9edfcbe9-1f58-4345-b717-f0b2ee1902b2",
+    "valor": 76,
+    "pessoa": "SERGIO CELULARES",
+    "devolucao_id": "ef2da37b-9514-4b8a-97b8-c24ea7425316",
+    "antes": "2026-11-28T00:00:00+00:00",
+    "depois": "2026-11-28T14:59:59.221743+00:00"
+  },
+  {
+    "lancamento_id": "9fe50d54-f671-460c-9a24-59771ba8b592",
+    "valor": 37,
+    "pessoa": "KAYRO MAIA RABELLO",
+    "devolucao_id": "e686ee77-8d66-49d6-a512-8e81ad4b530a",
+    "antes": "2026-11-18T00:00:00+00:00",
+    "depois": "2026-11-18T13:42:58.34088+00:00"
+  },
+  {
+    "lancamento_id": "ca527767-53fb-476f-98cb-ff1f8281b82e",
+    "valor": 67,
+    "pessoa": "LUIZ CARLOS SANTANA",
+    "devolucao_id": "5031e034-1d16-43f9-abcf-75f580fdf8c3",
+    "antes": "2026-11-16T00:00:00+00:00",
+    "depois": "2026-11-16T17:23:01.387619+00:00"
+  },
+  {
+    "lancamento_id": "d7a5f378-8a3e-4bd9-85e5-02a694d92519",
+    "valor": 25,
+    "pessoa": "CRISTIAN EDUARDO SOUZA",
+    "devolucao_id": "45c83208-342a-4f8c-ba07-64eff994377a",
+    "antes": "2026-11-12T00:00:00+00:00",
+    "depois": "2026-11-12T18:09:40.8608+00:00"
+  },
+  {
+    "lancamento_id": "d7c920d3-641d-455c-a02f-eccb374ec177",
+    "valor": 15,
+    "pessoa": "CAUE GUILHERME DA SILVA FELICIO",
+    "devolucao_id": "d6c43b0a-b143-41c5-b8e7-13ffa9382a2e",
+    "antes": "2026-11-27T00:00:00+00:00",
+    "depois": "2026-11-27T18:18:22.283731+00:00"
+  },
+  {
+    "lancamento_id": "fe8419ed-b798-41b1-9798-3ce5e338f6fe",
+    "valor": 20,
+    "pessoa": "TIAGO CELULARES",
+    "devolucao_id": "0b558f86-70e7-457d-b18b-6988ed068a92",
+    "antes": "2026-11-25T00:00:00+00:00",
+    "depois": "2026-11-25T17:38:48.967459+00:00"
+  }
+]
