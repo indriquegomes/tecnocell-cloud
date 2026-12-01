@@ -95,6 +95,7 @@ export default async function OperacaoPDVPage({
 
 
   let estornosPix = 0
+let estornosPixOutroDia = 0
   let estornosSemSplit = 0
   let totalVendas = 0
   let totalCrediario = 0
@@ -145,7 +146,11 @@ export default async function OperacaoPDVPage({
 
     const vendasRaw = vendasResult.data ?? []
     const devolucoesCaixa = await carregarDevolucoesCaixa(supabase, caixaAberto, lojaAtual, vendasRaw.map(v => v.id))
+    // Só o estorno de venda do MESMO dia desconta o PIX do turno. O de venda de outro
+    // dia sai da reserva do PagBank (regra do dono, 30/11/2026) e não pode reduzir o
+    // PIX que entrou hoje — era o que fazia a conferência com o grupo nunca fechar.
     estornosPix = devolucoesCaixa.estornosPix
+    estornosPixOutroDia = devolucoesCaixa.estornosPixOutroDia
     estornosSemSplit = devolucoesCaixa.legadosSemSplit
     vendasDia = vendasRaw.map((v) => {
       const raw = formasPorId[v.forma_pagamento_id ?? ''] ?? 'Outras'
@@ -332,6 +337,9 @@ export default async function OperacaoPDVPage({
         .from('comprovantes_pix')
         .select('valor')
         .neq('status', 'furo')
+        // Pix de outro dia (status data_divergente) não casa com o PIX de hoje: ele
+        // pertence ao dia dele e casaria a venda errada.
+        .neq('status', 'data_divergente')
         .not('valor', 'is', null)
         .gte('recebido_em', caixaAberto.aberto_em)
       const comps = (compsRes.data ?? []) as { valor: number | null }[]
@@ -739,6 +747,7 @@ export default async function OperacaoPDVPage({
       pixFornecedorSemBaixa={pixFornecedorSemBaixa}
       trocoPadrao={trocoPadrao}
       estornosPix={estornosPix}
+      estornosPixOutroDia={estornosPixOutroDia}
       estornosSemSplit={estornosSemSplit}
       erro={erro}
       fechado={fechado === '1'}

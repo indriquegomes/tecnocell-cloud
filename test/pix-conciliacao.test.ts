@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { aplicarEstornosPix, vendasIntegralmenteDevolvidas, resumirEstornosPix } from '../lib/devolucoes-caixa.ts'
+import { aplicarEstornosPix, vendasIntegralmenteDevolvidas, resumirEstornosPix, estornosPixPorDiaDaVenda } from '../lib/devolucoes-caixa.ts'
 import { pixSemComprovante } from '../lib/pix-pendentes.ts'
 
 test('Pix devolvido zera líquido do turno sem alterar dinheiro e conserva histórico', () => {
@@ -32,4 +32,26 @@ test('resumo usa parcelas reais do reembolso; não confunde abate de fiado ou di
     { venda_id:'a', valor_total:135, tipo_credito:'misto', reembolsos:[{tipo:'pix',valor:35},{tipo:'dinheiro',valor:20}], abate_fiado:80 },
     { venda_id:'b', valor_total:50, tipo_credito:'pix', reembolsos:[], abate_fiado:50 },
   ]), 35)
+})
+
+test('estorno de venda de OUTRO dia não desconta o PIX do dia (sai da reserva do PagBank)', () => {
+  // Caso de 30/11/2026: venda de 28/11 devolvida em 30/11, R$ 51,00.
+  const r = estornosPixPorDiaDaVenda(
+    [
+      { venda_id: 'venda-28', valor_total: 51, tipo_credito: 'pix', reembolsos: [{ tipo: 'pix', valor: 51 }], diaDevolucao: '2026-11-30' },
+      { venda_id: 'venda-30', valor_total: 40, tipo_credito: 'pix', reembolsos: [{ tipo: 'pix', valor: 40 }], diaDevolucao: '2026-11-30' },
+    ],
+    new Map([['venda-28', '2026-11-28'], ['venda-30', '2026-11-30']]),
+  )
+  assert.equal(r.outroDia, 51, 'venda de 28/11 → reserva, não desconta')
+  assert.equal(r.doDia, 40, 'venda do próprio dia → desconta como sempre')
+})
+
+test('sem data da venda o estorno continua descontando (conservador)', () => {
+  const r = estornosPixPorDiaDaVenda(
+    [{ venda_id: 'sem-data', valor_total: 51, tipo_credito: 'pix', reembolsos: [{ tipo: 'pix', valor: 51 }], diaDevolucao: '2026-11-30' }],
+    new Map([['sem-data', null]]),
+  )
+  assert.equal(r.doDia, 51)
+  assert.equal(r.outroDia, 0)
 })

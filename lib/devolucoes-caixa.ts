@@ -28,6 +28,36 @@ export function resumirEstornosPix(devolucoes: Devolucao[]): number {
     : d.tipo_credito === 'pix' && d.pixLegadoSeguro ? Number(d.valor_total) : 0), 0) * 100) / 100
 }
 
+/**
+ * Separa o estorno PIX pela data da VENDA devolvida.
+ *
+ * `doDia`    = a venda é do mesmo dia do reembolso → desconta do PIX do turno, como
+ *              sempre fez (o dinheiro entrou e saiu dentro deste caixa).
+ * `outroDia` = a venda é de dia anterior → o reembolso sai da RESERVA do PagBank, não
+ *              do PIX que entrou hoje. Antes ele era descontado do PIX do dia e a
+ *              conferência com o grupo do Telegram nunca fechava (30/11/2026: venda de
+ *              28/11, estorno de R$ 51,00 descontado do PIX de 30/11). Regra do dono.
+ */
+export function estornosPixPorDiaDaVenda(
+  devolucoes: (Devolucao & { diaDevolucao?: string | null })[],
+  diaDaVenda: Map<string, string | null>,
+): { doDia: number; outroDia: number } {
+  const pixDa = (d: Devolucao) => (d.reembolsos
+    ? d.reembolsos.filter(r => r.tipo === 'pix').reduce((v, r) => v + Number(r.valor), 0)
+    : d.tipo_credito === 'pix' && d.pixLegadoSeguro ? Number(d.valor_total) : 0)
+  let doDia = 0, outroDia = 0
+  for (const d of devolucoes) {
+    const valor = pixDa(d)
+    if (!valor) continue
+    const diaVenda = diaDaVenda.get(d.venda_id) ?? null
+    const diaDev = d.diaDevolucao ?? null
+    // Sem as duas datas não dá para provar que é de outro dia: desconta (conservador).
+    if (diaVenda && diaDev && diaVenda !== diaDev) outroDia += valor
+    else doDia += valor
+  }
+  return { doDia: Math.round(doDia * 100) / 100, outroDia: Math.round(outroDia * 100) / 100 }
+}
+
 export function aplicarEstornosPix(totalVendas: number, porForma: Record<string, number>, porTipo: Record<string, number>, valor: number): {
   totalVendas: number; porForma: Record<string, number>; porTipo: Record<string, number>
 } {
@@ -45,7 +75,7 @@ export async function carregarDevolucoesCaixa(
   const fim = caixa.fechado_em ?? new Date().toISOString()
   const [devolucoes, relacionadas, vendidos] = await Promise.all([
     fetchAll<Devolucao & { id: string; caixa_id: string | null }>((from, to) => supabase.from('devolucoes')
-      .select('id,venda_id,valor_total,tipo_credito,reembolsos,abate_fiado,caixa_id,depositos!inner(loja_id)')
+      .select('id,venda_id,valor_total,tipo_credito,reembolsos,abate_fiado,caixa_id,created_at,depositos!inner(loja_id)')
       .eq('status', 'concluida').eq('depositos.loja_id', lojaId)
       .gte('created_at', caixa.aberto_em).lte('created_at', fim).range(from, to).throwOnError()),
     fetchAllIn<{ id: string; venda_id: string }>(vendaIds, (ids, from, to) => supabase.from('devolucoes')
@@ -65,7 +95,15 @@ export async function carregarDevolucoesCaixa(
     const originais = pags.filter(p => p.venda_id === d.venda_id)
     d.pixLegadoSeguro = originais.length > 0 && originais.every(p => p.status === 'pago')
   }
-  return { estornosPix: resumirEstornosPix(turno),
+  // Data de cada venda devolvida: é o que separa o estorno "do dia" do "de outro dia"
+  // (venda de dia anterior sai da reserva do PagBank e não desconta o PIX de hoje).
+  const vendasDev = await fetchAllIn<{ id: string; data: string | null }>(turno.map(d => d.venda_id),
+    (ids, from, to) => supabase.from('vendas').select('id,data').in('id', ids).range(from, to).throwOnError())
+  const diaDaVenda = new Map<string, string | null>(vendasDev.map(v => [v.id, (v.data ?? '').slice(0, 10) || null]))
+  const porDia = estornosPixPorDiaDaVenda(turno.map(d => ({ ...d, diaDevolucao: (d as { created_at?: string }).created_at?.slice(0, 10) ?? null })), diaDaVenda)
+  return { estornosPix: porDia.doDia,
+    estornosPixOutroDia: porDia.outroDia,
+    estornosPixTotal: Math.round((porDia.doDia + porDia.outroDia) * 100) / 100,
     integrais: vendasIntegralmenteDevolvidas(vendidos, itens.map(i => ({ ...i, venda_id: vendaPorDev.get(i.devolucao_id)! }))),
     legadosSemSplit: legadas.filter(d => !d.pixLegadoSeguro).length }
 }

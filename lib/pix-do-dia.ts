@@ -34,6 +34,10 @@ export async function resolverPixDoDia(
     supabase.from('comprovantes_pix')
       .select('valor, destinatario, extraido_raw, transacao_id, status, pagador, data_pix')
       .eq('telegram_chat_id', chat).neq('status', 'furo')
+      // Pix de OUTRO dia (o bot marca `data_divergente` quando o ID do Pix tem outra
+      // data) não entra no dia em que foi mandado: o dinheiro é do dia dele. Sem isso,
+      // um Pix de 17/11 mandado em 30/11 entrava no total de 30/11.
+      .neq('status', 'data_divergente')
       .gte('recebido_em', desde).order('recebido_em'),
     fetchAll<{ id: string; nome: string; nome_fantasia: string | null; cpf_cnpj: string | null; chave_pix: string | null; ativo: boolean | null }>(
       (from, to) => supabase.from('pessoas').select('id, nome, nome_fantasia, cpf_cnpj, chave_pix, ativo')

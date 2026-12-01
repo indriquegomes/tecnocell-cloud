@@ -139,6 +139,8 @@ interface Props {
   vendasPorTipo: Record<string, VendaConferencia[]>
   vendasDetalhe: VendaDetalhe[]
   estornosPix?: number
+  /** Estorno de venda de OUTRO dia — sai da reserva do PagBank, não desconta o PIX do dia. */
+  estornosPixOutroDia?: number
   estornosSemSplit?: number
   pixPendentes: { id: string; cliente: string | null; valor: number; hora: string }[]
   pixDestinos?: DestinoNaTela[]
@@ -1524,6 +1526,7 @@ export function OperacaoClient({
   pixFornecedorSemBaixa = { total: 0, comprovantes: 0 },
   trocoPadrao = 0,
   estornosPix = 0,
+  estornosPixOutroDia = 0,
   estornosSemSplit = 0,
   erro,
   fechado,
@@ -1623,10 +1626,20 @@ export function OperacaoClient({
         </div>
       )}
 
-      {caixaAberto && estornosPix > 0 && (
+      {caixaAberto && (estornosPix > 0 || estornosPixOutroDia > 0) && (
         <div className="rounded-xl border border-blue-200 bg-blue-50 px-6 py-4 text-blue-900">
-          <p className="font-bold">Pix devolvido neste caixa: −{fmt(estornosPix)}</p>
-          <p className="text-sm">Já descontado do total e do Pix a conferir. Não sai dinheiro da gaveta.</p>
+          <p className="font-bold">Pix devolvido neste caixa: −{fmt(estornosPix + estornosPixOutroDia)}</p>
+          {estornosPix > 0 && (
+            <p className="text-sm">
+              Venda do mesmo dia: −{fmt(estornosPix)}. Já descontado do total e do Pix a conferir. Não sai dinheiro da gaveta.
+            </p>
+          )}
+          {estornosPixOutroDia > 0 && (
+            <p className="text-sm">
+              Venda de outro dia: −{fmt(estornosPixOutroDia)}. Sai da <b>reserva do PagBank</b> — não é PIX que entrou
+              hoje, então não é descontado do Pix a conferir.
+            </p>
+          )}
         </div>
       )}
       {caixaAberto && estornosSemSplit > 0 && (
