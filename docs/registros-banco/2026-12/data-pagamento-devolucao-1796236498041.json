@@ -1,0 +1,34 @@
+[
+  {
+    "lancamento_id": "0307b447-e17b-41e9-bbb1-4c562557925c",
+    "valor": 74,
+    "pessoa": "JHONATAN OLIVEIRA",
+    "devolucao_id": "1ffad7ee-8f69-4f40-b08c-bf84cc9cceb6",
+    "antes": "2026-12-01T00:00:00+00:00",
+    "depois": "2026-12-01T21:28:46.506862+00:00"
+  },
+  {
+    "lancamento_id": "07fd533d-b300-4ff8-bf5a-c6f369332121",
+    "valor": 55,
+    "pessoa": "RAFAEL DA SILVEIRA FERREIRA",
+    "devolucao_id": "36548bd8-b744-4e44-9532-1a13a0a1ecb7",
+    "antes": "2026-12-02T00:00:00+00:00",
+    "depois": "2026-12-02T13:53:25.378571+00:00"
+  },
+  {
+    "lancamento_id": "6210e393-0dea-4da1-b175-70073e570c24",
+    "valor": 10,
+    "pessoa": "PEDRO MATHIAS SOBREIRA KREISCHER",
+    "devolucao_id": "5aaa50ac-d005-432f-84bc-80739211d353",
+    "antes": "2026-12-02T00:00:00+00:00",
+    "depois": "2026-12-02T17:29:35.03255+00:00"
+  },
+  {
+    "lancamento_id": "f1b412b6-a022-4d7e-8e2a-02013f18b133",
+    "valor": 74,
+    "pessoa": "DOUGLAS FRANCISCO DE LIMA",
+    "devolucao_id": "724486bd-7e82-408a-baae-a3f5323ce7f2",
+    "antes": "2026-12-01T00:00:00+00:00",
+    "depois": "2026-12-01T21:34:59.854431+00:00"
+  }
+]
