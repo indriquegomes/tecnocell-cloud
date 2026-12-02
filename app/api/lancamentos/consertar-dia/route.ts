@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { createServiceClient } from '@/lib/supabase/server'
+import { createServiceClient, fetchAll } from '@/lib/supabase/server'
 import { consertoDoInstante } from '@/lib/data-pagamento'
 
 export const runtime = 'nodejs'
@@ -31,21 +31,28 @@ export async function GET(req: Request) {
   const supabase = await createServiceClient()
   const desde = new Date(Date.now() - JANELA_DIAS * 24 * 60 * 60 * 1000).toISOString()
 
-  const { data, error } = await supabase
-    .from('lancamentos')
-    .select('id, data_pagamento')
-    .not('data_pagamento', 'is', null)
-    .gte('data_pagamento', desde)
-    .order('id')
-    .limit(2000)
-  if (error) return NextResponse.json({ ok: false, erro: error.message }, { status: 500 })
+  // `fetchAll` pagina de 1000 em 1000 com `order('id')` — o PostgREST corta em 1000 e
+  // devolve as MAIS ANTIGAS, então uma leitura só deixaria linha de fora sem aviso.
+  let linhas: { id: string; data_pagamento: string | null }[]
+  try {
+    linhas = await fetchAll<{ id: string; data_pagamento: string | null }>((from, to) =>
+      supabase.from('lancamentos')
+        .select('id, data_pagamento')
+        .not('data_pagamento', 'is', null)
+        .gte('data_pagamento', desde)
+        .order('id')
+        .range(from, to),
+    )
+  } catch (e) {
+    return NextResponse.json({ ok: false, erro: String((e as Error).message).slice(0, 160) }, { status: 500 })
+  }
 
   const corrigir: { id: string; antes: string; depois: string }[] = []
-  for (const linha of (data ?? []) as { id: string; data_pagamento: string | null }[]) {
+  for (const linha of linhas) {
     const novo = consertoDoInstante(linha.data_pagamento)
     if (novo) corrigir.push({ id: linha.id, antes: String(linha.data_pagamento), depois: novo })
   }
-  if (!corrigir.length) return NextResponse.json({ ok: true, corrigidas: 0, lidas: (data ?? []).length })
+  if (!corrigir.length) return NextResponse.json({ ok: true, corrigidas: 0, lidas: linhas.length })
 
   let ok = 0
   for (const c of corrigir) {
@@ -58,5 +65,5 @@ export async function GET(req: Request) {
     else ok++
   }
   console.log(`conserto data_pagamento: ${ok} de ${corrigir.length} linhas (janela ${JANELA_DIAS} dias)`)
-  return NextResponse.json({ ok: true, corrigidas: ok, lidas: (data ?? []).length })
+  return NextResponse.json({ ok: true, corrigidas: ok, lidas: linhas.length })
 }
