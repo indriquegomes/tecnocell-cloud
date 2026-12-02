@@ -1,0 +1,59 @@
+{
+  "descricao": "Correção das 5 devoluções registradas como 'fora_do_app' (PIX de conta pessoal) → 'pix' (PIX da loja/PagBank). Motivo: o PIX saiu da conta da loja (PagBank), mas 'fora_do_app' não baixava o saldo. Mesmo defeito do MIGUEL ANGEL PAIXAO BORGES (30/11).",
+  "data": "2026-12-02T01:24:40.311Z",
+  "pagbank_conta_id": "24bff81f-9728-4e10-9b1b-9aad26a2952d",
+  "lancamentos": [
+    {
+      "id": "6db2f6d2-91a0-4b5c-93e8-28e0ca77bd1a",
+      "pessoa": "ALBERT BARBOSA DA SILVA",
+      "valor": 76
+    },
+    {
+      "id": "1c61b135-86bb-491d-a321-193dbd08c136",
+      "pessoa": "LARISSA DA ROCHA CARVALHO (PLAYTEC)",
+      "valor": 77
+    },
+    {
+      "id": "7b0e4245-ee25-40d5-b97b-c4dc51908c5a",
+      "pessoa": "RR CELULARES",
+      "valor": 58
+    },
+    {
+      "id": "0e612bf9-80cc-4722-85ad-84d64338ed38",
+      "pessoa": "LUIS AMERICO LOPES DE BARROS",
+      "valor": 210
+    },
+    {
+      "id": "d7c920d3-641d-455c-a02f-eccb374ec177",
+      "pessoa": "CAUE GUILHERME DA SILVA FELICIO",
+      "valor": 15
+    }
+  ],
+  "devolucoes": [
+    {
+      "id": "b2665623-bdc7-4d68-b994-66df49791c8a",
+      "pessoa": "ALBERT BARBOSA DA SILVA",
+      "valor": 76
+    },
+    {
+      "id": "cfef0bd7-f448-41c8-aeb7-2a41867d84a1",
+      "pessoa": "LARISSA DA ROCHA CARVALHO (PLAYTEC)",
+      "valor": 77
+    },
+    {
+      "id": "5eb229f9-f465-4490-a73d-3f988d548573",
+      "pessoa": "RR CELULARES",
+      "valor": 58
+    },
+    {
+      "id": "59df1017-c716-4c4b-bfb5-7289175ac061",
+      "pessoa": "LUIS AMERICO LOPES DE BARROS",
+      "valor": 210
+    },
+    {
+      "id": "d6c43b0a-b143-41c5-b8e7-13ffa9382a2e",
+      "pessoa": "CAUE GUILHERME DA SILVA FELICIO",
+      "valor": 15
+    }
+  ]
+}

@@ -89,10 +89,6 @@ const CREDITO_OPTS = [
   { key: 'debito',        label: 'Débito',            icon: '💳' },
   { key: 'credito',       label: 'Crédito',           icon: '💳' },
   { key: 'sem_reembolso', label: 'Sem reembolso',     icon: '—'  },
-  // Só para dinheiro que NÃO passou pelo PagBank (conta pessoal, WhatsApp).
-  // Escolher esta quando o PIX saiu da loja deixa o saldo do banco inflado — foi
-  // o que aconteceu com o estorno de R$ 51,00 da venda #15287 (24/11/2026).
-  { key: 'fora_do_app',   label: 'PIX de conta pessoal', icon: '📲' },
 ]
 
 type Step = 'buscar' | 'itens' | 'confirmar'
