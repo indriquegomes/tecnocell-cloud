@@ -31,10 +31,6 @@
     {
       "path": "/api/vigia/erros?job=guarda",
       "schedule": "7,37 * * * *"
-    },
-    {
-      "path": "/api/lancamentos/consertar-dia",
-      "schedule": "30 11,15,19,23 * * *"
     }
   ]
 }
