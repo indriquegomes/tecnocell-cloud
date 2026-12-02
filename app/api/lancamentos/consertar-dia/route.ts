@@ -16,9 +16,9 @@ export const maxDuration = 60
 // nem em caixa — a única coluna alterada é `data_pagamento`, e somente quando a hora é
 // exatamente meia-noite (linha que precisa).
 //
-// Idempotente: linha já corrigida sai do filtro para sempre. Janela de 10 dias para não
-// varrer o histórico inteiro a cada hora.
-const JANELA_DIAS = 10
+// Idempotente: linha já corrigida sai do filtro para sempre. Janela de 5 dias cobre a
+// semana que ainda aparece em tela e em fechamento, sem varrer histórico fechado.
+const JANELA_DIAS = 5
 
 export async function GET(req: Request) {
   // Mesma proteção dos outros crons: só roda com o segredo (Vercel manda o header).
