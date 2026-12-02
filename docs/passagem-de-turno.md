@@ -6,7 +6,29 @@
 >
 > Regras do projeto: `AGENTS.md`. Como o sistema funciona: `docs/mapa/`.
 
-**Última atualização:** 28/11/2026 — noite (H2O R$ 609,60 identificado como duplicata; regra de cadastro obrigatório acordada; folha de novembro com duplicatas 28/11 × 30/11).
+**Última atualização:** 01/12/2026 — bot do estorno: print com vários comprovantes, cartão em foto, duplicado travado, vigia diário removido, duas travas na devolução e o trigger de `data_pagamento`.
+
+## Rodada de 01/12/2026 — bot do estorno fechado
+
+Detalhe completo em `docs/registros/2026-12/bot-estorno-melhorias.md`. Resumo:
+
+- **Print com dois comprovantes** deixou de perder um: cada comprovante da imagem
+  vira linha própria (`pix_saidas.ordem`). O **cartão da devolução em foto** deixou
+  de virar PIX inventado.
+- **Nome do cliente**: o robô passou a ler `pessoa_chaves_pix.favorecido` — print com
+  o nome da conta que recebeu casa com o nome do cadastro.
+- **Duplicado**: qualquer linha já ligada com o mesmo ID E2E é repetição (antes
+  filtrava `status='conciliado'` e o robô, que grava `'casado'`, deixava passar).
+- **Reenvio** de print que não casou é relido; o **vigia diário** que mandava lista de
+  "sem comprovante" foi removido (rota, lib, cron e testes).
+- **Travas na devolução** (o erro não acontece mais, não só é explicado): venda gêmea
+  (mesma cliente, mesmo valor, 3 dias) exige confirmação da venda; venda que recebeu
+  dinheiro ou tem fiado quitado não aceita "cancelou fiado"/"sem reembolso".
+- **`data_pagamento` com dia errado**: a conta de devolução nascia com 21h do dia
+  anterior (DATE em coluna timestamptz). 20 contas consertadas +
+  `supabase/migrations/2026-12-01-data-pagamento-meio-dia.sql` (trigger, provado em
+  `e2e/data-pagamento-meio-dia-pglite.cjs`). **Falta colar esse SQL no Editor.**
+- Caixa de 29/11, 30/11 e 01/12 conferidos depois das mudanças: batem, diferença R$ 0,00.
 
 ## Rodada de 27/11/2026 (manhã) — campanha Black Friday
 
