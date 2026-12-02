@@ -16,3 +16,15 @@ export function meioDiaSP(dia: string): string {
 export function precisaMeioDia(instante: string | null | undefined): boolean {
   return !!instante && String(instante).slice(11, 19) === '00:00:00'
 }
+
+/**
+ * Conserto de uma linha já gravada: se o instante está em 00:00:00, devolve o meio-dia
+ * de São Paulo do MESMO dia; se não precisa, devolve null (quem chama não escreve).
+ *
+ * Existe para o cron de manutenção, porque há caminhos que gravam `::date` dentro de
+ * RPC do banco (venda e fiado) e a correção lá exigiria colar SQL no Editor.
+ */
+export function consertoDoInstante(instante: string | null | undefined): string | null {
+  if (!precisaMeioDia(instante)) return null
+  return meioDiaSP(String(instante).slice(0, 10))
+}

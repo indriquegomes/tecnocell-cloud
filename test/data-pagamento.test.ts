@@ -3,7 +3,7 @@
 // Roda com: node --import ./test/alias.mjs test/data-pagamento.test.ts
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { meioDiaSP, precisaMeioDia } from '../lib/data-pagamento.ts'
+import { consertoDoInstante, meioDiaSP, precisaMeioDia } from '../lib/data-pagamento.ts'
 
 test('reconhece DATE gravado em coluna de instante (meia-noite UTC)', () => {
   assert.equal(precisaMeioDia('2026-12-02T00:00:00+00:00'), true)
@@ -30,4 +30,11 @@ test('o dia não anda nem virando o dia em UTC', () => {
   // 12:00 SP = 15:00 UTC no MESMO dia (21h seria o dia anterior)
   const dia = new Date(meioDiaSP('2026-12-31')).toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' })
   assert.equal(dia, '2026-12-31')
+})
+
+test('conserto do instante: só mexe no que está em 00:00, e para o mesmo dia', () => {
+  assert.equal(consertoDoInstante('2026-12-02T00:00:00+00:00'), '2026-12-02T12:00:00-03:00')
+  assert.equal(consertoDoInstante('2026-11-30T00:00:00+00:00'), '2026-11-30T12:00:00-03:00')
+  assert.equal(consertoDoInstante('2026-11-30T14:10:11+00:00'), null)
+  assert.equal(consertoDoInstante(null), null)
 })
