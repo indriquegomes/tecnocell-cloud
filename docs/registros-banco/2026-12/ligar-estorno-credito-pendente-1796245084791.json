@@ -1,0 +1,36 @@
+[
+  {
+    "lancamento_id": "01025a80-f092-463d-82ec-84289af4ed60",
+    "valor": 57,
+    "pessoa": "LUANNA MAYARA",
+    "descricao": "Estorno de crédito — devolução da venda #16200 — LUANNA MAYARA",
+    "depois": {
+      "devolucao_id": "837c0126-f429-4c3f-911a-b504bc9eac7a",
+      "pessoa_id": "6a3965747469e73a52d1ded5",
+      "forma_pagamento": "pix"
+    },
+    "antes": {
+      "devolucao_id": null,
+      "pessoa_id": null,
+      "forma_pagamento": null,
+      "conta_id": null
+    }
+  },
+  {
+    "lancamento_id": "b4ea76df-44fe-47cc-8bc1-45423e443f79",
+    "valor": 4,
+    "pessoa": "LUANNA MAYARA",
+    "descricao": "Estorno de crédito — devolução da venda #16513 — LUANNA MAYARA",
+    "depois": {
+      "devolucao_id": "80198c53-a8ec-483c-92f3-ad1da61a2ba7",
+      "pessoa_id": "6a3965747469e73a52d1ded5",
+      "forma_pagamento": "pix"
+    },
+    "antes": {
+      "devolucao_id": null,
+      "pessoa_id": null,
+      "forma_pagamento": null,
+      "conta_id": null
+    }
+  }
+]

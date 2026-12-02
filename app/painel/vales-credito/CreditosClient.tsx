@@ -303,11 +303,11 @@ export function CreditosClient({
                                     para sempre (786,00 acumulados só em outubro). */}
                                 <select
                                   name="origem"
-                                  defaultValue=""
+                                  defaultValue="PIX_PENDENTE"
                                   title="O dinheiro do vale já voltou para o cliente?"
                                   className="rounded-lg border border-gray-200 px-1.5 py-1 text-xs text-gray-600"
                                 >
-                                  <option value="">ainda vou devolver (fica a pagar)</option>
+                                  <option value="PIX_PENDENTE">vou devolver em PIX (fica a pagar no banco)</option>
                                   <option value="Dinheiro">já devolvi em dinheiro</option>
                                   <option value="PIX">já devolvi em PIX/conta</option>
                                   <option value="CANCELAR">só cancelar (não devo nada)</option>

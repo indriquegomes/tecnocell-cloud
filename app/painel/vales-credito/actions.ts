@@ -73,9 +73,15 @@ export async function estornarCredito(id: string, formData?: FormData) {
   // Escolher a origem = já entregou. Deixar em branco = ainda deve ao cliente.
   // CANCELAR = não há dinheiro a devolver (crédito errado, cliente desistiu do vale
   // ou o reembolso já foi pago fora do app): cancela o crédito sem abrir conta.
-  const origem = ((formData?.get('origem') as string | null) ?? '').trim()   // 'Dinheiro' | 'PIX' | 'CANCELAR' | ''
+  //
+  // PIX_PENDENTE = a loja VAI devolver em PIX, ainda não devolveu. A conta nasce com
+  // forma PIX e o banco da loja (e continua pendente). Era o buraco: sem forma, a
+  // conta não aparecia como dívida de banco, o robô do estorno não conseguia casar o
+  // comprovante quando o PIX saía e ela ficava pendente para sempre.
+  const origem = ((formData?.get('origem') as string | null) ?? '').trim()   // 'Dinheiro' | 'PIX' | 'PIX_PENDENTE' | 'CANCELAR' | ''
   const soCancelar = origem.toUpperCase() === 'CANCELAR'
-  const entregue = origem !== '' && !soCancelar
+  const pixPendente = origem.toUpperCase() === 'PIX_PENDENTE'
+  const entregue = origem !== '' && !soCancelar && !pixPendente
 
   // TRAVA (22/11): se a devolução desse crédito JÁ teve o reembolso pago, estornar
   // cria uma conta a pagar que não existe — o cliente recebeu o dinheiro e o crédito
@@ -192,8 +198,31 @@ export async function estornarCredito(id: string, formData?: FormData) {
     }
   }
 
+  // A conta que a RPC abriu precisa APONTAR para a devolução e para a cliente — é o
+  // que faz a tela de Devoluções e o Financeiro contarem a mesma história. A RPC não
+  // preenche esses dois campos; sem eles a conta vira órfã (não aparece na ficha do
+  // cliente nem no histórico da devolução) e ficava pendente para sempre sem forma.
+  if (lancId) {
+    const { data: creditos } = await supabase
+      .from('creditos_clientes')
+      .select('pessoa_id, devolucao_id, loja_id')
+      .eq('id', id)
+      .maybeSingle()
+    const cred = creditos as { pessoa_id?: string | null; devolucao_id?: string | null; loja_id?: string | null } | null
+    const contaIdPix = pixPendente ? await contaDaForma(supabase, 'pix', cred?.loja_id ?? null) : null
+    const { error: erroLigacao } = await supabase.from('lancamentos').update({
+      ...(cred?.devolucao_id ? { devolucao_id: cred.devolucao_id } : {}),
+      ...(cred?.pessoa_id ? { pessoa_id: cred.pessoa_id } : {}),
+      ...(pixPendente ? { forma_pagamento: 'pix' } : {}),
+      ...(contaIdPix ? { conta_id: contaIdPix } : {}),
+      updated_at: new Date().toISOString(),
+    }).eq('id', lancId)
+    if (erroLigacao) redirect(`/painel/vales-credito?erro=${encodeURIComponent(erroLigacao.message)}`)
+  }
+
   revalidatePath('/painel/vales-credito')
   revalidatePath('/painel/financeiro')   // a dívida nova (se houver) precisa aparecer lá
+  revalidatePath('/painel/devolucoes')   // e a devolução passa a mostrar o reembolso
   if (soCancelar) {
     redirect('/painel/vales-credito?ok=' + encodeURIComponent('Crédito cancelado. Nenhuma conta a pagar foi criada (o dinheiro não saiu do app).'))
   }
