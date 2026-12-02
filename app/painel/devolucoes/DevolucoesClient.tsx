@@ -39,6 +39,11 @@ export interface ItemDevolucaoLinha {
   motivo_tipo: string | null
   status_produto?: string
   loja: string
+  /**
+   * Conta a pagar que nasceu quando o crédito foi cancelado porque a cliente quis
+   * dinheiro. Sem isto a linha diz só "Crédito conta" e esconde que virou PIX a pagar.
+   */
+  estorno?: { status: string; valor: number } | null
 }
 
 // ── Constantes ────────────────────────────────────────────────────────────────
@@ -713,6 +718,19 @@ export function DevolucoesClient({
                     }`}>
                       {CREDITO_LABEL[l.tipo_credito] ?? l.tipo_credito}
                     </span>
+                    {/* O crédito foi cancelado e virou dinheiro a devolver: mostra aqui,
+                        para a linha não parecer que "ficou em crédito". */}
+                    {l.estorno && (
+                      <span
+                        title={`Conta a pagar criada quando o crédito foi cancelado: ${CREDITO_LABEL.pix} de ${fmt(l.estorno.valor)} — ${l.estorno.status === 'pago' ? 'já paga' : 'ainda em aberto no Financeiro'}`}
+                        className={`ml-1 inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-semibold whitespace-nowrap ${
+                          l.estorno.status === 'pago'
+                            ? 'bg-green-50 text-green-700 border-green-200'
+                            : 'bg-amber-50 text-amber-700 border-amber-300'
+                        }`}>
+                        {l.estorno.status === 'pago' ? '→ PIX pago' : '→ PIX a pagar'}
+                      </span>
+                    )}
                   </td>
                   <td className="px-3 py-3 opacity-0 group-hover:opacity-100 transition">
                     <button onClick={() => abrirDetalhe(l.devolucao_id, l)}

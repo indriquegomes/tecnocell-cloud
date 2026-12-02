@@ -80,6 +80,33 @@ export default async function DevolucoesPage({
     }
   }
 
+  // O que aconteceu DEPOIS do crédito: quando o vale é cancelado porque a cliente quis
+  // dinheiro, o app abre uma conta a pagar. Sem isto a devolução continua dizendo só
+  // "Crédito conta" e ninguém vê que virou PIX a pagar — foi o que confundiu o caso da
+  // LUANNA MAYARA (02/12/2026): a tela dizia crédito e o PIX ficou pendente no Financeiro.
+  const idsDevolucao = [...new Set(linhas.map((l) => l.devolucao_id))]
+  const estornoPorDev: Record<string, { status: string; valor: number }> = {}
+  if (idsDevolucao.length) {
+    const estornos = await fetchAllIn<{ devolucao_id: string | null; status: string | null; valor: number | null }>(
+      idsDevolucao,
+      (chunk, from, to) => supabase.from('lancamentos')
+        .select('devolucao_id, status, valor')
+        .eq('tipo', 'pagar')
+        .ilike('descricao', 'Estorno de crédito%')
+        .in('devolucao_id', chunk)
+        .order('id')
+        .range(from, to),
+    )
+    for (const e of estornos ?? []) {
+      if (!e.devolucao_id) continue
+      // Se houver mais de uma (estorno parcial), manda a que ainda está em aberto.
+      const atual = estornoPorDev[e.devolucao_id]
+      if (!atual || (atual.status === 'pago' && e.status === 'pendente')) {
+        estornoPorDev[e.devolucao_id] = { status: e.status ?? '', valor: Number(e.valor ?? 0) }
+      }
+    }
+  }
+
   const linhasVisiveis = linhas.filter(l =>
     (vemTodas || !l.loja || nomesPermitidos.includes(l.loja)) &&
     (!loja || l.loja === loja))
@@ -113,7 +140,7 @@ export default async function DevolucoesPage({
 
   return (
     <DevolucoesClient
-      linhas={linhasParaTela}
+      linhas={linhasParaTela.map((l) => ({ ...l, estorno: estornoPorDev[l.devolucao_id] ?? null }))}
       lojas={nomesPermitidos}
       filtros={{ de: dataInicio, ate: dataFim, q: q ?? '', loja: loja ?? '' }}
       totais={{ devolucoes: totalDevolucoesPeriodo, itens: totalItensPeriodo, valor: totalValorPeriodo }}
