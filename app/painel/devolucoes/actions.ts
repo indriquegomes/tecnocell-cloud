@@ -6,6 +6,7 @@ import { verificarSenhaLiberacao } from '@/lib/senha-liberacao'
 import { sincronizarEstoqueML } from '@/lib/mercado-livre'
 import { palavrasBusca } from '@/lib/busca-produtos'
 import { formatBRL } from '@/lib/utils'
+import { meioDiaSP, precisaMeioDia } from '@/lib/data-pagamento'
 
 export interface ItemVendaParaDevolucao {
   produto_id: string
@@ -746,6 +747,26 @@ async function registrarDevolucaoInterno(
   // lançamento dentro do RPC — usar o reembolso cheio aqui tiraria do caixa
   // dinheiro que na verdade voltou por PIX/cartão.
   const reembolsoDinheiro = Number((data as { reembolso_dinheiro?: number }).reembolso_dinheiro ?? 0)
+
+  // O dinheiro saiu AGORA. A RPC cria a conta já paga e, por gravar um DATE em coluna
+  // timestamptz, ela nasce em 00:00 UTC — que em São Paulo é 21h do dia ANTERIOR. O
+  // Caixa lia a devolução num dia e o Financeiro no outro (foi o caso do MIGUEL ANGEL
+  // PAIXAO BORGES, R$ 51,00). Aqui o instante é acertado na hora da gravação; se o
+  // banco tiver o trigger de data_pagamento, isto não acha nada para corrigir.
+  {
+    const { data: contasDaDev } = await supabase
+      .from('lancamentos')
+      .select('id, data_pagamento')
+      .eq('devolucao_id', devolucaoId)
+      .eq('tipo', 'pagar')
+    const diaDoFato = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' })
+    for (const c of (contasDaDev ?? []) as { id: string; data_pagamento: string | null }[]) {
+      if (!precisaMeioDia(c.data_pagamento)) continue
+      await supabase.from('lancamentos')
+        .update({ data_pagamento: meioDiaSP(diaDoFato), updated_at: new Date().toISOString() })
+        .eq('id', c.id)
+    }
+  }
 
   for (const item of input.itens) {
     void sincronizarEstoqueML(item.produto_id)
