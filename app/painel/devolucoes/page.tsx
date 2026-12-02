@@ -37,8 +37,8 @@ export default async function DevolucoesPage({
   const nomesPermitidos = permitidas.map(l => l.nome)
   const vendaIds = [...new Set((devRaw as { venda_id?: string | null }[]).map(d => d.venda_id).filter(Boolean))] as string[]
   const vendasData = vendaIds.length
-    ? await fetchAllIn<{ id: string; caixa_id: string | null }>(vendaIds, (chunk, from, to) => supabase.from('vendas').select('id, caixa_id').in('id', chunk).range(from, to))
-    : [] as { id: string; caixa_id: string | null }[]
+    ? await fetchAllIn<{ id: string; caixa_id: string | null; numero: number | null }>(vendaIds, (chunk, from, to) => supabase.from('vendas').select('id, caixa_id, numero').in('id', chunk).range(from, to))
+    : [] as { id: string; caixa_id: string | null; numero: number | null }[]
   const caixaIds = [...new Set((vendasData ?? []).map(v => v.caixa_id).filter(Boolean))] as string[]
   const caixasData = caixaIds.length
     ? await fetchAllIn<{ id: string; loja_id: string | null }>(caixaIds, (chunk, from, to) => supabase.from('caixas').select('id, loja_id').in('id', chunk).range(from, to))
@@ -46,6 +46,7 @@ export default async function DevolucoesPage({
   const nomeLoja: Record<string, string> = Object.fromEntries(todasLojas.map(l => [l.id, l.nome]))
   const lojaDoCaixa: Record<string, string | null> = Object.fromEntries((caixasData ?? []).map(c => [c.id, c.loja_id]))
   const caixaDaVenda: Record<string, string | null> = Object.fromEntries((vendasData ?? []).map(v => [v.id, v.caixa_id]))
+  const numeroDaVenda: Record<string, number | null> = Object.fromEntries((vendasData ?? []).map(v => [v.id, v.numero ?? null]))
   const lojaDaVenda = (vid: string | null): string => {
     const cx = vid ? caixaDaVenda[vid] : null
     const lj = cx ? lojaDoCaixa[cx] : null
@@ -64,6 +65,7 @@ export default async function DevolucoesPage({
         item_id:      item.id,
         devolucao_id: d.id,
         venda_id:     d.venda_id ?? null,
+        venda_numero: d.venda_id ? (numeroDaVenda[d.venda_id] ?? null) : null,
         created_at:   d.created_at,
         pessoa_nome:  d.pessoa_nome ?? null,
         operador:     d.vendedor_nome ?? null,

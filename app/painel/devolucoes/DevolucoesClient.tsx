@@ -27,6 +27,8 @@ export interface ItemDevolucaoLinha {
   item_id: string
   devolucao_id: string
   venda_id: string | null
+  /** número da venda no app (#16337) — o que a pessoa usa para achar a venda */
+  venda_numero?: number | null
   created_at: string
   pessoa_nome: string | null
   operador: string | null
@@ -154,6 +156,7 @@ export function DevolucoesClient({
       l.produto_nome.toLowerCase().includes(b) ||
       l.pessoa_nome?.toLowerCase().includes(b) ||
       l.venda_id?.toLowerCase().includes(b) ||
+      (l.venda_numero != null && String(l.venda_numero).includes(b)) ||
       l.operador?.toLowerCase().includes(b) ||
       l.motivo?.toLowerCase().includes(b) ||
       motivoDevolucao(l.motivo_tipo)?.label.toLowerCase().includes(b)
@@ -673,8 +676,10 @@ export function DevolucoesClient({
               ) : linhasFiltradas.map((l) => (
                 <tr key={l.item_id} className="hover:bg-blue-50/60/60 transition group">
                   <td className="px-4 py-3 whitespace-nowrap">
+                    {/* Número da VENDA (#16337) — é por ele que a atendente acha a venda.
+                        O id interno (`1381519d-…`) não serve para gente: fica só na busca. */}
                     <span className="font-mono text-xs font-semibold text-blue-600 bg-blue-50 border border-blue-100 rounded px-1.5 py-0.5">
-                      {l.venda_id ? l.venda_id.slice(0, 8).toUpperCase() : '—'}
+                      {l.venda_numero ? `#${l.venda_numero}` : (l.venda_id ? '—' : '—')}
                     </span>
                   </td>
                   <td className="px-4 py-3 whitespace-nowrap text-xs text-gray-500">{fmtDt(l.created_at)}</td>
