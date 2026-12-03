@@ -1,0 +1,351 @@
+{
+  "quando": "2026-12-03T14:04:52.543Z",
+  "promocao": "RESSACA DE BLACK FRIDAY — QUEIMA DE ESTOQUE",
+  "hoje": "2026-12-03",
+  "itens": [
+    {
+      "produto_id": "6894a5523a67e09d0df09f2b",
+      "codigo": "10837",
+      "nome": "CABO A'GOLD TIPO C IPHONE/LIGHTNING 30W CB102",
+      "preco_cadastro": 42,
+      "preco_promocional": 8.5
+    },
+    {
+      "produto_id": "65b162bfc2608a5a97c3c144",
+      "codigo": null,
+      "nome": "CABO AUXILIAR P2 X P2 LEHMOX LEY-16",
+      "preco_cadastro": 32,
+      "preco_promocional": 3
+    },
+    {
+      "produto_id": "6a83081beb7d6a085fa36665",
+      "codigo": "12450",
+      "nome": "CABO DE AUDIO E VIDEO KAPBOM KAP-AV-35",
+      "preco_cadastro": 4,
+      "preco_promocional": 3.5
+    },
+    {
+      "produto_id": "6a1069dc367b2052a6a359c7",
+      "codigo": "12101",
+      "nome": "CABO HDMI KAPBOM VGA X VGA KAP-DMI-VGA 3M",
+      "preco_cadastro": 10.5,
+      "preco_promocional": 8.5
+    },
+    {
+      "produto_id": "6a82fd595578f5ed09e4ac1f",
+      "codigo": "12439",
+      "nome": "CABO USB INOVA IPHONE/LIGHTNING SAQUINHO 3.1A 1 METRO MD-13478",
+      "preco_cadastro": 2.5,
+      "preco_promocional": 2
+    },
+    {
+      "produto_id": "6a971da18d46c0427006c5d9",
+      "codigo": "12551",
+      "nome": "CABO USB INOVA TIPO C 1M HBT-8802",
+      "preco_cadastro": 4.5,
+      "preco_promocional": 4
+    },
+    {
+      "produto_id": "6a971ddad403f1ab2b3d8dce",
+      "codigo": "12552",
+      "nome": "CABO USB INOVA TIPO C CX COLORIDA CBO-6092",
+      "preco_cadastro": 6.2,
+      "preco_promocional": 5
+    },
+    {
+      "produto_id": "6a82fd1c550a6656545f4311",
+      "codigo": "12438",
+      "nome": "CABO USB INOVA TIPO C SAQUINHO 3.1A 1 METRO MD-13477",
+      "preco_cadastro": 2.3,
+      "preco_promocional": 2
+    },
+    {
+      "produto_id": "6a8311c0b87c1f2072b47bdc",
+      "codigo": "12463",
+      "nome": "CABO USB INOVA V8 CBO-6157",
+      "preco_cadastro": 2.6,
+      "preco_promocional": 2.2
+    },
+    {
+      "produto_id": "6a106c91017a11ee66d7613c",
+      "codigo": "12109",
+      "nome": "CABO USB TURBO CARTELADO IPHONE/LIGHTNING 25W",
+      "preco_cadastro": 3,
+      "preco_promocional": 2.5
+    },
+    {
+      "produto_id": "6a106a7960753487f695c15b",
+      "codigo": "12103",
+      "nome": "CABO USB TURBO CARTELADO TIPO C 25W",
+      "preco_cadastro": 2.5,
+      "preco_promocional": 2
+    },
+    {
+      "produto_id": "6a8308c8eb7d6a085fa3772e",
+      "codigo": "12452",
+      "nome": "CAIXA DE SOM/RADIO KAPBOM KA-8910 E",
+      "preco_cadastro": 133,
+      "preco_promocional": 100
+    },
+    {
+      "produto_id": "6a830d0eb87c1f2072b3f380",
+      "codigo": "12460",
+      "nome": "CAIXA DE SOM/RADIO KAPBOM KA-8002 C",
+      "preco_cadastro": 24,
+      "preco_promocional": 20
+    },
+    {
+      "produto_id": "690b8d20883c7332c3298eeb",
+      "codigo": "11376",
+      "nome": "CAMERA INTELIGENTE COM VISOR INOVA MD-12772",
+      "preco_cadastro": 242,
+      "preco_promocional": 100
+    },
+    {
+      "produto_id": "6a83121ef47faee053fc823a",
+      "codigo": "12464",
+      "nome": "CARREGADOR COMPLETO TIPO C BASIKE IPHONE/LIGHTNING 27W MD-CAR271A",
+      "preco_cadastro": 21.5,
+      "preco_promocional": 17
+    },
+    {
+      "produto_id": "6a83115e8129bf9acc22766d",
+      "codigo": "12462",
+      "nome": "CARREGADOR COMPLETO USB KAPBOM IPHONE/LIGHTNING 5.1A KA-5605-5G",
+      "preco_cadastro": 35,
+      "preco_promocional": 7.5
+    },
+    {
+      "produto_id": "63dbc6e859a9c831c4fefdd6",
+      "codigo": "02089",
+      "nome": "CARREGADOR COMPLETO USB TIPO C 20W CAR-2176D",
+      "preco_cadastro": 53,
+      "preco_promocional": 13
+    },
+    {
+      "produto_id": "689f8eb39e10f32d6a0a8df5",
+      "codigo": "10884",
+      "nome": "CARREGADOR VEICULAR INOVA IPHONE/LIGHTNING 3.4A CAR-3221A",
+      "preco_cadastro": 41,
+      "preco_promocional": 7.5
+    },
+    {
+      "produto_id": "689f8e6b9e10f32d6a0a8d0b",
+      "codigo": "10883",
+      "nome": "CARREGADOR VEICULAR INOVA TIPO C 3.4A CAR-3216C",
+      "preco_cadastro": 40,
+      "preco_promocional": 7
+    },
+    {
+      "produto_id": "6a82fd8c804170a2c5b854ee",
+      "codigo": "12440",
+      "nome": "COPO TERMICO 600ML WU-492",
+      "preco_cadastro": 34.9,
+      "preco_promocional": 28
+    },
+    {
+      "produto_id": "65c3f6354e04258e29beff8e",
+      "codigo": "03393",
+      "nome": "FONE BLUETOOTH BASIKE TWS BA-FON6694",
+      "preco_cadastro": 107,
+      "preco_promocional": 39
+    },
+    {
+      "produto_id": "6a82fc317c5f2130b8d0fb5e",
+      "codigo": "12435",
+      "nome": "FONE COM FIO INOVA IPHONE/LIGHTNING LE-FON008 (SAQUINHO)",
+      "preco_cadastro": 7.9,
+      "preco_promocional": 6.5
+    },
+    {
+      "produto_id": "6a82fc948129bf9acc1fe6f7",
+      "codigo": "12436",
+      "nome": "FONE COM FIO INOVA TIPO C LE-FON009 (SAQUINHO)",
+      "preco_cadastro": 7.9,
+      "preco_promocional": 6.5
+    },
+    {
+      "produto_id": "683601cb3e287f8cdf3668c1",
+      "codigo": "10622",
+      "nome": "FONE COM FIO P2 INOVA SAQUINHO FON-10066/MD-10066 (COM BORRACHINHA)",
+      "preco_cadastro": 29,
+      "preco_promocional": 2
+    },
+    {
+      "produto_id": "6a831024b87c1f2072b452f8",
+      "codigo": "12461",
+      "nome": "FONE COM FIO P2 KAPBOM SAQUINHO KA-716 (SEM BORRACHINHA)",
+      "preco_cadastro": 3.2,
+      "preco_promocional": 3
+    },
+    {
+      "produto_id": "6a106bd32b07d51464f34642",
+      "codigo": "12107",
+      "nome": "FONE COM FIO P2 KAPBOM SAQUINHO KA-733B (COM BORRACHINHA)",
+      "preco_cadastro": 9.9,
+      "preco_promocional": 2
+    },
+    {
+      "produto_id": "67d306a883215293eb50a362",
+      "codigo": "03535",
+      "nome": "FONE SEM FIO BLUETOOTH HEADPHONE KAPBOM KA-960",
+      "preco_cadastro": 83,
+      "preco_promocional": 30
+    },
+    {
+      "produto_id": "6a830870d425a3dd7c94616c",
+      "codigo": "12451",
+      "nome": "FONE SEM FIO BLUETOOTH HEADPHONE KAPBOM KA-980 GATINHO",
+      "preco_cadastro": 33,
+      "preco_promocional": 25
+    },
+    {
+      "produto_id": "6a830653f47faee053fb52e0",
+      "codigo": "12445",
+      "nome": "FONE SEM FIO BLUETOOTH HEADPHONE KAPBOM KA-P9 B",
+      "preco_cadastro": 49,
+      "preco_promocional": 36
+    },
+    {
+      "produto_id": "6a83069ace17e022e0f11185",
+      "codigo": "12446",
+      "nome": "FONE SEM FIO BLUETOOTH KAPBOM KA-916 B",
+      "preco_cadastro": 27,
+      "preco_promocional": 20
+    },
+    {
+      "produto_id": "690b8192eb0c43dc1ecec68d",
+      "codigo": "11356",
+      "nome": "FONE SEM FIO INOVA MD-11109/FON-11109",
+      "preco_cadastro": 84,
+      "preco_promocional": 30
+    },
+    {
+      "produto_id": "68cd8389381bb61ef686d530",
+      "codigo": "11152",
+      "nome": "FONTE ADAPTADOR INOVA AC/DC 3.1A 9V MD-12214/IT-BLUE LE-9000 (VERSÃO FINA)",
+      "preco_cadastro": 36,
+      "preco_promocional": 6.5
+    },
+    {
+      "produto_id": "6a8306e4ce17e022e0f11725",
+      "codigo": "12447",
+      "nome": "FONTE USB INOVA 2USB CAR-12724",
+      "preco_cadastro": 8.8,
+      "preco_promocional": 7
+    },
+    {
+      "produto_id": "6a82fb97886e8de533059b90",
+      "codigo": "12433",
+      "nome": "GARRAFA TERMICA 800ML LE-WU022",
+      "preco_cadastro": 26.9,
+      "preco_promocional": 20
+    },
+    {
+      "produto_id": "6a8309a7550a66565460bd91",
+      "codigo": "12455",
+      "nome": "KIT TECLADO E MOUSE COM FIO KAPBOM KA-5880",
+      "preco_cadastro": 55,
+      "preco_promocional": 44
+    },
+    {
+      "produto_id": "6a830b53ce17e022e0f1d9f4",
+      "codigo": "12456",
+      "nome": "KIT TECLADO E MOUSE COM FIO KAPBOM KA-670",
+      "preco_cadastro": 48,
+      "preco_promocional": 38
+    },
+    {
+      "produto_id": "6a8308fe965c25667fc9e70d",
+      "codigo": null,
+      "nome": "LUMINARIA/BASTÃO DE LUZ INOVA MD-13409",
+      "preco_cadastro": 42,
+      "preco_promocional": 20
+    },
+    {
+      "produto_id": "6a1063f653067e796a7cf221",
+      "codigo": "744807028252",
+      "nome": "MICROFONE LAPELA SEM FIO BASIKE IPHONE/LIGHTNING BA-MIC00002",
+      "preco_cadastro": 75,
+      "preco_promocional": 55
+    },
+    {
+      "produto_id": "6a524967450722341acfadce",
+      "codigo": "12302",
+      "nome": "MOUSE COM FIO LEHMOX LEY-28",
+      "preco_cadastro": 12,
+      "preco_promocional": 10
+    },
+    {
+      "produto_id": "69f365e0803cc4b24bbb6fd9",
+      "codigo": null,
+      "nome": "MOUSE SEM FIO KAPBOM KA-602",
+      "preco_cadastro": 25,
+      "preco_promocional": 16
+    },
+    {
+      "produto_id": "6a830c9ed425a3dd7c94c3ea",
+      "codigo": "12459",
+      "nome": "POWERBANK BASIKE 20000MAH B-079B",
+      "preco_cadastro": 77,
+      "preco_promocional": 65
+    },
+    {
+      "produto_id": "690b86e53d055d15c486e8ac",
+      "codigo": "11367",
+      "nome": "RADIO/CAIXA DE SOM COM RELOGIO INOVA RAD-12569",
+      "preco_cadastro": 96,
+      "preco_promocional": 20
+    },
+    {
+      "produto_id": "671f9614385000f2414487b5",
+      "codigo": "06483",
+      "nome": "RELOGIO SMART WATCH BASIKE S10 ULTRA+",
+      "preco_cadastro": 141,
+      "preco_promocional": 59
+    },
+    {
+      "produto_id": "6a830971550a66565460b91f",
+      "codigo": "12454",
+      "nome": "REPETIDOR WIFI KAPBOM KA-X338 G",
+      "preco_cadastro": 47,
+      "preco_promocional": 40
+    },
+    {
+      "produto_id": "f4c572ef-b903-4428-aec7-574202b9de01",
+      "codigo": null,
+      "nome": "TAG RASTREADORA A'GOLD TCD-06A (SOMENTE IOS)",
+      "preco_cadastro": 95,
+      "preco_promocional": 55
+    },
+    {
+      "produto_id": "69d7ab578543e4a9a57c25f2",
+      "codigo": "11898",
+      "nome": "TAG RASTREADORA A'GOLD TCD-06F (SOMENTE ANDROID)",
+      "preco_cadastro": 65,
+      "preco_promocional": 55
+    },
+    {
+      "produto_id": "6a6a4d620122d6e117239484",
+      "codigo": "12355",
+      "nome": "TECLADO COM FIO KAPBOM KA-691",
+      "preco_cadastro": 35,
+      "preco_promocional": 30
+    },
+    {
+      "produto_id": "6a95ab6cfa3edf4688093b16",
+      "codigo": "12532",
+      "nome": "TRIPE DE MESA",
+      "preco_cadastro": 28,
+      "preco_promocional": 21
+    },
+    {
+      "produto_id": "63dbc6ea59a9c831c4fefe4e",
+      "codigo": "07615",
+      "nome": "TV BOX MXQ PRO 5G 4K",
+      "preco_cadastro": 200,
+      "preco_promocional": 90
+    }
+  ],
+  "antes": null
+}
