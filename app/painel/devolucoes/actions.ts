@@ -756,14 +756,20 @@ async function registrarDevolucaoInterno(
   {
     const { data: contasDaDev } = await supabase
       .from('lancamentos')
-      .select('id, data_pagamento')
+      .select('id, data_pagamento, pessoa_id')
       .eq('devolucao_id', devolucaoId)
       .eq('tipo', 'pagar')
     const diaDoFato = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' })
-    for (const c of (contasDaDev ?? []) as { id: string; data_pagamento: string | null }[]) {
-      if (!precisaMeioDia(c.data_pagamento)) continue
+    for (const c of (contasDaDev ?? []) as { id: string; data_pagamento: string | null; pessoa_id: string | null }[]) {
+      const correcao: Record<string, unknown> = {}
+      if (precisaMeioDia(c.data_pagamento)) correcao.data_pagamento = meioDiaSP(diaDoFato)
+      // A RPC grava o NOME em texto e deixa `pessoa_id` vazio: a conta não aparece na
+      // ficha do cliente nem em relatório por pessoa (RAFAEL DA SILVEIRA FERREIRA,
+      // R$ 55,00, 02/12/2026). O vínculo vem da venda, que já está no input.
+      if (!c.pessoa_id && input.pessoa_id) correcao.pessoa_id = input.pessoa_id
+      if (!Object.keys(correcao).length) continue
       await supabase.from('lancamentos')
-        .update({ data_pagamento: meioDiaSP(diaDoFato), updated_at: new Date().toISOString() })
+        .update({ ...correcao, updated_at: new Date().toISOString() })
         .eq('id', c.id)
     }
   }

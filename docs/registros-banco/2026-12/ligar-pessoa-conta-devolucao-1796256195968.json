@@ -1,0 +1,114 @@
+[
+  {
+    "lancamento_id": "0307b447-e17b-41e9-bbb1-4c562557925c",
+    "valor": 74,
+    "pessoa": "JHONATAN OLIVEIRA",
+    "pessoa_id": "672f9e71744edd55905dd403",
+    "origem": "venda",
+    "antes": null
+  },
+  {
+    "lancamento_id": "07fd533d-b300-4ff8-bf5a-c6f369332121",
+    "valor": 55,
+    "pessoa": "RAFAEL DA SILVEIRA FERREIRA",
+    "pessoa_id": "640c9fabbd5c9783aea983b8",
+    "origem": "venda",
+    "antes": null
+  },
+  {
+    "lancamento_id": "0e612bf9-80cc-4722-85ad-84d64338ed38",
+    "valor": 210,
+    "pessoa": "LUIS AMERICO LOPES DE BARROS",
+    "pessoa_id": "67879c876f3ae95eeeffd838",
+    "origem": "venda",
+    "antes": null
+  },
+  {
+    "lancamento_id": "1c61b135-86bb-491d-a321-193dbd08c136",
+    "valor": 77,
+    "pessoa": "LARISSA DA ROCHA CARVALHO (PLAYTEC)",
+    "pessoa_id": "64944473263e3dfb09ea5254",
+    "origem": "venda",
+    "antes": null
+  },
+  {
+    "lancamento_id": "3e5db008-6fb9-4477-8b84-e323e14be43a",
+    "valor": 61,
+    "pessoa": "DOUGLAS FRANCISCO DE LIMA",
+    "pessoa_id": "63d91daa59a9c82974728a6d",
+    "origem": "venda",
+    "antes": null
+  },
+  {
+    "lancamento_id": "6db2f6d2-91a0-4b5c-93e8-28e0ca77bd1a",
+    "valor": 76,
+    "pessoa": "ALBERT BARBOSA DA SILVA",
+    "pessoa_id": "66c89a85577e595cfe700f5b",
+    "origem": "venda",
+    "antes": null
+  },
+  {
+    "lancamento_id": "7b0e4245-ee25-40d5-b97b-c4dc51908c5a",
+    "valor": 58,
+    "pessoa": "RR CELULARES",
+    "pessoa_id": "6463e2e6bc0876c2c2edf6be",
+    "origem": "venda",
+    "antes": null
+  },
+  {
+    "lancamento_id": "9e07b837-a76e-45e9-ab27-2f4713530950",
+    "valor": 51,
+    "pessoa": "MIGUEL ANGEL PAIXAO BORGES",
+    "pessoa_id": "64aee2be505cb7a487b69a03",
+    "origem": "venda",
+    "antes": null
+  },
+  {
+    "lancamento_id": "9edfcbe9-1f58-4345-b717-f0b2ee1902b2",
+    "valor": 76,
+    "pessoa": "SERGIO CELULARES",
+    "pessoa_id": "63d91da559a9c8297472898d",
+    "origem": "venda",
+    "antes": null
+  },
+  {
+    "lancamento_id": "abfcb428-a25c-4c66-a304-2ba65490b42e",
+    "valor": 52,
+    "pessoa": null,
+    "pessoa_id": "642c2782be48f077f9b91849",
+    "origem": "venda",
+    "antes": null
+  },
+  {
+    "lancamento_id": "b2e75e3c-08f2-4fda-8494-27b3e6638e3a",
+    "valor": 100,
+    "pessoa": null,
+    "pessoa_id": "64287ae9b928a9976cb8388a",
+    "origem": "venda",
+    "antes": null
+  },
+  {
+    "lancamento_id": "d7c920d3-641d-455c-a02f-eccb374ec177",
+    "valor": 15,
+    "pessoa": "CAUE GUILHERME DA SILVA FELICIO",
+    "pessoa_id": "66749d056522861f22f3a270",
+    "origem": "venda",
+    "antes": null
+  },
+  {
+    "lancamento_id": "ec0b25b4-a854-49c8-890e-11e50e7b8f78",
+    "valor": 210,
+    "pessoa": null,
+    "pessoa_id": "63d91da559a9c82974728990",
+    "origem": "venda",
+    "antes": null
+  },
+  {
+    "lancamento_id": "f1b412b6-a022-4d7e-8e2a-02013f18b133",
+    "valor": 74,
+    "pessoa": "DOUGLAS FRANCISCO DE LIMA",
+    "pessoa_id": "63d91daa59a9c82974728a6d",
+    "origem": "venda",
+    "antes": null
+  }
+]
