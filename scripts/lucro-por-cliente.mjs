@@ -16,8 +16,9 @@ import fs from 'node:fs'
 import { createClient } from '@supabase/supabase-js'
 
 const TODOS = process.argv.includes('--todos')
+const GRUPO = process.argv.find((a) => a.startsWith('--grupo='))?.slice('--grupo='.length) ?? null
 const BUSCA = (process.argv[2] ?? '').trim()
-if (!BUSCA && !TODOS) { console.error('uso: node scripts/lucro-por-cliente.mjs "NOME OU PEDAÇO DO NOME"   |   node scripts/lucro-por-cliente.mjs --todos'); process.exit(1) }
+if (!BUSCA && !TODOS && !GRUPO) { console.error('uso: node scripts/lucro-por-cliente.mjs "NOME"   |   --todos   |   --grupo=TRICELL'); process.exit(1) }
 
 const env = Object.fromEntries(
   fs.readFileSync('.env.local', 'utf8').split(/\r?\n/)
@@ -57,10 +58,19 @@ const mesSP = (iso) => {
 // --todos: ranking de lucro REAL por cliente (histórico inteiro, nada gravado).
 // Lê as tabelas grandes uma vez (vendas/itens/devoluções) e soma em memória.
 // ---------------------------------------------------------------------------
-if (TODOS) {
+if (TODOS || GRUPO) {
   const t0 = Date.now()
-  const vendas = await tudo((a, b) => s.from('vendas')
-    .select('id, numero, created_at, total, pessoa_id, status').eq('status', 'concluida').order('id').range(a, b))
+  // --grupo=TRICELL: soma cadastros diferentes que são a MESMA loja.
+  const grupoIds = GRUPO
+    ? new Set((await tudo((a, b) => s.from('pessoas').select('id, nome').ilike('nome', `%${GRUPO}%`).order('id').range(a, b))).map((p) => p.id))
+    : null
+  if (grupoIds && grupoIds.size === 0) { console.log(`nenhum cadastro com "${GRUPO}"`); process.exit(0) }
+  const vendas = grupoIds
+    ? await tudo((a, b) => s.from('vendas')
+      .select('id, numero, created_at, total, pessoa_id, status').eq('status', 'concluida')
+      .in('pessoa_id', [...grupoIds]).order('id').range(a, b))
+    : await tudo((a, b) => s.from('vendas')
+      .select('id, numero, created_at, total, pessoa_id, status').eq('status', 'concluida').order('id').range(a, b))
   const comPessoa = vendas.filter((v) => v.pessoa_id)
   const vendaDe = new Map(comPessoa.map((v) => [v.id, v]))
   const itens = await tudo((a, b) => s.from('itens_venda')
@@ -72,18 +82,21 @@ if (TODOS) {
   const zero = () => ({ n: 0, fat: 0, custo: 0, dev: 0, devCusto: 0, nDev: 0 })
   const pega = (pid) => { const r = acc.get(pid) ?? zero(); acc.set(pid, r); return r }
   const custoDe = new Map()
+  const custoVenda = new Map()
   for (const it of itens) {
     const v = vendaDe.get(it.venda_id)
     if (!v) continue
     const c = Number(it.custo_unitario ?? custoAtual.get(it.produto_id) ?? 0)
     custoDe.set(`${it.venda_id}|${it.produto_id}`, c)
+    const lin = c * Number(it.quantidade ?? 0)
+    custoVenda.set(it.venda_id, (custoVenda.get(it.venda_id) ?? 0) + lin)
     const r = pega(v.pessoa_id)
-    r.custo += c * Number(it.quantidade ?? 0)
+    r.custo += lin
   }
   for (const v of comPessoa) pega(v.pessoa_id).n++, (pega(v.pessoa_id).fat += Number(v.total ?? 0))
 
   const devs = await tudo((a, b) => s.from('devolucoes')
-    .select('id, venda_id, valor_total, status').neq('status', 'cancelada').order('id').range(a, b))
+    .select('id, venda_id, valor_total, status, created_at').neq('status', 'cancelada').order('id').range(a, b))
   const devDe = new Map(devs.filter((d) => vendaDe.has(d.venda_id)).map((d) => [d.id, d]))
   for (const d of devDe.values()) {
     const r = pega(vendaDe.get(d.venda_id).pessoa_id)
@@ -91,10 +104,14 @@ if (TODOS) {
   }
   const devItens = await tudo((a, b) => s.from('itens_devolucao')
     .select('id, devolucao_id, produto_id, quantidade, status_produto').in('status_produto', ['ok']).order('id').range(a, b))
+  const devCustoMes = new Map()
   for (const it of devItens) {
     const d = devDe.get(it.devolucao_id)
     if (!d) continue
-    pega(vendaDe.get(d.venda_id).pessoa_id).devCusto += Number(it.quantidade ?? 0) * (custoDe.get(`${d.venda_id}|${it.produto_id}`) ?? 0)
+    const c = Number(it.quantidade ?? 0) * (custoDe.get(`${d.venda_id}|${it.produto_id}`) ?? 0)
+    pega(vendaDe.get(d.venda_id).pessoa_id).devCusto += c
+    const k = mesSP(d.created_at)
+    devCustoMes.set(k, (devCustoMes.get(k) ?? 0) + c)
   }
 
   const nomes = new Map((await tudo((a, b) => s.from('pessoas').select('id, nome').order('id').range(a, b))).map((p) => [p.id, p.nome]))
@@ -108,11 +125,56 @@ if (TODOS) {
   const pctMargem = (l) => (l.fat > 0 ? (l.lucro / l.fat) * 100 : 0)
   const pctDev = (l) => (l.fat > 0 ? (l.dev / l.fat) * 100 : 0)
   const top = [...linhas].sort((a, b) => b.lucro - a.lucro)
+  const linha = (i, l) => `${String(i).padStart(3)} ${l.nome.slice(0, 34).padEnd(34)} ${String(l.n).padStart(4)}  fat ${campos(l.fat, 12)}  lucro ${campos(l.lucro, 11)}  ${ps(pctMargem(l)).padStart(6)}  dev ${ps(pctDev(l)).padStart(6)}`
+
+  // ---- modo GRUPO: cadastros diferentes que são a MESMA loja, somados ----
+  if (grupoIds) {
+    const inIds = [...grupoIds]
+    console.log(`GRUPO "${GRUPO}" · ${linhas.length} cadastro(s) somados como UMA loja · ${tot.n} vendas`)
+    console.log(`faturamento ${brl(tot.fat)} − custo ${brl(tot.custo)} − devoluções ${brl(tot.dev)} + peça de volta ${brl(tot.devCusto)} = LUCRO ${brl(tot.lucro)} · margem ${ps(pctMargem(tot))}`)
+    const dt = comPessoa.map((v) => String(v.created_at)).sort()
+    console.log(`período: ${dia(dt[0])} → ${dia(dt.at(-1))} · ticket médio ${brl(tot.n ? tot.fat / tot.n : 0)}`)
+    console.log('')
+    console.log('CADASTROS (cada um e o que soma):')
+    top.forEach((l, i) => console.log(linha(i + 1, l)))
+    console.log('')
+    const porMes = new Map()
+    for (const v of comPessoa) {
+      const k = mesSP(v.created_at)
+      const r = porMes.get(k) ?? { n: 0, fat: 0, custo: 0, dev: 0 }
+      r.n++; r.fat += Number(v.total ?? 0); r.custo += custoVenda.get(v.id) ?? 0
+      porMes.set(k, r)
+    }
+    for (const d of devDe.values()) {
+      const k = mesSP(d.created_at)
+      const r = porMes.get(k) ?? { n: 0, fat: 0, custo: 0, dev: 0 }
+      r.dev += Number(d.valor_total ?? 0)
+      porMes.set(k, r)
+    }
+    console.log('POR MÊS:')
+    for (const [k, r] of [...porMes].sort()) {
+      const lucro = r.fat - r.custo - r.dev + (devCustoMes.get(k) ?? 0)
+      console.log(`  ${k} · ${String(r.n).padStart(4)} venda(s) · fat ${campos(r.fat, 12)} · custo ${campos(r.custo, 11)} · lucro ${campos(lucro, 11)} · ${ps(r.fat ? (lucro / r.fat) * 100 : 0).padStart(6)}${r.dev ? `  (devolvido ${brl(r.dev)})` : ''}`)
+    }
+    console.log('')
+    const { data: pend } = await s.from('lancamentos').select('valor, valor_pago, data_vencimento').in('pessoa_id', inIds).eq('status', 'pendente')
+    const { data: cred } = await s.from('creditos_clientes').select('tipo, valor').in('pessoa_id', inIds)
+    const saldoCred = (cred ?? []).reduce((a, c) => a + (c.tipo === 'uso' || c.tipo === 'estorno' ? -Number(c.valor) : Number(c.valor)), 0)
+    console.log(`EM ABERTO: fiado ${pend?.length ?? 0} linha(s) · ${brl((pend ?? []).reduce((a, l) => a + Number(l.valor ?? 0) - Number(l.valor_pago ?? 0), 0))} · vale-crédito ${brl(saldoCred)}`)
+    console.log(`devoluções: ${devDe.size} · ${brl(tot.dev)} (${ps(pctDev(tot))} do faturamento)`)
+    console.log('')
+    console.log('20 MAIORES LUCROS EM UMA VENDA:')
+    const porVenda = comPessoa.map((v) => ({
+      ...v, lucro: Number(v.total ?? 0) - (custoVenda.get(v.id) ?? 0),
+    })).sort((a, b) => b.lucro - a.lucro).slice(0, 20)
+    for (const v of porVenda) console.log(`  ${dia(v.created_at)} · venda ${v.numero} · fat ${brl(v.total)} · lucro ${brl(v.lucro)}`)
+    console.log('')
+    process.exit(0)
+  }
 
   console.log(`HISTÓRICO INTEIRO · ${linhas.length} clientes com venda · ${tot.n} vendas concluídas`)
   console.log(`faturamento ${brl(tot.fat)} − custo ${brl(tot.custo)} − devoluções ${brl(tot.dev)} + peça de volta ${brl(tot.devCusto)} = LUCRO ${brl(tot.lucro)} · margem ${ps(pctMargem(tot))}`)
   console.log('')
-  const linha = (i, l) => `${String(i).padStart(3)} ${l.nome.slice(0, 34).padEnd(34)} ${String(l.n).padStart(4)}  fat ${campos(l.fat, 12)}  lucro ${campos(l.lucro, 11)}  ${ps(pctMargem(l)).padStart(6)}  dev ${ps(pctDev(l)).padStart(6)}`
   console.log('TOP 20 POR LUCRO:')
   console.log('  #  cliente                              vendas    faturamento        lucro   margem    devol.')
   top.slice(0, 20).forEach((l, i) => console.log(linha(i + 1, l)))

@@ -1,0 +1,78 @@
+{
+  "criado_em": "2026-12-03T00:10:22.338Z",
+  "origem": {
+    "nome": "ATACADO1",
+    "id": "74f5fea6-cbc9-4f12-8702-27c54eb9ff88"
+  },
+  "destino": {
+    "nome": "TRICELL",
+    "id": "a872df6b-b27e-43db-9371-6e14c10ca5c1"
+  },
+  "multiplicador": 1.025,
+  "linhas_origem": 8172,
+  "inseridos": 0,
+  "atualizados": 8172,
+  "desfazer": "node scripts/tabela-preco-derivada.mjs --destino=TRICELL --desfazer",
+  "amostra": [
+    {
+      "produto": "PELICULA 3D IPHONE 13/13 PRO/14/14 PRO/16E",
+      "antes": 4,
+      "depois": 4.1
+    },
+    {
+      "produto": "CONECTOR SOLTO LG K10 2018/K11/K11 PLUS/K11+/LENOVO K5 A6020/SAMSUNG A10S A107",
+      "antes": 3,
+      "depois": 3.08
+    },
+    {
+      "produto": "FRONTAL SAMSUNG A03 CORE A032 LCD PREMIUM COM ARO VIVID",
+      "antes": 67,
+      "depois": 68.68
+    },
+    {
+      "produto": "FRONTAL MOTOROLA G05 XT2523/G15 XT2521-2 LCD PREMIUM VIVID COM ARO",
+      "antes": 77,
+      "depois": 78.93
+    },
+    {
+      "produto": "FRONTAL IPHONE 11 LCD PREMIUM KBS FHD+",
+      "antes": 115,
+      "depois": 117.87
+    },
+    {
+      "produto": "FRONTAL IPHONE 12/12 PRO PREMIUM OLED DD/AMG",
+      "antes": 199,
+      "depois": 203.98
+    },
+    {
+      "produto": "FRONTAL MOTOROLA E22 XT2239 LCD PREMIUM COM ARO VIVID",
+      "antes": 76,
+      "depois": 77.9
+    },
+    {
+      "produto": "FRONTAL MOTOROLA G54 XT2341/G55 XT2435/G64 XT2431-1 LCD PREMIUM COM ARO VIVID",
+      "antes": 76,
+      "depois": 77.9
+    },
+    {
+      "produto": "FRONTAL IPHONE 11 LCD *PREMIUM ZL*",
+      "antes": 85,
+      "depois": 87.12
+    },
+    {
+      "produto": "FRONTAL MOTOROLA G35 LCD PREMIUM COM ARO VIVID",
+      "antes": 77,
+      "depois": 78.93
+    },
+    {
+      "produto": "FRONTAL SAMSUNG A05S A057 LCD PREMIUM COM ARO VIVID",
+      "antes": 76,
+      "depois": 77.9
+    },
+    {
+      "produto": "FRONTAL MOTOROLA G34 XT2363 LCD PREMIUM COM ARO VIVID",
+      "antes": 76,
+      "depois": 77.9
+    }
+  ]
+}
