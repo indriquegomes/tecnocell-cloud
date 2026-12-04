@@ -21,8 +21,8 @@ avisando. Migration `2026-12-04-cliente-bloqueado-venda.sql` **aplicada no Edito
 Teste: `test/bloqueio-venda.test.ts`.
 
 **Bloqueados agora (3, com motivo na ficha):** ICONE CELULARES (fiado vencido há 83
-dias, R$ 144,50), VIDEO SAT S/C LTDA (71 dias, R$ 103,50) e DR.CELL (devolveu 27,3% e
-deve R$ 80 há 74 dias). Backup + DESFAZER em
+dias, R$ 144,50), VIDEO SAT S/C LTDA (71 dias, R$ 103,50) e DR.CELL (fiado vencido há
+74 dias, R$ 80,00). Backup + DESFAZER em
 `docs/registros-banco/bloqueio-clientes-*.json`.
 
 **Corte de clientes (relatório):** `docs/registros/2026-12/corte-clientes-2026-12.pdf`
@@ -30,13 +30,19 @@ deve R$ 80 há 74 dias). Backup + DESFAZER em
 --corte --cruzado`, `scripts/pdf-corte-clientes.mjs`, `scripts/doc-corte-clientes.mjs`,
 `scripts/auditar-cliente.mjs`, `scripts/bloquear-cliente.mjs`.
 
-**Achado para a próxima rodada — 1.340 vendas sem cliente no cadastro** (`pessoa_id`
-nulo, R$ 123.872): 1.271 têm o nome na observação ("Cliente: FULANO | Importado SIGE")
-e **816 casam com cadastro existente** (R$ 82.106,54). TRICELL 16 DE MARÇO sozinho tem
-544 vendas não ligadas (R$ 58.722,40); DR.CELL, 16 (R$ 1.366). Enquanto não religar,
-todo ranking por cliente (lucro, devolução, fiado) está subestimado. Leitura:
-`scripts/conferir-vendas-sem-cliente.mjs`. Religação **não feita**: é dado real, exige
-autorização e backup.
+**Religação das vendas órfãs — FEITA (801 vendas, R$ 81.077,54).** Eram 1.340 vendas sem
+cliente (`pessoa_id` nulo); 801 casavam com um cadastro pelo nome escrito na observação
+("Cliente: FULANO | Importado SIGE") e foram religadas com
+`scripts/religar-vendas-sem-cliente.mjs` (backup + DESFAZER em
+`docs/registros-banco/religar-vendas-*.json`). **Não mexe em dinheiro:** o script grava só
+`vendas.pessoa_id` — valor, pagamento, caixa, lançamento, estoque e custo ficam idênticos.
+Conferido antes de aplicar: das 23 notas dessas vendas, nenhuma estava sem dono e não há
+crédito de cliente ligado a elas, então nenhuma dívida "nasce" e nenhum saldo de vale muda.
+Mudam os relatórios POR CLIENTE: TRICELL 16 DE MARÇO foi de 185 para 731 vendas (lucro
+R$ 3.069 → R$ 23.952); DR.CELL de 3 para 19. Sobram 539 vendas sem cliente (447 com nome
+que não existe em cadastro nenhum, 23 genéricas tipo "consumidor"/"duplicado", 69 sem nome).
+Os PDFs do corte foram regerados depois disso. **Refazer o cruzamento quando quiser**:
+`node scripts/lucro-por-cliente.mjs --corte --cruzado --json=...`.
 
 ## Rodada de 01/12/2026 — bot do estorno fechado
 

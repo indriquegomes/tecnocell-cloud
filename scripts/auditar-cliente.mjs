@@ -42,6 +42,13 @@ const mes = (iso) => {
 const semAcento = (t) => String(t ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase()
 const palavras = semAcento(TERMO).split(/\s+/).filter((w) => w.length >= 3)
 
+// .in() com muitos ids numa URL só devolve "Bad Request" no PostgREST: vai em lotes.
+async function porLotes(ids, fazer) {
+  const out = []
+  for (let i = 0; i < ids.length; i += 100) out.push(...await tudo((a, b) => fazer(ids.slice(i, i + 100), a, b)))
+  return out
+}
+
 console.log('='.repeat(90))
 console.log(`AUDITORIA: "${TERMO.toUpperCase()}"  (palavras: ${palavras.join(' | ')})`)
 
@@ -102,9 +109,8 @@ if (lancFora.length) {
 // 5. por mês: vendas, devoluções, lucro
 const vendaDe = new Map(vendas.map((v) => [v.id, v]))
 const ok = vendas.filter((v) => v.status === 'concluida')
-const itens = ok.length
-  ? await tudo((a, b) => s.from('itens_venda').select('id, venda_id, produto_id, quantidade, custo_unitario').in('venda_id', ok.map((v) => v.id)).order('id').range(a, b))
-  : []
+const itens = await porLotes(ok.map((v) => v.id), (ids, a, b) =>
+  s.from('itens_venda').select('id, venda_id, produto_id, quantidade, custo_unitario').in('venda_id', ids).order('id').range(a, b))
 const prods = await tudo((a, b) => s.from('produtos').select('id, preco_custo').order('id').range(a, b))
 const custoAtual = new Map(prods.map((p) => [p.id, Number(p.preco_custo ?? 0)]))
 const custoVenda = new Map()
@@ -112,9 +118,8 @@ for (const it of itens) {
   const c = Number(it.custo_unitario ?? custoAtual.get(it.produto_id) ?? 0) * Number(it.quantidade ?? 0)
   custoVenda.set(it.venda_id, (custoVenda.get(it.venda_id) ?? 0) + c)
 }
-const devs = ok.length
-  ? await tudo((a, b) => s.from('devolucoes').select('id, venda_id, created_at, valor_total, status, tipo_credito').in('venda_id', ok.map((v) => v.id)).order('id').range(a, b))
-  : []
+const devs = await porLotes(ok.map((v) => v.id), (ids, a, b) =>
+  s.from('devolucoes').select('id, venda_id, created_at, valor_total, status, tipo_credito').in('venda_id', ids).order('id').range(a, b))
 const devAtiva = devs.filter((d) => d.status !== 'cancelada')
 const devItens = devAtiva.length
   ? await tudo((a, b) => s.from('itens_devolucao').select('id, devolucao_id, produto_id, quantidade, status_produto').in('devolucao_id', devAtiva.map((d) => d.id)).order('id').range(a, b))

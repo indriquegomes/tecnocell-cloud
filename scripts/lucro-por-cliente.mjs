@@ -16,9 +16,10 @@ import fs from 'node:fs'
 import { createClient } from '@supabase/supabase-js'
 
 const TODOS = process.argv.includes('--todos')
+const CORTE = process.argv.includes('--corte')
 const GRUPO = process.argv.find((a) => a.startsWith('--grupo='))?.slice('--grupo='.length) ?? null
 const BUSCA = (process.argv[2] ?? '').trim()
-if (!BUSCA && !TODOS && !GRUPO) { console.error('uso: node scripts/lucro-por-cliente.mjs "NOME"   |   --todos   |   --grupo=TRICELL'); process.exit(1) }
+if (!BUSCA && !TODOS && !GRUPO && !CORTE) { console.error('uso: node scripts/lucro-por-cliente.mjs "NOME"   |   --todos   |   --corte   |   --grupo=TRICELL'); process.exit(1) }
 
 const env = Object.fromEntries(
   fs.readFileSync('.env.local', 'utf8').split(/\r?\n/)
@@ -58,7 +59,7 @@ const mesSP = (iso) => {
 // --todos: ranking de lucro REAL por cliente (histórico inteiro, nada gravado).
 // Lê as tabelas grandes uma vez (vendas/itens/devoluções) e soma em memória.
 // ---------------------------------------------------------------------------
-if (TODOS || GRUPO) {
+if (TODOS || GRUPO || CORTE) {
   const t0 = Date.now()
   // --grupo=TRICELL: soma cadastros diferentes que são a MESMA loja.
   const grupoIds = GRUPO
@@ -70,7 +71,7 @@ if (TODOS || GRUPO) {
       .select('id, numero, created_at, total, pessoa_id, status').eq('status', 'concluida')
       .in('pessoa_id', [...grupoIds]).order('id').range(a, b))
     : await tudo((a, b) => s.from('vendas')
-      .select('id, numero, created_at, total, pessoa_id, status').eq('status', 'concluida').order('id').range(a, b))
+      .select('id, numero, created_at, total, pessoa_id, status, deposito_id').eq('status', 'concluida').order('id').range(a, b))
   const comPessoa = vendas.filter((v) => v.pessoa_id)
   const vendaDe = new Map(comPessoa.map((v) => [v.id, v]))
   const itens = await tudo((a, b) => s.from('itens_venda')
@@ -79,7 +80,7 @@ if (TODOS || GRUPO) {
   const custoAtual = new Map(prods.map((p) => [p.id, Number(p.preco_custo ?? 0)]))
 
   const acc = new Map()
-  const zero = () => ({ n: 0, fat: 0, custo: 0, dev: 0, devCusto: 0, nDev: 0 })
+  const zero = () => ({ n: 0, fat: 0, custo: 0, dev: 0, devCusto: 0, nDev: 0, troca: 0 })
   const pega = (pid) => { const r = acc.get(pid) ?? zero(); acc.set(pid, r); return r }
   const custoDe = new Map()
   const custoVenda = new Map()
@@ -113,11 +114,223 @@ if (TODOS || GRUPO) {
     const k = mesSP(d.created_at)
     devCustoMes.set(k, (devCustoMes.get(k) ?? 0) + c)
   }
+  // Peça que NÃO voltou ao estoque (status 'troca' = foi para o fornecedor; 'avaria' =
+  // quebrada). Custo do que saiu daqui. Só vira perda de verdade quando o fornecedor
+  // não repõe (aí nasce a conta "Perda de troca", fora desta conta).
+  const devItensTroca = await tudo((a, b) => s.from('itens_devolucao')
+    .select('id, devolucao_id, produto_id, quantidade, status_produto').neq('status_produto', 'ok').order('id').range(a, b))
+  for (const it of devItensTroca) {
+    const d = devDe.get(it.devolucao_id)
+    if (!d) continue
+    pega(vendaDe.get(d.venda_id).pessoa_id).troca += Number(it.quantidade ?? 0) * (custoDe.get(`${d.venda_id}|${it.produto_id}`) ?? 0)
+  }
 
   const nomes = new Map((await tudo((a, b) => s.from('pessoas').select('id, nome').order('id').range(a, b))).map((p) => [p.id, p.nome]))
   const linhas = [...acc].map(([id, r]) => ({
     nome: nomes.get(id) ?? '(sem cadastro)', ...r, lucro: r.fat - r.custo - r.dev + r.devCusto,
   })).filter((l) => l.n > 0)
+
+  // -------------------------------------------------------------------------
+  // --corte: quem vale cortar (READ-ONLY). Junta o lucro real do histórico
+  // (mesma régua do resto do script) com fiado em aberto/atrasado, vale-crédito
+  // parado e há quanto tempo o cliente não compra. Nada é gravado.
+  // -------------------------------------------------------------------------
+  if (process.argv.includes('--corte')) {
+    const hojeSP = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' })
+    const emDia = (iso) => {
+      const t = String(iso)
+      return t.endsWith('T00:00:00+00:00') ? t.slice(0, 10) : new Date(t).toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' })
+    }
+    const diasEntre = (de, ate) => Math.round((Date.parse(`${ate}T12:00:00Z`) - Date.parse(`${de}T12:00:00Z`)) / 86400000)
+    const ultima = new Map()
+    for (const v of comPessoa) {
+      const d = emDia(v.created_at)
+      if (!ultima.has(v.pessoa_id) || d > ultima.get(v.pessoa_id)) ultima.set(v.pessoa_id, d)
+    }
+    const pend = await tudo((a, b) => s.from('lancamentos')
+      .select('id, pessoa_id, venda_id, valor, valor_pago, data_vencimento')
+      .eq('tipo', 'receber').eq('status', 'pendente').order('id').range(a, b))
+    // nota antiga sem pessoa_id se liga ao cliente pela venda (regra da tela Fiados)
+    const semDono = pend.filter((l) => !l.pessoa_id && l.venda_id)
+    const donoPorVenda = new Map()
+    const idsVenda = [...new Set(semDono.map((l) => l.venda_id))]
+    for (let i = 0; i < idsVenda.length; i += 200) {
+      const { data } = await s.from('vendas').select('id, pessoa_id').in('id', idsVenda.slice(i, i + 200))
+      for (const v of data ?? []) donoPorVenda.set(v.id, v.pessoa_id)
+    }
+    const fiado = new Map()
+    for (const l of pend) {
+      const dono = l.pessoa_id ?? donoPorVenda.get(l.venda_id)
+      if (!dono) continue
+      const r = fiado.get(dono) ?? { aberto: 0, vencido: 0, dias: 0, n: 0 }
+      const resta = Number(l.valor ?? 0) - Number(l.valor_pago ?? 0)
+      r.aberto += resta; r.n++
+      if (l.data_vencimento) {
+        const d = diasEntre(emDia(l.data_vencimento), hojeSP)
+        if (d > 0) { r.vencido += resta; r.dias = Math.max(r.dias, d) }
+      }
+      fiado.set(dono, r)
+    }
+    const cred = await tudo((a, b) => s.from('creditos_clientes').select('pessoa_id, tipo, valor').order('id').range(a, b))
+    const vale = new Map()
+    for (const c of cred) {
+      if (!c.pessoa_id) continue
+      const sinal = c.tipo === 'uso' || c.tipo === 'estorno' ? -1 : 1
+      vale.set(c.pessoa_id, (vale.get(c.pessoa_id) ?? 0) + sinal * Number(c.valor ?? 0))
+    }
+    // quanto cada cliente comprou em cada loja (o depósito da venda diz a loja)
+    const depositos = await tudo((a, b) => s.from('depositos').select('id, nome, loja_id').order('id').range(a, b))
+    const lojas = await tudo((a, b) => s.from('lojas').select('id, nome').order('id').range(a, b))
+    const nomeLoja = new Map(depositos.map((d) => [d.id, lojas.find((l) => l.id === d.loja_id)?.nome ?? d.nome]))
+    const fatLoja = new Map()
+    for (const v of comPessoa) {
+      const k = nomeLoja.get(v.deposito_id) ?? '(sem loja)'
+      const m = fatLoja.get(v.pessoa_id) ?? new Map()
+      m.set(k, (m.get(k) ?? 0) + Number(v.total ?? 0))
+      fatLoja.set(v.pessoa_id, m)
+    }
+    const lojasDo = (id) => [...(fatLoja.get(id) ?? new Map())].sort((a, b) => b[1] - a[1])
+
+    // quem já está marcado "não vender" no cadastro — não repetir como sugestão nova
+    const bloqueados = new Set((await tudo((a, b) => s.from('pessoas').select('id, nao_vender').eq('nao_vender', true).order('id').range(a, b))).map((p) => p.id))
+
+    const detalhe = [...acc].map(([id, r]) => {
+      const f = fiado.get(id) ?? { aberto: 0, vencido: 0, dias: 0, n: 0 }
+      const uc = ultima.get(id) ?? hojeSP
+      const lucro = r.fat - r.custo - r.dev + r.devCusto
+      // "pior primeiro" = dinheiro que ele tira da loja: prejuízo real + dívida atrasada 30+ dias
+      const score = Math.max(0, -lucro) + (f.dias >= 30 ? f.vencido : 0)
+      return {
+        id, nome: nomes.get(id) ?? '(sem cadastro)', ...r,
+        lucro,
+        margem: r.fat > 0 ? (lucro / r.fat) * 100 : 0,
+        pctDev: r.fat > 0 ? (r.dev / r.fat) * 100 : 0,
+        fiadoAberto: f.aberto, fiadoVencido: f.vencido, fiadoDias: f.dias, fiadoN: f.n,
+        vale: vale.get(id) ?? 0,
+        semCompra: diasEntre(uc, hojeSP), ultimaCompra: uc,
+        jaBloqueado: bloqueados.has(id),
+        lojas: lojasDo(id), score,
+      }
+    }).filter((l) => l.n > 0)
+
+    const marca = (l) => (l.jaBloqueado ? ' 🔒' : '')
+    const linhaC = (i, l) => `${String(i).padStart(3)} ${(l.nome + marca(l)).slice(0, 32).padEnd(32)} ${String(l.n).padStart(4)}v  fat ${campos(l.fat, 12)}  lucro ${campos(l.lucro, 11)}  ${ps(l.margem).padStart(6)}  dev ${ps(l.pctDev).padStart(6)}  troca ${campos(l.troca, 9)}  ${String(l.semCompra).padStart(4)}d`
+    const lista = (titulo, arr, nota) => {
+      console.log('')
+      console.log(`${titulo}: ${arr.length}${nota ? ' · ' + nota : ''}`)
+      if (!arr.length) return
+      console.log('  #  cliente                          vendas    faturamento        lucro   margem    devol.     troca ult.compra')
+      arr.forEach((l, i) => console.log(linhaC(i + 1, l)))
+    }
+
+    const negativos = detalhe.filter((l) => l.lucro < 0).sort((a, b) => a.lucro - b.lucro)
+    const margemBaixa = detalhe.filter((l) => l.fat >= 5000 && l.margem < 12).sort((a, b) => a.margem - b.margem)
+    // custo do que ele mandou de volta e a peça não voltou ao estoque (troca/avaria)
+    const trocaAlta = detalhe
+      .filter((l) => l.fat >= 2000 && l.troca / l.fat >= 0.02)
+      .sort((a, b) => b.troca / b.fat - a.troca / a.fat)
+    const fiadoVencido = detalhe.filter((l) => l.fiadoVencido > 0).sort((a, b) => b.fiadoVencido - a.fiadoVencido)
+    const creditoParado = detalhe.filter((l) => l.vale > 0 && l.semCompra >= 90).sort((a, b) => b.vale - a.vale)
+
+    const soma = (arr, f) => arr.reduce((t, l) => t + l[f], 0)
+    const fatCasa = soma(detalhe, 'fat')
+    const faixa = (de, ate) => fiadoVencido.filter((l) => l.fiadoDias >= de && l.fiadoDias < ate)
+    const tarde = fiadoVencido.filter((l) => l.fiadoDias >= 30).sort((a, b) => b.fiadoDias - a.fiadoDias)
+
+    console.log(`CORTE DE CLIENTES · ${detalhe.length} clientes com compra · margem média da casa ${ps(fatCasa ? (soma(detalhe, 'lucro') / fatCasa) * 100 : 0)}`)
+    console.log(`prejuízo líquido (lucro real < 0): ${brl(soma(negativos, 'lucro'))} em ${negativos.length} cliente(s) · já marcados não vender: ${negativos.filter((l) => l.jaBloqueado).length}`)
+    console.log(`fiado vencido: ${brl(soma(fiadoVencido, 'fiadoVencido'))} em ${fiadoVencido.length} cliente(s)`)
+    console.log(`  até 15 dias: ${brl(soma(faixa(1, 16), 'fiadoVencido'))} (${faixa(1, 16).length}) · 16–30: ${brl(soma(faixa(16, 31), 'fiadoVencido'))} (${faixa(16, 31).length}) · 31–60: ${brl(soma(faixa(31, 61), 'fiadoVencido'))} (${faixa(31, 61).length}) · 60+: ${brl(soma(fiadoVencido.filter((l) => l.fiadoDias >= 60), 'fiadoVencido'))} (${fiadoVencido.filter((l) => l.fiadoDias >= 60).length})`)
+    console.log(`custo do que saiu em troca (peça mandada ao fornecedor, a preço de custo): ${brl(soma(detalhe, 'troca'))}`)
+    console.log(`vale-crédito parado (90+ dias sem comprar): ${brl(soma(creditoParado, 'vale'))} em ${creditoParado.length} cliente(s)`)
+    console.log('(🔒 = já está marcado "não vender" no cadastro)')
+
+    lista('PREJUÍZO CERTO — vendeu abaixo do custo, devolveu, ou os dois (cortar ou só à vista)', negativos.slice(0, 25), `total ${brl(soma(negativos, 'lucro'))}`)
+    console.log('')
+    console.log(`FIADO ATRASADO 30 DIAS OU MAIS — candidato a parar o fiado: ${tarde.length} cliente(s) · ${brl(soma(tarde, 'fiadoVencido'))}`)
+    if (!tarde.length) console.log('  nenhum')
+    console.log('  #  cliente                          atraso     aberto    vencido       lucro do cliente')
+    tarde.slice(0, 30).forEach((l, i) => console.log(`${String(i + 1).padStart(3)} ${(l.nome + marca(l)).slice(0, 32).padEnd(32)} ${String(l.fiadoDias).padStart(4)}d  ${campos(l.fiadoAberto, 11)}  ${campos(l.fiadoVencido, 11)}  ${campos(l.lucro, 11)}`))
+    lista('VENDE MUITO E RENDE POUCO — margem abaixo de 12% com R$ 5 mil+ de faturamento (renegociar preço, não cortar)', margemBaixa.slice(0, 20))
+    console.log('')
+    console.log(`USA A LOJA COMO ESTOQUE — 2%+ do que compra sai em troca (custo da peça mandada ao fornecedor): ${trocaAlta.length} cliente(s)`)
+    console.log('  #  cliente                          comprou      troca   % da compra        lucro   devol.')
+    trocaAlta.slice(0, 25).forEach((l, i) => console.log(`${String(i + 1).padStart(3)} ${(l.nome + marca(l)).slice(0, 32).padEnd(32)} ${campos(l.fat, 11)} ${campos(l.troca, 10)}  ${ps((l.troca / l.fat) * 100).padStart(8)}   ${campos(l.lucro, 11)}  ${ps(l.pctDev).padStart(6)}`))
+    lista('CRÉDITO PARADO — saldo de vale-crédito sem compra há 90+ dias (passivo que ele ainda pode usar)', creditoParado.slice(0, 20), `total ${brl(soma(creditoParado, 'vale'))}`)
+
+    // ---- CRUZADO: dívida × compras concluídas × lucro × devolução ----
+    if (process.argv.includes('--cruzado')) {
+      const deve = (l) => l.fiadoAberto > 0
+      const impacto = (l) => l.fiadoAberto + Math.max(0, -l.lucro)
+      const quad = [
+        ['DEVE E DÁ PREJUÍZO — cortar', (l) => deve(l) && l.lucro < 0],
+        ['DEVE E DÁ LUCRO — só cobrar, não cortar', (l) => deve(l) && l.lucro >= 0],
+        ['NÃO DEVE E DÁ PREJUÍZO — cortar ou só à vista', (l) => !deve(l) && l.lucro < 0],
+        ['NÃO DEVE, DÁ LUCRO, MAS DEVOLVE 20%+ — renegociar troca', (l) => !deve(l) && l.lucro >= 0 && l.pctDev >= 20],
+      ]
+      console.log('')
+      console.log('CRUZAMENTO — dívida × lucro (devolução vai na coluna "devolvido")')
+      console.log('  quadrante                                       clientes    dívida       lucro   devolvido')
+      for (const [titulo, f] of quad) {
+        const arr = detalhe.filter(f)
+        if (!arr.length) continue
+        console.log(`  ${titulo.padEnd(46)} ${String(arr.length).padStart(5)}  ${campos(soma(arr, 'fiadoAberto'), 10)}  ${campos(soma(arr, 'lucro'), 11)}  ${campos(soma(arr, 'dev'), 11)}`)
+      }
+
+      const cruz = detalhe.filter((l) => deve(l) || l.lucro < 0 || l.pctDev >= 20).sort((a, b) => impacto(b) - impacto(a))
+      console.log('')
+      console.log(`TABELA CRUZADA — ${cruz.length} cliente(s), maior impacto primeiro`)
+      console.log('  #  cliente                          compras    comprou        lucro    devolvido   %dev     dívida  atraso')
+      for (const [i, l] of cruz.entries()) {
+        console.log(`${String(i + 1).padStart(3)} ${(l.nome + marca(l)).slice(0, 32).padEnd(32)} ${String(l.n).padStart(5)}  ${campos(l.fat, 10)}  ${campos(l.lucro, 11)}  ${campos(l.dev, 11)}  ${ps(l.pctDev).padStart(5)}  ${campos(l.fiadoAberto, 10)}  ${l.fiadoDias > 0 ? `${l.fiadoDias}d`.padStart(6) : '     —'}`)
+      }
+      const comDev = cruz.filter((l) => l.pctDev >= 20)
+      console.log('')
+      console.log(`resumo: ${cruz.filter((l) => l.lucro < 0).length} com prejuízo (${brl(soma(cruz.filter((l) => l.lucro < 0), 'lucro'))}) · ${cruz.filter(deve).length} devendo (${brl(soma(cruz.filter(deve), 'fiadoAberto'))}) · ${comDev.length} devolvem 20%+ (${brl(soma(comDev, 'dev'))} devolvidos, ${brl(soma(comDev, 'lucro'))} de lucro)`)
+
+      // planilha com a tabela cruzada inteira (BOM para o Excel abrir acento certo)
+      const csvAlvo = process.argv.find((a) => a.startsWith('--csv='))?.slice('--csv='.length)
+      if (csvAlvo) {
+        const num = (n) => String(Number(n ?? 0).toFixed(2)).replace('.', ',')
+        const cabec = ['Cliente', 'Loja', 'Compras', 'Comprou', 'Lucro real', 'Devolvido', '% devolvido', 'Dívida aberta', 'Atraso (dias)', 'Dívida vencida', 'Compra nas duas lojas']
+        const campo = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`
+        const corpo = cruz.map((l) => [
+          campo(l.nome), campo(l.lojas[0]?.[0] ?? ''), l.n, num(l.fat), num(l.lucro), num(l.dev), num(l.pctDev),
+          num(l.fiadoAberto), l.fiadoDias, num(l.fiadoVencido), l.lojas.length > 1 ? 'sim' : '',
+        ].join(';'))
+        fs.writeFileSync(csvAlvo, '\uFEFF' + [cabec.join(';'), ...corpo].join('\r\n'), 'utf8')
+        console.log(`CSV: ${csvAlvo} (${cruz.length} linha(s))`)
+      }
+    }
+
+    // ---- o mesmo que o PDF mostra: pior primeiro, com a loja de cada um ----
+    const motivo = (l) => {
+      const m = []
+      if (l.lucro < 0) m.push('prejuízo')
+      if (l.pctDev >= 20) m.push(`devolveu ${Number(l.pctDev).toLocaleString('pt-BR', { maximumFractionDigits: 1 })}%`)
+      if (l.fiadoDias >= 30) m.push(`deve há ${l.fiadoDias} dias (${brl(l.fiadoVencido)})`)
+      return m.join(' · ')
+    }
+    const piores = detalhe.filter((l) => l.score > 0).sort((a, b) => b.score - a.score)
+    console.log('')
+    console.log(`PIOR PRIMEIRO — prejuízo + dívida atrasada 30+: ${piores.length} cliente(s)`)
+    console.log('  #  cliente                          loja principal           comprou        lucro    devol.   atraso')
+    piores.forEach((l, i) => console.log(`${String(i + 1).padStart(3)} ${(l.nome + marca(l)).slice(0, 32).padEnd(32)} ${String(l.lojas[0]?.[0] ?? '—').slice(0, 22).padEnd(22)} ${campos(l.fat, 11)} ${campos(l.lucro, 12)} ${ps(l.pctDev).padStart(8)} ${l.fiadoDias >= 30 ? `${l.fiadoDias}d` : '—'}`))
+    const jsonAlvo = process.argv.find((a) => a.startsWith('--json='))?.slice('--json='.length)
+    if (jsonAlvo) {
+      const saida = piores.map((l) => ({
+        nome: l.nome, lojas: l.lojas, compras: l.n, comprou: l.fat, lucro: l.lucro,
+        devolvido: l.dev, devolvidoPct: l.pctDev, dividaAberta: l.fiadoAberto,
+        atrasoDias: l.fiadoDias >= 30 ? l.fiadoDias : 0,
+        dividaAtrasada: l.fiadoDias >= 30 ? l.fiadoVencido : 0, motivo: motivo(l), pior: l.score,
+      }))
+      fs.writeFileSync(jsonAlvo, JSON.stringify(saida, null, 2), 'utf8')
+      console.log(`\nJSON: ${jsonAlvo} (${saida.length} cliente(s))`)
+    }
+    console.log('')
+    console.log(`(leitura: ${((Date.now() - t0) / 1000).toFixed(1)}s)`)
+    process.exit(0)
+  }
 
   const tot = linhas.reduce((t, l) => ({
     n: t.n + l.n, fat: t.fat + l.fat, custo: t.custo + l.custo, dev: t.dev + l.dev, devCusto: t.devCusto + l.devCusto, lucro: t.lucro + l.lucro,
