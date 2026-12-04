@@ -6,7 +6,37 @@
 >
 > Regras do projeto: `AGENTS.md`. Como o sistema funciona: `docs/mapa/`.
 
-**Última atualização:** 01/12/2026 — bot do estorno: print com vários comprovantes, cartão em foto, duplicado travado, vigia diário removido, duas travas na devolução e o trigger de `data_pagamento`.
+**Última atualização:** 04/12/2026 — bloqueio de cliente para compra no ar (senha de liberação, alerta no PDV, auditoria), 3 clientes bloqueados e o achado das 1.340 vendas sem cliente no cadastro.
+
+## Rodada de 04/12/2026 — bloqueio de cliente + corte de clientes
+
+**No ar (`1a628ce7`, deploy da Vercel conferido em produção):** cliente com
+`pessoas.bloqueado_venda` não compra. O PDV mostra tarja vermelha com o motivo e pede a
+**senha de liberação** (a mesma das devoluções, hash em `configuracoes`); a trava vale no
+servidor (`finalizarVenda`), antes de qualquer gravação e também no caminho do pedido do
+app. Faturamento pela tela Pedidos recusa cliente bloqueado (faturar pelo PDV). Cada
+liberação fica em `bloqueios_liberados` (quem, loja, venda). `nao_vender` continua só
+avisando. Migration `2026-12-04-cliente-bloqueado-venda.sql` **aplicada no Editor**
+(coluna e tabela existem). A aba Configurações ganhou o botão **Testar a senha**.
+Teste: `test/bloqueio-venda.test.ts`.
+
+**Bloqueados agora (3, com motivo na ficha):** ICONE CELULARES (fiado vencido há 83
+dias, R$ 144,50), VIDEO SAT S/C LTDA (71 dias, R$ 103,50) e DR.CELL (devolveu 27,3% e
+deve R$ 80 há 74 dias). Backup + DESFAZER em
+`docs/registros-banco/bloqueio-clientes-*.json`.
+
+**Corte de clientes (relatório):** `docs/registros/2026-12/corte-clientes-2026-12.pdf`
+(+ um PDF por loja e a tabela cruzada em CSV). Ferramentas: `scripts/lucro-por-cliente.mjs
+--corte --cruzado`, `scripts/pdf-corte-clientes.mjs`, `scripts/doc-corte-clientes.mjs`,
+`scripts/auditar-cliente.mjs`, `scripts/bloquear-cliente.mjs`.
+
+**Achado para a próxima rodada — 1.340 vendas sem cliente no cadastro** (`pessoa_id`
+nulo, R$ 123.872): 1.271 têm o nome na observação ("Cliente: FULANO | Importado SIGE")
+e **816 casam com cadastro existente** (R$ 82.106,54). TRICELL 16 DE MARÇO sozinho tem
+544 vendas não ligadas (R$ 58.722,40); DR.CELL, 16 (R$ 1.366). Enquanto não religar,
+todo ranking por cliente (lucro, devolução, fiado) está subestimado. Leitura:
+`scripts/conferir-vendas-sem-cliente.mjs`. Religação **não feita**: é dado real, exige
+autorização e backup.
 
 ## Rodada de 01/12/2026 — bot do estorno fechado
 
