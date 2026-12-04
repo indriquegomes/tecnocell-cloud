@@ -51,6 +51,8 @@ export interface Pessoa {
   tabela_preco_id?: string | null
   nao_vender?: boolean | null
   nao_vender_motivo?: string | null
+  /** bloqueio de verdade: a venda só sai com a senha de liberação da loja */
+  bloqueado_venda?: boolean | null
   aviso_nota?: string | null
 }
 

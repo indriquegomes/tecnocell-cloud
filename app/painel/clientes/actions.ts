@@ -61,6 +61,8 @@ function camposPessoa(formData: FormData, cpfCnpj: string, email: string) {
     // hidden + checkbox: com get() viria sempre o hidden e nunca marcaria.
     nao_vender: formData.getAll('nao_vender').includes('1'),
     nao_vender_motivo: txt('nao_vender_motivo'),
+    // BLOQUEIO de verdade: o PDV recusa a venda; só sai com a senha de liberação da loja
+    bloqueado_venda: formData.getAll('bloqueado_venda').includes('1'),
     // aviso que SAI NO CUPOM/NOTA (o cliente vê) — separado do aviso interno
     aviso_nota: txt('aviso_nota'),
     permite_fiado: formData.getAll('permite_fiado').includes('1'),

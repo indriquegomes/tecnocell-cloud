@@ -1,6 +1,7 @@
 import { createServiceClient } from '@/lib/supabase/server'
 import { ConfigForm } from './ConfigForm'
 import { SenhaLiberacaoForm } from './SenhaLiberacaoForm'
+import { TesteSenhaLiberacao } from './TesteSenhaLiberacao'
 
 export default async function ConfiguracoesPage() {
   const supabase = await createServiceClient()
@@ -22,6 +23,7 @@ export default async function ConfiguracoesPage() {
       <h2 className="text-2xl font-bold text-gray-900">Configurações</h2>
       <ConfigForm dados={dados} dadosPdv={dadosPdv} dadosEntregas={dadosEntregas} dadosTrocas={dadosTrocas} />
       <SenhaLiberacaoForm />
+      <TesteSenhaLiberacao />
     </div>
   )
 }

@@ -27,6 +27,7 @@ export type PessoaEdit = {
   estado: string | null; tabela_preco_id: string | null; limite_credito: number | null
   rotina_pagamento?: string | null
   nao_vender?: boolean | null; nao_vender_motivo?: string | null
+  bloqueado_venda?: boolean | null
   aviso_nota?: string | null
   permite_fiado?: boolean | null
   chave_pix?: string | null; tipo_chave_pix?: string | null
@@ -241,6 +242,22 @@ export function PessoaForm({ tabelas, vendedores, editando, podeCredito = true, 
               O PDV mostra o aviso em destaque ao escolher este cliente (não impede a venda no balcão).
               Bloqueia compra pelo App. Edite/apague quando o problema for resolvido.
             </p>
+            {/* BLOQUEIO de verdade, separado do aviso: aqui a venda não sai. Fica logo
+                abaixo do aviso para ninguém marcar "bloqueado" achando que é o aviso. */}
+            <div className="mt-3 rounded-lg border-2 border-red-300 bg-red-50 p-3">
+              <label className="flex items-center gap-2 text-sm font-semibold text-red-800">
+                <input type="hidden" name="bloqueado_venda" value="0" />
+                <input type="checkbox" name="bloqueado_venda" value="1" defaultChecked={!!editando?.bloqueado_venda}
+                  className="h-4 w-4 rounded border-red-300 text-red-700 focus:ring-red-500" />
+                🚫 Bloquear a venda (não deixa comprar nada)
+              </label>
+              <p className="mt-1 text-[11px] text-red-700">
+                Diferente do aviso: o PDV <b>recusa</b> a venda deste cliente. Só sai com a
+                <b> senha de liberação da loja</b> (Lojas → Editar → senha de desconto), e cada
+                liberação fica registrada com o nome de quem liberou e a venda. Motivo: o mesmo
+                campo acima. Desmarque quando a pendência for resolvida.
+              </p>
+            </div>
           </div>
 
           {/* Aviso que SAI NO CUPOM/NOTA (o cliente vê). Separado do aviso interno:

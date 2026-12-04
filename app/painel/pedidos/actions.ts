@@ -104,6 +104,21 @@ export async function faturarPedido(id: string): Promise<{ ok: boolean; msg: str
     return { ok: false, msg: 'Tem aparelho com IMEI. Fature pelo botão "Abrir no PDV" pra escolher a série.' }
   }
 
+  // Cliente BLOQUEADO para compra: aqui não tem senha de liberação (a tela de pedidos
+  // não pede senha), então o faturamento é recusado e a venda tem que sair pelo PDV,
+  // que tem o campo da senha e registra quem liberou. Recusar é o certo: faturar por
+  // aqui seria a porta dos fundos do bloqueio.
+  if (pedido.pessoa_id) {
+    const { data: cliente, error: erroCliente } = await supabase.from('pessoas')
+      .select('bloqueado_venda, nao_vender_motivo').eq('id', pedido.pessoa_id).maybeSingle()
+    // coluna ausente (migration não colada): não trava o faturamento por causa disso
+    if (!erroCliente?.message?.includes('bloqueado_venda')
+      && (cliente as { bloqueado_venda?: boolean | null } | null)?.bloqueado_venda === true) {
+      const motivo = (cliente as { nao_vender_motivo?: string | null } | null)?.nao_vender_motivo
+      return { ok: false, msg: `Cliente BLOQUEADO para compra${motivo ? `: ${motivo}` : ''}. Fature pelo PDV, com a senha de liberação da loja.` }
+    }
+  }
+
   const { data: forma } = await supabase.from('formas_pagamento').select('tipo, nome').eq('id', pedido.forma_pagamento_id).maybeSingle()
   // tipo real da forma fiado é 'fiado' (conferido em PDVClient.tsx) — 'credito_loja'
   // nunca bate com nada, então essa checagem dependia só do regex no nome; se

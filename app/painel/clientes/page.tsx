@@ -69,44 +69,66 @@ export default async function ClientesPage({
   // de 5 min (getCidadesCache): antes varria a tabela inteira de pessoas a cada load.
   const cidadesOpc = await getCidadesCache()
 
-  let query = supabase
-    .from('pessoas')
-    .select('id, nome, tipo, pessoa_fisica, cpf_cnpj, email, telefone, cidade, estado, ativo, tabela_preco_id, nao_vender, nao_vender_motivo, foto_url', { count: 'exact' })
-    .eq('ativo', !verInativos)
-    .order(ordemCampo, { ascending: !ordemDir })
+  // Campos da lista. `bloqueado_venda` só existe com a migration 2026-12-04 aplicada;
+  // como esta consulta alimenta a lista inteira, pedir a coluna ausente devolveria lista
+  // vazia (e o dono acharia que perdeu os clientes). Por isso o select antigo é o plano B.
+  const SEL_CLIENTE_COM_BLOQUEIO = 'id, nome, tipo, pessoa_fisica, cpf_cnpj, email, telefone, cidade, estado, ativo, tabela_preco_id, nao_vender, nao_vender_motivo, bloqueado_venda, foto_url'
+  const SEL_CLIENTE_SEM_BLOQUEIO = 'id, nome, tipo, pessoa_fisica, cpf_cnpj, email, telefone, cidade, estado, ativo, tabela_preco_id, nao_vender, nao_vender_motivo, foto_url'
 
-  // filtro de comprovação: quem tem foto × quem falta
-  if (params.foto === 'com') query = query.not('foto_url', 'is', null)
-  else if (params.foto === 'sem') query = query.is('foto_url', null)
+  const montarLista = (campos: string) => {
+    let query = supabase
+      .from('pessoas')
+      .select(campos, { count: 'exact' })
+      .eq('ativo', !verInativos)
+      .order(ordemCampo, { ascending: !ordemDir })
 
-  if (params.busca) {
-    const raw = params.busca.trim()
-    const digitos = params.busca.replace(/\D/g, '')
-    const soDigitos = digitos.length >= 4 && /^[\d.\-/()\s]+$/.test(raw)
-    if (soDigitos) {
-      // busca numérica → CPF/CNPJ ou telefone
-      query = query.or(`cpf_cnpj.ilike.%${digitos}%,telefone.ilike.%${digitos}%,celular.ilike.%${digitos}%`)
-    } else {
-      // busca textual sem acento → cada palavra tem que aparecer no nome (qualquer ordem)
-      const semAcento = raw.normalize('NFD').split('').filter(c => { const n = c.charCodeAt(0); return n < 768 || n > 879 }).join('').toLowerCase()
-      const palavras = semAcento.replace(/[,()%]/g, ' ').split(/\s+/).filter(Boolean).slice(0, 6)
-      for (const w of palavras) query = query.ilike('nome_norm', `%${w}%`)
+    // filtro de comprovação: quem tem foto × quem falta
+    if (params.foto === 'com') query = query.not('foto_url', 'is', null)
+    else if (params.foto === 'sem') query = query.is('foto_url', null)
+
+    if (params.busca) {
+      const raw = params.busca.trim()
+      const digitos = params.busca.replace(/\D/g, '')
+      const soDigitos = digitos.length >= 4 && /^[\d.\-/()\s]+$/.test(raw)
+      if (soDigitos) {
+        // busca numérica → CPF/CNPJ ou telefone
+        query = query.or(`cpf_cnpj.ilike.%${digitos}%,telefone.ilike.%${digitos}%,celular.ilike.%${digitos}%`)
+      } else {
+        // busca textual sem acento → cada palavra tem que aparecer no nome (qualquer ordem)
+        const semAcento = raw.normalize('NFD').split('').filter(c => { const n = c.charCodeAt(0); return n < 768 || n > 879 }).join('').toLowerCase()
+        const palavras = semAcento.replace(/[,()%]/g, ' ').split(/\s+/).filter(Boolean).slice(0, 6)
+        for (const w of palavras) query = query.ilike('nome_norm', `%${w}%`)
+      }
     }
-  }
-  if (params.tipo) query = query.eq('tipo', params.tipo)
-  // Período de cadastro (29/07): filtrar clientes cadastrados dentro do período
-  if (params.de)  query = query.gte('created_at', params.de + 'T00:00:00-03:00')
-  if (params.ate) query = query.lte('created_at', params.ate + 'T23:59:59-03:00')
-  // Filtros "mais detalhes" (equipe): cidade, tabela de preço, física/jurídica
-  if (params.cidade) query = query.eq('cidade', params.cidade)
-  if (params.tabela === 'sem') query = query.is('tabela_preco_id', null)
-  else if (params.tabela) query = query.eq('tabela_preco_id', params.tabela)
-  if (params.pf === 'fisica')   query = query.eq('pessoa_fisica', true)
-  else if (params.pf === 'juridica') query = query.eq('pessoa_fisica', false)
+    if (params.tipo) query = query.eq('tipo', params.tipo)
+    // Período de cadastro (29/07): filtrar clientes cadastrados dentro do período
+    if (params.de)  query = query.gte('created_at', params.de + 'T00:00:00-03:00')
+    if (params.ate) query = query.lte('created_at', params.ate + 'T23:59:59-03:00')
+    // Filtros "mais detalhes" (equipe): cidade, tabela de preço, física/jurídica
+    if (params.cidade) query = query.eq('cidade', params.cidade)
+    if (params.tabela === 'sem') query = query.is('tabela_preco_id', null)
+    else if (params.tabela) query = query.eq('tabela_preco_id', params.tabela)
+    if (params.pf === 'fisica')   query = query.eq('pessoa_fisica', true)
+    else if (params.pf === 'juridica') query = query.eq('pessoa_fisica', false)
 
-  query = query.range((pagina - 1) * porPagina, pagina * porPagina - 1)
-  const { data: pessoas, count } = await query
-  const total = count ?? 0
+    return query.range((pagina - 1) * porPagina, pagina * porPagina - 1)
+  }
+
+  // o select vem por variável (com × sem a coluna nova), então o tipo da linha não é
+  // inferido pelo PostgREST: o cast só nomeia as colunas que a tela usa.
+  type LinhaLista = {
+    id: string; nome: string; tipo: string; pessoa_fisica: boolean; cpf_cnpj: string | null
+    email: string | null; telefone: string | null; cidade: string | null; estado: string | null
+    ativo: boolean; tabela_preco_id: string | null; nao_vender: boolean | null
+    nao_vender_motivo: string | null; bloqueado_venda?: boolean | null; foto_url: string | null
+  }
+  type RespostaLista = { data: LinhaLista[] | null; count: number | null; error: { message: string } | null }
+  const buscarLista = async (campos: string) => (await montarLista(campos)) as unknown as RespostaLista
+
+  let resposta = await buscarLista(SEL_CLIENTE_COM_BLOQUEIO)
+  if (resposta.error?.message?.includes('bloqueado_venda')) resposta = await buscarLista(SEL_CLIENTE_SEM_BLOQUEIO)
+  const pessoas = resposta.data ?? []
+  const total = resposta.count ?? 0
   const totalPaginas = Math.max(1, Math.ceil(total / porPagina))
 
   return (
@@ -236,6 +258,12 @@ export default async function ClientesPage({
                         const b = badgeTabela(p.tabela_preco_id as string | null, tabelas ?? [])
                         return b ? <span className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${b.cls}`}>{b.txt}</span> : null
                       })()}
+                      {p.bloqueado_venda && (
+                        <span className="rounded-full bg-red-600 px-1.5 py-0.5 text-[10px] font-bold text-white"
+                          title={(p.nao_vender_motivo as string) || 'Bloqueado para compra — veja o motivo na ficha'}>
+                          🚫 BLOQUEADO
+                        </span>
+                      )}
                       {p.nao_vender && (
                         <span className="rounded-full bg-red-100 px-1.5 py-0.5 text-[10px] font-bold text-red-700"
                           title={(p.nao_vender_motivo as string) || 'Aviso interno — veja o motivo na ficha'}>

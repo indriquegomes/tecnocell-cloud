@@ -9,6 +9,8 @@ import { hojeSP } from '@/lib/utils'
 import { sincronizarEstoqueML } from '@/lib/mercado-livre'
 import { aplicaBusca } from '@/lib/busca-produtos'
 import { ehCategoriaPelicula, ehTela, palavrasModelo, peliculaServeParaTela, pontuacaoModelo } from '@/lib/brinde'
+import { erroClienteBloqueado } from '@/lib/bloqueio-venda'
+import { verificarSenhaLiberacao } from '@/lib/senha-liberacao'
 import type { BrindeOpcao, BrindesDoCarrinho } from '@/lib/brinde'
 import { formaFoiEscolhida } from '@/lib/formas-pagamento'
 import { erroDepositoDaVenda } from '@/lib/pdv-deposito'
@@ -126,8 +128,18 @@ export type PessoaPDV = {
   endereco: string | null; bairro: string | null; cidade: string | null
   estado: string | null; cep: string | null; tabela_preco_id: string | null
   nao_vender: boolean | null; nao_vender_motivo: string | null
+  /** opcional: o select antigo (sem a migration 2026-12-04) não traz esta coluna */
+  bloqueado_venda?: boolean | null
   aviso_nota: string | null
 }
+
+// Campos do cliente no PDV. O select novo pede `bloqueado_venda`, que só existe com a
+// migration 2026-12-04 aplicada. `fetchAll` engole o erro da consulta e devolve lista
+// vazia — sem a rede de segurança abaixo, esquecer de colar o SQL APAGARIA a busca de
+// cliente do PDV inteira, sem mensagem nenhuma. Por isso: lista vazia → tenta o select
+// antigo (sem a coluna) em vez de deixar o balcão sem cliente.
+const SEL_CLIENTE_PDV = 'id, nome, cpf_cnpj, telefone, endereco, bairro, cidade, estado, cep, tabela_preco_id, nao_vender, nao_vender_motivo, bloqueado_venda, aviso_nota'
+const SEL_CLIENTE_PDV_ANTIGO = 'id, nome, cpf_cnpj, telefone, endereco, bairro, cidade, estado, cep, tabela_preco_id, nao_vender, nao_vender_motivo, aviso_nota'
 
 // Busca de cliente SOB DEMANDA (não embute mais as 2.397 pessoas no HTML).
 // Só dígitos → CPF/CNPJ/telefone; senão cada palavra em nome_norm (sem acento).
@@ -137,12 +149,18 @@ export type PessoaPDV = {
 export async function carregarClientesPDV(accessToken: string): Promise<PessoaPDV[]> {
   await requirePermissao('pdv', accessToken)
   const supabase = await createServiceClient()
-  const rows = await fetchAll<PessoaPDV>(
-    (from, to) => supabase.from('pessoas')
-      .select('id, nome, cpf_cnpj, telefone, endereco, bairro, cidade, estado, cep, tabela_preco_id, nao_vender, nao_vender_motivo, aviso_nota')
-      .eq('ativo', true).in('tipo', ['cliente', 'ambos']).order('nome').range(from, to),
-  )
-  return rows
+  // o select vem por variável (novo × antigo), então o PostgREST não infere o tipo da
+  // linha: o cast só religa o resultado ao PessoaPDV que a consulta devolve.
+  const lista = async (campos: string): Promise<PessoaPDV[]> => {
+    const bruto = await fetchAll(
+      (from, to) => supabase.from('pessoas').select(campos)
+        .eq('ativo', true).in('tipo', ['cliente', 'ambos']).order('nome').range(from, to),
+    )
+    return bruto as unknown as PessoaPDV[]
+  }
+  const rows = await lista(SEL_CLIENTE_PDV)
+  // banco sem a coluna nova: devolve vazio. Cai pro select antigo (PDV continua de pé).
+  return rows.length ? rows : lista(SEL_CLIENTE_PDV_ANTIGO)
 }
 
 export async function buscarClientesPDV(accessToken: string, termo: string): Promise<PessoaPDV[]> {
@@ -150,20 +168,22 @@ export async function buscarClientesPDV(accessToken: string, termo: string): Pro
   const raw = termo.trim()
   if (raw.length < 1) return []
   const supabase = await createServiceClient()
-  let q = supabase.from('pessoas')
-    .select('id, nome, cpf_cnpj, telefone, endereco, bairro, cidade, estado, cep, tabela_preco_id, nao_vender, nao_vender_motivo, aviso_nota')
-    .eq('ativo', true).in('tipo', ['cliente', 'ambos'])
-  const digitos = raw.replace(/\D/g, '')
-  const soDigitos = digitos.length >= 4 && /^[\d.\-/()\s]+$/.test(raw)
-  if (soDigitos) {
-    q = q.or(`cpf_cnpj.ilike.%${digitos}%,telefone.ilike.%${digitos}%,celular.ilike.%${digitos}%`)
-  } else {
-    const palavras = semAcentoServ(raw).replace(/[,()%]/g, ' ').split(/\s+/).filter(Boolean).slice(0, 6)
-    if (palavras.length === 0) return []
-    for (const w of palavras) q = q.ilike('nome_norm', `%${w}%`)
+  const busca = async (campos: string) => {
+    let q = supabase.from('pessoas').select(campos).eq('ativo', true).in('tipo', ['cliente', 'ambos'])
+    const digitos = raw.replace(/\D/g, '')
+    const soDigitos = digitos.length >= 4 && /^[\d.\-/()\s]+$/.test(raw)
+    if (soDigitos) {
+      q = q.or(`cpf_cnpj.ilike.%${digitos}%,telefone.ilike.%${digitos}%,celular.ilike.%${digitos}%`)
+    } else {
+      const palavras = semAcentoServ(raw).replace(/[,()%]/g, ' ').split(/\s+/).filter(Boolean).slice(0, 6)
+      if (palavras.length === 0) return []
+      for (const w of palavras) q = q.ilike('nome_norm', `%${w}%`)
+    }
+    const { data } = await q.order('nome').limit(30)
+    return (data ?? []) as unknown as PessoaPDV[]
   }
-  const { data } = await q.order('nome').limit(30)
-  return (data ?? []) as PessoaPDV[]
+  const achados = await busca(SEL_CLIENTE_PDV)
+  return achados.length ? achados : busca(SEL_CLIENTE_PDV_ANTIGO)
 }
 
 // Situação de fiado do cliente: quanto já deve (lancamentos a receber pendentes,
@@ -193,6 +213,15 @@ export async function validarSenhaDesconto(lojaId: string, senha: string): Promi
   const { data } = await supabase.from('lojas').select('senha_desconto').eq('id', lojaId).maybeSingle()
   const esperada = (data?.senha_desconto ?? '').trim()
   return !!esperada && senha.trim() === esperada
+}
+
+// Confere a SENHA DE LIBERAÇÃO (a mesma das devoluções, guardada como hash) para o
+// PDV saber, na hora, se a venda de um cliente bloqueado pode sair. A conferência que
+// vale é sempre a de `finalizarVenda`; esta aqui só evita chegar no resumo com erro.
+export async function validarSenhaLiberacao(senha: string): Promise<{ ok: boolean; motivo: 'nao_configurada' | 'errada' | null }> {
+  await requirePermissao('pdv')
+  const r = await verificarSenhaLiberacao(senha.trim())
+  return r.ok ? { ok: true, motivo: null } : { ok: false, motivo: r.motivo }
 }
 
 // A loja tem a senha de desconto cadastrada? (para a mensagem certa ao vendedor)
@@ -615,6 +644,8 @@ export async function finalizarVenda(
   rota_entrega: string | null = null,
   horario_entrega: string | null = null,
   pedidoApp: { pedidoId: string; unidade: string } | null = null,
+  /** senha de liberação da loja, só quando o cliente está bloqueado (`bloqueado_venda`) */
+  liberacaoSenha: string | null = null,
 ): Promise<
   | { erro: string }
   | { vendaId: string; vendaNumero: number | null; total: number; estoqueAtualizado: Record<string, number>; vendedorNome: string; jaExistia?: boolean }
@@ -632,6 +663,40 @@ export async function finalizarVenda(
     usuario = await requirePermissao('pdv', accessToken)
   } catch (e) {
     return { erro: 'Sessão expirada. Recarregue a página (F5) e entre novamente. ' + (e instanceof Error ? e.message : '') }
+  }
+
+  // CLIENTE BLOQUEADO — trava de verdade, diferente do aviso `nao_vender`.
+  // Roda ANTES de qualquer gravação e antes do caminho de pedido do app, para não
+  // existir venda de cliente bloqueado por nenhuma porta. Quem libera é a SENHA DE
+  // LIBERAÇÃO (a mesma das devoluções, guardada como hash e trocada em Configurações),
+  // conferida aqui no servidor; a liberação fica registrada em `bloqueios_liberados`.
+  let liberacaoBloqueio: { lojaId: string | null; motivo: string | null } | null = null
+  if (pessoa_id) {
+    const svcBloqueio = await createServiceClient()
+    const { data: pes, error: erroPes } = await svcBloqueio.from('pessoas')
+      .select('id, bloqueado_venda, nao_vender_motivo').eq('id', pessoa_id).maybeSingle()
+    // Coluna ainda não existe (migration não colada): vende como antes, sem travar o
+    // balcão. Travar TODA venda por causa de SQL pendente seria pior do que o bloqueio
+    // não valer — e o erro fica no log para alguém colar o SQL.
+    if (erroPes?.message?.includes('bloqueado_venda')) {
+      console.error('finalizarVenda: coluna pessoas.bloqueado_venda ausente — aplique a migration 2026-12-04-cliente-bloqueado-venda.sql')
+    } else if (erroPes) {
+      return { erro: 'Não foi possível conferir o cadastro do cliente: ' + erroPes.message }
+    } else if ((pes as { bloqueado_venda?: boolean | null } | null)?.bloqueado_venda === true) {
+      const motivo = (pes as { nao_vender_motivo?: string | null } | null)?.nao_vender_motivo ?? null
+      const conferida = liberacaoSenha ? await verificarSenhaLiberacao(liberacaoSenha) : { ok: false as const, motivo: 'errada' as const }
+      const impedimento = erroClienteBloqueado({ bloqueado: true, motivo }, conferida.ok)
+      if (impedimento) {
+        if (!conferida.ok && conferida.motivo === 'nao_configurada') {
+          return { erro: impedimento + ' Nenhuma senha de liberação cadastrada — cadastre em Configurações.' }
+        }
+        if (liberacaoSenha && !conferida.ok) return { erro: impedimento + ' Senha de liberação incorreta.' }
+        return { erro: impedimento }
+      }
+      // a loja entra só no registro de auditoria (não decide mais nada)
+      const { data: dep } = await svcBloqueio.from('depositos').select('loja_id').eq('id', deposito_id).maybeSingle()
+      liberacaoBloqueio = { lojaId: (dep as { loja_id?: string | null } | null)?.loja_id ?? null, motivo }
+    }
   }
 
   if (pedidoApp) {
@@ -655,6 +720,15 @@ export async function finalizarVenda(
       if (erroVenda || !venda || erroEstoque) return { erro: 'Venda registrada; consulte o pedido antes de repetir. Não foi possível carregar o comprovante.' }
       if (venda.status !== 'concluida') return { erro: 'Esta venda já foi cancelada. Consulte o histórico do pedido.' }
       if (!resultado.jaExistia) for (const i of pedido.itens) void sincronizarEstoqueML(i.id)
+      // pedido do app com cliente bloqueado liberado pela senha: registra a liberação
+      // também neste caminho (o insert de baixo só roda no fluxo comum do balcão).
+      if (liberacaoBloqueio && !resultado.jaExistia) {
+        const { error: eLib } = await svc.from('bloqueios_liberados').insert({
+          pessoa_id, loja_id: liberacaoBloqueio.lojaId, venda_id: resultado.vendaId,
+          usuario_id: usuario.id, usuario_email: usuario.email, motivo: liberacaoBloqueio.motivo,
+        })
+        if (eLib) console.error('finalizarVenda: falha ao registrar liberação (pedido do app):', eLib.message)
+      }
       return { vendaId: resultado.vendaId, vendaNumero: venda.numero ?? resultado.vendaNumero,
         total: Number(venda.total), vendedorNome: venda.vendedor_nome ?? '', jaExistia: resultado.jaExistia,
         estoqueAtualizado: Object.fromEntries((estoque ?? []).map(e => [e.produto_id, Number(e.quantidade)])) }
@@ -865,6 +939,20 @@ export async function finalizarVenda(
   if (!data) {
     await liberarBrinde()
     return { erro: 'RPC retornou vazio. Verifique o banco.' }
+  }
+
+  // Cliente bloqueado liberado pela senha: registra quem liberou e em qual venda.
+  // Falhar aqui não derruba a venda (o dinheiro já entrou) — mas fica no console.
+  if (liberacaoBloqueio) {
+    const { error: eLib } = await supabase.from('bloqueios_liberados').insert({
+      pessoa_id,
+      loja_id: liberacaoBloqueio.lojaId,
+      venda_id: data.venda_id as string,
+      usuario_id: usuario.id,
+      usuario_email: usuario.email,
+      motivo: liberacaoBloqueio.motivo,
+    })
+    if (eLib) console.error('finalizarVenda: falha ao registrar liberação de cliente bloqueado:', eLib.message)
   }
 
   // Brinde gravado na venda: marca a linha (relatório/conferência) e amarra a reserva.

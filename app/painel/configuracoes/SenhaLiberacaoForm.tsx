@@ -12,11 +12,12 @@ export function SenhaLiberacaoForm() {
   return (
     <form action={formAction} className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm space-y-4">
       <h3 className="text-sm font-semibold text-gray-700 border-b border-gray-100 pb-3">
-        🔑 Senha de liberação da devolução
+        🔑 Senha de liberação (devolução e cliente bloqueado)
       </h3>
       <p className="text-xs text-gray-400">
-        Senha que o dono digita quando uma devolução fura uma regra de dinheiro e ele autoriza mesmo assim.
-        Fica guardada embaralhada (nunca em texto) e vale para as duas lojas.
+        Senha que o dono digita quando uma devolução fura uma regra de dinheiro — e a mesma
+        que o PDV pede para vender para um <b>cliente bloqueado</b>. Fica guardada embaralhada
+        (nunca em texto) e vale para as duas lojas. Trocar aqui muda as duas liberações de uma vez.
       </p>
 
       {state.ok && (

@@ -6,7 +6,7 @@ import { formaFoiEscolhida, labelPrazo, labelTipoPagamento } from '@/lib/formas-
 import { createClient } from '@/lib/supabase/client'
 import { carregarPedidoAppPDV } from '../pedidos-app/actions'
 import { Spinner } from '@/components/Spinner'
-import { finalizarVenda, salvarOrcamentoPDV, buscarItensTabela, buscarProdutosPDV, carregarCatalogoPDV, buscarClientesPDV, carregarClientesPDV, buscarFiadoCliente, buscarVendas, buscarCrediario, pagarLancamentos, pagarLancamentosVale, registrarPagamentoParcial, registrarPagamentoMisto, registrarPagamentoValeCredito, aplicarDescontoCrediario, buscarPedidosAbertos, buscarDetalheVenda, buscarCupomVenda, validarSenhaDesconto, conferirBeneficioSegundaPeca, registrarBeneficioSegundaPeca, brindesDoCarrinho, type VendaResumo, type PagamentoInput, type CrediarioItem, type PedidoResumo, type DetalheVenda, type ResultadoReceb } from './actions'
+import { finalizarVenda, salvarOrcamentoPDV, buscarItensTabela, buscarProdutosPDV, carregarCatalogoPDV, buscarClientesPDV, carregarClientesPDV, buscarFiadoCliente, buscarVendas, buscarCrediario, pagarLancamentos, pagarLancamentosVale, registrarPagamentoParcial, registrarPagamentoMisto, registrarPagamentoValeCredito, aplicarDescontoCrediario, buscarPedidosAbertos, buscarDetalheVenda, buscarCupomVenda, validarSenhaDesconto, validarSenhaLiberacao, conferirBeneficioSegundaPeca, registrarBeneficioSegundaPeca, brindesDoCarrinho, type VendaResumo, type PagamentoInput, type CrediarioItem, type PedidoResumo, type DetalheVenda, type ResultadoReceb } from './actions'
 import { criarClientePDV } from '../clientes/actions'
 import { buscarOSPorNumero, receberOS } from '../os/actions'
 import { PoliticaCadastro } from '../clientes/politica'
@@ -76,6 +76,10 @@ export function PDVClient({ produtos: produtosIniciais, formas, pessoas: pessoas
   const [pessoaId, setPessoaId] = useState('')
   const [desconto, setDesconto] = useState('')
   const [senhaDesconto, setSenhaDesconto] = useState('')
+  // senha de liberação da loja quando o cliente está BLOQUEADO para compra
+  const [senhaBloqueio, setSenhaBloqueio] = useState('')
+  // a senha de liberação vale para UMA venda: trocar de cliente limpa o campo
+  useEffect(() => { setSenhaBloqueio('') }, [pessoaId])
   // Desconto 2ª peça (garantia): modal do benefício + o que foi aplicado e ainda vai
   // ser registrado quando a venda concluir (venda_id só existe lá).
   const [beneficioItem, setBeneficioItem] = useState<ItemCarrinho | null>(null)
@@ -1371,6 +1375,23 @@ export function PDVClient({ produtos: produtosIniciais, formas, pessoas: pessoas
       const ok = await validarSenhaDesconto(lojaId, senhaDesconto)
       if (!ok) { setErro('Senha de desconto incorreta.'); return }
     }
+    // Cliente BLOQUEADO para compra: a venda não anda sem a senha de liberação.
+    // A conferência de verdade é no servidor (finalizarVenda); aqui é só não deixar a
+    // pessoa chegar no resumo com o balcão parado.
+    if (clienteSelecionado?.bloqueado_venda) {
+      const motivo = (clienteSelecionado.nao_vender_motivo ?? '').trim()
+      if (!senhaBloqueio.trim()) {
+        setErro(`Cliente BLOQUEADO para compra${motivo ? `: ${motivo}` : ''}. Digite a senha de liberação para vender.`)
+        return
+      }
+      const r = await validarSenhaLiberacao(senhaBloqueio)
+      if (!r.ok) {
+        setErro(r.motivo === 'nao_configurada'
+          ? 'Nenhuma senha de liberação cadastrada — cadastre em Configurações → Senha de liberação.'
+          : 'Senha de liberação incorreta.')
+        return
+      }
+    }
     setErro(null)
     setMostrarConfirmacao(true)
   }
@@ -1485,6 +1506,8 @@ export function PDVClient({ produtos: produtosIniciais, formas, pessoas: pessoas
         rotaEntrega || null,
         horarioEntrega || null,
         pedidoApp,
+        // senha de liberação da loja, só quando o cliente está bloqueado (o servidor confere)
+        senhaBloqueio.trim() || null,
       )
       if ('erro' in result) { setErro(result.erro); return }
 
@@ -2462,10 +2485,38 @@ export function PDVClient({ produtos: produtosIniciais, formas, pessoas: pessoas
                 <button type="button" disabled={comercialTravado} onClick={() => { setPessoaId(''); setBuscaCliente(''); trocarTabela('') }}
                   className="ml-auto text-xs font-medium text-red-400 hover:text-red-600">✕</button>
               </div>
+              {/* BLOQUEIO DE VERDADE: cliente marcado como bloqueado não compra — a
+                  venda não conclui sem a senha de liberação da loja, e a liberação fica
+                  registrada em bloqueios_liberados. O aviso `nao_vender` continua sendo
+                  só aviso. */}
+              {clienteSelecionado.bloqueado_venda && (
+                <div className="space-y-2 rounded-lg border-4 border-red-600 bg-red-100 px-3 py-2.5">
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <span className="text-lg font-extrabold tracking-wide text-red-800">🚫 CLIENTE BLOQUEADO</span>
+                    <span className="text-sm font-bold text-red-800">Venda não sai sem liberação.</span>
+                  </div>
+                  {clienteSelecionado.nao_vender_motivo && (
+                    <div className="text-sm font-bold text-red-900">Motivo: {clienteSelecionado.nao_vender_motivo}</div>
+                  )}
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-xs font-semibold text-red-800">🔒 Senha de liberação da loja</span>
+                    <input
+                      type="password" inputMode="numeric" autoComplete="off"
+                      disabled={comercialTravado}
+                      value={senhaBloqueio}
+                      onChange={(e) => setSenhaBloqueio(e.target.value)}
+                      placeholder="senha"
+                      aria-label="Senha de liberação da loja para cliente bloqueado"
+                      className="w-28 rounded-lg border border-red-300 bg-white px-2 py-1 text-sm focus:border-red-500 focus:outline-none"
+                    />
+                    <span className="text-[11px] text-red-700">a mesma senha de liberação das devoluções</span>
+                  </div>
+                </div>
+              )}
               {/* Aviso interno de cuidado — a equipe vê ao escolher o cliente. AVISA,
                   não bloqueia o balcão (decisão de João Vítor Maximiano França).
                   Letras GARRAFAIS: o atendente não pode passar batido no aviso. */}
-              {clienteSelecionado.nao_vender && (
+              {clienteSelecionado.nao_vender && !clienteSelecionado.bloqueado_venda && (
                 <div className="flex flex-wrap items-center gap-2.5 rounded-lg border-2 border-red-400 bg-red-50 px-3 py-2.5">
                   <span className="text-lg font-extrabold tracking-wide text-red-700">⚠️ AVISO INTERNO</span>
                   {clienteSelecionado.nao_vender_motivo && (

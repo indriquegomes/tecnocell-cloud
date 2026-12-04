@@ -63,7 +63,25 @@ export async function salvarConfiguracoes(_prev: State, formData: FormData): Pro
   return { ok: true, erro: null }
 }
 
-// Troca da senha de liberação de devolução pelo próprio dono (tela Configurações).
+// Botão "Testar" da mesma aba: confere a senha digitada sem mexer em nada.
+// Serve para o dono saber, na hora, qual senha o PDV vai aceitar para liberar um
+// cliente bloqueado ou uma devolução fora da regra.
+export async function testarSenhaLiberacao(_prev: State, formData: FormData): Promise<State> {
+  await requirePermissao('usuarios')
+  const senha = ((formData.get('senha_teste') as string) ?? '').trim()
+  if (!senha) return { ok: false, erro: 'Digite a senha para testar.' }
+  const r = await verificarSenhaLiberacao(senha)
+  if (r.ok) return { ok: true, erro: null }
+  return {
+    ok: false,
+    erro: r.motivo === 'nao_configurada'
+      ? 'Ainda não existe senha de liberação cadastrada.'
+      : 'Senha errada — o PDV não vai liberar com essa.',
+  }
+}
+
+// Troca da senha de liberação pelo próprio dono (tela Configurações). A mesma senha
+// libera devolução fora da regra E venda de cliente bloqueado.
 // Guarda só o HASH scrypt — a senha em si não fica em lugar nenhum. Exige a senha
 // atual para confirmar que é o dono mesmo (e não uma sessão de master deixada aberta).
 export async function alterarSenhaLiberacao(_prev: State, formData: FormData): Promise<State> {
