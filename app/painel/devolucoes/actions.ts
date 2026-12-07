@@ -7,6 +7,7 @@ import { sincronizarEstoqueML } from '@/lib/mercado-livre'
 import { palavrasBusca } from '@/lib/busca-produtos'
 import { formatBRL } from '@/lib/utils'
 import { meioDiaSP, precisaMeioDia } from '@/lib/data-pagamento'
+import { mesmoCliente } from '@/lib/pix-saida'
 
 export interface ItemVendaParaDevolucao {
   produto_id: string
@@ -771,6 +772,42 @@ async function registrarDevolucaoInterno(
       await supabase.from('lancamentos')
         .update({ ...correcao, updated_at: new Date().toISOString() })
         .eq('id', c.id)
+    }
+  }
+
+  // PRINT QUE CHEGOU ANTES DA CONTA — o robô confere no minuto em que a pessoa manda a
+  // foto. Quando a devolução é lançada DEPOIS (ou a IA leu a data errada), o print fica
+  // "sem par" para sempre e a conta nasce paga e sem prova nenhuma (Larissa R$ 77,00,
+  // Luís Américo R$ 210,00, Douglas R$ 61,00 e R$ 74,00 — 27/11 a 02/12/2026). Agora
+  // que a conta existe, o print do mesmo valor e do MESMO cliente é ligado a ela.
+  {
+    const { data: contasDaDev } = await supabase
+      .from('lancamentos')
+      .select('id, valor, pessoa_nome')
+      .eq('devolucao_id', devolucaoId)
+      .eq('tipo', 'pagar')
+    const desde = new Date(Date.now() - 10 * 24 * 60 * 60 * 1000).toISOString()
+    for (const c of (contasDaDev ?? []) as { id: string; valor: number; pessoa_nome: string | null }[]) {
+      const { data: prints } = await supabase.from('pix_saidas')
+        .select('id, valor, destinatario')
+        .in('status', ['sem_par', 'ambiguo'])
+        .is('lancamento_id', null)
+        .gte('recebido_em', desde)
+        .gte('valor', Number(c.valor) - 0.011)
+        .lte('valor', Number(c.valor) + 0.011)
+        .limit(10)
+      // Só liga quando é UM print só: dois comprovantes do mesmo valor na mesma janela
+      // é dúvida, e dúvida vira prova errada.
+      const meus = (prints ?? []).filter((p) =>
+        mesmoCliente(String((p as { destinatario?: string | null }).destinatario ?? ''), String(c.pessoa_nome ?? '')),
+      )
+      if (meus.length !== 1) continue
+      await supabase.from('pix_saidas').update({
+        lancamento_id: c.id,
+        status: 'casado',
+        conciliado_em: new Date().toISOString(),
+        conciliado_por: 'devolução lançada no app',
+      }).eq('id', (meus[0] as { id: string }).id)
     }
   }
 

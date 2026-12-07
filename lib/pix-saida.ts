@@ -120,6 +120,29 @@ export function diaDoCampo(campo: string | null | undefined): string | null {
 }
 
 /**
+ * A data lida no print serve para procurar a conta?
+ *
+ * A IA erra data: em 28/11/2026 leu "20/01/2026" num comprovante de novembro, o robô
+ * procurou a conta na janela de janeiro, não achou nada e o PIX ficou "sem par" mesmo
+ * com a conta paga esperando por ele. Data muito longe do dia do envio (ou no futuro)
+ * é erro de leitura, não fato: nesse caso vale o dia do envio.
+ */
+export function diaConfiavel(
+  diaLido: string | null | undefined,
+  diaDoEnvio: string,
+  maxDias = 45,
+): { dia: string; estimado: boolean } {
+  const lido = diaDoCampo(diaLido)
+  if (!lido) return { dia: diaDoEnvio, estimado: true }
+  const diff =
+    (new Date(lido + 'T12:00:00').getTime() - new Date(diaDoEnvio + 'T12:00:00').getTime()) / 86400000
+  // Futuro não existe em comprovante: print pode ser mandado dias depois, nunca antes.
+  if (!Number.isFinite(diff) || diff > 1) return { dia: diaDoEnvio, estimado: true }
+  if (Math.abs(diff) > maxDias) return { dia: diaDoEnvio, estimado: true }
+  return { dia: lido, estimado: false }
+}
+
+/**
  * Data do Pix EMBUTIDA no ID E2E: `E` + ISPB (8) + AAAAMMDD (8) + HHMM (4) + resto.
  *
  * É a única fonte de data que não depende da IA: o print pode chegar cortado, com

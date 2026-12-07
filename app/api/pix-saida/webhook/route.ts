@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { ehContaPropria, normNome, type DestinoPix } from '@/lib/pix-destinos'
-import { conciliarPixSaida, diaDoCampo, ehLinhaDeDevolucao, ehSaidaPix, STATUS_SEM_PROVA, type LancamentoPagar, type PixSaida } from '@/lib/pix-saida'
+import { conciliarPixSaida, diaConfiavel, diaDoCampo, ehLinhaDeDevolucao, ehSaidaPix, STATUS_SEM_PROVA, type LancamentoPagar, type PixSaida } from '@/lib/pix-saida'
 import { clienteDoLancamento, lerCartaoDevolucao, normalizarLeituras, mensagemDoPix, PROMPT_COMPROVANTE, PROMPT_FOCO, type CartaoDevolucao } from '@/lib/pix-saida-bot'
 import { baixarContaPendente } from '@/lib/baixar-conta-pendente'
 import { lerSegredo } from '@/lib/segredos'
@@ -660,8 +660,12 @@ export async function POST(req: Request) {
 
     // Dia do PIX: o do comprovante. Quando a imagem está cortada e a data não
     // aparece, vale o dia do envio — sem dia não há janela, e o PIX ia para
-    // "sem_par" mesmo tendo a conta certa no Financeiro.
-    const diaPix = leitura.dia ?? hojeSP()
+    // "sem_par" mesmo tendo a conta certa no Financeiro. Data absurda (a IA lendo
+    // 20/01 num print de novembro) também volta para o dia do envio, senão o robô
+    // procura a conta no mês errado e não acha.
+    const diaDoEnvio = hojeSP()
+    const confiavel = diaConfiavel(leitura.dia, diaDoEnvio)
+    const diaPix = confiavel.dia
 
     // PIX que ENTROU não é assunto deste bot (o bot de comprovantes cuida). Silêncio:
     // dois bots respondendo o mesmo print no mesmo grupo vira ruído.
@@ -762,7 +766,7 @@ export async function POST(req: Request) {
       ...leitura,
       bruto: brutoIA.slice(0, 600),
       ...(candidatosParaBotao ? { candidatos: candidatosParaBotao } : {}),
-      ...(leitura.dia ? {} : { dia_estimado: diaPix }),
+      ...(confiavel.estimado ? { dia_estimado: diaPix } : {}),
       ...(fila.length > 1 ? { comprovante_no_print: `${ordem} de ${fila.length}` } : {}),
     }
     await supabase.from('pix_saidas').update({
