@@ -1,0 +1,37 @@
+[
+  {
+    "caso": "LUÍS FELIPE DA SILVA · R$ 76,00",
+    "lancamento_id": "f9660487-4dff-4c2c-9673-64b8c58550d2",
+    "estorno": {
+      "valor": 76,
+      "lancamento_id": "f9660487-4dff-4c2c-9673-64b8c58550d2"
+    }
+  },
+  {
+    "caso": "BRUNO LUÍS RIOS CATARINO PRAXEDES · R$ 100,00",
+    "credito_estornado": "89648a66-6183-4349-b9ec-045dc0057e5c",
+    "valor": 1,
+    "r": {
+      "valor": 1,
+      "lancamento_id": null
+    }
+  },
+  {
+    "caso": "BRUNO LUÍS RIOS CATARINO PRAXEDES · R$ 100,00",
+    "credito_estornado": "463eb596-f58a-461f-8d04-eb5cce0892c3",
+    "valor": 99,
+    "r": {
+      "valor": 99,
+      "lancamento_id": null
+    }
+  },
+  {
+    "caso": "BRUNO LUÍS RIOS CATARINO PRAXEDES · R$ 100,00",
+    "lancamento_id": "f0137136-4367-4f9b-ba27-7d0111d2557a"
+  },
+  {
+    "caso": "ARNALDO MOTOBOY · R$ 199,00",
+    "lancamento_id": "7fc7c08f-360a-479e-8231-176cef90f1fd",
+    "chave": true
+  }
+]
