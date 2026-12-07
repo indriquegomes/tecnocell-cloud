@@ -263,7 +263,7 @@ const MINUTOS_DO_CARTAO = 30
 
 type LinhaDb = {
   id: string; valor: number; tipo: string | null; status: string | null
-  descricao: string | null; pessoa_nome: string | null
+  descricao: string | null; pessoa_nome: string | null; pessoa_id: string | null
   data_pagamento: string | null; data_vencimento: string | null
   devolucao_id: string | null; forma_pagamento: string | null; loja_id: string | null
 }
@@ -284,7 +284,7 @@ async function candidatosDoFinanceiro(supabase: ReturnType<typeof sb>, pix: PixS
   }
 
   const { data: linhas } = await supabase.from('lancamentos')
-    .select('id, valor, tipo, status, descricao, pessoa_nome, data_pagamento, data_vencimento, devolucao_id, forma_pagamento, loja_id, created_at')
+    .select('id, valor, tipo, status, descricao, pessoa_nome, pessoa_id, data_pagamento, data_vencimento, devolucao_id, forma_pagamento, loja_id, created_at')
     .eq('tipo', 'pagar')
     .gte('valor', Number(pix.valor ?? 0) - TOLERANCIA)
     .lte('valor', Number(pix.valor ?? 0) + TOLERANCIA)
@@ -324,6 +324,22 @@ async function candidatosDoFinanceiro(supabase: ReturnType<typeof sb>, pix: PixS
     forma: l.forma_pagamento,
     conciliado: conciliados.includes(l.id),
   }))
+
+  // Conta com `pessoa_nome` vazio mas com `pessoa_id` (acontece em linha lançada à mão):
+  // sem nome ela nunca casa pelo texto, mesmo sendo do cliente certo. O nome vem do
+  // cadastro — uma consulta só, e só quando existe alguma assim.
+  const semNome = base.filter((l) => !String(l.pessoa_nome ?? '').trim() && l.pessoa_id)
+  if (semNome.length) {
+    const { data: pessoas } = await supabase.from('pessoas')
+      .select('id, nome').in('id', [...new Set(semNome.map((l) => l.pessoa_id!))])
+    const nomePorId = new Map(((pessoas ?? []) as { id: string; nome: string | null }[]).map((p) => [p.id, p.nome]))
+    for (const c of candidatos) {
+      if (String(c.pessoaNome ?? '').trim()) continue
+      const linha = base.find((l) => l.id === c.id)
+      const nome = linha?.pessoa_id ? nomePorId.get(linha.pessoa_id) : null
+      if (nome) c.pessoaNome = nome
+    }
+  }
 
   return {
     resultado: conciliarPixSaida(pix, candidatos, { janelaDias: JANELA_DIAS, tolerancia: TOLERANCIA }),
