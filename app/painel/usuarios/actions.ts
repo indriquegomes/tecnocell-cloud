@@ -299,6 +299,12 @@ export async function excluirUsuario(_: ActionResult | null, fd: FormData): Prom
   await supabase.from('lembretes_feitos').delete().eq('perfil_id', userId)
   await supabase.from('escala_excecoes').update({ criado_por: null }).eq('criado_por', userId)
   await supabase.from('lembretes').update({ criado_por: null }).eq('criado_por', userId)
+  // Caixa aberto por ela: solta o vínculo e MANTÉM a linha do caixa (valores,
+  // horários e loja são história do fechamento). `caixas.aberto_por` é FK sem
+  // `on delete`, então sem isto o delete do perfil morre com
+  // "violates foreign key constraint caixas_aberto_por_fkey".
+  const { error: errCaixa } = await supabase.from('caixas').update({ aberto_por: null }).eq('aberto_por', userId)
+  if (errCaixa) return { ok: false, message: 'Falha ao soltar o caixa do cadastro: ' + errCaixa.message }
 
   // 2) Registros de RH do próprio ex-funcionário (sem FK — apaga na mão).
   await supabase.from('pontos').delete().eq('usuario_id', userId)
