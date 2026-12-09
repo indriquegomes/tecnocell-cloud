@@ -141,6 +141,12 @@ interface Props {
   estornosPix?: number
   /** Estorno de venda de OUTRO dia — sai da reserva do PagBank, não desconta o PIX do dia. */
   estornosPixOutroDia?: number
+  /**
+   * PIX que os clientes mandaram para a conta antes de descontar devolução. É o que a
+   * planilha de comprovantes soma; comparar com o PIX líquido acusava diferença igual
+   * ao valor devolvido no dia.
+   */
+  pixBrutoCaixa?: number
   estornosSemSplit?: number
   pixPendentes: { id: string; cliente: string | null; valor: number; hora: string }[]
   pixDestinos?: DestinoNaTela[]
@@ -616,7 +622,7 @@ export function PixDoDiaCard({
           )}
           {typeof pixDoCaixa === 'number' && pixDoCaixa > 0.005 && (
             <div className="flex justify-between text-gray-600">
-              <span>PIX lançado no caixa</span>
+              <span>PIX lançado no caixa (antes de devoluções)</span>
               <span className="font-medium tabular-nums">{fmt(pixDoCaixa)}</span>
             </div>
           )}
@@ -759,6 +765,7 @@ function FecharCaixaPanel({
   movimentos,
   abertoEm,
   trocoPadrao,
+  pixBrutoCaixa,
 }: {
   caixaId: string
   valorAbertura: number
@@ -776,6 +783,7 @@ function FecharCaixaPanel({
   movimentos: Movimento[]
   abertoEm: string
   trocoPadrao: number
+  pixBrutoCaixa?: number
 }) {
   const [etapa, setEtapa] = useState<'resumo' | 'cego'>('resumo')
   const [state, action, pending] = useActionState<ActionState, FormData>(fecharCaixa, null)
@@ -874,7 +882,7 @@ function FecharCaixaPanel({
           {/* PIX do dia — para onde foi, lido dos comprovantes do Telegram.
               Só aparece quando o bot já leu algum comprovante deste caixa. */}
           {(pixDestinos.length > 0 || (pixAvisos ? (pixAvisos.cruzados + pixAvisos.repetidos + pixAvisos.naoLidos + pixAvisos.semDestino + pixAvisos.naoComprovante + (pixAvisos.daSessaoAnterior ?? 0)) > 0 : false)) && (
-            <PixDoDiaCard destinos={pixDestinos} pixDoCaixa={porTipo['pix'] ?? 0} avisos={pixAvisos} />
+            <PixDoDiaCard destinos={pixDestinos} pixDoCaixa={pixBrutoCaixa ?? porTipo['pix'] ?? 0} avisos={pixAvisos} />
           )}
         </div>
 
@@ -1527,6 +1535,7 @@ export function OperacaoClient({
   trocoPadrao = 0,
   estornosPix = 0,
   estornosPixOutroDia = 0,
+  pixBrutoCaixa,
   estornosSemSplit = 0,
   erro,
   fechado,
@@ -1788,6 +1797,7 @@ export function OperacaoClient({
               movimentos={movimentos}
               abertoEm={caixaAberto.aberto_em}
               trocoPadrao={trocoPadrao}
+              pixBrutoCaixa={pixBrutoCaixa}
             />
           )}
           {panel === 'reforco' && (

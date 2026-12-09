@@ -97,6 +97,8 @@ export default async function OperacaoPDVPage({
   let estornosPix = 0
 let estornosPixOutroDia = 0
   let estornosSemSplit = 0
+  /** PIX que entrou antes de descontar devolução — o número que a planilha soma. */
+  let pixBruto = 0
   let totalVendas = 0
   let totalCrediario = 0
   let totalReforcos = 0
@@ -317,6 +319,12 @@ let estornosPixOutroDia = 0
       // pelo cartão".
       totalVendas -= totalTaxaCartao
     }
+    // PIX BRUTO (antes do estorno): é o que os clientes mandaram para a conta no dia, e
+    // é exatamente o que a planilha de comprovantes soma. O PIX líquido abaixo desconta
+    // a devolução em PIX do mesmo dia, então comparar comprovante com o líquido acusava
+    // diferença do tamanho exato do que foi devolvido (09/12/2026: venda 18126 da WM,
+    // R$ 72,00 — 5.962,00 de comprovante contra 5.890,00 no caixa).
+    pixBruto = porTipo['pix'] ?? 0
     // Fiado DESTE caixa (antes vinha de lancamentos por created_at — pegava fiado
     // de qualquer loja e até lançamento manual sem venda)
     const liquido = aplicarEstornosPix(totalVendas, porForma, porTipo, estornosPix)
@@ -748,6 +756,7 @@ let estornosPixOutroDia = 0
       trocoPadrao={trocoPadrao}
       estornosPix={estornosPix}
       estornosPixOutroDia={estornosPixOutroDia}
+      pixBrutoCaixa={pixBruto}
       estornosSemSplit={estornosSemSplit}
       erro={erro}
       fechado={fechado === '1'}
