@@ -1,5 +1,6 @@
 import { headers } from 'next/headers'
 import { createServiceClient, fetchAll, requirePermissao, permissoesEfetivas } from '@/lib/supabase/server'
+import { lojasDoUsuario } from '@/lib/lojas-usuario'
 import { hojeSP } from '@/lib/utils'
 import { PDVClient } from './PDVClient'
 import { NovaEncomenda } from '../encomendas/NovaEncomenda'
@@ -170,6 +171,16 @@ export default async function PDVPage({ searchParams }: { searchParams?: Promise
   // loja padrão do usuário vai pra frente (vira o lojas[0] que o PDV usa de default)
   if (cfg?.pdvLojaId && lojasVisiveis.some((l) => l.id === cfg.pdvLojaId)) {
     lojasVisiveis = [...lojasVisiveis].sort((a, b) => (a.id === cfg.pdvLojaId ? -1 : b.id === cfg.pdvLojaId ? 1 : 0))
+  }
+  // LOJA ATIVA MANDA (09/12/2026): o PDV tinha seletor próprio de loja e ainda
+  // restaurava a última loja usada no navegador (localStorage). Quem estava logado em
+  // Teresópolis vendia do estoque de Petrópolis — a peça baixava na loja errada e a
+  // venda entrava no caixa da outra loja. Agora o PDV só conhece a loja ATIVA do
+  // seletor do topo; para vender na outra loja, troca lá em cima (grava o cookie) e a
+  // tela recarrega.
+  const lojaAtiva = await lojasDoUsuario().then((l) => l.ativa).catch(() => null)
+  if (lojaAtiva && lojasVisiveis.some((l) => l.id === lojaAtiva.id)) {
+    lojasVisiveis = lojasVisiveis.filter((l) => l.id === lojaAtiva.id)
   }
   const idsVisiveis = new Set(lojasVisiveis.map((l) => l.id))
   const depositosVisiveis = (depositos ?? []).filter((d) => !d.loja_id || idsVisiveis.has(d.loja_id))

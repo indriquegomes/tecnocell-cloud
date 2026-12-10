@@ -14,6 +14,7 @@ import { verificarSenhaLiberacao } from '@/lib/senha-liberacao'
 import type { BrindeOpcao, BrindesDoCarrinho } from '@/lib/brinde'
 import { formaFoiEscolhida } from '@/lib/formas-pagamento'
 import { erroDepositoDaVenda } from '@/lib/pdv-deposito'
+import { cookies } from 'next/headers'
 import { ehCompensacao } from '@/lib/formas-pagamento'
 import { contaDaForma as contaDaFormaComum } from '@/lib/conta-da-forma'
 import { carregarPedidoAppPDV, finalizarPedidoAppPDV } from '../pedidos-app/actions'
@@ -815,12 +816,29 @@ export async function finalizarVenda(
       ? await supabase.from('depositos').select('nome').eq('id', padraoId).maybeSingle()
       : { data: null }
     const { isMaster } = await permissoesEfetivas(usuario.id).catch(() => ({ isMaster: false }))
+    // Loja ATIVA da sessão (cookie do seletor do topo) — é ela que manda na venda. Lida
+    // pelo cookie direto porque em server action o cookie pode vir vazio: sem cookie não
+    // dá para provar a loja, então a trava não se aplica (quem protege é a tela, que
+    // monta o PDV só com a loja ativa).
+    let lojaAtivaId: string | null = null
+    let nomeLojaAtiva: string | null = null
+    try {
+      const ck = (await cookies()).get('tc_loja_ativa')?.value ?? null
+      if (ck && ck !== lojaDaVenda) {
+        lojaAtivaId = ck
+        const { data: lj } = await supabase.from('lojas').select('nome').eq('id', ck).maybeSingle()
+        nomeLojaAtiva = (lj as { nome?: string | null } | null)?.nome ?? null
+      }
+    } catch { /* sem cookie/sem headers — segue sem trava de loja */ }
     const erroDeposito = erroDepositoDaVenda({
       depositoId: deposito_id,
       depositoPadraoLoja: padraoId,
       nomeDeposito: (depoVenda as { nome?: string | null } | null)?.nome ?? null,
       nomeDepositoPadrao: (depoPadrao as { nome?: string | null } | null)?.nome ?? null,
       isMaster,
+      depositoLojaId: lojaDaVenda,
+      lojaAtivaId,
+      nomeLojaAtiva,
     })
     if (erroDeposito) return { erro: erroDeposito }
   }

@@ -19,10 +19,29 @@ export type DepositoDaVenda = {
   nomeDeposito?: string | null
   nomeDepositoPadrao?: string | null
   isMaster: boolean
+  /** loja do depósito escolhido (depositos.loja_id) */
+  depositoLojaId?: string | null
+  /** loja ATIVA da sessão — a que o seletor do topo e o caixa estão usando */
+  lojaAtivaId?: string | null
+  nomeLojaAtiva?: string | null
 }
 
 export function erroDepositoDaVenda(e: DepositoDaVenda): string | null {
   if (!e.depositoId) return 'Depósito não selecionado'
+  // DEPÓSITO DE OUTRA LOJA (09/12/2026): o PDV tinha a própria loja na tela, mas a
+  // venda usava o depósito escolhido — e o servidor tirava a loja do depósito. Quem
+  // estava em Teresópolis vendia do estoque de Petrópolis: a peça baixava na loja
+  // errada, o caixa saía no caixa da outra loja e a conferência de estoque não fechava.
+  // A loja da venda é a loja ATIVA; outra loja só entra por remessa (Estoque →
+  // Remessas). Vale para todos, inclusive o master: escolher depósito é escolher
+  // LOJA/ESTOQUE da mesma loja, não trocar de loja dentro da venda.
+  if (e.depositoLojaId && e.lojaAtivaId && e.depositoLojaId !== e.lojaAtivaId) {
+    const loja = e.nomeLojaAtiva ? `da loja ${e.nomeLojaAtiva}` : 'de outra loja'
+    const dep = e.nomeDeposito ? `"${e.nomeDeposito}"` : 'o depósito escolhido'
+    return `Esta venda é ${loja}, mas ${dep} é de outra loja. A venda sai do estoque da loja em que você está: `
+      + 'troque de loja no seletor do topo (🏬) e venda de novo. Se a peça está na outra loja, mande por '
+      + 'Estoque → Remessas antes de vender.'
+  }
   if (e.isMaster) return null
   // Loja sem depósito padrão configurado: não há como comparar, então não trava.
   if (!e.depositoPadraoLoja || e.depositoId === e.depositoPadraoLoja) return null
