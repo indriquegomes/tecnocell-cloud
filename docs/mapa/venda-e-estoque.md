@@ -42,6 +42,31 @@ errado era **o lugar e o documento**.
    grava uma linha de saída com a observação `Venda #<número>`, com a quantidade
    antes e depois. É isso que faz a conferência de estoque fechar.
 
+## A loja da operação é a LOJA ATIVA (09/12/2026)
+
+Até aqui cada tela tirava a loja **do depósito escolhido**. Quem estava logado em
+Teresópolis e escolhia um depósito de Petrópolis vendia peça de Petrópolis, e a
+venda ainda entrava no caixa de Petrópolis. O PDV tinha também um seletor próprio
+de loja que restaurava a última loja usada no navegador.
+
+A regra agora é uma só, e vale em toda escrita de estoque e de caixa:
+
+- a loja da operação é a **loja ativa** do seletor do topo (🏬);
+- sem cookie de loja, vale a **loja padrão do perfil** (`pdv_loja_id`);
+- **depósito de outra loja é recusado** — vale para master também. Escolher
+  depósito é escolher `LOJA` ou `ESTOQUE` **da mesma loja**, não trocar de loja;
+- entre lojas, só por **Remessa/Transferência** (Estoque → Remessas).
+
+Travado no servidor: venda (PDV), movimentação manual de estoque, conferência de
+estoque, troca com fornecedor, faturamento de pedido e devolução em dinheiro. Nas
+telas, a lista de depósitos mostra só os da loja ativa: PDV, Estoque → Movimentar,
+Trocas e Pedidos.
+
+Devolução em dinheiro é a exceção deliberada do outro lado: ela sai do caixa da
+loja **da venda** (é de lá que o dinheiro entrou), então quem está em outra loja
+precisa trocar de loja no seletor antes.
+
+
 ## O que fazer no dia a dia
 
 - Acabou a peça no balcão? **Não venda pelo guarda.** Faça a **remessa**
