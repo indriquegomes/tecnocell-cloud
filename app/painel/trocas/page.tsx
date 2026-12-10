@@ -1,5 +1,6 @@
 import { createServiceClient, fetchAll } from '@/lib/supabase/server'
 import { formatBRL } from '@/lib/utils'
+import { depositosDaLojaAtiva } from '@/lib/lojas-usuario'
 import { TrocasClient } from './TrocasClient'
 import { Tutorial } from './Tutorial'
 
@@ -40,6 +41,8 @@ export default async function TrocasPage({ searchParams }: { searchParams: Promi
   const supabase = await createServiceClient()
 
   const { data: deps } = await supabase.from('depositos').select('id, nome, loja_id')
+  // Só depósito da loja ATIVA: troca baixa peça do estoque de quem está logado.
+  const depositosAtiva = new Set(await depositosDaLojaAtiva().catch(() => [] as string[]))
   const { data: lojas } = await supabase.from('lojas').select('id, nome')
   const nomeLoja = new Map((lojas ?? []).map((l) => [l.id, l.nome as string]))
 
@@ -194,7 +197,9 @@ export default async function TrocasPage({ searchParams }: { searchParams: Promi
           <TrocasClient
             linhas={linhas}
             fornecedores={fornecedores}
-            depositos={(deps ?? []).map((d) => ({ id: d.id as string, nome: d.nome as string }))}
+            depositos={(deps ?? [])
+              .filter((d) => !depositosAtiva.size || depositosAtiva.has(d.id as string))
+              .map((d) => ({ id: d.id as string, nome: d.nome as string }))}
             lojas={(lojas ?? []).map((l) => ({ id: l.id as string, nome: l.nome as string }))}
             dividas={dividas}
             temAbatimento={temAbatimento}

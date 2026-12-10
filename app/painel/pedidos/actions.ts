@@ -5,6 +5,8 @@ import { controlaSerie, IMEI_ATIVO } from '@/lib/imei'
 import { logAtividade } from '@/lib/log-atividade'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
+import { erroDepositoDeOutraLoja } from '@/lib/pdv-deposito'
+import { lojaAtivaDoCookie } from '@/lib/lojas-usuario'
 
 // Busca de cliente SOB DEMANDA pro form de pedido (não embutir 2.397 num select
 // capado em 500 que sumia cliente). Só dígitos → CPF/telefone; senão nome_norm.
@@ -124,6 +126,26 @@ export async function faturarPedido(id: string): Promise<{ ok: boolean; msg: str
   // nunca bate com nada, então essa checagem dependia só do regex no nome; se
   // a forma fosse renomeada sem "fiado" no nome, a venda ia gravar como paga.
   const isFiado = (forma?.tipo === 'fiado') || /fiado/i.test(forma?.nome ?? '')
+
+  // Trava de loja: o pedido fatura no estoque da loja ATIVA. Pedido com depósito de
+  // outra loja baixava peça da loja errada e ainda entrava no caixa da outra loja.
+  {
+    const lojaAtiva = await lojaAtivaDoCookie()
+    if (lojaAtiva) {
+      const { data: depPedido } = await supabase.from('depositos').select('nome, loja_id').eq('id', pedido.deposito_id).maybeSingle()
+      const dPed = depPedido as { nome?: string | null; loja_id?: string | null } | null
+      if (dPed?.loja_id && dPed.loja_id !== lojaAtiva) {
+        const { data: lj } = await supabase.from('lojas').select('nome').eq('id', lojaAtiva).maybeSingle()
+        return {
+          ok: false,
+          msg: erroDepositoDeOutraLoja({
+            depositoLojaId: dPed.loja_id, lojaAtivaId: lojaAtiva,
+            nomeDeposito: dPed.nome ?? null, nomeLojaAtiva: (lj as { nome?: string } | null)?.nome ?? null,
+          }) ?? 'Este pedido é de outra loja.',
+        }
+      }
+    }
+  }
 
   const desconto = pedido.desconto ?? 0
   const frete = pedido.frete ?? 0

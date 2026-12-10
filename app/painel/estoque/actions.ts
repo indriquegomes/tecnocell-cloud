@@ -4,8 +4,31 @@ import { createServiceClient, requirePermissao } from '@/lib/supabase/server'
 import { sincronizarEstoqueML } from '@/lib/mercado-livre'
 import { palavrasBusca, aplicaBusca } from '@/lib/busca-produtos'
 import { travarSeMesFechado } from '@/lib/fechamento'
+import { erroDepositoDeOutraLoja } from '@/lib/pdv-deposito'
+import { lojaAtivaDoCookie } from '@/lib/lojas-usuario'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
+
+// Movimento manual mexe no estoque da loja ATIVA. Ajuste/entrada na loja errada é o
+// mesmo defeito da venda em outra loja: baixa (ou sobe) saldo que a conferência da
+// outra loja não vê. Remessa/transferência continua sendo o caminho entre lojas.
+async function erroLojaDoDeposito(
+  supabase: Awaited<ReturnType<typeof createServiceClient>>,
+  depositoId: string,
+): Promise<string | null> {
+  const lojaAtiva = await lojaAtivaDoCookie()
+  if (!lojaAtiva || !depositoId) return null
+  const { data: dep } = await supabase.from('depositos').select('nome, loja_id').eq('id', depositoId).maybeSingle()
+  const d = dep as { nome?: string | null; loja_id?: string | null } | null
+  if (!d?.loja_id || d.loja_id === lojaAtiva) return null
+  const { data: lj } = await supabase.from('lojas').select('nome').eq('id', lojaAtiva).maybeSingle()
+  return erroDepositoDeOutraLoja({
+    depositoLojaId: d.loja_id,
+    lojaAtivaId: lojaAtiva,
+    nomeDeposito: d.nome ?? null,
+    nomeLojaAtiva: (lj as { nome?: string } | null)?.nome ?? null,
+  })
+}
 
 // Busca de produto SOB DEMANDA pro form de movimentação (não embutir os 7.983 num
 // datalist). Sem acento via produtos.busca_norm; fallback por nome/código.
@@ -112,6 +135,10 @@ export async function registrarMovimento(formData: FormData) {
 
   // Movimento atômico (trava a linha; produto serializado exige IMEIs — este
   // form singular não os captura, então cai no erro e orienta usar o de lote)
+  {
+    const erroLoja = await erroLojaDoDeposito(supabase, deposito_id)
+    if (erroLoja) redirect(`/painel/estoque/historico?erro=${encodeURIComponent(erroLoja)}`)
+  }
   const { error } = await supabase.rpc('movimentar_estoque', {
     p_produto_id: produto_id,
     p_deposito_id: deposito_id,
@@ -210,6 +237,11 @@ export async function registrarMovimentos(formData: FormData) {
   const createdAt = dataMov && horarioMov
     ? new Date(`${dataMov}T${horarioMov}:00-03:00`).toISOString()
     : new Date().toISOString()
+
+  {
+    const erroLoja = await erroLojaDoDeposito(supabase, deposito_id)
+    if (erroLoja) redirect(`/painel/estoque/historico?erro=${encodeURIComponent(erroLoja)}`)
+  }
 
   let itens: { produto_busca: string; quantidade: number; operacao: string; imeis?: string[] }[] = []
   try { itens = JSON.parse((formData.get('itens') as string) || '[]') } catch { /* JSON inválido → itens vazio */ }

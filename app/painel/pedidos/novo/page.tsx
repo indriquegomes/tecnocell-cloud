@@ -1,4 +1,5 @@
 import { createServiceClient } from '@/lib/supabase/server'
+import { depositosDaLojaAtiva } from '@/lib/lojas-usuario'
 import { NovoPedidoForm } from './NovoPedidoForm'
 import Link from 'next/link'
 
@@ -17,6 +18,11 @@ export default async function NovoPedidoPage({ searchParams }: { searchParams: P
     supabase.from('formas_pagamento').select('id, nome').eq('ativo', true).neq('tipo', 'marketplace').order('nome'),
   ])
 
+  // Depósito só da loja ATIVA: o pedido baixa estoque de quem está logado.
+  const depositosAtiva = new Set(await depositosDaLojaAtiva().catch(() => [] as string[]))
+  const depositosVisiveis = ((depositos ?? []) as { id: string; nome: string }[])
+    .filter((d) => !depositosAtiva.size || depositosAtiva.has(d.id))
+
   return (
     <div className="mx-auto max-w-2xl space-y-6">
       <div className="flex items-center gap-3">
@@ -29,7 +35,7 @@ export default async function NovoPedidoPage({ searchParams }: { searchParams: P
       </div>
 
       <NovoPedidoForm
-        depositos={(depositos ?? []) as { id: string; nome: string }[]}
+        depositos={depositosVisiveis}
         tabelas={(tabelas ?? []) as { id: string; nome: string }[]}
         formas={(formas ?? []) as { id: string; nome: string }[]}
         erro={erro}

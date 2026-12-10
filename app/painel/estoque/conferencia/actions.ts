@@ -3,6 +3,8 @@
 import { createServiceClient, requirePermissao } from '@/lib/supabase/server'
 import { controlaSerie, IMEI_ATIVO } from '@/lib/imei'
 import { sincronizarEstoqueML } from '@/lib/mercado-livre'
+import { erroDepositoDeOutraLoja } from '@/lib/pdv-deposito'
+import { lojaAtivaDoCookie } from '@/lib/lojas-usuario'
 import { revalidatePath } from 'next/cache'
 import ExcelJS from 'exceljs'
 
@@ -148,6 +150,26 @@ export async function aplicarConferencia(payload: {
   const { deposito_id, mudancas } = payload
   if (!deposito_id || !Array.isArray(mudancas) || mudancas.length === 0) {
     return { ok: false, aplicadas: 0, erro: 'Nada para aplicar.' }
+  }
+
+  // Trava de loja: conferência corrige saldo — só no depósito da loja ATIVA. Ajuste na
+  // loja errada é o pior caso, porque vira "saldo conferido" da outra loja.
+  {
+    const lojaAtiva = await lojaAtivaDoCookie()
+    if (lojaAtiva) {
+      const { data: dep } = await supabase.from('depositos').select('nome, loja_id').eq('id', deposito_id).maybeSingle()
+      const d = dep as { nome?: string | null; loja_id?: string | null } | null
+      if (d?.loja_id && d.loja_id !== lojaAtiva) {
+        const { data: lj } = await supabase.from('lojas').select('nome').eq('id', lojaAtiva).maybeSingle()
+        return {
+          ok: false, aplicadas: 0,
+          erro: erroDepositoDeOutraLoja({
+            depositoLojaId: d.loja_id, lojaAtivaId: lojaAtiva,
+            nomeDeposito: d.nome ?? null, nomeLojaAtiva: (lj as { nome?: string } | null)?.nome ?? null,
+          }) ?? 'Depósito de outra loja.',
+        }
+      }
+    }
   }
 
   const dataHoje = new Date().toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' })

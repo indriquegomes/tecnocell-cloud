@@ -1,5 +1,6 @@
 import { createServiceClient } from '@/lib/supabase/server'
 import { controlaSerie, IMEI_ATIVO } from '@/lib/imei'
+import { depositosDaLojaAtiva } from '@/lib/lojas-usuario'
 import { NovaMovimentacaoForm } from '../historico/NovaMovimentacaoForm'
 import Link from 'next/link'
 
@@ -14,6 +15,7 @@ export default async function MovimentarEstoquePage({
   const agoraBr = new Date().toLocaleString('sv', { timeZone: 'America/Sao_Paulo' })
   const dataHoje = agoraBr.slice(0, 10)
   const horaAgora = agoraBr.slice(11, 16)
+  const depositosAtiva = await depositosDaLojaAtiva().catch(() => [] as string[])
 
   const [depositosRes, produtosRes, seriesRes, produtoPreRes] = await Promise.all([
     supabase.from('depositos').select('id, nome').order('nome'),
@@ -49,7 +51,13 @@ export default async function MovimentarEstoquePage({
 
       <NovaMovimentacaoForm
         abertoPadrao
-        depositos={(depositosRes.data ?? []) as { id: string; nome: string }[]}
+        depositos={(() => {
+          // Só os depósitos da loja ATIVA: movimento manual mexe no estoque de quem
+          // está logado. Depósito de outra loja aparece vazio e ninguém erra a loja.
+          const daLoja = new Set(depositosAtiva)
+          const lista = (depositosRes.data ?? []) as { id: string; nome: string }[]
+          return daLoja.size ? lista.filter((d) => daLoja.has(d.id)) : lista
+        })()}
         produtos={(produtosRes.data ?? []).map((p) => ({
           ...p,
           // IMEI desligado no app inteiro (lib/imei.ts)

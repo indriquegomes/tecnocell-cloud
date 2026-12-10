@@ -8,6 +8,7 @@ import { palavrasBusca } from '@/lib/busca-produtos'
 import { formatBRL } from '@/lib/utils'
 import { meioDiaSP, precisaMeioDia } from '@/lib/data-pagamento'
 import { mesmoCliente } from '@/lib/pix-saida'
+import { lojaAtivaDoCookie } from '@/lib/lojas-usuario'
 
 export interface ItemVendaParaDevolucao {
   produto_id: string
@@ -651,6 +652,18 @@ async function registrarDevolucaoInterno(
     if (erroCaixa) throw new Error('Não deu pra conferir o caixa: ' + erroCaixa.message)
     if (!caixa) {
       throw new Error('Não tem caixa aberto nesta loja. Devolução em dinheiro sai da gaveta, então precisa de caixa aberto pra ficar registrada. Abra o caixa e refaça, ou devolva como crédito/PIX/cartão.')
+    }
+    // TRAVA DE LOJA: devolução em dinheiro tira cédula da gaveta — só da loja ATIVA.
+    // Sem isso, uma devolução lançada de Teresópolis contra venda de Petrópolis mexia no
+    // caixa de Petrópolis e a gaveta de Teresópolis fechava sobrando.
+    const lojaAtiva = await lojaAtivaDoCookie()
+    if (lojaAtiva && lojaAtiva !== lojaId) {
+      const { data: lj } = await supabase.from('lojas').select('nome').eq('id', lojaAtiva).maybeSingle()
+      throw new Error(
+        `Esta venda é da loja ${(lj as { nome?: string } | null)?.nome ?? 'ativa'}, que não é a loja em que você está. `
+        + 'Devolução em dinheiro só sai da gaveta da loja ativa: troque de loja no seletor do topo e refaça, '
+        + 'ou devolva como crédito, PIX ou cartão.',
+      )
     }
   }
 

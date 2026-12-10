@@ -14,7 +14,7 @@ import { verificarSenhaLiberacao } from '@/lib/senha-liberacao'
 import type { BrindeOpcao, BrindesDoCarrinho } from '@/lib/brinde'
 import { formaFoiEscolhida } from '@/lib/formas-pagamento'
 import { erroDepositoDaVenda } from '@/lib/pdv-deposito'
-import { cookies } from 'next/headers'
+import { lojaAtivaDoCookie } from '@/lib/lojas-usuario'
 import { ehCompensacao } from '@/lib/formas-pagamento'
 import { contaDaForma as contaDaFormaComum } from '@/lib/conta-da-forma'
 import { carregarPedidoAppPDV, finalizarPedidoAppPDV } from '../pedidos-app/actions'
@@ -823,7 +823,7 @@ export async function finalizarVenda(
     let lojaAtivaId: string | null = null
     let nomeLojaAtiva: string | null = null
     try {
-      const ck = (await cookies()).get('tc_loja_ativa')?.value ?? null
+      const ck = await lojaAtivaDoCookie()
       if (ck && ck !== lojaDaVenda) {
         lojaAtivaId = ck
         const { data: lj } = await supabase.from('lojas').select('nome').eq('id', ck).maybeSingle()

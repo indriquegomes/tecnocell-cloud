@@ -42,3 +42,37 @@ export async function depositosDaLojaAtiva(): Promise<string[]> {
   const { data } = await supabase.from('depositos').select('id').eq('loja_id', ativa.id)
   return (data ?? []).map((d) => d.id as string)
 }
+
+/**
+ * Loja ATIVA da sessão, já VALIDADA contra as lojas que o usuário pode operar.
+ *
+ * Serve para server action de escrita de estoque/caixa provar em qual loja está
+ * operando. Usa `lojasDoUsuario()` de propósito, e não o cookie cru: o cookie é
+ * gravado pelo seletor e qualquer POST em /api/trocar-loja pode forjar o valor — com
+ * ele cru, um atendente restrito a Teresópolis "viraria" Petrópolis e furaria todas as
+ * travas de loja. Aqui o cookie só vale se a loja estiver entre as operáveis do perfil.
+ *
+ * Devolve null quando não dá para provar a loja (sem sessão/loja): nesse caso a action
+ * NÃO trava — travar sem prova bloquearia operação boa. Quem garante a loja na tela é
+ * a montagem da página, que só oferece a loja ativa.
+ */
+export async function lojaAtivaDoCookie(): Promise<string | null> {
+  try {
+    const { operaveis } = await lojasDoUsuario()
+    const ids = new Set(operaveis.map((l) => l.id))
+    // 1) o que o seletor do topo gravou (cookie), desde que seja loja do usuário
+    let ck: string | null = null
+    try { ck = (await cookies()).get('tc_loja_ativa')?.value || null } catch { ck = null }
+    if (ck && ids.has(ck)) return ck
+    // 2) sem cookie (login novo, navegador limpo): a loja padrão do perfil manda.
+    //    `perfis.pdv_loja_id` é a loja que a pessoa abre no PDV; usá-la aqui evita cair
+    //    na "primeira loja em ordem alfabética", que para o master é Petrópolis.
+    const user = await requireAuth().catch(() => null)
+    if (!user) return null
+    const supabase = await createServiceClient()
+    const { data: perfil } = await supabase.from('perfis').select('pdv_loja_id').eq('id', user.id).maybeSingle()
+    const padrao = (perfil as { pdv_loja_id?: string | null } | null)?.pdv_loja_id ?? null
+    if (padrao && ids.has(padrao)) return padrao
+    return null
+  } catch { return null }
+}

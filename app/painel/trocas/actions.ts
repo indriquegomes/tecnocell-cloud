@@ -6,6 +6,8 @@ import { logAtividade } from '@/lib/log-atividade'
 import { palavrasBusca, aplicaBusca } from '@/lib/busca-produtos'
 import { abaterNaDivida } from '@/lib/abater-divida'
 import { decidirPerdaRetorno } from '@/lib/trocas-regras'
+import { erroDepositoDeOutraLoja } from '@/lib/pdv-deposito'
+import { lojaAtivaDoCookie } from '@/lib/lojas-usuario'
 
 /**
  * Quanto de diferença no valor da peça que voltou NÃO é tratado como perda.
@@ -682,6 +684,23 @@ export async function lancarTrocaManual(formData: FormData): Promise<{ ok: boole
 
   if (tirarDoEstoque) {
     if (!depositoSaida) return { ok: false, erro: 'escolha de qual depósito a peça saiu' }
+    // Trava de loja: a peça sai do estoque da loja ATIVA. Depósito de outra loja aqui
+    // baixava peça da loja errada — mesmo defeito da venda em outra loja.
+    const lojaAtiva = await lojaAtivaDoCookie()
+    if (lojaAtiva) {
+      const { data: depSai } = await supabase.from('depositos').select('nome, loja_id').eq('id', depositoSaida).maybeSingle()
+      const dSai = depSai as { nome?: string | null; loja_id?: string | null } | null
+      if (dSai?.loja_id && dSai.loja_id !== lojaAtiva) {
+        const { data: lj } = await supabase.from('lojas').select('nome').eq('id', lojaAtiva).maybeSingle()
+        return {
+          ok: false,
+          erro: erroDepositoDeOutraLoja({
+            depositoLojaId: dSai.loja_id, lojaAtivaId: lojaAtiva,
+            nomeDeposito: dSai.nome ?? null, nomeLojaAtiva: (lj as { nome?: string } | null)?.nome ?? null,
+          }) ?? 'depósito de outra loja',
+        }
+      }
+    }
     const erroMov = await movimentar(supabase, produtoId, depositoSaida, 'troca', quantidade, motivo ?? 'Troca com fornecedor', usuario?.id ?? null)
     if (erroMov) return { ok: false, erro: erroMov }
   }

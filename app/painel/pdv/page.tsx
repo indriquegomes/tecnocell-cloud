@@ -1,6 +1,6 @@
 import { headers } from 'next/headers'
 import { createServiceClient, fetchAll, requirePermissao, permissoesEfetivas } from '@/lib/supabase/server'
-import { lojasDoUsuario } from '@/lib/lojas-usuario'
+import { lojaAtivaDoCookie } from '@/lib/lojas-usuario'
 import { hojeSP } from '@/lib/utils'
 import { PDVClient } from './PDVClient'
 import { NovaEncomenda } from '../encomendas/NovaEncomenda'
@@ -178,9 +178,9 @@ export default async function PDVPage({ searchParams }: { searchParams?: Promise
   // venda entrava no caixa da outra loja. Agora o PDV só conhece a loja ATIVA do
   // seletor do topo; para vender na outra loja, troca lá em cima (grava o cookie) e a
   // tela recarrega.
-  const lojaAtiva = await lojasDoUsuario().then((l) => l.ativa).catch(() => null)
-  if (lojaAtiva && lojasVisiveis.some((l) => l.id === lojaAtiva.id)) {
-    lojasVisiveis = lojasVisiveis.filter((l) => l.id === lojaAtiva.id)
+  const lojaAtiva = await lojaAtivaDoCookie()
+  if (lojaAtiva && lojasVisiveis.some((l) => l.id === lojaAtiva)) {
+    lojasVisiveis = lojasVisiveis.filter((l) => l.id === lojaAtiva)
   }
   const idsVisiveis = new Set(lojasVisiveis.map((l) => l.id))
   const depositosVisiveis = (depositos ?? []).filter((d) => !d.loja_id || idsVisiveis.has(d.loja_id))
