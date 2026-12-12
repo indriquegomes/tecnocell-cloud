@@ -1,0 +1,393 @@
+// Bot de atendimento do WhatsApp — uma resposta por assunto, definida em
+// lib/respostas.mjs. Hoje só responde PIX; qualquer outro assunto fica em
+// SILÊNCIO (quem responde é a equipe). Sem IA, sem busca de produto, sem banco
+// local: o trabalho aqui é segurar a sessão do WhatsApp e entregar a resposta.
+//
+// Rodar à mão:  node bot-whatsapp/atendimento.mjs
+// Parear do zero: node bot-whatsapp/atendimento.mjs --parear   (apaga a credencial e gera QR)
+// Situação:     node bot-whatsapp/status.mjs
+// No PC da loja quem sobe é o PM2 (ecosystem.config.cjs).
+import fs from 'node:fs'
+import path from 'node:path'
+import { pathToFileURL } from 'node:url'
+import makeWASocket, { useMultiFileAuthState, fetchLatestBaileysVersion, Browsers } from '@whiskeysockets/baileys'
+import { pino } from 'pino'
+import QRCode from 'qrcode'
+import { env, RAIZ_REPO } from '../bot/lib/env.mjs'
+import { regraPara } from './lib/respostas.mjs'
+
+// Loja que este processo atende (BOT_WHATSAPP_LOJA). O id é o mesmo das lojas do
+// app — é ele que casa a conta bancária certa em contas.loja_id.
+const LOJAS = {
+  petropolis: { slug: 'petropolis', nome: 'Petrópolis', id: 'e41aa9ea-820d-44d2-a04a-2e4efc8b0946' },
+  teresopolis: { slug: 'teresopolis', nome: 'Teresópolis', id: '81791d01-dc4a-485c-bbb8-f2b4cda6731c' },
+}
+const SLUG = (process.env.BOT_WHATSAPP_LOJA || 'petropolis').toLowerCase()
+const LOJA = LOJAS[SLUG] || LOJAS.petropolis
+const DIR = path.join(RAIZ_REPO, 'bot-whatsapp', 'data')
+const PASTA_AUTH = path.join(DIR, `auth_${SLUG}`)
+const ARQ_QR = path.join(DIR, `qr_${SLUG}.png`)
+const ARQ_PAGINA = path.join(DIR, `QR-bot-${SLUG}.html`)
+const ARQ_HEARTBEAT = path.join(DIR, `heartbeat_${SLUG}.txt`)
+const ARQ_ALERTA = path.join(DIR, `ALERTA-${SLUG}.txt`)
+const ARQ_LOCK = path.join(DIR, `bot-${SLUG}.lock`)
+
+// Número que DEVE estar logado nesta loja (BOT_WHATSAPP_NUMERO no ecosystem). É a
+// trava que impede o bot de Teresópolis atender sendo Petrópolis: número errado,
+// chave errada e venda creditada na loja errada. Vazio = não confere.
+const NUMERO_ESPERADO = (process.env.BOT_WHATSAPP_NUMERO || '').replace(/\D/g, '')
+
+const logger = pino({ level: 'silent' })
+
+// Rede de segurança: nada de erro solto derrubar o processo (cair = sessão sai de
+// sincronia e precisa de QR de novo).
+process.on('unhandledRejection', (e) => console.error('[atend] rejeicao nao tratada:', e))
+process.on('uncaughtException', (e) => console.error('[atend] excecao nao tratada (seguindo):', e))
+
+// ------------------------------------------------------------------ trava de 1
+// Duas cópias do bot na MESMA pasta de auth é o que apaga a sessão: o WhatsApp
+// derruba um vínculo pelo outro (440 connectionReplaced) e a sessão morre em
+// série. Foi a causa do "bot mudo depois de um tempo" (25/11) e da tempestade de
+// 440/405 que deixou o número sem sessão em 30/11. Arquivo de trava com PID:
+// segunda instância recusa subir em vez de derrubar a primeira.
+function pegaTrava() {
+  try {
+    const pid = Number(fs.readFileSync(ARQ_LOCK, 'utf8'))
+    if (pid && pid !== process.pid && estaVivo(pid)) {
+      console.error(`[atend] já existe um bot rodando nesta sessão (pid ${pid}). Não vou subir duas cópias na mesma credencial — o WhatsApp troca o vínculo e a sessão morre.`)
+      return false
+    }
+  } catch { /* sem trava ainda (ou ilegível): segue */ }
+  try { fs.writeFileSync(ARQ_LOCK, String(process.pid)) } catch (e) { console.error('[atend] nao consegui gravar a trava:', e?.message || e) }
+  const solta = () => { try { if (Number(fs.readFileSync(ARQ_LOCK, 'utf8')) === process.pid) fs.unlinkSync(ARQ_LOCK) } catch {} }
+  process.on('exit', solta)
+  return true
+}
+function estaVivo(pid) {
+  try { process.kill(pid, 0); return true } catch { return false }
+}
+
+// ------------------------------------------------------------- prova de vida
+// O vigia (monitor.mjs) reinicia o processo quando este arquivo fica velho: é o
+// único jeito de saber que o bot travou com o processo "online".
+function bateCoracao() { fs.writeFile(ARQ_HEARTBEAT, String(Date.now()), () => {}) }
+// unref: importar este módulo (teste, script) não pode ficar preso por um timer.
+setInterval(() => { if (conectado) bateCoracao() }, 5 * 60 * 1000).unref?.()
+
+// Aviso visível no disco quando o bot PARA de responder por problema de sessão.
+// Bot mudo é indistinguível de bot funcionando; este arquivo é o que quebra o
+// silêncio pra quem abrir a pasta (e o status.mjs mostra ele).
+function alerta(texto) {
+  try {
+    fs.writeFileSync(ARQ_ALERTA, `[${new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' })}] ${texto}\n`)
+  } catch {}
+  console.error(`[atend] ALERTA: ${texto}`)
+}
+function limpaAlerta() { try { fs.unlinkSync(ARQ_ALERTA) } catch {} }
+
+// ------------------------------------------------------------ sessão WhatsApp
+let conectado = false
+let sockAtual = null
+let geracao = 0
+let recebeuQr = false
+let quedas = 0 // quedas seguidas com sessão válida
+let semSessao = 0 // tentativas seguidas aguardando alguém escanear
+let respondidas = 0
+
+const esperaSemSessao = (n) => Math.min(2000 * Math.pow(2, Math.max(0, n - 1)), 20000) // 2s → 20s (QR fresco)
+// Queda com sessão: 15s → 30min. Espaçar é o que evita o servidor invalidar a
+// credencial por reconexão em série (300+ quedas numa madrugada já fizeram isso).
+const esperaQueda = (n, base = 15000) => Math.min(base * Math.pow(2, Math.max(0, n - 1)), 30 * 60 * 1000)
+
+// Códigos que significam "a credencial morreu": SÓ o 401 (loggedOut). Os outros
+// que já estiveram nesta lista apagavam a sessão à toa:
+//   440 = outra conexão com o mesmo vínculo entrou (conflito, não credencial morta);
+//   405 = recusa de handshake; 409/412 = estado fora de sincronia; 500 = falha de
+//   stream; 503 = serviço indisponível. Todos reconectam com a MESMA credencial.
+const CODIGO_SESSAO_MORTA = 401
+const CODIGO_BANIDO = 403
+
+// Log repetido enche disco. Cada aviso sai no máximo uma vez por janela.
+const ultimoLog = new Map()
+function deveLogar(chave, janelaMs) {
+  const agora = Date.now()
+  if (agora - (ultimoLog.get(chave) || 0) < janelaMs) return false
+  ultimoLog.set(chave, agora)
+  return true
+}
+
+// Dono respondeu na mão = bot sai da conversa por 1h (não responde por cima).
+const pausados = new Map()
+const PAUSA_MS = 60 * 60 * 1000
+
+// Fila por conversa: o contexto e a resposta ficam em ordem, uma mensagem de cada
+// vez por cliente (duas mensagens juntas não viram duas respostas concorrentes).
+const filas = new Map()
+function enfileira(jid, tarefa) {
+  const anterior = filas.get(jid) || Promise.resolve()
+  const atual = anterior
+    .then(tarefa)
+    .catch((e) => console.error('[atend] falha ao processar mensagem:', e?.message || e)) // uma mensagem com erro não derruba a sessão
+  filas.set(jid, atual)
+  atual.then(() => { if (filas.get(jid) === atual) filas.delete(jid) })
+  return atual
+}
+
+function apagaCredencial() {
+  try { for (const f of fs.readdirSync(PASTA_AUTH)) fs.unlinkSync(path.join(PASTA_AUTH, f)) } catch {}
+}
+
+// Página do QR: recarrega sozinha e troca o cache do PNG a cada 3s. Sem o
+// "?t=" novo o navegador serve a imagem velha e o QR escaneado já expirou.
+function escrevePaginaQr() {
+  const html = `<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>QR bot WhatsApp — ${LOJA.nome}</title>
+<style>
+  body { font-family: system-ui, sans-serif; text-align: center; background: #f5f5f5; margin: 0; padding: 24px; }
+  h2 { color: #1B6CA8; }
+  img { border: 2px solid #ccc; border-radius: 8px; background: #fff; padding: 8px; }
+  p { color: #666; }
+</style>
+</head>
+<body>
+  <h2>Escaneie o QR agora</h2>
+  <img id="qr" width="420" height="420" alt="QR code">
+  <p>WhatsApp da loja → Aparelhos conectados → Conectar um aparelho.<br>Esta página troca o QR sozinha a cada 3 segundos.</p>
+  <script>setInterval(function(){ document.getElementById('qr').src = 'qr_${SLUG}.png?t=' + Date.now() }, 3000)</script>
+</body>
+</html>`
+  try { fs.writeFileSync(ARQ_PAGINA, html) } catch (e) { console.error('[atend] nao consegui escrever a pagina do QR:', e?.message || e) }
+}
+
+function reconecta(motivo, ms) {
+  // Esperar de propósito (backoff) não é travamento: bate a prova de vida antes,
+  // senão o vigia reinicia um bot que está só respeitando o intervalo.
+  bateCoracao()
+  if (deveLogar('reconecta', 30 * 1000)) console.log(`[atend] reconectando em ${Math.round(ms / 1000)}s (${motivo})`)
+  // SEM unref: este timer é o único que segura o processo enquanto não há socket.
+  // Com unref o event loop esvaziava quando o pareamento fechava (408, ~161s) e o
+  // processo saía com código 0 — o PM2 religava e virava loop de restart sem nunca
+  // deixar o bot aguardando o QR.
+  setTimeout(() => {
+    iniciaSessao().catch((e) => console.error('[atend] falha ao reconectar:', e?.message || e))
+  }, ms)
+}
+
+async function iniciaSessao() {
+  const minhaGeracao = ++geracao
+  const criadoEm = Date.now()
+  recebeuQr = false
+  bateCoracao()
+
+  // creds.json corrompido no meio da gravação: restaura do .bak e não pede QR de novo.
+  try {
+    const creds = JSON.parse(fs.readFileSync(path.join(PASTA_AUTH, 'creds.json'), 'utf8'))
+    if (!creds?.me?.id || !creds?.signedIdentityKey) throw new Error('incompleto')
+  } catch {
+    try {
+      const bak = JSON.parse(fs.readFileSync(path.join(PASTA_AUTH, 'creds.json.bak'), 'utf8'))
+      if (bak?.me?.id && bak?.signedIdentityKey) {
+        fs.writeFileSync(path.join(PASTA_AUTH, 'creds.json'), JSON.stringify(bak))
+        console.log('[atend] creds corrompido — restaurado do backup (sem QR)')
+      }
+    } catch {}
+  }
+
+  const { state, saveCreds } = await useMultiFileAuthState(PASTA_AUTH)
+  const { version } = await fetchLatestBaileysVersion()
+  const sock = makeWASocket({
+    version, auth: state, logger,
+    printQRInTerminal: false,
+    browser: Browsers.ubuntu('Chrome'), // Chrome normal; o padrão 'Baileys' cai mais
+  })
+
+  const idsEnviados = new Set()
+  const _send = sock.sendMessage.bind(sock)
+  sock.sendMessage = async (jid, content, ...rest) => {
+    const res = await _send(jid, content, ...rest)
+    const id = res?.key?.id
+    if (id) { idsEnviados.add(id); if (idsEnviados.size > 300) { let n = 0; for (const k of idsEnviados) { idsEnviados.delete(k); if (++n >= 150) break } } }
+    return res
+  }
+
+  // Um vínculo por vez: fecha o socket anterior antes de assumir o novo.
+  if (sockAtual && sockAtual !== sock) { try { sockAtual.end?.(new Error('substituido')) } catch {} }
+  sockAtual = sock
+
+  // Gravação de creds serializada (EBUSY corrompe o arquivo e derruba a sessão).
+  let fila = Promise.resolve()
+  sock.ev.on('creds.update', () => {
+    fila = fila.then(() => saveCreds())
+      .then(() => { try { fs.copyFileSync(path.join(PASTA_AUTH, 'creds.json'), path.join(PASTA_AUTH, 'creds.json.bak')) } catch {} })
+      .catch((e) => console.error('[atend] falha ao salvar credenciais:', e?.message || e))
+  })
+
+  let fechando = false
+
+  // Rede de proteção: socket que nem abre nem fecha (visto em 25/11 depois do 515
+  // do pareamento) deixa o processo "online" e o bot mudo pra sempre.
+  const vigia = setTimeout(() => {
+    if (minhaGeracao !== geracao || conectado || recebeuQr) return
+    console.error('[atend] 90s sem conectar — derrubando o socket e tentando de novo')
+    try { sock.end?.(new Error('nao abriu')) } catch {}
+    iniciaSessao().catch((e) => console.error('[atend] falha ao reconectar:', e?.message || e))
+  }, 90 * 1000)
+
+  sock.ev.on('connection.update', (update) => {
+    const { connection, lastDisconnect, qr } = update
+
+    if (qr) {
+      recebeuQr = true
+      QRCode.toFile(ARQ_QR, qr, { width: 512, margin: 2 })
+        .then(() => { if (deveLogar('qr', 60 * 1000)) console.log(`[atend] QR pronto pra escanear: ${ARQ_PAGINA}`) })
+        .catch((e) => console.error('[atend] falha ao salvar QR:', e?.message || e))
+    }
+
+    if (connection === 'close') {
+      if (fechando || minhaGeracao !== geracao) return
+      fechando = true
+      conectado = false
+      sock.ev.removeAllListeners()
+      clearTimeout(vigia)
+      const code = lastDisconnect?.error?.output?.statusCode
+
+      if (code === CODIGO_BANIDO) {
+        alerta(`conta BANIDA pelo WhatsApp (403) em ${LOJA.nome}. Parando este número — precisa de número novo.`)
+        return
+      }
+      if (code === CODIGO_SESSAO_MORTA) {
+        // Único caso em que apagar a credencial é correto: o WhatsApp encerrou o vínculo.
+        console.error(`[atend] sessão encerrada pelo WhatsApp (401) — limpando credencial e gerando QR novo`)
+        apagaCredencial()
+        quedas = 0
+        semSessao = 0
+        alerta(`sessão do WhatsApp de ${LOJA.nome} caiu (401). Precisa escanear o QR: ${ARQ_PAGINA}`)
+        reconecta('401 — QR novo', 2000)
+        return
+      }
+      // 515 = "reinicie", resposta normal do pareamento concluído. Reconecta na
+      // hora com a credencial recém-gravada (sem QR).
+      if (code === 515) {
+        console.log('[atend] pareamento concluído (515) — reconectando com a credencial salva')
+        reconecta('515 — pareamento', 500)
+        return
+      }
+      if (!sock.user) {
+        // Aguardando alguém escanear: o pareamento fecha sozinho em ~2,5 min (408).
+        semSessao++
+        const ms = esperaSemSessao(semSessao)
+        if (deveLogar('semSessao', 5 * 60 * 1000)) {
+          console.error(`[atend] sem sessão (${code || 'sem código'}) — tentativa ${semSessao}, durou ${((Date.now() - criadoEm) / 1000).toFixed(0)}s. Abra ${ARQ_PAGINA} e escaneie.`)
+        }
+        reconecta(`sem sessão ${code || ''}`, ms)
+        return
+      }
+      // Queda de verdade. NUNCA apaga credencial aqui: 440 é conflito de vínculo e
+      // 405/409/412/500/503 são recusas transitórias — reconecta com a MESMA
+      // credencial, espaçando. Só o 401 limpa (e avisa).
+      quedas++
+      const base = code === 440 ? 60000 : 15000 // conflito de vínculo: espera mais
+      const ms = esperaQueda(quedas, base)
+      console.error(`[atend] conexão caiu (${code || 'sem código'}) — reconectando em ${Math.round(ms / 1000)}s (queda ${quedas}).`)
+      if (quedas === 8) alerta(`bot de ${LOJA.nome} caindo repetido (8 quedas seguidas, último código ${code}). Sessão preservada, mas ninguém vai responder até estabilizar.`)
+      reconecta(`queda ${code || ''}`, ms)
+      return
+    }
+
+    if (connection === 'open') {
+      if (minhaGeracao !== geracao) { try { sock.end?.(new Error('socket duplicado')) } catch {} return }
+      conectado = true
+      clearTimeout(vigia)
+      quedas = 0
+      semSessao = 0
+      limpaAlerta()
+      bateCoracao()
+      // Confere qual número está logado. Compara os 8 últimos dígitos: o nono
+      // dígito dos celulares brasileiros aparece e some entre cadastro e WhatsApp.
+      const logado = String(sock.user?.id || '').split(/[:@]/)[0].replace(/\D/g, '')
+      if (NUMERO_ESPERADO && logado && logado.slice(-8) !== NUMERO_ESPERADO.slice(-8)) {
+        alerta(`o número logado (${logado}) NÃO é o de ${LOJA.nome} (${NUMERO_ESPERADO}). O bot está atendendo com a identidade errada — pare e reconecte com o WhatsApp certo.`)
+      } else if (NUMERO_ESPERADO) {
+        console.log(`[atend] número conferido: ${logado} é o de ${LOJA.nome}`)
+      }
+      console.log(`[atend] conectado como ${LOJA.nome}. Assuntos que ele responde: ${regraPara('pix') ? 'PIX (chave do dia)' : '(nenhum)'}.`)
+    }
+  })
+
+  sock.ev.on('messages.upsert', async ({ messages, type }) => {
+    if (type !== 'notify') return
+    bateCoracao()
+    for (const msg of messages) {
+      const jid = msg.key.remoteJid || ''
+      // Mensagem do próprio número: eco do bot ou o DONO respondendo na mão.
+      if (msg.key.fromMe) {
+        if (idsEnviados.has(msg.key.id)) continue
+        const texto = msg.message?.conversation || msg.message?.extendedTextMessage?.text
+        if (texto) pausados.set(jid, Date.now()) // bot sai da conversa por 1h
+        continue
+      }
+      // Nunca grupo, nunca status/broadcast: o bot só fala em conversa individual.
+      if (jid.endsWith('@g.us') || jid === 'status@broadcast') continue
+      if (!jid.endsWith('@s.whatsapp.net') && !jid.endsWith('@lid')) continue
+
+      const texto = msg.message?.conversation || msg.message?.extendedTextMessage?.text
+      const regra = texto ? regraPara(texto) : null
+      // Prova de vida sem conteúdo: mostra que a mensagem chegou e qual assunto
+      // casou (só número, nunca o texto — é conversa de cliente).
+      console.log(`[atend] recebi de ${jid.replace(/@.*/, '')} — assunto: ${regra ? regra.nome : 'nenhum'}`)
+      if (!regra) continue // não é assunto do bot: silêncio
+
+      // Uma conversa por vez: duas mensagens seguidas do mesmo cliente ("oi" e
+      // "qual o pix?") processavam em paralelo e saíam duas respostas.
+      enfileira(jid, async () => {
+        const pausaAte = pausados.get(jid)
+        if (pausaAte && Date.now() - pausaAte < PAUSA_MS) return
+        if (pausaAte) pausados.delete(jid)
+        try {
+          const resposta = await regra.resposta({ loja: LOJA })
+          if (!resposta) return // sem dado cadastrado: melhor calar do que mandar errado
+          await sock.sendMessage(jid, { text: resposta })
+          respondidas++
+          console.log(`[atend] ${regra.nome} respondido (${respondidas} nesta execução)`)
+        } catch (e) {
+          console.error(`[atend] falha ao responder ${regra.nome}:`, e?.message || e)
+        }
+      })
+    }
+  })
+}
+
+// Olha o WS de verdade a cada minuto: o Baileys às vezes derruba o WebSocket sem
+// emitir 'close' e o bot fica "conectado" e mudo. UM intervalo para o processo
+// inteiro — criar isso dentro de iniciaSessao deixava um timer novo a cada
+// reconexão, e cada timer podia abrir outra sessão (lado do 440 em série).
+setInterval(() => {
+  if (!conectado || !sockAtual) return
+  const ws = sockAtual.ws
+  if (ws && typeof ws.isOpen === 'boolean' && !ws.isOpen) {
+    console.error('[atend] ws fechado sem aviso — reconectando.')
+    conectado = false
+    iniciaSessao().catch((e) => console.error('[atend] falha ao reconectar:', e?.message || e))
+  }
+}, 60 * 1000).unref?.()
+
+// Só sobe sozinho quando executado direto (node bot-whatsapp/atendimento.mjs).
+// Importado (pelo teste) só entrega as funções puras.
+const executadoDireto = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href
+if (executadoDireto) {
+  if (!pegaTrava()) process.exit(0)
+  escrevePaginaQr()
+  console.log(`[atend] bot de atendimento — ${LOJA.nome} (auth_${SLUG})`)
+  if (process.argv.includes('--parear')) {
+    console.log('[atend] --parear: limpando credencial e pedindo QR novo de propósito')
+    apagaCredencial()
+    alerta(`--parear executado: escaneie o QR em ${ARQ_PAGINA}`)
+  }
+  iniciaSessao().catch((e) => {
+    console.error('[atend] não consegui iniciar a sessão:', e?.message || e)
+    process.exit(1)
+  })
+}

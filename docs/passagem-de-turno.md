@@ -6,7 +6,155 @@
 >
 > Regras do projeto: `AGENTS.md`. Como o sistema funciona: `docs/mapa/`.
 
-**Última atualização:** 04/12/2026 — bloqueio de cliente para compra no ar (senha de liberação, alerta no PDV, auditoria), 3 clientes bloqueados e o achado das 1.340 vendas sem cliente no cadastro.
+**Última atualização:** 10/12/2026 — "PIX do dia" do bot do WhatsApp: a chave que o cliente recebe passa a ser escolhida por loja no menu Financeiro → Contas (conta da loja ou fornecedor, como a H2O), e o bot de Teresópolis entrou no ar com número próprio.
+
+## Rodada de 10/12/2026 — PIX do dia por loja + bot de Teresópolis
+
+**O que o dono pediu:** poder trocar a chave PIX que o bot manda, por loja, quantas
+vezes precisar no dia — porque há dias em que o dinheiro precisa cobrir a folha da
+loja e dias em que precisa ir direto para o fornecedor (Teresópolis deve R$ 30.000,00
+para a H2O, por exemplo). Cada loja tem o seu número logado no bot e tudo (crédito,
+débito, dívida) é da loja daquele número.
+
+**Menu (novo):** Financeiro → Contas → cartão **"PIX do dia"**, um seletor por loja
+listando as contas daquela loja com chave e as chaves de fornecedor cadastradas
+(`pessoa_chaves_pix`). Mostra a chave valendo, quem trocou e quando. A opção "conta
+da loja (padrão)" apaga a escolha. Permissão: Financeiro (gerente ou master).
+Grava em `configuracoes`, chave `pix_do_dia:<loja_id>` — **sem migration**, então
+funciona no deploy normal. A chave em si é lida do cadastro na hora de responder.
+Arquivos: `lib/pix-do-dia-bot.ts`, `app/painel/contas/page.tsx`,
+`app/painel/contas/actions.ts`.
+
+**Bot:** `bot-whatsapp/lib/respostas.mjs` passou a ler o PIX do dia (cache 60s) e
+só cai na conta da loja quando não há escolha ou quando a escolha não resolve mais
+(conta/chave apagada), com aviso no log. Provado com a chave da H2O: o bot de
+Teresópolis respondeu `67.262.680/0001-92 · STOR ONE LTD` no lugar da conta da
+loja. Teste da configuração foi apagado depois.
+
+**Segundo bot no ar:** `tecnocell-bot-teresopolis` (mesmo código, `auth_teresopolis`,
+trava e prova de vida próprias, `BOT_WHATSAPP_NUMERO=21977140068`). O bot confere o
+número logado e grava alerta se não for o da loja. `monitor.mjs` agora vigia os dois
+apps (`heartbeat_<loja>.txt`). Pendente: **escanear o QR de Teresópolis** com o
+celular (21) 97714-0068.
+
+**Cuidado que ficou registrado:** apontar para fornecedor não põe dinheiro na conta
+da loja. O abatimento da dívida acontece só no fechamento do caixa, lendo o
+comprovante que chega no grupo do Telegram da loja. PIX sem comprovante no grupo vira
+falta de caixa.
+
+## Rodada de 10/12/2026 — promoção de VENDA CASADA (cabo 12438 + carregador 12464)
+
+**Pedido do dono:** ativar, nas duas lojas, uma promoção de venda casada do
+CABO USB TIPO C (cód 12438, MD-13477) com o CARREGADOR CAR271A (cód 12464) —
+**R$ 19,00 o par** e **R$ 18,70 o par a partir de 10 pares**.
+
+**O que faltava no app:** não existia tipo de promoção de conjunto. Todo tipo da
+tela Promoções é por produto (preço direto, faixas de unidade, leve/pague, acima
+de X). O dono confirmou que o preço é do PAR e que "10 itens" são 10 pares
+(10 cabos + 10 carregadores).
+
+**O que foi feito (código, sem migration):** `promocoes.tipo = 'venda_casada'`.
+A faixa em `faixas_promocao` é o preço do CONJUNTO; os produtos do conjunto são
+as linhas de `itens_promocao`. Conjunto completo = menor quantidade entre os
+produtos; desconto rateado por linha proporcional ao preço; o conjunto manda na
+linha (não mistura com preço avulso). Detalhe em
+`docs/mapa/brindes-de-campanha.md` (seção "Venda casada"). Teste:
+`test/venda-casada.test.ts` (já no `test:logica`). `npm run verificar` = 0.
+
+**Pendente (dono):**
+
+1. **Deploy depende da palavra-chave** — a mudança entra no PDV (dinheiro), então
+   não houve commit/push sem autorização. Arquivos: `app/painel/pdv/pdv-helpers.ts`,
+   `app/painel/pdv/page.tsx`, `app/painel/pdv/PDVClient.tsx`,
+   `app/painel/promocoes/*`, `test/venda-casada.test.ts`, `package.json`,
+   `scripts/criar-promocao-venda-casada.mjs`.
+2. **Criar a promoção no banco depois do deploy:**
+   `node scripts/criar-promocao-venda-casada.mjs` (idempotente, só mexe em
+   `promocoes`/`itens_promocao`/`faixas_promocao`; sem linha em
+   `promocao_tabelas`, então vale nas duas lojas).
+3. **Sobreposição a decidir:** a promoção "RESSACA DE BLACK FRIDAY" (ativa desde
+   03/12, sem data fim) já deixa o par em R$ 19,00 (cabo R$ 2,00 + carregador
+   R$ 17,00). Com a venda casada o par fica igual abaixo de 10 pares e mais
+   barato (R$ 18,70) a partir de 10. Nada foi desativado.
+4. **Estoque:** o cabo 12438 está zerado no depósito PETRÓPOLIS LOJA (324 em
+   TERESÓPOLIS LOJA). Sem remessa, não há par para vender em Petrópolis.
+
+## Rodada de 08/12/2026 — bot WhatsApp de atendimento: quedas na raiz + respostas por regra
+
+**O que estava acontecendo:** o PM2 rodava `bot-whatsapp/pix.mjs` (bot mínimo, só
+chave PIX) mas a pasta `bot-whatsapp/data/auth_petropolis` estava **vazia** desde
+30/11 — sem credencial o bot não conecta sozinho, só gera QR e espera. No log de
+erro não havia **nenhuma** linha `conectado como` entre 26/11 e 08/12: 7.625
+eventos `440` (connectionReplaced) e 4.681 de `405`, alternando com 408 de
+pareamento. Ou seja: dias de bot mudo, com `heartbeat.txt` parado em 25/11.
+
+**Causa raiz (três defeitos somados):**
+
+1. **Apagava a credencial em recusa transitória.** A lista de "sessão morreu"
+   era 401/405/409/412/440/500. Só o **401** significa vínculo encerrado; 440 é
+   outra conexão com o mesmo vínculo entrando, 405 é handshake recusado, 500 é
+   falha de stream. Apagar nesses casos é o que deixava o número sem sessão e o
+   bot pedindo QR para sempre. (O mesmo raciocínio já tinha sido corrigido só no
+   500, em 25/11; os outros continuaram apagando.)
+2. **Dois processos na mesma pasta de sessão.** `pm2-resurrect.cmd` voltou para a
+   pasta Startup do Windows em 29/11 e restaurava dump do PM2; no arranque
+   seguinte conviviam duas cópias na mesma `auth_petropolis` → cada uma derrubava
+   a outra em série (440) e a que subia por cima apagava a credencial. É a mesma
+   mina do `Bad MAC` de 25/11, reintroduzida.
+3. **Vazamento de conferidor de websocket:** o `setInterval` de saúde nascia
+   dentro de `iniciaSessao()` e nunca era limpo — cada reconexão deixava mais um
+   timer de 60 s vivo, e cada timer podia abrir outra sessão (mais 440).
+
+**O que mudou no código:** `bot-whatsapp/pix.mjs` saiu; entrou
+`bot-whatsapp/atendimento.mjs` (mesma função: só responde PIX, silêncio em todo
+o resto) com a sessão refeita:
+
+- **Só o 401 limpa a credencial.** 440 espera 1 min e dobra até 30 min; os outros
+  códigos começam em 15 s, dobrando até 30 min — sempre com a MESMA credencial.
+- **Trava de instância** (`data/bot-<loja>.lock`, com PID): segunda cópia na mesma
+  sessão **recusa subir** em vez de derrubar a primeira (testado).
+- **Um** conferidor de websocket por processo; heartbeat batido também durante o
+  backoff (espera de propósito não é travamento).
+- Perda de sessão, ban (403) ou 8 quedas seguidas gravam aviso em
+  `data/ALERTA-<loja>.txt` — bot mudo deixa de ser indistinguível de bot
+  funcionando.
+- `--parear` é a forma explícita de pedir QR novo (limpa a credencial de
+  propósito), no lugar de apagar arquivo na mão.
+- `testa-qr.mjs` removido: era um segundo pareamento na mesma pasta de sessão, a
+  própria causa do 440.
+
+**Respostas por regra:** todas as respostas moram em `bot-whatsapp/lib/respostas.mjs`,
+numa lista `REGRAS` (nome, `casa(texto)`, `resposta()`). Hoje há **uma** regra,
+`pix`. Acrescentar horário, endereço, garantia etc. é acrescentar um item na
+lista — nada mais. Teste: `node --test bot-whatsapp/lib/respostas.test.mjs`.
+
+**PM2:** `ecosystem.config.cjs` voltou a ter `autorestart` (com `restart_delay` e
+backoff exponencial) e ganhou o app `tecnocell-bot-monitor` (vigia que reinicia
+quando o heartbeat passa de 20 min). A decisão de 30/09 de "sem restart e sem
+vigia" valia quando reiniciar significava apagar credencial e pedir QR — não vale
+mais. O `pm2-resurrect.cmd` foi **apagado** da pasta Startup; sobrou só
+`TecnoCell-Bot.bat`, que roda `pm2 start ecosystem.config.cjs` + `pm2 save`.
+Dump salvo com os dois apps.
+
+**Verificação:** `npm run verificar` exit 0 (o gate agora inclui `test:bot`, 17/17
+testes do bot). Trava de instância testada na prática (segunda cópia recusada).
+Bot no ar em modo pareamento, QR e página `data/QR-bot-petropolis.html` sendo
+regravados, e **11 min sem restart** durante o pareamento. Detalhe que custou uma
+tarde: o timer de reconexão NÃO pode ser `unref`. Sem ele o event loop esvazia
+quando o socket de pareamento fecha (408, ~161 s), o processo sai com código 0 e o
+PM2 entra em loop de restart — foram 75 restarts com o bot nunca ficando vivo o
+bastante para alguém escanear o QR.
+
+**Pendente (passo do dono):** escanear o QR com o celular do WhatsApp da loja
+Petrópolis, (24) 9826-6051 — WhatsApp → Aparelhos conectados → Conectar um
+aparelho — abrindo `C:\Users\usuario\tecnocell-cloud\bot-whatsapp\data\QR-bot-petropolis.html`.
+Depois testar: `qual o pix?` responde a chave; `quanto custa a tela do g20?` fica
+em silêncio.
+
+**Teresópolis continua sem bot.** O mínimo serve as duas lojas (a chave sai da
+conta bancária da loja), mas exige um segundo processo com nome próprio no PM2
+(`tecnocell-bot-teresopolis`) e `auth_teresopolis`. Falta conferir se a chave da
+conta de Teresópolis (`ARQUIVADA — PagBank Teresópolis`) ainda é a que recebe.
 
 ## Rodada de 04/12/2026 — bloqueio de cliente + corte de clientes
 

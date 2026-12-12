@@ -5,7 +5,8 @@ import { SangriaButton } from '../financeiro/SangriaButton'
 import { IconBank, IconWallet } from '@/components/icons'
 import { hojeSP } from '@/lib/utils'
 import { BotaoExcluir } from '@/components/ui/botao-excluir'
-import { criarConta, editarConta, deletarConta, criarTransferencia, deletarTransferencia } from './actions'
+import { criarConta, editarConta, deletarConta, criarTransferencia, deletarTransferencia, salvarPixDoDia } from './actions'
+import { lerPixDoDia, opcoesPixDoDia } from '@/lib/pix-do-dia-bot'
 import { SubmitButton } from '@/components/SubmitButton'
 import { Dica } from '@/components/Dica'
 import { formatBRL, formatDate } from '@/lib/utils'
@@ -26,9 +27,9 @@ async function lerTransferencias(supabase: Awaited<ReturnType<typeof createServi
 export default async function ContasPage({
   searchParams,
 }: {
-  searchParams: Promise<{ erro?: string; editar?: string; aba?: string }>
+  searchParams: Promise<{ erro?: string; editar?: string; aba?: string; okPix?: string; erroPix?: string }>
 }) {
-  const { erro, editar, aba: abaParam } = await searchParams
+  const { erro, editar, aba: abaParam, okPix, erroPix } = await searchParams
   const aba: 'saldos' | 'contas' = (editar || abaParam === 'contas') ? 'contas' : 'saldos'
   const supabase = await createServiceClient()
   // leitura tolerante: se a migration do loja_id ainda não rodou, cai no select sem ela
@@ -47,6 +48,12 @@ export default async function ContasPage({
     supabase.from('lojas').select('id, nome').order('nome'),
     lerTransferencias(supabase),
     calcularSaldosContas(supabase, contas),
+  ])
+  // PIX do dia do bot: opções (contas da loja + fornecedores com chave) e a escolha atual.
+  const idsLojas = (lojas ?? []).map((l) => l.id)
+  const [opcoesPix, pixDoDia] = await Promise.all([
+    opcoesPixDoDia(supabase, idsLojas),
+    lerPixDoDia(supabase, idsLojas),
   ])
   const nomeLoja = (id?: string | null) => (lojas ?? []).find((l) => l.id === id)?.nome ?? null
   const editando = editar ? contas.find((c) => c.id === editar) : undefined
@@ -78,6 +85,48 @@ export default async function ContasPage({
         <div className="relative mt-4 flex flex-wrap gap-x-7 gap-y-2 text-sm text-white/80">
           <span className="inline-flex items-center gap-1.5"><IconWallet className="h-4 w-4 text-white/70" /> Caixa <b className="font-bold text-white tabular-nums">{formatBRL(caixaTotal)}</b></span>
           <span className="inline-flex items-center gap-1.5"><IconBank className="h-4 w-4 text-white/70" /> Banco <b className="font-bold text-white tabular-nums">{formatBRL(bancoTotal)}</b></span>
+        </div>
+      </div>
+
+      {/* PIX do dia do bot do WhatsApp: uma escolha por loja. */}
+      <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+        <div className="flex items-center gap-2">
+          <h3 className="text-sm font-semibold text-gray-700">PIX do dia — é esta chave que o bot manda no WhatsApp</h3>
+          <Dica texto="O bot de cada loja manda para o cliente a chave escolhida aqui. Troque quantas vezes precisar no dia (folha, fornecedor, conta da loja). Vale em até 1 minuto." />
+        </div>
+        {okPix && <div className="mt-3 rounded-lg border border-green-200 bg-green-50 px-3 py-2 text-sm text-green-700">PIX do dia salvo.</div>}
+        {erroPix && <div className="mt-3 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">{erroPix}</div>}
+        <div className="mt-4 grid gap-4 lg:grid-cols-2">
+          {(lojas ?? []).map((l) => {
+            const atual = pixDoDia[l.id]
+            const opcoes = opcoesPix[l.id] ?? []
+            return (
+              <form key={l.id} action={salvarPixDoDia} className="space-y-2 rounded-xl border border-gray-200 p-4">
+                <input type="hidden" name="loja_id" value={l.id} />
+                <p className="text-sm font-bold text-gray-800">{l.nome}</p>
+                <p className="text-[11px] leading-snug text-gray-500">
+                  {atual
+                    ? <>Valendo agora: <b className="text-gray-700">{atual.chave}</b>{atual.titular ? ` · ${atual.titular}` : ''}</>
+                    : 'Nada escolhido: o bot manda a chave da conta da loja.'}
+                </p>
+                {atual?.atualizado_em && (
+                  <p className="text-[11px] text-gray-400">
+                    Trocado por {atual.atualizado_por ?? '—'} em {new Date(atual.atualizado_em).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}
+                  </p>
+                )}
+                <select name="opcao_id" defaultValue={atual?.opcao_id ?? ''} className="field">
+                  <option value="">— conta da loja (padrão) —</option>
+                  {opcoes.map((o) => <option key={o.id} value={o.id}>{o.rotulo}</option>)}
+                </select>
+                {opcoes.length === 0 && (
+                  <p className="text-[11px] text-amber-700">Nenhuma conta desta loja tem chave PIX e nenhum fornecedor tem chave cadastrada. Cadastre a chave para poder escolher.</p>
+                )}
+                <SubmitButton pendingText="Salvando..." className="rounded-xl bg-[#1B6CA8] px-4 py-2 text-sm font-semibold text-white hover:bg-[#155a8a] disabled:opacity-60 transition">
+                  Salvar PIX do dia
+                </SubmitButton>
+              </form>
+            )
+          })}
         </div>
       </div>
 

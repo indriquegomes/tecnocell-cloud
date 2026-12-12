@@ -1,0 +1,87 @@
+// Teste do que o bot fala e do que ele cala. Roda: node --test bot-whatsapp/lib/respostas.test.mjs
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { regraPara, normaliza, textoPix, escolheConta } from './respostas.mjs'
+
+test('normaliza tira acento e caixa', () => {
+  assert.equal(normaliza('Qual é o PIX?'), 'qual e o pix?')
+})
+
+test('reconhece pergunta de PIX', () => {
+  for (const t of [
+    'qual o pix?',
+    'manda o pix',
+    'Qual é o PIX do dia',
+    'qual a chave pix?',
+    'chave pix pra pagar',
+    'me passa o qr code do pix',
+    'qrcode',
+    'QR Code',
+  ]) assert.equal(regraPara(t)?.nome, 'pix', t)
+})
+
+test('não confunde outro assunto com PIX: silêncio', () => {
+  for (const t of [
+    'oi',
+    'bom dia',
+    'quanto custa a tela do g20?',
+    'tem bateria do moto g54?',
+    'chave do cofre',
+    'pixote', // palavra que só contém "pix" não conta
+    'vcs abrem que horas?',
+    '',
+  ]) assert.equal(regraPara(t), null, t)
+})
+
+test('resposta com chave e titular', () => {
+  const r = textoPix({ chave: '67.262.680/0001-92', titular: 'STOR ONE LTDA' })
+  assert.match(r, /67\.262\.680\/0001-92/)
+  assert.match(r, /Titular: STOR ONE LTDA/)
+  assert.match(r, /comprovante/)
+})
+
+test('resposta sem titular não inventa linha', () => {
+  const r = textoPix({ chave: 'pix@loja.com', titular: null })
+  assert.match(r, /pix@loja\.com/)
+  assert.doesNotMatch(r, /Titular/)
+})
+
+test('escolhe a conta com chave da loja e ignora conta sem chave', () => {
+  const e = escolheConta([
+    { nome: 'PagBank Petrópolis', chave_pix: '11.111.111/0001-11', titular: 'X' },
+    { nome: 'Caixa', chave_pix: null },
+  ])
+  assert.equal(e.conta.nome, 'PagBank Petrópolis')
+  assert.equal(e.total, 1)
+})
+
+test('conta ARQUIVADA nunca ganha de conta viva', () => {
+  // ordem alfabética pura poria "ARQUIVADA ..." na frente — o nome é conta morta
+  const e = escolheConta([
+    { nome: 'ARQUIVADA — PagBank Teresópolis', chave_pix: '69.719.272/0001-42', titular: 'A' },
+    { nome: 'PagBank Teresópolis', chave_pix: '99.999.999/0001-99', titular: 'B' },
+  ])
+  assert.equal(e.conta.nome, 'PagBank Teresópolis')
+  assert.equal(e.total, 2) // avisa que tem duas com chave
+})
+
+test('sem chave cadastrada em nenhuma conta devolve null (bot cala)', () => {
+  assert.equal(escolheConta([{ nome: 'X', chave_pix: null }]), null)
+  assert.equal(escolheConta([]), null)
+  assert.equal(escolheConta(undefined), null)
+})
+
+test('conta desativada no app perde para a conta ativa', () => {
+  const e = escolheConta([
+    { nome: 'ARQUIVADA — PagBank Teresópolis', chave_pix: '69.719.272/0001-42', ativa: false },
+    { nome: 'PagBank Teresópolis', chave_pix: '99.999.999/0001-99', ativa: true },
+  ])
+  assert.equal(e.conta.nome, 'PagBank Teresópolis')
+  assert.equal(e.inativa, false)
+})
+
+test('só conta desativada com chave: usa mesmo assim, mas avisa (inativa true)', () => {
+  const e = escolheConta([{ nome: 'ARQUIVADA — PagBank Teresópolis', chave_pix: '69.719.272/0001-42', ativa: false }])
+  assert.equal(e.conta.nome, 'ARQUIVADA — PagBank Teresópolis')
+  assert.equal(e.inativa, true)
+})

@@ -1,0 +1,158 @@
+// Respostas automáticas do WhatsApp de atendimento.
+//
+// ADICIONAR RESPOSTA NOVA = acrescentar um item em REGRAS. Nada mais.
+// A primeira regra que casar responde; se nenhuma casar, o bot fica em SILÊNCIO
+// (quem responde é a equipe, na mão). Grupo nunca é respondido — isso é tratado
+// em atendimento.mjs, antes de chegar aqui.
+//
+// casa(texto) recebe o texto JÁ normalizado (minúsculo, sem acento) e tem que ser
+// barato e determinístico: quem decide se a mensagem é do assunto da regra é a
+// regra, não IA. responde({ loja }) pode ir no banco e devolve null quando não dá
+// pra responder — calar é melhor do que mandar informação errada pro cliente.
+import { createClient } from '@supabase/supabase-js'
+import { env } from '../../bot/lib/env.mjs'
+
+// Cliente criado sob demanda: o teste daqui (e o PC sem .env.local) importa este
+// módulo sem precisar de credencial só pra exercitar as regras.
+let _sb = null
+const sb = () => (_sb ??= createClient(env('NEXT_PUBLIC_SUPABASE_URL'), env('SUPABASE_SERVICE_ROLE_KEY')))
+
+export function normaliza(texto) {
+  return (texto || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim()
+}
+
+// ---------------------------------------------------------------- PIX da loja
+// Duas fontes, nesta ordem:
+//
+// 1. "PIX do dia" da loja: escolhido no app em Financeiro → Contas
+//    (`configuracoes` chave `pix_do_dia:<loja_id>`). É o que permite mandar o
+//    cliente pagar direto num fornecedor (ex.: H2O) ou na conta da loja, e trocar
+//    isso várias vezes no dia.
+// 2. Sem escolha: a conta bancária da loja (contas.chave_pix). As contas chamadas
+//    "PIX" estão arquivadas e vazias — não são elas.
+//
+// A chave em si é lida do cadastro na hora (conta ou chave do fornecedor), não da
+// cópia gravada na configuração: corrigir a chave vale sem reescolher o destino.
+//
+// Cache curto de 60s de propósito: o dono troca mais de uma vez no dia e a próxima
+// pergunta de PIX já tem que receber a chave nova. 60s é o atraso máximo;
+// reiniciar o bot (pm2 restart) zera o cache na hora.
+const TTL_PIX_MS = 60 * 1000
+const cachePix = new Map() // slug -> { chave, titular, em, origem }
+const avisoContaDuplicada = new Map()
+
+// Qual conta da loja fornece a chave. "ARQUIVADA" no nome é conta morta que ficou
+// no cadastro: nunca deve ganhar de uma conta viva. Conta desativada no app também
+// não é "a que recebe". Empate sai na ordem alfabética e vira aviso no log — o
+// certo é UMA conta viva com chave por loja.
+export function escolheConta(contas) {
+  const comChave = (contas ?? []).filter((c) => c?.chave_pix)
+  if (comChave.length === 0) return null
+  const naoArquivada = comChave.filter((c) => !/arquivad/i.test(c.nome || ''))
+  const viva = naoArquivada.filter((c) => c.ativa !== false)
+  const conta = viva[0] ?? naoArquivada[0] ?? comChave[0]
+  return { conta, total: comChave.length, inativa: conta.ativa === false }
+}
+
+// Resolve o "PIX do dia" escolhido no app. Devolve null quando não há escolha, ou
+// quando a escolha não resolve mais (conta/chave apagada, chave em branco) — aí o
+// chamador cai na conta da loja.
+async function pixDoDia(loja) {
+  const { data: cfg, error: errCfg } = await sb().from('configuracoes')
+    .select('valor')
+    .eq('chave', `pix_do_dia:${loja.id}`)
+    .maybeSingle()
+  if (errCfg) {
+    console.error(`[atend] falha ao ler o PIX do dia: ${errCfg.message}`)
+    return null
+  }
+  const escolha = cfg?.valor
+  if (!escolha?.opcao_id) return null
+
+  const [tipo, id] = String(escolha.opcao_id).split(':')
+  if (tipo === 'conta') {
+    const { data } = await sb().from('contas').select('nome, chave_pix, titular').eq('id', id).maybeSingle()
+    if (!data?.chave_pix) return { invalido: `a conta do PIX do dia não tem mais chave (${escolha.rotulo})` }
+    return { chave: data.chave_pix, titular: data.titular || null, rotulo: escolha.rotulo, origem: 'pix_do_dia' }
+  }
+  if (tipo === 'chave') {
+    const { data } = await sb().from('pessoa_chaves_pix').select('chave, favorecido').eq('id', id).maybeSingle()
+    if (!data?.chave) return { invalido: `a chave do PIX do dia não existe mais (${escolha.rotulo})` }
+    return { chave: data.chave, titular: data.favorecido || escolha.titular || null, rotulo: escolha.rotulo, origem: 'pix_do_dia' }
+  }
+  return { invalido: `PIX do dia com formato desconhecido (${escolha.opcao_id})` }
+}
+
+async function chavePix(loja) {
+  const cache = cachePix.get(loja.slug)
+  if (cache && Date.now() - cache.em < TTL_PIX_MS) return cache
+
+  const doDia = await pixDoDia(loja)
+  if (doDia?.invalido) {
+    console.error(`[atend] PIX do dia de ${loja.nome} ignorado: ${doDia.invalido}. Usando a conta da loja.`)
+  }
+  if (doDia?.chave) {
+    const novo = { chave: doDia.chave, titular: doDia.titular, em: Date.now(), origem: 'pix_do_dia' }
+    cachePix.set(loja.slug, novo)
+    console.log(`[atend] PIX do dia de ${loja.nome}: ${novo.chave} (${doDia.rotulo})`)
+    return novo
+  }
+
+  const { data, error } = await sb().from('contas')
+    .select('nome, chave_pix, titular, ativa')
+    .eq('loja_id', loja.id)
+    .not('chave_pix', 'is', null)
+    .order('nome')
+    .limit(5)
+  if (error) {
+    console.error(`[atend] falha ao ler a chave PIX no Supabase: ${error.message}`)
+    return cache ?? null // segue com o que já tinha, se tinha
+  }
+  const escolha = escolheConta(data)
+  if (!escolha) {
+    if (!cache) console.error(`[atend] nenhuma conta de ${loja.nome} tem chave PIX cadastrada — não vou responder PIX até cadastrarem`)
+    return null
+  }
+  if (escolha.total > 1 || escolha.inativa) {
+    const agora = Date.now()
+    if (agora - (avisoContaDuplicada.get(loja.slug) || 0) > 10 * 60 * 1000) {
+      avisoContaDuplicada.set(loja.slug, agora)
+      if (escolha.inativa) {
+        console.error(`[atend] a única conta de ${loja.nome} com chave PIX está DESATIVADA no app ("${escolha.conta.nome}"). Estou usando essa mesma chave, mas o certo é cadastrar uma conta viva da loja com a chave.`)
+      } else {
+        console.error(`[atend] ${escolha.total} contas de ${loja.nome} têm chave PIX (${(data ?? []).map((c) => c.nome).join(', ')}). Vou usar "${escolha.conta.nome}" — deixe UMA só com chave para não ter dúvida de qual o cliente recebe.`)
+      }
+    }
+  }
+  const novo = { chave: escolha.conta.chave_pix, titular: escolha.conta.titular || null, em: Date.now() }
+  cachePix.set(loja.slug, novo)
+  console.log(`[atend] chave PIX de ${loja.nome} carregada (conta "${escolha.conta.nome}"): ${novo.chave}`)
+  return novo
+}
+
+export function textoPix(p) {
+  return `💠 Chave PIX da loja:\n${p.chave}${p.titular ? `\nTitular: ${p.titular}` : ''}\n\nEnvie o comprovante completo e atenção ao nome do PIX. Obrigado!`
+}
+
+// --------------------------------------------------------------------- regras
+// Ordem importa: a primeira que casar ganha. Regra nova entra no fim, com nome
+// curto (é o nome que aparece no log como prova de vida da mensagem).
+export const REGRAS = [
+  {
+    nome: 'pix',
+    // "chave" solta é ambígua demais (chave do cofre, chave do carro) — só entra
+    // com "pix" junto. As demais formas exigem a palavra pix/qrcode.
+    casa: (t) => /\bchave\s+(pix|pra pagar)\b/.test(t) || /\bpix\b/.test(t) || /\bqr\s*code\b/.test(t) || /\bqrcode\b/.test(t),
+    resposta: async ({ loja }) => {
+      const p = await chavePix(loja)
+      return p ? textoPix(p) : null
+    },
+  },
+]
+
+// Nome da regra que atende esse texto, ou null para silêncio. Exportada pro teste.
+export function regraPara(texto) {
+  const t = normaliza(texto)
+  if (!t) return null
+  return REGRAS.find((r) => r.casa(t)) ?? null
+}

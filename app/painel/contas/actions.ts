@@ -1,6 +1,7 @@
 'use server'
 
 import { createServiceClient, requirePermissao } from '@/lib/supabase/server'
+import { opcoesPixDoDia } from '@/lib/pix-do-dia-bot'
 import { hojeSP } from '@/lib/utils'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
@@ -81,4 +82,48 @@ export async function deletarConta(id: string) {
   const { error } = await supabase.from('contas').delete().eq('id', id)
   if (error) redirect(`/painel/contas?aba=contas&erro=${encodeURIComponent('Não dá pra excluir: há formas de pagamento usando esta conta.')}`)
   revalidatePath('/painel/contas')
+}
+
+// "PIX do dia" do bot de WhatsApp: escolhe, por loja, para onde vai a chave que o
+// bot manda ao cliente. A escolha é revalidada aqui — o formulário pode mandar
+// qualquer id, então só vale se for uma das opções daquela loja.
+export async function salvarPixDoDia(formData: FormData) {
+  const usuario = await requirePermissao('financeiro')
+  const lojaId = (formData.get('loja_id') as string) || ''
+  const opcaoId = (formData.get('opcao_id') as string) || ''
+  const destino = (erro: string): never => redirect(`/painel/contas?aba=saldos&erroPix=${encodeURIComponent(erro)}`)
+  if (!lojaId) destino('Loja não informada.')
+
+  const supabase = await createServiceClient()
+
+  // Sem escolha = volta ao padrão (a conta da loja). É o "cancelar" da tela.
+  if (!opcaoId) {
+    const { error } = await supabase.from('configuracoes').delete().eq('chave', `pix_do_dia:${lojaId}`)
+    if (error) destino(error.message)
+    revalidatePath('/painel/contas')
+    redirect(`/painel/contas?aba=saldos&okPix=${Date.now()}`)
+  }
+
+  const opcoes = (await opcoesPixDoDia(supabase, [lojaId]))[lojaId] ?? []
+  const escolhida = opcoes.find((o) => o.id === opcaoId)
+  if (!escolhida) return destino('Escolha uma conta ou fornecedor com chave PIX cadastrada.')
+
+  // Quem trocou: nome do perfil (a pessoa reconhece o nome, não o e-mail).
+  const { data: perfil } = await supabase.from('perfis').select('nome').eq('id', usuario.id).maybeSingle()
+  const quem = (perfil?.nome as string | undefined) || usuario.email || usuario.id
+
+  const valor = {
+    opcao_id: escolhida.id,
+    rotulo: escolhida.rotulo,
+    chave: escolhida.chave,
+    titular: escolhida.titular,
+    atualizado_em: new Date().toISOString(),
+    atualizado_por: quem,
+  }
+  const { error } = await supabase.from('configuracoes')
+    .upsert({ chave: `pix_do_dia:${lojaId}`, valor }, { onConflict: 'chave' })
+  if (error) destino(error.message)
+
+  revalidatePath('/painel/contas')
+  redirect(`/painel/contas?aba=saldos&okPix=${Date.now()}`)
 }
