@@ -1,0 +1,76 @@
+{
+ "feitoEm": "2026-12-14T15:49:44.857Z",
+ "motivo": "lançamento de R$ 2.381,00 nasceu como receber (entrada PIX) e é pagamento de mercadoria do ADL",
+ "apagado": {
+  "lancamento": {
+   "id": "0c6a5374-7077-46ef-b500-5853cf3f7687",
+   "codigo": null,
+   "descricao": "PAGAMENTO DE MERCADORIA ",
+   "valor": 2381,
+   "data_competencia": "2026-12-14T00:00:00+00:00",
+   "data_vencimento": "2026-12-14T00:00:00+00:00",
+   "data_pagamento": "2026-12-14T11:59:27.726+00:00",
+   "tipo": "receber",
+   "status": "pago",
+   "forma_pagamento": "PIX",
+   "pessoa_nome": "ADL",
+   "created_at": "2026-12-14T11:59:27.750619+00:00",
+   "updated_at": "2026-12-14T11:59:27.726+00:00",
+   "venda_id": null,
+   "valor_pago": 2381,
+   "historico_pagamentos": [],
+   "conta_id": null,
+   "categoria": "Mercadoria",
+   "pessoa_id": null,
+   "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+   "comprovante_url": null,
+   "devolucao_id": null,
+   "subcategoria": null,
+   "criado_por": "4b6fe389-0c65-4af9-9dbd-b4f788e2b6c0"
+  },
+  "movimento_caixa": {
+   "id": "6bb82783-7ce5-443e-90fa-3ee3118a5bc9",
+   "caixa_id": "c98bee9f-1589-49b4-a833-639b77ad6a69",
+   "tipo": "recebimento",
+   "motivo": "Recebido — PAGAMENTO DE MERCADORIA ",
+   "forma_pagamento": "PIX",
+   "valor": 2381,
+   "created_at": "2026-12-14T11:59:27.839226+00:00",
+   "lancamento_id": "0c6a5374-7077-46ef-b500-5853cf3f7687",
+   "origem": "financeiro"
+  }
+ },
+ "notas_antes": [
+  {
+   "id": "a1a5c4ba-f4b7-45a7-a723-7d4d24788d5d",
+   "valor": 1357.6,
+   "valor_pago": 0,
+   "descricao": "COMPRA MERCADORIA - NOTA 101 (abateu 4335,00 de pagamento) (abateu 2011,60 de pagamento) (abateu 5196,80 de pagamento)",
+   "data_vencimento": "2026-11-10T00:00:00+00:00"
+  },
+  {
+   "id": "71dee871-f0c4-48b6-81a1-8949d36b2dc9",
+   "valor": 20523,
+   "valor_pago": 0,
+   "descricao": "COMPRA MERCADORIA - NOTA 135",
+   "data_vencimento": "2026-11-18T00:00:00+00:00"
+  },
+  {
+   "id": "8ddb82fd-5222-4471-b795-57bd2cd8e82a",
+   "valor": 10376,
+   "valor_pago": 0,
+   "descricao": "COMPRA MERCADORIA - NOTA 150",
+   "data_vencimento": "2026-12-09T00:00:00+00:00"
+  }
+ ],
+ "novoLancamentoId": "26fb1df2-1c7a-4e63-97fa-2d5c8da51144",
+ "DESFAZER": {
+  "passo 1": "apagar o lançamento novo 26fb1df2-1c7a-4e63-97fa-2d5c8da51144",
+  "passo 2": "devolver cada nota de notas_antes ao valor de antes (o abatimento está em historico_pagamentos com lancamento_id 26fb1df2-1c7a-4e63-97fa-2d5c8da51144) — ver backup-notas-antes acima",
+  "passo 3": "reinserir o lançamento 0c6a5374-7077-46ef-b500-5853cf3f7687 e o movimento 6bb82783-7ce5-443e-90fa-3ee3118a5bc9 com os campos de \"apagado\" deste arquivo"
+ },
+ "abatimento": {
+  "ok": true,
+  "credito": 0
+ }
+}

@@ -6,7 +6,49 @@
 >
 > Regras do projeto: `AGENTS.md`. Como o sistema funciona: `docs/mapa/`.
 
-**Última atualização:** 12/12/2026 — rascunho do PDV passou a ser guardado por loja: trocar de loja no seletor do topo não derruba mais o atendimento nem trava a tela do PDV.
+**Última atualização:** 14/12/2026 — o lançamento de R$ 2.381,00 do ADL que nasceu como "receber" (PIX entrando) virou pagamento de mercadoria de verdade e abateu a nota; o caixa de Teresópolis perdeu o recebimento fantasma.
+
+## Rodada de 14/12/2026 — R$ 2.381,00 do ADL lançado como recebimento quando era pagamento
+
+**O que o dono reportou:** "Recebido — PAGAMENTO DE MERCADORIA R$ 2.381,00 — foi lançado
+como PIX mas é pagamento de fornecedor, tirar o lançamento como PIX e colocar como
+pagamento de mercadoria".
+
+**O que a linha era:** `lancamentos` id `0c6a5374-7077-46ef-b500-5853cf3f7687`,
+criada em 14/12/2026 às 08:59:27 (São Paulo) por Mariana Vila Real Castelli —
+`tipo = receber` (dinheiro ENTRANDO), categoria Mercadoria, forma PIX, valor e
+`valor_pago` R$ 2.381,00, `pessoa_nome = ADL` **sem `pessoa_id`**, `conta_id` nulo,
+loja Teresópolis. Virou o movimento de caixa `6bb82783-7ce5-443e-90fa-3ee3118a5bc9`
+(`recebimento`, PIX R$ 2.381,00, "Recebido — PAGAMENTO DE MERCADORIA", origem
+`financeiro`) no caixa aberto de Teresópolis.
+
+**Estragos (três):**
+1. R$ 2.381,00 entrando como RECEITA no resultado — o dinheiro saiu, não entrou;
+2. recebimento fantasma de R$ 2.381,00 no caixa aberto de Teresópolis (PIX não é
+   gaveta, então o dinheiro contado não mudou — mas o dia ficou com uma entrada
+   que nunca existiu, e o "PIX do dia" casaria com extrato errado);
+3. a dívida do ADL não abateu, porque a linha não tinha `pessoa_id` — a dívida só
+   abate por cadastro (`lib/abater-divida.ts`).
+
+**O que foi feito** (`scripts/arquivo/consertar-pag-mercadoria-2381.mjs`, com
+`--aplicar`, backup e DESFAZER):
+- apagado o movimento de caixa `6bb82783…`;
+- apagada a linha `receber` `0c6a5374…`;
+- criada a linha certa `26fb1df2-1c7a-4e63-97fa-2d5c8da51144`: `pagar`, pago
+  R$ 2.381,00, categoria Mercadoria, `pessoa_id` do ADL
+  (`69d6bb5139449d9509f24978`), PIX, conta **Conta Principal Petrópolis (PagBank)**
+  (a mesma do pagamento de R$ 5.196,80 lançado 30 minutos antes), loja Teresópolis,
+  `data_pagamento` preservada em 14/12/2026 08:59:27 (São Paulo);
+- abatido R$ 2.381,00 pela régua do app (nota mais antiga da loja primeiro):
+  `COMPRA MERCADORIA - NOTA 101` R$ 1.357,60 → zerada (status cancelado) e
+  `COMPRA MERCADORIA - NOTA 135` R$ 20.523,00 → R$ 19.499,60.
+- dívida do ADL: R$ 50.185,61 → **R$ 47.804,61** (exatamente R$ 2.381,00 menos).
+- backup: `docs/registros-banco/2026-12/backup-conserto-pag-mercadoria-2381-2026-12-14T15-49-44-857Z.json`.
+
+**Para não repetir (proposta, aguardando o dono):** `lib/validacao-lancamento.ts`
+tem `erroCategoriaSoReceita` (categoria de venda numa conta a pagar), mas não o
+contrário — categoria de MERCADORIA numa linha de RECEBER passa pelo porteiro.
+Travar isso é uma linha, mas muda o formulário do Financeiro, então foi só proposto.
 
 ## Rodada de 12/12/2026 — PDV não abria (rascunho de outra loja travava a tela)
 
