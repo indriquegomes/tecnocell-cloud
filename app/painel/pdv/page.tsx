@@ -28,12 +28,13 @@ async function configPdvUsuario(supabase: Awaited<ReturnType<typeof createServic
 export type PromoInfo = {
   id: string
   nome: string
-  tipo: 'valor_direto' | 'progressivo' | 'leve_x_pague_y' | 'acima_x_pague_y' | 'percentual'
+  tipo: 'valor_direto' | 'progressivo' | 'leve_x_pague_y' | 'acima_x_pague_y' | 'percentual' | 'venda_casada'
   preco_promocional: number | null
   x: number | null
   y: number | null
   valor: number | null
-  faixas?: { quantidade_minima: number; preco: number }[]  // tipo progressivo
+  faixas?: { quantidade_minima: number; preco: number }[]  // progressivo: preço da unidade · venda casada: preço do conjunto
+  combo?: string[]  // venda casada: produtos que formam o conjunto
   tabelas?: string[]  // tabelas_preco em que vale; vazio/ausente = todas
 }
 
@@ -98,14 +99,15 @@ export default async function PDVPage({ searchParams }: { searchParams?: Promise
   const promosAtivas = promocoesAtivas ?? []
   const promoById = new Map(promosAtivas.map(p => [p.id, p]))
 
-  // Faixas das promoções progressivas ativas → mapa promo_id → faixas[]
+  // Faixas das promoções que usam quantidade ativa → mapa promo_id → faixas[].
+  // progressivo = preço da UNIDADE; venda casada = preço do CONJUNTO.
   const faixasPorPromo: Record<string, { quantidade_minima: number; preco: number }[]> = {}
-  const idsProgressivas = promosAtivas.filter(p => p.tipo === 'progressivo').map(p => p.id)
-  if (idsProgressivas.length > 0) {
+  const idsComFaixa = promosAtivas.filter(p => p.tipo === 'progressivo' || p.tipo === 'venda_casada').map(p => p.id)
+  if (idsComFaixa.length > 0) {
     const { data: faixas } = await supabase
       .from('faixas_promocao')
       .select('promocao_id, quantidade_minima, preco')
-      .in('promocao_id', idsProgressivas)
+      .in('promocao_id', idsComFaixa)
       .order('quantidade_minima')
     for (const f of (faixas ?? []) as { promocao_id: string; quantidade_minima: number; preco: number }[]) {
       ;(faixasPorPromo[f.promocao_id] ??= []).push({ quantidade_minima: f.quantidade_minima, preco: f.preco })
@@ -133,10 +135,18 @@ export default async function PDVPage({ searchParams }: { searchParams?: Promise
       .select('produto_id, preco_promocional, promocao_id')
       .in('promocao_id', promosAtivas.map(p => p.id))
 
+    // Produtos de cada promoção, na ordem em que aparecem: é o CONJUNTO da venda
+    // casada (quem precisa estar no carrinho junto para a promoção valer).
+    const produtosPorPromo: Record<string, string[]> = {}
+    for (const it of (itensAtivos ?? []) as { produto_id: string; promocao_id: string }[]) {
+      ;(produtosPorPromo[it.promocao_id] ??= []).push(it.produto_id)
+    }
+
     for (const it of (itensAtivos ?? []) as { produto_id: string; preco_promocional: number | null; promocao_id: string }[]) {
       const promo = promoById.get(it.promocao_id)
       if (!promo) continue
       if (!promosPorProduto[it.produto_id]) promosPorProduto[it.produto_id] = []
+      const usaFaixa = promo.tipo === 'progressivo' || promo.tipo === 'venda_casada'
       promosPorProduto[it.produto_id].push({
         id: promo.id,
         nome: promo.nome,
@@ -145,7 +155,8 @@ export default async function PDVPage({ searchParams }: { searchParams?: Promise
         x: promo.quantidade_x,
         y: promo.quantidade_y,
         valor: promo.valor,
-        faixas: promo.tipo === 'progressivo' ? (faixasPorPromo[promo.id] ?? []) : undefined,
+        faixas: usaFaixa ? (faixasPorPromo[promo.id] ?? []) : undefined,
+        combo: promo.tipo === 'venda_casada' ? [...new Set(produtosPorPromo[promo.id] ?? [])] : undefined,
         tabelas: tabelasPorPromo[promo.id],
       })
     }
@@ -217,6 +228,7 @@ export default async function PDVPage({ searchParams }: { searchParams?: Promise
         pessoas={[]}
         depositos={depositosVisiveis}
         lojas={lojasVisiveis.map(({ senha_desconto, ...l }) => ({ ...l, exige_senha_desconto: !!senha_desconto }))}
+        lojasTodas={(lojas ?? []).filter((l) => !cfg?.lojasPermitidas?.length || cfg.lojasPermitidas.includes(l.id)).map(({ id, nome }) => ({ id, nome }))}
         depositoInicial={cfg?.pdvDepositoId ?? undefined}
         podeTrocarDeposito={souMaster}
         maquinas={maquinas ?? []}

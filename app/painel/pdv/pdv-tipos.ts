@@ -129,6 +129,9 @@ export interface Props {
   pessoas: Pessoa[]
   depositos: Deposito[]
   lojas: Loja[]
+  /** Todas as lojas ativas do usuário (antes do filtro da loja ativa) — só para nomear
+   *  a loja de um rascunho guardado quando ela não é a loja aberta agora. */
+  lojasTodas?: { id: string; nome: string }[]
   maquinas: Maquina[]
   tabelas: TabelaPreco[]
   precosPorTabela: Record<string, Record<string, { qtd_min: number; preco: number }[]>>

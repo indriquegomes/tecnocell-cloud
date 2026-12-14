@@ -34,8 +34,9 @@ import { CampoDinheiro } from '@/components/CampoDinheiro'
 import { aplicarDescontoItem, criarControleUltimaTroca, distribuirRecebimento, tabelaDoCliente, type TipoDescontoItem } from '@/lib/pdv-calculos'
 import { MOTIVOS_DESCONTO, ehPerdaoDeDivida } from '@/lib/desconto-fiado'
 import { ehTela, type BrindeOpcao, type BrindesDoCarrinho } from '@/lib/brinde'
+import { escolherRascunho, chaveRascunho, chaveRascunhoAntiga } from './rascunho'
 
-export function PDVClient({ produtos: produtosIniciais, formas, pessoas: pessoasIniciais, depositos, lojas, maquinas, tabelas, precosPorTabela, tabelasUsadas = [], promosPorProduto, seriesPorProduto: seriesIniciais, depositoInicial, podeTrocarDeposito = true, bairrosPorLoja = {}, horariosEntregas = {}, pedidoEntrada = null, erroPedidoEntrada = null, brindeCampanha = false }: Props) {
+export function PDVClient({ produtos: produtosIniciais, formas, pessoas: pessoasIniciais, depositos, lojas, lojasTodas = [], maquinas, tabelas, precosPorTabela, tabelasUsadas = [], promosPorProduto, seriesPorProduto: seriesIniciais, depositoInicial, podeTrocarDeposito = true, bairrosPorLoja = {}, horariosEntregas = {}, pedidoEntrada = null, erroPedidoEntrada = null, brindeCampanha = false }: Props) {
   // produtos/pessoas/IMEIs viram CACHE acumulável: começam vazios (não vêm mais no HTML)
   // e vão sendo preenchidos pela busca sob demanda. Os `.find()` do carrinho leem daqui,
   // e como só entra no carrinho o que veio da busca, o item sempre está no cache.
@@ -46,7 +47,10 @@ export function PDVClient({ produtos: produtosIniciais, formas, pessoas: pessoas
   const [pedidoConferido, setPedidoConferido] = useState(false)
   const [erroImportacao, setErroImportacao] = useState<string | null>(erroPedidoEntrada)
   const [rascunhoPronto, setRascunhoPronto] = useState(false)
-  const chaveRascunho = useRef('')
+  // Aviso informativo do rascunho: não trava a venda (diferente de erroImportacao).
+  const [avisoRascunho, setAvisoRascunho] = useState<string | null>(null)
+  // Operador do rascunho desta aba; a chave do rascunho é montada com ele e com a loja.
+  const rascunhoUserId = useRef('')
   const clienteRestaurado = useRef<string | null>(null)
   const envioVenda = useRef(false)
   const pedidoAtualRef = useRef(pedidoApp)
@@ -548,42 +552,52 @@ export function PDVClient({ produtos: produtosIniciais, formas, pessoas: pessoas
     setTipoEntrega('retirada'); setPedidoPendente(null); setErroImportacao(null)
   }
 
-  // Rascunho por operador e aba: nunca guardar token e nunca restaurar para outro usuário.
+  // Rascunho por operador, loja e aba: nunca guardar token e nunca restaurar para outro
+  // usuário. A chave leva a LOJA do atendimento (ver rascunho.ts): trocar de loja não
+  // transforma o rascunho da outra loja em erro nem traz carrinho de outra loja.
   useEffect(() => {
     let vivo = true
     void supabaseBrowser.auth.getSession().then(({ data }) => {
       if (!vivo) return
       const userId = data.session?.user.id
       if (!userId) { setErroImportacao('Entre novamente para recuperar o atendimento.'); return }
-      chaveRascunho.current = `pdv_rascunho_v1:${userId}`
+      rascunhoUserId.current = userId
       try {
-        const texto = sessionStorage.getItem(chaveRascunho.current)
-        if (texto) {
-          const r = JSON.parse(texto)
-          if (r.v !== 1 || !Array.isArray(r.carrinho) || !Array.isArray(r.pagamentos) || !Array.isArray(r.pessoas)
-            || !Array.isArray(r.produtos) || !lojas.some(l => l.id === r.lojaId)) throw new Error('Rascunho inválido')
-          clienteRestaurado.current = r.pessoaId
-          setCarrinho(r.carrinho); setPagamentos(r.pagamentos); setPessoaId(r.pessoaId)
-          setPessoas(r.pessoas); setProdutos(r.produtos); setLojaId(r.lojaId); setDepositoId(r.depositoId)
-          setTabelaId(r.tabelaId); setDesconto(r.desconto); setDescontoTipo(r.descontoTipo)
-          setObservacoes(r.observacoes); setValorAuto(r.valorAuto); setTipoEntrega(r.tipoEntrega)
-          setBairroEntrega(r.bairroEntrega); setEnderecoCustom(r.enderecoCustom); setRotaEntrega(r.rotaEntrega); setHorarioEntrega(r.horarioEntrega)
-          setCombinadoEntrega(r.combinadoEntrega); setEtapa(r.etapa)
-          if (r.pedidoApp) {
-            setPedidoApp(r.pedidoApp)
-            if (!pedidoEntrada) setPedidoParaAbrir(r.pedidoApp)
+        const achado = escolherRascunho(userId, lojas.map((l) => l.id), (chave) => {
+          try { return sessionStorage.getItem(chave) } catch { return null }
+        })
+        if (achado.tipo === 'ok') {
+          const d = achado.dado as any
+          // Chave antiga (uma só, sem loja): a gravação passa a usar a chave nova.
+          if (achado.antiga) { try { sessionStorage.removeItem(chaveRascunhoAntiga(userId)) } catch { /* segue */ } }
+          clienteRestaurado.current = d.pessoaId
+          setCarrinho(d.carrinho); setPagamentos(d.pagamentos); setPessoaId(d.pessoaId)
+          setPessoas(d.pessoas); setProdutos(d.produtos); setLojaId(d.lojaId); setDepositoId(d.depositoId)
+          setTabelaId(d.tabelaId); setDesconto(d.desconto); setDescontoTipo(d.descontoTipo)
+          setObservacoes(d.observacoes); setValorAuto(d.valorAuto); setTipoEntrega(d.tipoEntrega)
+          setBairroEntrega(d.bairroEntrega); setEnderecoCustom(d.enderecoCustom); setRotaEntrega(d.rotaEntrega); setHorarioEntrega(d.horarioEntrega)
+          setCombinadoEntrega(d.combinadoEntrega); setEtapa(d.etapa)
+          if (d.pedidoApp) {
+            setPedidoApp(d.pedidoApp)
+            if (!pedidoEntrada) setPedidoParaAbrir(d.pedidoApp)
           }
+        } else if (achado.tipo === 'corrompido') {
+          // Rascunho ilegível NÃO pode travar a tela: sem `rascunhoPronto` o PDV ficaria
+          // preso no carregando. A tela abre limpa, avisa e o texto cru é copiado para
+          // uma chave ao lado — a gravação nova sobrescreve a chave, nada é perdido.
+          try {
+            for (const k of [...lojas.map((l) => chaveRascunho(userId, l.id)), chaveRascunhoAntiga(userId)]) {
+              const cru = sessionStorage.getItem(k)
+              if (cru) sessionStorage.setItem(`${k}:nao_lido`, cru)
+            }
+          } catch { /* sem armazenamento: segue */ }
+          setErroImportacao('O rascunho desta aba não pôde ser lido e o PDV abriu sem ele. Se havia atendimento em outra aba, confira antes de vender — o texto do rascunho ficou guardado nesta aba.')
+        } else if (achado.tipo === 'outraLoja') {
+          const nome = lojasTodas.find((l) => l.id === achado.loja)?.nome ?? achado.loja
+          setAvisoRascunho(`Há um atendimento guardado em ${nome}. Troque para essa loja no seletor do topo que ele volta sozinho — nesta loja o PDV abre limpo.`)
         }
         setRascunhoPronto(true)
       } catch {
-        // Rascunho que não dá para ler (JSON quebrado, formato antigo, ou a loja do
-        // rascunho fora das lojas do operador) NÃO pode travar a tela: sem
-        // `rascunhoPronto` o PDV fica preso no carregando e não abre. Guarda o texto
-        // cru numa chave separada — nada é perdido —, avisa e abre com carrinho limpo.
-        try {
-          const cru = sessionStorage.getItem(chaveRascunho.current)
-          if (cru) sessionStorage.setItem(`${chaveRascunho.current}:nao_lido`, cru)
-        } catch { /* sem sessionStorage: segue */ }
         setErroImportacao('O rascunho desta aba não pôde ser lido e o PDV abriu sem ele. Se havia atendimento em outra aba, confira antes de vender — o texto do rascunho ficou guardado nesta aba.')
         setRascunhoPronto(true)
       }
@@ -595,9 +609,9 @@ export function PDVClient({ produtos: produtosIniciais, formas, pessoas: pessoas
   useEffect(() => { setPedidoParaAbrir(pedidoEntrada) }, [pedidoEntrada?.pedidoId, pedidoEntrada?.unidade])
   useEffect(() => {
     const { data: { subscription } } = supabaseBrowser.auth.onAuthStateChange((_event, session) => {
-      if (chaveRascunho.current && chaveRascunho.current !== `pdv_rascunho_v1:${session?.user.id}`) {
+      if (rascunhoUserId.current && rascunhoUserId.current !== session?.user.id) {
         // Mantém o rascunho anterior na chave anterior; o novo operador recomeça em outra sessão.
-        chaveRascunho.current = ''
+        rascunhoUserId.current = ''
         setRascunhoPronto(false)
         window.location.reload()
       }
@@ -606,9 +620,9 @@ export function PDVClient({ produtos: produtosIniciais, formas, pessoas: pessoas
   }, [])
 
   useEffect(() => {
-    if (!rascunhoPronto || !chaveRascunho.current || conferindoPedido || pedidoPendente) return
+    if (!rascunhoPronto || !rascunhoUserId.current || !lojaId || conferindoPedido || pedidoPendente) return
     try {
-      sessionStorage.setItem(chaveRascunho.current, JSON.stringify({ v: 1, carrinho, pagamentos, pessoaId,
+      sessionStorage.setItem(chaveRascunho(rascunhoUserId.current, lojaId), JSON.stringify({ v: 1, atualizadoEm: Date.now(), carrinho, pagamentos, pessoaId,
         pessoas: pessoas.filter(p => p.id === pessoaId), produtos: produtos.filter(p => carrinho.some(i => i.produto_id === p.id)),
         lojaId, depositoId, tabelaId, desconto, descontoTipo, observacoes, valorAuto, tipoEntrega,
         bairroEntrega, enderecoCustom, rotaEntrega, horarioEntrega, combinadoEntrega, etapa, pedidoApp }))
@@ -2412,6 +2426,10 @@ export function PDVClient({ produtos: produtosIniciais, formas, pessoas: pessoas
         <p>{erroImportacao}</p>
         {vendaPedidoConsulta && <button type="button" onClick={() => void reimprimirCupom(vendaPedidoConsulta)} className="mr-4 underline">Reimprimir pedido</button>}
         <button type="button" onClick={() => { setErroImportacao(null); setVendaPedidoConsulta(null); setPedidoParaAbrir(pedidoApp); retirarPedidoDaURL() }} className="underline">Voltar ao atendimento atual</button>
+      </div>}
+      {avisoRascunho && <div role="status" className="lg:col-span-2 rounded-lg border border-sky-300 bg-sky-50 p-3">
+        <p>{avisoRascunho}</p>
+        <button type="button" onClick={() => setAvisoRascunho(null)} className="underline">Entendi</button>
       </div>}
       {pedidoApp && <div data-testid="pedido-app-vinculo" className="lg:col-span-2 flex items-center justify-between gap-3 rounded-lg border border-blue-200 bg-blue-50 px-4 py-2 text-sm">
         <span>Pedido do App {pedidoApp.pedidoId} · {pedidoApp.unidade} · Cliente, peças e preços preservados</span>

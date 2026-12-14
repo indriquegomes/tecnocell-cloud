@@ -6,31 +6,45 @@
 >
 > Regras do projeto: `AGENTS.md`. Como o sistema funciona: `docs/mapa/`.
 
-**Última atualização:** 12/12/2026 — PDV não abria quando o rascunho guardado na aba estava ilegível; a tela agora abre com carrinho limpo e preserva o texto cru.
+**Última atualização:** 12/12/2026 — rascunho do PDV passou a ser guardado por loja: trocar de loja no seletor do topo não derruba mais o atendimento nem trava a tela do PDV.
 
-## Rodada de 12/12/2026 — PDV não abria (rascunho ilegível travava a tela)
+## Rodada de 12/12/2026 — PDV não abria (rascunho de outra loja travava a tela)
 
 **O que o dono reportou:** no PDV de Teresópolis a tela ficou presa com a faixa
 "Não foi possível recuperar o rascunho. Preserve esta aba e confirme o atendimento
 antes de continuar" e o PDV não abria.
 
-**Causa:** o rascunho fica no `sessionStorage` da aba (chave por operador). Quando
-ele não passava na validação — o caso mais comum é apontar para uma loja que não
-está entre as lojas do operador (trocou de loja, perdeu acesso, rascunho de outra
-sessão) ou JSON quebrado — o `catch` mostrava a mensagem e **parava ali**, sem
-marcar o rascunho como pronto. A tela ficava no carregando para sempre e não havia
-botão para seguir. O mesmo acontecia quando a checagem de sessão falhava.
+**Causa (duas, uma em cima da outra):**
+1. O rascunho do PDV mora no `sessionStorage` da aba, numa chave por operador, e
+   guarda o campo `lojaId`. Desde 09/12/2026 o PDV só enxerga a loja ATIVA do
+   seletor do topo (`app/painel/pdv/page.tsx` filtra `lojasVisiveis`). Rascunho de
+   Teresópolis aberto com Petrópolis ativa não passava na conferência
+   `lojas.some(l => l.id === r.lojaId)` — virava "Rascunho inválido" mesmo estando
+   íntegro.
+2. O `catch` que tratava isso mostrava a mensagem e **parava ali**, sem marcar o
+   rascunho como pronto. Sem `rascunhoPronto` a tela ficava no carregando para
+   sempre: o PDV não abria e não havia botão para seguir. O mesmo acontecia quando
+   a checagem de sessão falhava.
 
-**Correção** (`app/painel/pdv/PDVClient.tsx`): rascunho ilegível não bloqueia mais.
-O texto cru é preservado numa chave ao lado (`<chave>:nao_lido`) para não perder um
-atendimento em andamento, a faixa amarela continua avisando para conferir se havia
-atendimento em outra aba, e o PDV abre com carrinho limpo. A checagem de sessão que
-falha também solta a tela.
+**Correção na raiz** (`app/painel/pdv/rascunho.ts`, `PDVClient.tsx`, `pdv-tipos.ts`,
+`page.tsx`):
+- A chave do rascunho passou a levar a loja: `pdv_rascunho_v1:<usuário>:<loja>`.
+  Cada loja tem o seu rascunho guardado; trocar de loja e voltar devolve o
+  atendimento daquela loja. Rascunho de outra loja não é lido na loja errada —
+  carrinho, depósito e tabela de preço são da loja em que a venda vai sair.
+- A chave antiga (uma só, sem loja) é lida e migrada: restaura se a loja dela está
+  na tela; se não está, aparece o nome da loja ("Há um atendimento guardado em
+  Teresópolis — troque para essa loja no seletor do topo que ele volta sozinho") e
+  o rascunho fica intacto.
+- Com mais de uma loja na tela (master), volta o rascunho mexido por último
+  (`atualizadoEm` no rascunho).
+- Rascunho ilegível não trava mais: a tela abre com carrinho limpo, avisa, e o texto
+  cru fica copiado em `<chave>:nao_lido`. A checagem de sessão que falha também
+  solta a tela.
+- Verificação: `test/rascunho-pdv.test.ts` (8 testes, na lista do `test:logica`).
 
 **Se acontecer de novo antes do deploy:** fechar a aba e abrir outra. O rascunho
 mora no `sessionStorage` da aba, então aba nova = PDV abre limpo.
-
-## Rodada de 10/12/2026 — PIX do dia por loja + bot de Teresópolis
 
 ## Rodada de 10/12/2026 — PIX do dia por loja + bot de Teresópolis
 
