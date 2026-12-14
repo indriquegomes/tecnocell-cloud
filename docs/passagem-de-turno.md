@@ -113,16 +113,16 @@ fim, ativa, faixas 1 conjunto = R$ 19,00 e 10 conjuntos = R$ 18,70, sem
 restrição de tabela (vale nas duas lojas). Conferido na produção pelo PDV: com
 1 cabo 12438 + 1 carregador 12464 o subtotal é R$ 23,80 e o total R$ 19,00.
 
-**Fica em aberto (decisão do dono):**
+**Sobreposição com a RESSACA DE BLACK FRIDAY — DECIDIDO em 14/12/2026:** as
+duas promoções convivem. A RESSACA (ativa desde 03/12, sem data fim) continua
+pegando os dois produtos — cabo R$ 2,00 e carregador R$ 17,00 — **até o estoque
+acabar ou até o dono encerrar**. Ordem do dono: não desativar, não tirar os dois
+produtos de lá. Abaixo de 10 pares o par fica em R$ 19,00 pelas duas; a partir
+de 10 pares a venda casada ganha (R$ 18,70).
 
-1. **Sobreposição:** a promoção "RESSACA DE BLACK FRIDAY" (ativa desde 03/12, sem
-   data fim) ainda pega os dois produtos — cabo R$ 2,00 e carregador R$ 17,00.
-   Abaixo de 10 pares o par fica igual (R$ 19,00); a partir de 10 pares a venda
-   casada ganha (R$ 18,70). Nada foi desativado; tirar os dois produtos da
-   RESSACA é ordem de uma linha, se ele quiser.
-2. **Estoque:** a remessa TED908 (100 cabos de TERESÓPOLIS LOJA para PETRÓPOLIS
-   LOJA) foi recebida. Em 14/12: cabo 12438 com 92 em PETRÓPOLIS LOJA e 172 em
-   TERESÓPOLIS LOJA; carregador 12464 com 426 e 265.
+**Estoque:** a remessa TED908 (100 cabos de TERESÓPOLIS LOJA para PETRÓPOLIS
+LOJA) foi recebida. Em 14/12: cabo 12438 com 92 em PETRÓPOLIS LOJA e 172 em
+TERESÓPOLIS LOJA; carregador 12464 com 426 e 265.
 
 ## Rodada de 08/12/2026 — bot WhatsApp de atendimento: quedas na raiz + respostas por regra
 
