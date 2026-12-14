@@ -6,7 +6,31 @@
 >
 > Regras do projeto: `AGENTS.md`. Como o sistema funciona: `docs/mapa/`.
 
-**Última atualização:** 10/12/2026 — "PIX do dia" do bot do WhatsApp: a chave que o cliente recebe passa a ser escolhida por loja no menu Financeiro → Contas (conta da loja ou fornecedor, como a H2O), e o bot de Teresópolis entrou no ar com número próprio.
+**Última atualização:** 12/12/2026 — PDV não abria quando o rascunho guardado na aba estava ilegível; a tela agora abre com carrinho limpo e preserva o texto cru.
+
+## Rodada de 12/12/2026 — PDV não abria (rascunho ilegível travava a tela)
+
+**O que o dono reportou:** no PDV de Teresópolis a tela ficou presa com a faixa
+"Não foi possível recuperar o rascunho. Preserve esta aba e confirme o atendimento
+antes de continuar" e o PDV não abria.
+
+**Causa:** o rascunho fica no `sessionStorage` da aba (chave por operador). Quando
+ele não passava na validação — o caso mais comum é apontar para uma loja que não
+está entre as lojas do operador (trocou de loja, perdeu acesso, rascunho de outra
+sessão) ou JSON quebrado — o `catch` mostrava a mensagem e **parava ali**, sem
+marcar o rascunho como pronto. A tela ficava no carregando para sempre e não havia
+botão para seguir. O mesmo acontecia quando a checagem de sessão falhava.
+
+**Correção** (`app/painel/pdv/PDVClient.tsx`): rascunho ilegível não bloqueia mais.
+O texto cru é preservado numa chave ao lado (`<chave>:nao_lido`) para não perder um
+atendimento em andamento, a faixa amarela continua avisando para conferir se havia
+atendimento em outra aba, e o PDV abre com carrinho limpo. A checagem de sessão que
+falha também solta a tela.
+
+**Se acontecer de novo antes do deploy:** fechar a aba e abrir outra. O rascunho
+mora no `sessionStorage` da aba, então aba nova = PDV abre limpo.
+
+## Rodada de 10/12/2026 — PIX do dia por loja + bot de Teresópolis
 
 ## Rodada de 10/12/2026 — PIX do dia por loja + bot de Teresópolis
 
