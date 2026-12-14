@@ -94,28 +94,35 @@ de X). O dono confirmou que o preço é do PAR e que "10 itens" são 10 pares
 **O que foi feito (código, sem migration):** `promocoes.tipo = 'venda_casada'`.
 A faixa em `faixas_promocao` é o preço do CONJUNTO; os produtos do conjunto são
 as linhas de `itens_promocao`. Conjunto completo = menor quantidade entre os
-produtos; desconto rateado por linha proporcional ao preço; o conjunto manda na
-linha (não mistura com preço avulso). Detalhe em
-`docs/mapa/brindes-de-campanha.md` (seção "Venda casada"). Teste:
-`test/venda-casada.test.ts` (já no `test:logica`). `npm run verificar` = 0.
+produtos; desconto rateado por linha proporcional ao preço, com a sobra do
+arredondamento na última linha. A revisão independente achou dois furos e os dois
+foram fechados: desconto manual (ou outra promoção fixada) numa linha do grupo
+derrubava o rateio e deixava o par abaixo do preço do conjunto — agora o conjunto
+é feito ou não é feito (`comboVigente`), e um conjunto só por carrinho. Detalhe
+em `docs/mapa/brindes-de-campanha.md` (seção "Venda casada"). Teste:
+`test/venda-casada.test.ts` (16 testes, no `test:logica`). `npm run verificar` = 0.
 
-**Pendente (dono):**
+**Estado (14/12/2026): no ar.** Commit `9d77c957` fechou a implementação que o
+commit anterior tinha levado pela metade (o PDV já importava `comboVigente` e o
+`package.json` já pedia o teste, mas a função e o teste não estavam no
+repositório — a `main` não compilava e o deploy dava erro). Deploy da Vercel
+ficou Ready. A promoção foi criada no banco por
+`node scripts/criar-promocao-venda-casada.mjs`: nome
+"CABO + CARREGADOR — VENDA CASADA", tipo `venda_casada`, desde 14/12, sem data
+fim, ativa, faixas 1 conjunto = R$ 19,00 e 10 conjuntos = R$ 18,70, sem
+restrição de tabela (vale nas duas lojas). Conferido na produção pelo PDV: com
+1 cabo 12438 + 1 carregador 12464 o subtotal é R$ 23,80 e o total R$ 19,00.
 
-1. **Deploy depende da palavra-chave** — a mudança entra no PDV (dinheiro), então
-   não houve commit/push sem autorização. Arquivos: `app/painel/pdv/pdv-helpers.ts`,
-   `app/painel/pdv/page.tsx`, `app/painel/pdv/PDVClient.tsx`,
-   `app/painel/promocoes/*`, `test/venda-casada.test.ts`, `package.json`,
-   `scripts/criar-promocao-venda-casada.mjs`.
-2. **Criar a promoção no banco depois do deploy:**
-   `node scripts/criar-promocao-venda-casada.mjs` (idempotente, só mexe em
-   `promocoes`/`itens_promocao`/`faixas_promocao`; sem linha em
-   `promocao_tabelas`, então vale nas duas lojas).
-3. **Sobreposição a decidir:** a promoção "RESSACA DE BLACK FRIDAY" (ativa desde
-   03/12, sem data fim) já deixa o par em R$ 19,00 (cabo R$ 2,00 + carregador
-   R$ 17,00). Com a venda casada o par fica igual abaixo de 10 pares e mais
-   barato (R$ 18,70) a partir de 10. Nada foi desativado.
-4. **Estoque:** o cabo 12438 está zerado no depósito PETRÓPOLIS LOJA (324 em
-   TERESÓPOLIS LOJA). Sem remessa, não há par para vender em Petrópolis.
+**Fica em aberto (decisão do dono):**
+
+1. **Sobreposição:** a promoção "RESSACA DE BLACK FRIDAY" (ativa desde 03/12, sem
+   data fim) ainda pega os dois produtos — cabo R$ 2,00 e carregador R$ 17,00.
+   Abaixo de 10 pares o par fica igual (R$ 19,00); a partir de 10 pares a venda
+   casada ganha (R$ 18,70). Nada foi desativado; tirar os dois produtos da
+   RESSACA é ordem de uma linha, se ele quiser.
+2. **Estoque:** a remessa TED908 (100 cabos de TERESÓPOLIS LOJA para PETRÓPOLIS
+   LOJA) foi recebida. Em 14/12: cabo 12438 com 92 em PETRÓPOLIS LOJA e 172 em
+   TERESÓPOLIS LOJA; carregador 12464 com 426 e 265.
 
 ## Rodada de 08/12/2026 — bot WhatsApp de atendimento: quedas na raiz + respostas por regra
 
