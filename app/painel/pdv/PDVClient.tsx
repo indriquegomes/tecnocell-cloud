@@ -24,7 +24,7 @@ import { ModalConfirmarVenda } from './pdv-modal-confirmar-venda'
 import { ModalNovoCliente } from './pdv-modal-novo-cliente'
 import { ModalDetalheVenda } from './pdv-modal-detalhe-venda'
 import { ModalCrediario } from './pdv-modal-crediario'
-import { DESCONTO_ID, AVISO_CUSTO, VALE_RECEB_ID, precoFaixa, descontoDaPromo, labelPromo, iconeForma } from './pdv-helpers'
+import { DESCONTO_ID, AVISO_CUSTO, VALE_RECEB_ID, precoFaixa, descontoDaPromo, comboVigente, labelPromo, iconeForma } from './pdv-helpers'
 import { authToken, getJSON, supabaseBrowser } from './pdv-api'
 import type { Produto, FormaPagamento, Maquina, Pessoa, Deposito, Loja, TabelaPreco, ItemCarrinho, PagamentoItem, VinculoPedidoApp, PedidoParaPDV, Props } from './pdv-tipos'
 
@@ -575,8 +575,19 @@ export function PDVClient({ produtos: produtosIniciais, formas, pessoas: pessoas
           }
         }
         setRascunhoPronto(true)
-      } catch { setErroImportacao('Não foi possível recuperar o rascunho. Preserve esta aba e confira o atendimento antes de continuar.') }
-    }).catch(() => { if (vivo) setErroImportacao('Não foi possível conferir a sessão do atendimento.') })
+      } catch {
+        // Rascunho que não dá para ler (JSON quebrado, formato antigo, ou a loja do
+        // rascunho fora das lojas do operador) NÃO pode travar a tela: sem
+        // `rascunhoPronto` o PDV fica preso no carregando e não abre. Guarda o texto
+        // cru numa chave separada — nada é perdido —, avisa e abre com carrinho limpo.
+        try {
+          const cru = sessionStorage.getItem(chaveRascunho.current)
+          if (cru) sessionStorage.setItem(`${chaveRascunho.current}:nao_lido`, cru)
+        } catch { /* sem sessionStorage: segue */ }
+        setErroImportacao('O rascunho desta aba não pôde ser lido e o PDV abriu sem ele. Se havia atendimento em outra aba, confira antes de vender — o texto do rascunho ficou guardado nesta aba.')
+        setRascunhoPronto(true)
+      }
+    }).catch(() => { if (vivo) { setErroImportacao('Não foi possível conferir a sessão do atendimento. Recarregue a página.'); setRascunhoPronto(true) } })
     return () => { vivo = false }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
@@ -914,16 +925,38 @@ export function PDVClient({ produtos: produtosIniciais, formas, pessoas: pessoas
   const grupoTotalProg = (promoId: string) =>
     carrinho.reduce((s, i) => s + (promosDoProduto(i.produto_id).some((p) => p.id === promoId) ? i.quantidade : 0), 0)
 
+  // Venda casada: resolvida para o CARRINHO INTEIRO (a promoção é feita ou não é
+  // feita). `comboVigente` recusa o conjunto quando alguma linha do grupo tem
+  // desconto manual ou promoção diferente fixada — senão a fatia que sobra numa
+  // linha vira desconto solto e o par sai abaixo do preço do conjunto.
+  const comboAtivo = (() => {
+    const candidatos = new Map<string, PromoInfo>()
+    for (const i of carrinho) {
+      for (const p of promosDoProduto(i.produto_id)) if (p.tipo === 'venda_casada') candidatos.set(p.id, p)
+    }
+    return comboVigente([...candidatos.values()], carrinho)
+  })()
+  const promoDoCombo = (produtoId: string): PromoInfo | null =>
+    comboAtivo && (comboAtivo.promo.combo ?? []).includes(produtoId) ? comboAtivo.promo : null
+
   // Promoção efetiva de uma linha (resolve 'auto' = melhor desconto na quantidade atual)
   const promoEfetiva = (item: ItemCarrinho): PromoInfo | null => {
     if (item.desconto_valor != null) return null
     const lista = promosDoProduto(item.produto_id)
     if (pedidoAtualRef.current || lista.length === 0 || item.promoSel === '') return null
-    if (item.promoSel !== 'auto') return lista.find((p) => p.id === item.promoSel) ?? null
+    const combo = promoDoCombo(item.produto_id)
+    if (item.promoSel !== 'auto') {
+      const escolhida = lista.find((p) => p.id === item.promoSel) ?? null
+      // conjunto escolhido à mão só vale se o conjunto inteiro está elegível
+      if (escolhida?.tipo === 'venda_casada') return combo?.id === escolhida.id ? escolhida : null
+      return escolhida
+    }
+    if (combo) return combo
     let melhor: PromoInfo | null = null
     let maior = 0
     for (const p of lista) {
-      const d = descontoDaPromo(p, item.preco_unitario, item.quantidade, p.tipo === 'progressivo' ? grupoTotalProg(p.id) : undefined)
+      if (p.tipo === 'venda_casada') continue   // o conjunto já foi resolvido acima
+      const d = descontoDaPromo(p, item.preco_unitario, item.quantidade, p.tipo === 'progressivo' ? grupoTotalProg(p.id) : undefined, carrinho, item.produto_id)
       if (d > maior) { maior = d; melhor = p }
     }
     return melhor
@@ -1169,7 +1202,7 @@ export function PDVClient({ produtos: produtosIniciais, formas, pessoas: pessoas
   const descontoPromoDetalhes = carrinho.flatMap((item) => {
     const promo = promoEfetiva(item)
     if (!promo) return []
-    const valor = descontoDaPromo(promo, item.preco_unitario, item.quantidade, promo.tipo === 'progressivo' ? grupoTotalProg(promo.id) : undefined)
+    const valor = descontoDaPromo(promo, item.preco_unitario, item.quantidade, promo.tipo === 'progressivo' ? grupoTotalProg(promo.id) : undefined, carrinho, item.produto_id)
     if (valor <= 0) return []
     return [{ label: `${promo.nome} (${item.nome})`, valor }]
   })
@@ -1480,7 +1513,7 @@ export function PDVClient({ produtos: produtosIniciais, formas, pessoas: pessoas
             quantidade: item.quantidade,
             preco_unitario: acrescimo ? dm.precoFinal : item.preco_unitario,
             desconto_item: acrescimo ? 0 : dm.descontoUnitario,
-            ...(promo ? { promotion_id: promo.id, promotion_discount_total: descontoDaPromo(promo, item.preco_unitario, item.quantidade, promo.tipo === 'progressivo' ? grupoTotalProg(promo.id) : undefined) } : {}),
+            ...(promo ? { promotion_id: promo.id, promotion_discount_total: descontoDaPromo(promo, item.preco_unitario, item.quantidade, promo.tipo === 'progressivo' ? grupoTotalProg(promo.id) : undefined, carrinho, item.produto_id) } : {}),
           }
         }),
         // ⚠️ AS LINHAS DE VALE NÃO VÃO AQUI. Elas viram o parâmetro de crédito (abaixo),
