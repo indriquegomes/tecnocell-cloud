@@ -4,9 +4,37 @@ Duas coisas diferentes que a loja chama de "promoção":
 
 | O que é | Onde mora | O que faz no PDV |
 |---|---|---|
-| **Desconto** (preço menor) | tela **Promoções** → tipo `valor_direto`, `progressivo`, `leve_x_pague_y`, `acima_x_pague_y` | entra como desconto na linha; o preço do cadastro não muda |
+| **Desconto** (preço menor) | tela **Promoções** → tipo `valor_direto`, `progressivo`, `venda_casada`, `leve_x_pague_y`, `acima_x_pague_y` | entra como desconto na linha; o preço do cadastro não muda |
 | **Brinde** (sai de graça) | tela **Promoções** → tipos `brinde_pelicula` e `brinde_total` | a linha entra a R$ 0,00, marcada como 🎁 BRINDE |
 | **Queima de estoque** (preço abaixo do custo) | também é **desconto**: promoção `valor_direto` | desconto de promoção **não** passa pela trava de custo/piso |
+
+## Venda casada (o preço é do conjunto)
+
+Promoção tipo **`venda_casada`**: dois ou mais produtos vendidos juntos por um preço de
+conjunto (ex: cabo + carregador = R$ 19,00 o par; a partir de 10 pares, R$ 18,70 o par).
+
+- Os produtos do conjunto são as linhas de `itens_promocao` dessa promoção; o preço de cada
+  faixa em `faixas_promocao` é o preço do **conjunto inteiro** (no `progressivo` a mesma
+  tabela guarda o preço da **unidade** — é a única diferença entre os dois tipos).
+- Conjunto completo = **a menor quantidade** entre os produtos do conjunto no carrinho:
+  3 cabos + 5 carregadores = 3 conjuntos, e os 2 carregadores que sobram ficam no preço de
+  tabela. Peça sozinha não tem desconto nenhum.
+- O desconto é rateado entre as linhas **proporcionalmente ao preço de cada uma**, e a
+  sobra do arredondamento vai para a última linha — assim somando as linhas o conjunto fecha
+  no preço da faixa **ao centavo** (`descontosCombo` em `app/painel/pdv/pdv-helpers.ts`,
+  testado em `test/venda-casada.test.ts`).
+- O conjunto é **feito ou não é feito**: se alguma linha do conjunto tem desconto manual ou
+  está fixada em outra promoção, o conjunto inteiro não vale (`comboVigente`). Ratear só uma
+  parte deixaria a outra linha no preço cheio — ou, pior, a fatia que sobrou viraria desconto
+  solto e o par sairia **abaixo** do preço do conjunto.
+- Um conjunto por carrinho: dois conjuntos que dividem a mesma peça contariam a peça duas
+  vezes, então vale o de maior desconto.
+- Conjunto nunca sai mais caro que as peças soltas: se a tabela de preço do cliente já estiver
+  abaixo da faixa, não há desconto.
+- Vale só quando a promoção está ativa e dentro da janela de datas — a checagem é a mesma das
+  outras promoções na abertura do PDV (`promosPorProduto` em `app/painel/pdv/page.tsx`).
+- No cupom a venda grava **preço cheio + desconto "PROMO…"**, igual às outras promoções; ver
+  "Por que desconto de promoção não trava a venda" abaixo.
 
 ## Por que desconto de promoção não trava a venda
 

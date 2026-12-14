@@ -22,6 +22,7 @@ export function NovaPromocaoForm({ hoje }: { hoje: string }) {
           <select name="tipo" value={tipo} onChange={e => setTipo(e.target.value)} className="field w-full">
             <option value="valor_direto">Valor Direto (preço por produto)</option>
             <option value="progressivo">Preço por Quantidade (faixas)</option>
+            <option value="venda_casada">Venda Casada (conjunto de produtos)</option>
             <option value="leve_x_pague_y">Leve X, Pague Y</option>
             <option value="acima_x_pague_y">Acima de X unidades, Pague Y</option>
           </select>
@@ -39,6 +40,15 @@ export function NovaPromocaoForm({ hoje }: { hoje: string }) {
         {tipo === 'progressivo' && (
           <div className="flex items-end">
             <p className="text-xs text-gray-400 pb-2">Na próxima tela você define as <b>faixas</b> (10un = R$X, 100un = R$Y...) e adiciona os produtos do grupo. No PDV o preço cai conforme a quantidade total.</p>
+            <input name="valor" type="hidden" value="0" />
+            <input name="quantidade_x" type="hidden" value="" />
+            <input name="quantidade_y" type="hidden" value="" />
+          </div>
+        )}
+
+        {tipo === 'venda_casada' && (
+          <div className="flex items-end">
+            <p className="text-xs text-gray-400 pb-2">Na próxima tela você junta os produtos do <b>conjunto</b> (ex: cabo + carregador) e define o preço do conjunto por quantidade (1 conjunto = R$X, 10 conjuntos = R$Y). No PDV o desconto só vale quando todos os produtos do conjunto estão no carrinho.</p>
             <input name="valor" type="hidden" value="0" />
             <input name="quantidade_x" type="hidden" value="" />
             <input name="quantidade_y" type="hidden" value="" />

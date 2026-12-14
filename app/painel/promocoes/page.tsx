@@ -7,6 +7,7 @@ import { NovaPromocaoForm } from './NovaPromocaoForm'
 const TIPO_LABEL: Record<string, string> = {
   valor_direto: 'Valor Direto',
   progressivo: 'Preço por Quantidade',
+  venda_casada: 'Venda Casada (conjunto)',
   leve_x_pague_y: 'Leve X Pague Y',
   acima_x_pague_y: 'Acima de X un. Pague Y',
   percentual: 'Desconto %',

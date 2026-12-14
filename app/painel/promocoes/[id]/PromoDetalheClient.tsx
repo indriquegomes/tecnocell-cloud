@@ -23,6 +23,7 @@ type ProdutoCat = { id: string; nome: string; codigo: string | null; marca: stri
 const TIPO_LABEL: Record<string, string> = {
   valor_direto: 'Valor Direto',
   progressivo: 'Preço por Quantidade',
+  venda_casada: 'Venda Casada (conjunto)',
   leve_x_pague_y: 'Leve X Pague Y',
   acima_x_pague_y: 'Acima de X un. Pague Y',
   // brindes: não baixam preço, dão um item de graça (ver docs/mapa/brindes-de-campanha.md)
@@ -80,6 +81,10 @@ export function PromoDetalheClient({
   const ativa = promocao.ativa && !expirada
   const ehValorDireto = promocao.tipo === 'valor_direto'
   const ehProgressivo = promocao.tipo === 'progressivo'
+  // venda casada usa as MESMAS faixas do progressivo, mas o preço da faixa é do
+  // CONJUNTO inteiro (ex: cabo + carregador = R$ 22,00), não da peça.
+  const ehVendaCasada = promocao.tipo === 'venda_casada'
+  const usaFaixas = ehProgressivo || ehVendaCasada
 
   // ===== Faixas (tipo progressivo) =====
   const [faixaQtd, setFaixaQtd] = useState('')
@@ -175,7 +180,7 @@ export function PromoDetalheClient({
     const byId = cacheRef.current
     const itensLote = [...sel].filter((id) => byId.has(id)).map((id) => {
       const p = byId.get(id)!
-      return { produto_id: id, preco: ehValorDireto ? precoDe(p) : ehProgressivo ? 0 : p.preco }
+      return { produto_id: id, preco: ehValorDireto ? precoDe(p) : usaFaixas ? 0 : p.preco }
     })
     try {
       const n = await adicionarItensLotePromocao(promocao.id, itensLote)
@@ -297,23 +302,27 @@ export function PromoDetalheClient({
         </form>
       )}
 
-      {/* Faixas de quantidade (progressivo) */}
-      {!expirada && ehProgressivo && (
+      {/* Faixas de quantidade (progressivo: preço da peça · venda casada: preço do conjunto) */}
+      {!expirada && usaFaixas && (
         <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm space-y-4">
           <div>
-            <h3 className="font-semibold text-gray-800">Faixas de preço por quantidade</h3>
-            <p className="text-xs text-gray-400 mt-0.5">O preço cai conforme a quantidade <b>total</b> dos produtos deste grupo no carrinho. Ex: 1un = R$4,00 · 10un = R$1,80 · 100un = R$1,70.</p>
+            <h3 className="font-semibold text-gray-800">{ehVendaCasada ? 'Preço do conjunto por quantidade' : 'Faixas de preço por quantidade'}</h3>
+            <p className="text-xs text-gray-400 mt-0.5">
+              {ehVendaCasada
+                ? <>O preço é do <b>conjunto inteiro</b> (todos os produtos desta promoção). Ex: 1 conjunto a R$ 30,00 · 10 conjuntos a R$ 28,00 o conjunto. Conjunto completo no carrinho = a menor quantidade entre os produtos.</>
+                : <>O preço cai conforme a quantidade <b>total</b> dos produtos deste grupo no carrinho. Ex: 1un = R$4,00 · 10un = R$1,80 · 100un = R$1,70.</>}
+            </p>
           </div>
           {faixas.length > 0 && (
             <div className="overflow-x-auto rounded-xl border border-gray-200">
               <table className="min-w-full text-sm">
                 <thead className="bg-gray-50 text-left text-xs font-semibold uppercase text-gray-500">
-                  <tr><th className="px-4 py-2">A partir de (un.)</th><th className="px-4 py-2 text-right">Preço unitário</th><th className="px-4 py-2" /></tr>
+                  <tr><th className="px-4 py-2">A partir de ({ehVendaCasada ? 'conjuntos' : 'un.'})</th><th className="px-4 py-2 text-right">{ehVendaCasada ? 'Preço do conjunto' : 'Preço unitário'}</th><th className="px-4 py-2" /></tr>
                 </thead>
                 <tbody className="divide-y divide-gray-50">
                   {faixas.map((f) => (
                     <tr key={f.id} className="hover:bg-blue-50/60">
-                      <td className="px-4 py-2.5 font-medium text-gray-800">{f.quantidade_minima} un+</td>
+                      <td className="px-4 py-2.5 font-medium text-gray-800">{f.quantidade_minima} {ehVendaCasada ? 'conj.' : 'un'}+</td>
                       <td className="px-4 py-2.5 text-right font-semibold text-green-600">{fmt(f.preco)}</td>
                       <td className="px-4 py-2.5 text-right">
                         <button onClick={() => handleRemoverFaixa(f.id)} className="text-xs text-red-400 hover:text-red-600 transition">Remover</button>
@@ -326,11 +335,11 @@ export function PromoDetalheClient({
           )}
           <div className="flex flex-wrap items-end gap-3">
             <div className="w-40">
-              <label className="mb-1.5 block text-xs font-semibold uppercase text-gray-400">A partir de (un.)</label>
+              <label className="mb-1.5 block text-xs font-semibold uppercase text-gray-400">A partir de ({ehVendaCasada ? 'conjuntos' : 'un.'})</label>
               <input value={faixaQtd} onChange={(e) => setFaixaQtd(e.target.value)} type="number" min="1" placeholder="10" className="field w-full" />
             </div>
             <div className="w-40">
-              <label className="mb-1.5 block text-xs font-semibold uppercase text-gray-400">Preço unitário R$</label>
+              <label className="mb-1.5 block text-xs font-semibold uppercase text-gray-400">{ehVendaCasada ? 'Preço do conjunto R$' : 'Preço unitário R$'}</label>
               <CampoDinheiro value={Number(faixaPreco) || 0} onChange={(r) => setFaixaPreco(String(r))} className="w-full" />
             </div>
             <button onClick={handleAddFaixa} disabled={salvandoFaixa || !faixaQtd || !(Number(faixaPreco) > 0)}
@@ -499,7 +508,9 @@ export function PromoDetalheClient({
                           ? `Leve ${promocao.quantidade_x} Pague ${promocao.quantidade_y}`
                           : promocao.tipo === 'progressivo'
                             ? `preço por faixa (${faixas.length} faixa${faixas.length !== 1 ? 's' : ''})`
-                            : `Acima de ${promocao.quantidade_x} un.`}
+                            : promocao.tipo === 'venda_casada'
+                              ? `conjunto de ${itens.length} produto${itens.length !== 1 ? 's' : ''}`
+                              : `Acima de ${promocao.quantidade_x} un.`}
                       </td>
                     )}
                     <td className="px-6 py-3 text-right">
