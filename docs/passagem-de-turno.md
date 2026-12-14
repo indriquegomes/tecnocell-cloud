@@ -6,7 +6,7 @@
 >
 > Regras do projeto: `AGENTS.md`. Como o sistema funciona: `docs/mapa/`.
 
-**Última atualização:** 14/12/2026 — o lançamento de R$ 2.381,00 do ADL que nasceu como "receber" (PIX entrando) virou pagamento de mercadoria de verdade e abateu a nota; o caixa de Teresópolis perdeu o recebimento fantasma.
+**Última atualização:** 14/12/2026 — fechamento de Teresópolis: o PIX de R$ 50,00 da Tati cell foi baixado como vale-crédito e virou PIX (crédito dela devolvido); R$ 0,22 da gaveta é a baixa de R$ 119,22 do ELMO (aguardando confirmação); R$ 7,00 da venda #19106 está sem comprovante.
 
 ## Rodada de 14/12/2026 — R$ 2.381,00 do ADL lançado como recebimento quando era pagamento
 
@@ -49,6 +49,57 @@ loja Teresópolis. Virou o movimento de caixa `6bb82783-7ce5-443e-90fa-3ee3118a5
 tem `erroCategoriaSoReceita` (categoria de venda numa conta a pagar), mas não o
 contrário — categoria de MERCADORIA numa linha de RECEBER passa pelo porteiro.
 Travar isso é uma linha, mas muda o formulário do Financeiro, então foi só proposto.
+
+## Rodada de 14/12/2026 (noite) — fechamento de Teresópolis: o PIX de R$ 50,00, o PIX de R$ 7,00 e os R$ 0,22
+
+**O que a loja mandou no grupo (19:54 e 20:02):**
+"H2O TATIANA CORREA FLORES tati cell R$ 50,00 14/12/2026 ok — foi lançado nos
+comprovantes, foi lançado no sistema e abatido, e não entrou no fechamento de caixa ·
+13:59 luiz henrique ricardo R$ 7,00 — lançado no sistema e não tem comprovante na conversa
+e nem no grupo · DINHEIRO 2905,22 sistema / 2905,00 gaveta".
+
+**1) PIX de R$ 50,00 da Tati cell — CORRIGIDO.**
+O comprovante está no grupo de Teresópolis (12:51:06, TATIANA CORREA FLORES → STOR ONE
+LTDA = H2O, cliente reconhecido como `tati cell`). O erro foi na baixa do fiado #18963
+às 12:47:40: saiu com forma **Vale Crédito** — gastou R$ 50,00 do crédito da cliente
+(créditos `2200ddbb`) e criou a despesa "Vale crédito usado — Tati cell" — em vez de PIX.
+Como a baixa era vale-crédito, o R$ 50,00 não entrava no PIX do caixa e o comprovante
+ficava sobrando no fechamento.
+`scripts/arquivo/consertar-fiado-tati-pix.mjs --aplicar` (backup e DESFAZER):
+apagado o uso de crédito `2200ddbb` (saldo da cliente volta de R$ 27,00 para R$ 77,00),
+apagada a despesa "Vale crédito usado — Tati cell" (R$ 50,00), fiado #18963 baixado de
+novo em PIX pelo RPC `receber_fiado_reais` (R$ 50,00, 12:47:40, conta Conta Principal
+Petrópolis) e gravado o recebimento `e1b074dc-328a-4c54-851e-f7c06eba2b95` no caixa
+aberto de Teresópolis ("Fiado recebido — Tati cell", PIX, R$ 50,00).
+Efeito: o PIX do caixa vai de R$ 8.232,50 para R$ 8.282,50 e casa com o comprovante; no
+fechamento o bloco "PIX do dia" abate os R$ 50,00 na nota do H2O (não estava abatido —
+os abatimentos do H2O de hoje são outros dois, R$ 654,00 e R$ 6.139,73).
+A gaveta não muda: era PIX, não dinheiro.
+
+**2) PIX de R$ 7,00 — é a venda #19106, sem comprovante.**
+Venda #19106 (13:59:17, caixa de Teresópolis), cliente luiz henrique ricardo
+(`9adf3f86-b413-4289-8979-594d5364c634`, telefone 21920124042), dois itens: R$ 6,20 +
+R$ 2,30 = R$ 8,50 com R$ 1,50 de desconto = **R$ 7,00**, paga em PIX (`FP003`). Não existe
+comprovante de R$ 7,00 em nenhum dos dois grupos: o único de R$ 7,00 do dia é das 12:58,
+do ITOOLS, no grupo de Petrópolis. O dinheiro **não** está na gaveta (a contagem fecha em
+R$ 2.905,00 — se esses R$ 7,00 fossem dinheiro a gaveta teria R$ 7,00 a mais), então a
+venda está certa e o que falta é só o comprovante: pedir ao cliente. O painel de "PIX sem
+comprovante" é aviso, não trava o fechamento.
+
+**3) Diferença de R$ 0,22 na gaveta — diagnosticada, aguardando confirmação.**
+O dinheiro esperado é R$ 2.905,22: troco R$ 200,00 + vendas em dinheiro R$ 165,00 +
+fiado recebido em dinheiro R$ 2.540,22. No dia, **um único lançamento em dinheiro tem
+centavos**: a baixa do fiado #18550 do ELMO TELLES MACHADO AMMCELL, às 14:53:04, gravada
+como **R$ 119,22** (movimento `ededf047-7404-42c5-b5d6-07658c96d54a`), num fiado de
+R$ 155,00. Todo o resto é redondo e a gaveta contada deu redondo R$ 2.905,00 — ou seja,
+os R$ 0,22 vêm desse lançamento.
+`scripts/arquivo/ajustar-fiado-elmo-119.mjs` (dry-run; só grava com `--aplicar`) ajusta
+R$ 119,22 → R$ 119,00: o esperado cai para R$ 2.905,00 e o caixa fecha sem divergência, e
+o que o ELMO deve no fiado vai de R$ 35,78 para R$ 36,00. **Não foi aplicado**: mudar o
+valor pago de um cliente exige o ELMO confirmar que pagou R$ 119,00. Se ele confirmar que
+foi R$ 119,22, o fechamento fecha com R$ 0,22 de falta e está certo assim.
+
+**Caixa de Teresópolis segue aberto** (aberto 07:53:44, troco R$ 200,00).
 
 ## Rodada de 12/12/2026 — PDV não abria (rascunho de outra loja travava a tela)
 
