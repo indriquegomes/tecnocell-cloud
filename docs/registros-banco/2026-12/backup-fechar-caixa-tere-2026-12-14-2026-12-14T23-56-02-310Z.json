@@ -1,0 +1,53 @@
+{
+ "feitoEm": "2026-12-14T23:56:02.310Z",
+ "caixa_antes": {
+  "id": "c98bee9f-1589-49b4-a833-639b77ad6a69",
+  "status": "aberto",
+  "valor_abertura": 200,
+  "valor_fechamento": null,
+  "obs_abertura": "MARI",
+  "obs_fechamento": null,
+  "usuario_id": null,
+  "aberto_em": "2026-12-14T10:53:44.718566+00:00",
+  "fechado_em": null,
+  "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+  "sige_caixa_id": null,
+  "aberto_por": "4b6fe389-0c65-4af9-9dbd-b4f788e2b6c0",
+  "pix_resolucao": null
+ },
+ "esperado": 2905.22,
+ "contado": 2905,
+ "divergencia": -0.2199999999997999,
+ "pix_destinos": [
+  {
+   "nome": "STOR ONE LTDA",
+   "total": 7570,
+   "comprovantes": 35,
+   "fornecedorId": "698ca68bab433fc39fef7b75",
+   "fornecedorNome": "H2O",
+   "propria": true
+  },
+  {
+   "nome": "FOUR GLASSES COMERCIO LTDA",
+   "total": 1132,
+   "comprovantes": 6,
+   "fornecedorId": "8e6021fd-9d14-455e-8242-ff046ec3aa33",
+   "fornecedorNome": "FOUR GLASSES COMERCIO LTDA",
+   "propria": false
+  }
+ ],
+ "abatimentos": [
+  {
+   "fornecedor": "FOUR GLASSES COMERCIO LTDA",
+   "fornecedorId": "8e6021fd-9d14-455e-8242-ff046ec3aa33",
+   "total": 1132,
+   "ok": true,
+   "erro": null,
+   "credito": 1132
+  }
+ ],
+ "DESFAZER": {
+  "1": "update caixas set status='aberto', valor_fechamento=null, obs_fechamento=null, fechado_em=null, pix_resolucao=null where id='c98bee9f-1589-49b4-a833-639b77ad6a69'",
+  "2": "devolver cada nota abatida no PIX do dia (os valores estão em backup-*.json de cada abatimento e no historico das notas com forma \"PIX do cliente ao fornecedor\")"
+ }
+}

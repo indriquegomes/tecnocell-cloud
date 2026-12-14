@@ -101,6 +101,43 @@ foi R$ 119,22, o fechamento fecha com R$ 0,22 de falta e está certo assim.
 
 **Caixa de Teresópolis segue aberto** (aberto 07:53:44, troco R$ 200,00).
 
+## Rodada de 14/12/2026 (fechamento) — caixa de Teresópolis fechado
+
+**Ordem do dono:** "se já resolveu pode fechar o caixa" (depois do conserto do PIX de
+R$ 50,00 da Tati cell).
+
+**Fechado pelo caminho do `fecharCaixa`** (`scripts/arquivo/fechar-caixa-tere-2026-12-14.mjs`,
+com backup e DESFAZER): esperado R$ 2.905,22 · contado pela loja **R$ 2.905,00** ·
+divergência **R$ 0,22** (registrada em `obs_fechamento`, origem na baixa de R$ 119,22 do
+ELMO — ver a rodada acima). Caixa `c98bee9f`, aberto 07:53:44, fechado 14/12 20:56:02
+(São Paulo). Nenhum caixa aberto em Teresópolis depois disso. A trava de retirada em
+dinheiro sem destino passou (zero linhas).
+
+**PIX do dia gravado em `caixas.pix_resolucao`:**
+- **STOR ONE LTDA R$ 7.570,00** (35 comprovantes) → **conta nossa**, não abate. A conta
+  única (Conta Principal Petrópolis / PagBank) está cadastrada com a chave
+  `67.262.680/0001-92 · STOR ONE LTDA` (desde 25/11, ver `docs/mapa/contas-e-pix.md`), e
+  por isso o PIX que o cliente manda nessa chave é dinheiro nosso — é a mesma leitura dos
+  dois fechamentos de Petrópolis de hoje (R$ 6.793,73 e R$ 654,00 também como conta
+  própria). **Consequência a saber:** os R$ 50,00 da Tati cell (e os outros R$ 7.520,00 do
+  dia) NÃO abateram a nota do H2O — a dívida do H2O continua R$ 35.840,40 em aberto.
+- **FOUR GLASSES COMERCIO LTDA R$ 1.132,00** (6 comprovantes) → abatido como crédito
+  (a empresa não tem conta a pagar em aberto; o abatimento virou linha negativa
+  `03959c72-d383-4c07-a524-6a196331c5f2`). Somando as linhas de crédito que já existiam
+  (R$ 3.373,10 e R$ 1.823,70 de 12/12 e R$ 103,00 de hoje em Petrópolis), o crédito com a
+  FOUR GLASSES está em **R$ 6.431,80**.
+- Não identificado: zero.
+
+**Dois pontos para o dono decidir (não mexidos):**
+1. O "PIX do dia" de Teresópolis está apontando para a chave da **FOUR GLASSES**
+   (`70.132.111/0001-37`, trocado por Mariana Vila Real Castelli às 10:29 de 14/12) e o de
+   Petrópolis para a **H2O** (10:24). Como a conta única está cadastrada sob a chave da
+   STOR ONE, mandar cliente para FOUR GLASSES faz o dinheiro virar crédito com ela
+   (R$ 6.431,80 acumulados) em vez de encostar na conta.
+2. Se o PIX que os clientes mandaram para a STOR ONE (R$ 7.570,00 hoje em Teresópolis)
+   tinha que abater a dívida do H2O, aí a chave da conta e a chave do fornecedor não podem
+   ser a mesma — é decisão do dono.
+
 ## Rodada de 12/12/2026 — PDV não abria (rascunho de outra loja travava a tela)
 
 **O que o dono reportou:** no PDV de Teresópolis a tela ficou presa com a faixa
