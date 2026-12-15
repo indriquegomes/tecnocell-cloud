@@ -6,7 +6,34 @@
 >
 > Regras do projeto: `AGENTS.md`. Como o sistema funciona: `docs/mapa/`.
 
-**Última atualização:** 14/12/2026 — fechamento de Teresópolis: o PIX de R$ 50,00 da Tati cell foi baixado como vale-crédito e virou PIX (crédito dela devolvido); R$ 0,22 da gaveta é a baixa de R$ 119,22 do ELMO (aguardando confirmação); R$ 7,00 da venda #19106 está sem comprovante.
+**Última atualização:** 15/12/2026 — retirada de R$ 152,00 em PIX no caixa aberto de Petrópolis: o PIX lançado passou a bater com os comprovantes do grupo (diferença 0,00).
+
+## Rodada de 15/12/2026 — retirada de R$ 152,00 em PIX no caixa de Petrópolis
+
+**O que o dono pediu:** o fechamento de Petrópolis acusava "Diferença de R$ 152,00 contra o
+caixa (comprovante a menos)". O PIX lançado somava R$ 7.899,50 contra R$ 7.747,50 dos
+comprovantes do grupo. Ele apontou a origem: R$ 92,00 do fiado #16660, de EVANIR DE SOUZA
+(baixa em Compensação às 09:40), e R$ 60,00 do fiado #18654, de BONE VIDEO E INFORMATICA
+(baixa em PIX às 17:01) — "lançamos uma venda a mais" — e pediu uma retirada de R$ 152,00
+em PIX para o número bater.
+
+**Feito** (`scripts/arquivo/retirada-pix-pet-152-2026-12-15.mjs --aplicar`, caixa
+`79c0c226-331d-45f6-a9ac-d4f9af1ce3a3`, aberto 15/12 08:01:38 — Petrópolis): movimento
+`5180232c-2eb2-4eb3-b09f-f9c0a43fa3eb`, `retirada`, forma PIX, R$ 152,00, motivo
+"Ajuste de PIX — R$ 92,00 (fiado #16660 EVANIR DE SOUZA, baixa em Compensação) + R$ 60,00
+(fiado #18654 BONE VIDEO E INFORMATICA) lançados a mais".
+
+**Conferido depois:** PIX lançado no caixa R$ 7.747,50 (R$ 2.220,50 de vendas + R$ 5.679,00
+de fiado recebido − R$ 152,00 da retirada) = comprovantes do grupo R$ 7.747,50 → diferença
+**0,00**. A gaveta não muda (a RPC `calcular_valor_esperado` só soma dinheiro): segue
+R$ 2.337,00 esperado. Backup e DESFAZER:
+`docs/registros-banco/2026-12/backup-retirada-pix-pet-152-2026-12-15T21-42-43-144Z.json`.
+
+**O que NÃO foi mexido:** as duas baixas continuam como estão — fiado #16660 (EVANIR DE
+SOUZA) pago em Compensação e fiado #18654 (BONE VIDEO E INFORMATICA) pago em PIX. A
+retirada é ajuste de conferência do caixa; se essas duas vendas não existem, o certo é
+cancelar a venda/estornar a baixa — decisão do dono, não foi feito.
+
 
 ## Rodada de 14/12/2026 — R$ 2.381,00 do ADL lançado como recebimento quando era pagamento
 
