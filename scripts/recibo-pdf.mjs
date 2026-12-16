@@ -8,9 +8,13 @@ import { chromium } from 'playwright'
 import { readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 
-const [, , entrada, saida] = process.argv
+const [, , entrada, saida, tamanhoFonte = '12'] = process.argv
 if (!entrada || !saida) {
-  console.error('uso: node scripts/recibo-pdf.mjs <arquivo.md> <saida.pdf>')
+  console.error('uso: node scripts/recibo-pdf.mjs <arquivo.md> <saida.pdf> [pt]')
+  process.exit(1)
+}
+if (!/^\d+(\.\d+)?$/.test(tamanhoFonte)) {
+  console.error('tamanho de fonte inválido:', tamanhoFonte)
   process.exit(1)
 }
 
@@ -22,7 +26,7 @@ const html = `<!doctype html>
 <style>
   @page { size: A4; margin: 20mm; }
   html, body { margin: 0; padding: 0; background: #fff; }
-  body { font-family: "Consolas", "Courier New", monospace; font-size: 12pt; line-height: 1.45; color: #000; }
+  body { font-family: "Consolas", "Courier New", monospace; font-size: ${tamanhoFonte}pt; line-height: 1.45; color: #000; }
   pre { margin: 0; white-space: pre-wrap; word-break: break-word; }
 </style></head>
 <body><pre>${escapar(texto)}</pre></body></html>`

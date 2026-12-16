@@ -1,0 +1,26 @@
+{
+  "quando": "2026-12-16T17:59:06.274Z",
+  "o_que": "pessoas.ativo=false + observacoes (ALMA TECH ACESSÓRIOS, 699323ff1b2a13fe99b5b842idpessoa)",
+  "desfazer": "update pessoas set ativo=true, observacoes=null where id='699323ff1b2a13fe99b5b842idpessoa';",
+  "antes": {
+    "id": "699323ff1b2a13fe99b5b842idpessoa",
+    "nome": "ALMA TECH ACESSÓRIOS",
+    "ativo": true,
+    "nao_vender": true,
+    "nao_vender_motivo": "ENCERRAMENTO COMERCIAL EM 16/12/2026 - SALDO DE R$ 450,00 VENCIDO DESDE 13/09/2026 (FIADO 207984). NAO VENDER.",
+    "bloqueado_venda": true,
+    "permite_fiado": false,
+    "limite_credito": 0,
+    "observacoes": null,
+    "obs_cobranca": "PAGAMENTOATÉDIA05"
+  },
+  "depois": {
+    "id": "699323ff1b2a13fe99b5b842idpessoa",
+    "nome": "ALMA TECH ACESSÓRIOS",
+    "ativo": false,
+    "nao_vender": true,
+    "nao_vender_motivo": "ENCERRAMENTO COMERCIAL EM 16/12/2026 - SALDO DE R$ 450,00 VENCIDO DESDE 13/09/2026 (FIADO 207984). NAO VENDER.",
+    "bloqueado_venda": true,
+    "observacoes": "Encerramento comercial em 16/12/2026. Aviso de encerramento entregue ao cliente. Saldo em aberto de R\\$ 450,00 (fiado 207984, vencido em 13/09/2026) - cobrar antes de qualquer atendimento. Cadastro inativado: nao aparece nas telas de venda."
+  }
+}

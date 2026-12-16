@@ -1,0 +1,15 @@
+{
+  "quando": "2026-12-16T17:58:37.637Z",
+  "o_que": "bloqueado_venda = true nos clientes abaixo (o PDV recusa a venda; senha de liberação libera)",
+  "desfazer": "update pessoas set bloqueado_venda=false, nao_vender_motivo=null where id='699323ff1b2a13fe99b5b842idpessoa';",
+  "antes": [
+    {
+      "id": "699323ff1b2a13fe99b5b842idpessoa",
+      "nome": "ALMA TECH ACESSÓRIOS",
+      "ativo": true,
+      "nao_vender": false,
+      "nao_vender_motivo": null,
+      "bloqueado_venda": false
+    }
+  ]
+}

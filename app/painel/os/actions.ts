@@ -1,6 +1,7 @@
 'use server'
 
 import { createServiceClient, requirePermissao } from '@/lib/supabase/server'
+import { erroCadastroSemAtendimento, nomePareceCadastro } from '@/lib/bloqueio-venda'
 import { registrarNoCaixa } from '@/lib/caixa'
 import { contaDaForma as contaDaFormaComum } from '@/lib/conta-da-forma'
 import { hojeSP } from '@/lib/utils'
@@ -49,6 +50,11 @@ export async function gerarOSDePedido(pedidoId: string) {
     pessoaNome = p?.nome ?? null
   }
 
+  // Pedido antigo sem cadastro (`pessoa_id` nulo) traz o cliente só no texto —
+  // `referencia_cliente` é o nome que a OS vai gravar, então é ele que a trava confere.
+  const bloqueio = await clienteSemAtendimentoOS(supabase, pedido.pessoa_id ?? null, pedido.referencia_cliente ?? null)
+  if (bloqueio) return { error: bloqueio }
+
   const { data: perfil } = await supabase.from('perfis').select('nome').eq('id', usuario.id).maybeSingle()
   const tecnicoNome = (perfil as { nome?: string } | null)?.nome ?? usuario.email ?? ''
 
@@ -79,6 +85,9 @@ export async function criarOS(formData: FormData) {
   } else {
     pessoaNome = (formData.get('pessoa_nome') as string) || null
   }
+
+  const bloqueio = await clienteSemAtendimentoOS(supabase, pessoaId, pessoaId ? null : pessoaNome)
+  if (bloqueio) return { error: bloqueio }
 
   // técnico escolhido no form (senão o usuário logado). 29/07.
   const tecnicoId = (formData.get('tecnico_id') as string) || usuario.id
@@ -201,9 +210,66 @@ export async function buscarClientesOS(busca: string) {
   const { data } = await supabase
     .from('pessoas')
     .select('id, nome, telefone')
+    .eq('ativo', true)
     .ilike('nome', `%${busca}%`)
     .limit(10)
   return (data ?? []) as { id: string; nome: string; telefone: string | null }[]
+}
+
+// Cadastro inativo ou bloqueado não abre OS nova. A trava mora na PESSOA
+// (`pessoas.ativo` / `pessoas.bloqueado_venda`), então a OS confere o cadastro pelo
+// `pessoa_id` e, quando o nome foi digitado à mão sem escolher cliente da lista, pelo
+// nome. Sem esse segundo caminho, digitar o nome de um cliente bloqueado abriria OS com
+// `pessoa_id` nulo, por fora do bloqueio.
+//
+// Falha de banco na conferência BARRA a OS: abrir no escuro é justamente o furo que a
+// trava existe para fechar. Recado curto para quem atende, que é quem lê a mensagem.
+type CadastroOS = { nome?: string | null; ativo?: boolean | null; bloqueado_venda?: boolean | null; nao_vender_motivo?: string | null }
+const ERRO_CONFERIR_CADASTRO = 'Não consegui conferir o cadastro desse cliente agora. Tente de novo em instantes.'
+
+function motivoDoCadastro(c: CadastroOS | null): string | null {
+  if (!c) return ERRO_CONFERIR_CADASTRO
+  return erroCadastroSemAtendimento({
+    nome: c.nome,
+    ativo: c.ativo,
+    bloqueado: c.bloqueado_venda,
+    motivo: c.nao_vender_motivo,
+  })
+}
+
+async function clienteSemAtendimentoOS(
+  supabase: SBOS,
+  pessoaId: string | null,
+  nomeDigitado: string | null,
+): Promise<string | null> {
+  if (pessoaId) {
+    const { data, error } = await supabase.from('pessoas')
+      .select('nome, ativo, bloqueado_venda, nao_vender_motivo').eq('id', pessoaId).maybeSingle()
+    // Banco sem `bloqueado_venda` (migration 2026-12-04): o select falha e a ficha é
+    // lida de novo sem a coluna — cadastro inativo continua barrando a OS.
+    if (!error) return motivoDoCadastro(data as CadastroOS | null)
+    const { data: semColuna, error: erroSemColuna } = await supabase.from('pessoas')
+      .select('nome, ativo, nao_vender_motivo').eq('id', pessoaId).maybeSingle()
+    return erroSemColuna ? ERRO_CONFERIR_CADASTRO : motivoDoCadastro(semColuna as CadastroOS | null)
+  }
+
+  // Nome digitado à mão: só cadastro JÁ barrado é comparado, então a lista é curta
+  // (inativos + bloqueados, 16 hoje). Consulta direta com `error` conferido, e não
+  // `fetchAll`: `fetchAll` engole o erro da consulta e devolve lista vazia — em erro de
+  // banco (inclusive no banco sem a coluna `bloqueado_venda`) a OS abriria, que é
+  // exatamente o furo que esta trava fecha.
+  //
+  // ponytail: uma página só (1.000 barrados). Se a lista passar disso, o certo é filtrar
+  // por nome no banco, e não trazer a lista inteira.
+  const digitado = (nomeDigitado ?? '').trim()
+  if (digitado.length < 2) return null
+  const { data: barrados, error } = await supabase.from('pessoas')
+    .select('nome, ativo, bloqueado_venda, nao_vender_motivo')
+    .or('ativo.eq.false,bloqueado_venda.eq.true')
+    .order('id').limit(1000)
+  if (error) return ERRO_CONFERIR_CADASTRO
+  const igual = ((barrados ?? []) as CadastroOS[]).find((c) => nomePareceCadastro(digitado, c.nome))
+  return igual ? motivoDoCadastro(igual) : null
 }
 
 export async function criarClienteRapidoOS(nome: string): Promise<{ ok: true; id: string; nome: string } | { ok: false; erro: string }> {
@@ -211,6 +277,10 @@ export async function criarClienteRapidoOS(nome: string): Promise<{ ok: true; id
   const limpo = nome.trim()
   if (limpo.length < 2) return { ok: false, erro: 'Nome muito curto.' }
   const supabase = await createServiceClient()
+  // Ficha nova nasce ATIVA: criar cliente com o nome de quem já tem cadastro inativo ou
+  // bloqueado furaria o bloqueio por baixo.
+  const barrado = await clienteSemAtendimentoOS(supabase, null, limpo)
+  if (barrado) return { ok: false, erro: barrado }
   const id = crypto.randomUUID()
   const { error } = await supabase.from('pessoas').insert({ id, nome: limpo, tipo: 'cliente', pessoa_fisica: true, ativo: true })
   if (error) return { ok: false, erro: error.message }
