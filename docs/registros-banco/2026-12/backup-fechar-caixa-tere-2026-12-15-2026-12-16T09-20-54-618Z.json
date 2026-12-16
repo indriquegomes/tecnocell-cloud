@@ -1,0 +1,64 @@
+{
+ "feitoEm": "2026-12-16T09:20:54.618Z",
+ "caixa_antes": {
+  "id": "cff758a3-78a3-421c-b831-a3dd0dc9734f",
+  "status": "aberto",
+  "valor_abertura": 200,
+  "valor_fechamento": null,
+  "obs_abertura": "MARI",
+  "obs_fechamento": null,
+  "usuario_id": null,
+  "aberto_em": "2026-12-15T10:58:58.609944+00:00",
+  "fechado_em": null,
+  "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+  "sige_caixa_id": null,
+  "aberto_por": "4b6fe389-0c65-4af9-9dbd-b4f788e2b6c0",
+  "pix_resolucao": null
+ },
+ "esperado": 2194,
+ "contado": 2194,
+ "retirada": {
+  "id": "e099d856-b10c-4494-87ba-e357e64f3c7c",
+  "caixa_id": "cff758a3-78a3-421c-b831-a3dd0dc9734f",
+  "tipo": "retirada",
+  "motivo": "quitei a mais - mari - albuquerque",
+  "forma_pagamento": "Dinheiro",
+  "valor": 60,
+  "created_at": "2026-12-15T13:21:05.692028+00:00",
+  "lancamento_id": null,
+  "origem": null
+ },
+ "pix_destinos": [
+  {
+   "nome": "STOR ONE LTDA",
+   "total": 3082.2,
+   "comprovantes": 36,
+   "fornecedorId": "698ca68bab433fc39fef7b75",
+   "fornecedorNome": "H2O",
+   "propria": true
+  },
+  {
+   "nome": "FERNANDES DA SILVA REPRESENTACAO COMERCIAL SJC LTDA",
+   "total": 502,
+   "comprovantes": 1,
+   "fornecedorId": "6537e9a5252e1067daf498a3",
+   "fornecedorNome": "ZL",
+   "propria": false
+  }
+ ],
+ "abatimentos": [
+  {
+   "fornecedor": "ZL",
+   "total": 502,
+   "ok": true,
+   "erro": null,
+   "credito": 0
+  }
+ ],
+ "DESFAZER": {
+  "1": "update caixas set status='aberto', valor_fechamento=null, obs_fechamento=null, fechado_em=null, pix_resolucao=null where id='cff758a3-78a3-421c-b831-a3dd0dc9734f'",
+  "2": "update movimentos_caixa set lancamento_id=null where id='e099d856-b10c-4494-87ba-e357e64f3c7c'; delete from lancamentos where id='c78e1742-482d-42e2-800a-b69360d570d8'",
+  "3": "devolver as notas abatidas pelo PIX do dia (histórico \"PIX do cliente ao fornecedor\" em cada nota)"
+ },
+ "lancamento_retirada": "c78e1742-482d-42e2-800a-b69360d570d8"
+}

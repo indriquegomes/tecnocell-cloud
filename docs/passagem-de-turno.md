@@ -6,7 +6,56 @@
 >
 > Regras do projeto: `AGENTS.md`. Como o sistema funciona: `docs/mapa/`.
 
-**Última atualização:** 15/12/2026 — retirada de R$ 152,00 em PIX no caixa aberto de Petrópolis: o PIX lançado passou a bater com os comprovantes do grupo (diferença 0,00).
+**Última atualização:** 16/12/2026 — caixa de Teresópolis de 15/12 conferido, consertado e fechado: R$ 2.194,00 contado = R$ 2.194,00 esperado (diferença 0,00).
+
+## Rodada de 15/12/2026 (fechamento) — caixa de Teresópolis conferido, corrigido e fechado
+
+**O que o dono mandou:** listou o caixa de Teresópolis de 15/12 com quatro pontos —
+duas quitações erradas do JONATHAN MATHEUS VICTORIA DA ROCHA às 13:09 (R$ 62,00 e
+R$ 50,63), dois recebimentos do MICHEL GARCIA às 18:13 (R$ 122,00 e R$ 18,00) que "era
+dinheiro, lancei no PIX", a diferença de R$ 26,00 do PIX do ALVARO COELHO (IMBIU)
+("26 a mais nos comprovantes pra pagar a van e arnaldo") — e fechou os números: PIX com
+R$ 3.697,20 de comprovante contra R$ 3.948,83 no sistema; dinheiro com R$ 2.054 no
+sistema e R$ 2.194 na caixa ("confere"). Pediu achar os erros, consertar e fechar o caixa.
+
+**Consertos** (`scripts/arquivo/consertar-caixa-tere-2026-12-15.mjs --aplicar`, caixa
+`cff758a3-78a3-421c-b831-a3dd0dc9734f`):
+1. **MICHEL GARCIA R$ 122,00 (fiado #19447) + R$ 18,00 (fiado #19446)** — os dois
+   movimentos `152ecf12` e `cb58ec06` e os dois lançamentos passaram de PIX para
+   **Dinheiro** (o histórico também), e a conta bancária saiu (`conta_id` = null, porque
+   dinheiro saiu da gaveta). Efeito: gaveta esperada de R$ 2.054,00 para **R$ 2.194,00**,
+   exatamente o que a loja contou. PIX caiu R$ 140,00.
+2. **JONATHAN MATHEUS VICTORIA DA ROCHA, 13:09** — R$ 62,00 (fiado #18885) e R$ 50,63
+   (parte do fiado #18623) foram **desfeitos**: movimentos `73c666cb` e `2493d772`
+   apagados, #18885 voltou para pendente (R$ 62,00 em aberto) e #18623 ficou com os
+   R$ 36,37 pagos às 10:40 e R$ 50,63 em aberto. Motivo: é o MESMO PIX de R$ 113,00 do
+   cliente, de **10/12** — o comprovante já tinha sido baixado às 10:40 (R$ 76,63 em
+   #18593 + R$ 36,37 em #18623 = R$ 113,00) e o cliente reenviou o mesmo comprovante
+   (status `duplicado` / `data_divergente`). PIX caiu R$ 112,63.
+3. **R$ 26,00 do ALVARO COELHO (IMBIU)** — nada a fazer: o PIX do cliente foi de
+   R$ 345,00 (comprovante de THIAGO MARIO COLONESE DA SILVA, 08:33) e está fechado por
+   R$ 264,00 + R$ 55,00 de fiado e R$ 26,00 de reforço "ALVARO COELHO PAGOU A MAIS".
+4. **Retirada de R$ 60,00 em dinheiro de 10:21** ("quitei a mais - mari - albuquerque")
+   estava **sem lançamento** e travava o fechamento (regra do dono de 06/11). Ganhou o
+   lançamento `c78e1742-482d-42e2-800a-b69360d570d8` no padrão da sangria do app
+   (pagar, pago, categoria `Sangria / Retirada`, forma Dinheiro, sem conta, loja
+   Teresópolis) e o movimento passou a apontar para ele.
+
+**Fechamento** (`scripts/arquivo/fechar-caixa-tere-2026-12-15.mjs --aplicar`): contado
+R$ 2.194,00 = esperado R$ 2.194,00, **diferença 0,00**; caixa fechado em 16/12 06:20:54
+(São Paulo). `pix_resolucao`: STOR ONE LTDA R$ 3.082,20 (36 comprovantes) como conta
+nossa; **ZL (FERNANDES DA SILVA REPRESENTACAO COMERCIAL SJC LTDA) R$ 502,00 abatido** na
+dívida dele (comprovante de Gabriel Portella Sampaio às 17:07); não identificado zero.
+Backup e DESFAZER: `docs/registros-banco/2026-12/backup-conserto-caixa-tere-2026-12-15-2026-12-16T09-19-31-246Z.json`
+e `...backup-fechar-caixa-tere-2026-12-15-2026-12-16T09-20-54-618Z.json`.
+
+**O que sobrou no PIX (decisão do dono):** o caixa ficou com R$ 3.696,20 lançados contra
+R$ 3.584,20 de comprovantes do dia — **R$ 112,00**, que é:
+- R$ 113,00 do PIX de 10/12 do JONATHAN MATHEUS VICTORIA DA ROCHA, baixado hoje com
+  comprovante de outro dia (o fechamento não aceita comprovante de outro dia); **menos**
+- R$ 1,00 da **venda #19276** (BRENO ROBERTO AZEVEDO DE OLIVEIRA FITA): venda de R$ 49,00
+  lançada em PIX e comprovante de **R$ 50,00** no grupo. Não mexi: mudar o valor da venda
+  ou a baixa daquele dia é decisão do dono.
 
 ## Rodada de 15/12/2026 — retirada de R$ 152,00 em PIX no caixa de Petrópolis
 

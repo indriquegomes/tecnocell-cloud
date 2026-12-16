@@ -1,0 +1,199 @@
+{
+ "feitoEm": "2026-12-16T09:19:31.246Z",
+ "caixa": {
+  "id": "cff758a3-78a3-421c-b831-a3dd0dc9734f",
+  "status": "aberto",
+  "aberto_em": "2026-12-15T10:58:58.609944+00:00"
+ },
+ "antes": {
+  "movimentos": [
+   {
+    "id": "cb58ec06-5e1a-480b-9cb2-4e6f5277acad",
+    "caixa_id": "cff758a3-78a3-421c-b831-a3dd0dc9734f",
+    "tipo": "recebimento",
+    "motivo": "Fiado recebido — MICHEL GARCIA",
+    "forma_pagamento": "PIX",
+    "valor": 18,
+    "created_at": "2026-12-15T21:13:19.274522+00:00",
+    "lancamento_id": "d0d9a253-3e12-42ff-9ded-a865f8619c90",
+    "origem": "pdv"
+   },
+   {
+    "id": "152ecf12-d09f-4482-9312-18e7ff8aaf00",
+    "caixa_id": "cff758a3-78a3-421c-b831-a3dd0dc9734f",
+    "tipo": "recebimento",
+    "motivo": "Fiado recebido — MICHEL GARCIA",
+    "forma_pagamento": "PIX",
+    "valor": 122,
+    "created_at": "2026-12-15T21:13:19.274522+00:00",
+    "lancamento_id": "65bbbeea-a6bc-4352-a36e-439a586ecfb5",
+    "origem": "pdv"
+   }
+  ],
+  "lancamentos": [
+   {
+    "id": "65bbbeea-a6bc-4352-a36e-439a586ecfb5",
+    "codigo": null,
+    "descricao": "A Receber — Fiado #19447",
+    "valor": 122,
+    "data_competencia": "2026-12-15T00:00:00+00:00",
+    "data_vencimento": "2026-12-15T00:00:00+00:00",
+    "data_pagamento": "2026-12-15T21:13:19.274522+00:00",
+    "tipo": "receber",
+    "status": "pago",
+    "forma_pagamento": "PIX",
+    "pessoa_nome": "MICHEL GARCIA",
+    "created_at": "2026-12-15T21:12:20.008399+00:00",
+    "updated_at": "2026-12-15T21:13:19.274522+00:00",
+    "venda_id": "2e7afb7e-ef39-47cd-a92e-650f1d616941",
+    "valor_pago": 122,
+    "historico_pagamentos": [
+     {
+      "data": "2026-12-15T21:13:19.274522+00:00",
+      "forma": "PIX",
+      "valor": 122
+     }
+    ],
+    "conta_id": "24bff81f-9728-4e10-9b1b-9aad26a2952d",
+    "categoria": "Combinado na entrega",
+    "pessoa_id": "642c5aa1482bcd57047dfe53",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "comprovante_url": null,
+    "devolucao_id": null,
+    "subcategoria": null,
+    "criado_por": null
+   },
+   {
+    "id": "d0d9a253-3e12-42ff-9ded-a865f8619c90",
+    "codigo": null,
+    "descricao": "A Receber — Fiado #19446",
+    "valor": 18,
+    "data_competencia": "2026-12-15T00:00:00+00:00",
+    "data_vencimento": "2026-12-15T00:00:00+00:00",
+    "data_pagamento": "2026-12-15T21:13:19.274522+00:00",
+    "tipo": "receber",
+    "status": "pago",
+    "forma_pagamento": "PIX",
+    "pessoa_nome": "MICHEL GARCIA",
+    "created_at": "2026-12-15T21:11:46.523715+00:00",
+    "updated_at": "2026-12-15T21:13:19.274522+00:00",
+    "venda_id": "236b6813-dc55-40aa-ae9a-bf67167590f5",
+    "valor_pago": 18,
+    "historico_pagamentos": [
+     {
+      "data": "2026-12-15T21:13:19.274522+00:00",
+      "forma": "PIX",
+      "valor": 18
+     }
+    ],
+    "conta_id": "24bff81f-9728-4e10-9b1b-9aad26a2952d",
+    "categoria": "Combinado na entrega",
+    "pessoa_id": "642c5aa1482bcd57047dfe53",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "comprovante_url": null,
+    "devolucao_id": null,
+    "subcategoria": null,
+    "criado_por": null
+   }
+  ],
+  "mov_jontan": [
+   {
+    "id": "73c666cb-7814-483e-acf1-16f044ccc220",
+    "caixa_id": "cff758a3-78a3-421c-b831-a3dd0dc9734f",
+    "tipo": "recebimento",
+    "motivo": "Fiado recebido — JONATHAN MATHEUS VICTORIA DA ROCHA",
+    "forma_pagamento": "PIX",
+    "valor": 62,
+    "created_at": "2026-12-15T16:09:42.564421+00:00",
+    "lancamento_id": "e8f7ad4a-b8c1-4f61-b351-26ec84cedfbd",
+    "origem": "pdv"
+   },
+   {
+    "id": "2493d772-c11f-45a7-8d4e-380fa688c5af",
+    "caixa_id": "cff758a3-78a3-421c-b831-a3dd0dc9734f",
+    "tipo": "recebimento",
+    "motivo": "Fiado recebido — JONATHAN MATHEUS VICTORIA DA ROCHA",
+    "forma_pagamento": "PIX",
+    "valor": 50.63,
+    "created_at": "2026-12-15T16:09:42.564421+00:00",
+    "lancamento_id": "fecd6666-d759-4074-9eb3-b2d3663a5423",
+    "origem": "pdv"
+   }
+  ],
+  "lanc_jontan": [
+   {
+    "id": "e8f7ad4a-b8c1-4f61-b351-26ec84cedfbd",
+    "codigo": null,
+    "descricao": "A Receber — Fiado #18885",
+    "valor": 62,
+    "data_competencia": "2026-12-12T00:00:00+00:00",
+    "data_vencimento": "2026-12-12T00:00:00+00:00",
+    "data_pagamento": "2026-12-15T16:09:42.564421+00:00",
+    "tipo": "receber",
+    "status": "pago",
+    "forma_pagamento": "PIX",
+    "pessoa_nome": "JONATHAN MATHEUS VICTORIA DA ROCHA",
+    "created_at": "2026-12-12T17:10:16.093252+00:00",
+    "updated_at": "2026-12-15T16:09:42.564421+00:00",
+    "venda_id": "b8f67033-d39c-460e-8ffd-7cd572823b7d",
+    "valor_pago": 62,
+    "historico_pagamentos": [
+     {
+      "data": "2026-12-15T16:09:42.564421+00:00",
+      "forma": "PIX",
+      "valor": 62
+     }
+    ],
+    "conta_id": "24bff81f-9728-4e10-9b1b-9aad26a2952d",
+    "categoria": "Fiado (a receber)",
+    "pessoa_id": "68485dbae316826951276463",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "comprovante_url": null,
+    "devolucao_id": null,
+    "subcategoria": null,
+    "criado_por": null
+   },
+   {
+    "id": "fecd6666-d759-4074-9eb3-b2d3663a5423",
+    "codigo": null,
+    "descricao": "A Receber — Fiado #18623",
+    "valor": 87,
+    "data_competencia": "2026-12-11T00:00:00+00:00",
+    "data_vencimento": "2026-12-11T00:00:00+00:00",
+    "data_pagamento": "2026-12-15T16:09:42.564421+00:00",
+    "tipo": "receber",
+    "status": "pago",
+    "forma_pagamento": "PIX",
+    "pessoa_nome": "JONATHAN MATHEUS VICTORIA DA ROCHA",
+    "created_at": "2026-12-11T17:05:57.081899+00:00",
+    "updated_at": "2026-12-15T16:09:42.564421+00:00",
+    "venda_id": "7b9c755e-2f8f-43f0-8395-047981e3e10b",
+    "valor_pago": 87,
+    "historico_pagamentos": [
+     {
+      "data": "2026-12-15T13:40:17.330431+00:00",
+      "forma": "PIX",
+      "valor": 36.37
+     },
+     {
+      "data": "2026-12-15T16:09:42.564421+00:00",
+      "forma": "PIX",
+      "valor": 50.63
+     }
+    ],
+    "conta_id": "24bff81f-9728-4e10-9b1b-9aad26a2952d",
+    "categoria": "Combinado na entrega",
+    "pessoa_id": "68485dbae316826951276463",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "comprovante_url": null,
+    "devolucao_id": null,
+    "subcategoria": null,
+    "criado_por": null
+   }
+  ]
+ },
+ "DESFAZER": {
+  "A": "update movimentos_caixa set forma_pagamento='PIX' where id in ('152ecf12-d09f-4482-9312-18e7ff8aaf00','cb58ec06-5e1a-480b-9cb2-4e6f5277acad'); update lancamentos set forma_pagamento='PIX', conta_id='24bff81f-9728-4e10-9b1b-9aad26a2952d', historico_pagamentos=<de antes> where id in (...)",
+  "B": "reinserir os movimentos e os lançamentos como estão em \"antes\" deste arquivo"
+ }
+}
