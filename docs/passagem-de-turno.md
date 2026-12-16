@@ -8,6 +8,46 @@
 
 **Última atualização:** 16/12/2026 — cliente ALMA TECH ACESSÓRIOS bloqueado em todas as telas e nas duas lojas, com aviso de encerramento comercial em PDF e trava nova na tela de Ordens de Serviço. Também nesta data: contas de Petrópolis e Teresópolis organizadas (PIX, cartão e conta do dia) e bot do WhatsApp pausado até o QR ser escaneado.
 
+## Rodada de 16/12/2026 (noite) — DENILSON PEÇAS: PIX de R$ 87,00 que deveria ser R$ 72,00
+
+**O que o dono reportou:** "denilson peças pago 75 no pix, mas quitaram 87 no sistema no
+pix dele... teria que cancelar esse lançamento 87 numa nota dele". O caixa aberto de
+Teresópolis de 16/12 (aberto 14:41) acusava "Diferença de R$ 15,00 contra o caixa
+(comprovante a menos)": PIX lançado R$ 1.839,20 contra R$ 1.824,20 dos comprovantes do
+grupo. Conferência cliente por cliente mostrou que a diferença era toda do DENILSON PEÇAS.
+
+**O que havia (vendas do DENILSON PEÇAS em 16/12):**
+- #19614 R$ 15,00 em PIX, placa conector Motorola G05/G15 (15:21) — casa com o comprovante
+  de R$ 15,00 das 15:22:14 (DENILSON DOS SANTOS SILVA). Certa.
+- #19646 R$ 87,00 em PIX, frontal Motorola One Fusion (16:30) — o comprovante das 16:30:31
+  é de **R$ 72,00**: os R$ 15,00 que sobravam.
+- #19647 R$ 117,00 (frontal 87 + placa conector One Fusion 30, 16:38) — venda concluída com
+  o a receber cancelado; a placa e o frontal já tinham voltado por devolução (`b1b5b667`,
+  17:19:13).
+- #19656 R$ 87,00 em fiado (placa conector One Fusion 15 + frontal One Fusion 72, 17:18) —
+  a venda refeita com os preços certos, mas em fiado e pendente.
+- O comprovante de **R$ 75,00** das 16:46:30 é do LUCIANO PEREIRA DA COSTA BARBOSA e casa
+  com a venda #19648 dele (placa conector LG K22 20 + bateria LG K22 55) — é outra venda,
+  não é do DENILSON PEÇAS.
+
+**Consertos** (`scripts/arquivo/consertar-denilson-pecas-16-12.mjs --aplicar`, autorizados
+pelo dono com "ok pode", pelos RPCs do app):
+1. `cancelar_venda` na #19646 — devolveu 1 frontal ao estoque e tirou o recebível de
+   R$ 87,00;
+2. `cancelar_venda` na #19647 — devolveu 1 lançamento (o estoque já tinha voltado pela
+   devolução de 17:19);
+3. `receber_fiado_reais` de R$ 72,00 em PIX no fiado #19656 (comprovante das 16:30:31) e
+   recebimento gravado no caixa (`f5bda26e-f616-4d73-8ca3-39f15bd7940e`, motivo "Fiado
+   recebido — DENILSON PEÇAS", PIX, R$ 72,00, 16:30:31).
+Backup e DESFAZER: `docs/registros-banco/2026-12/backup-conserto-denilson-pecas-16-12-2026-12-16T23-00-57-599Z.json`.
+
+**Conferido depois:** PIX lançado no caixa R$ 1.824,20 (R$ 806,20 de vendas + R$ 1.018,00
+de fiado recebido) = comprovantes do dia R$ 1.824,20 → **diferença 0,00**. O DENILSON
+PEÇAS fica devendo **R$ 15,00** (placa conector One Fusion), no fiado #19656. O PIX do dia
+só tem conta nossa: STOR ONE R$ 1.526,20 (16 comprovantes) e J V M FRANCA ELETRONICOS
+R$ 298,00 (2). Sem retirada em dinheiro sem destino, então o fechamento não tem trava —
+falta só a contagem da gaveta da loja (esperado R$ 314,00).
+
 ## Rodada de 16/12/2026 — contas das duas lojas (PIX, cartão) e bot do PIX do dia
 
 **Feito em Petrópolis:** a conta principal passou a ser "Conta Principal Petrópolis
