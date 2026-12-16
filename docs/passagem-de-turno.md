@@ -6,7 +6,49 @@
 >
 > Regras do projeto: `AGENTS.md`. Como o sistema funciona: `docs/mapa/`.
 
-**Última atualização:** 16/12/2026 — caixa de Teresópolis de 15/12 conferido, consertado e fechado: R$ 2.194,00 contado = R$ 2.194,00 esperado (diferença 0,00).
+**Última atualização:** 16/12/2026 — cliente ALMA TECH ACESSÓRIOS bloqueado em todas as telas e nas duas lojas, com aviso de encerramento comercial em PDF e trava nova na tela de Ordens de Serviço.
+
+## Rodada de 16/12/2026 — bloqueio total do cliente ALMA TECH ACESSÓRIOS
+
+**O que o dono mandou:** parar de vender ao cliente ALMA TECH ACESSÓRIOS
+(`pessoas.id` = `699323ff1b2a13fe99b5b842idpessoa`) e avisar por escrito, com
+educação e base no direito comercial brasileiro, e depois bloquear o cliente
+totalmente, em todas as telas e em todas as lojas.
+
+**O que o cliente devia:** um fiado importado do SIGE, "A Receber — Fiado #207984",
+loja Teresópolis: valor R$ 1.236,00, pago R$ 786,00, **saldo em aberto R$ 450,00**,
+vencimento 13/09/2026 (último pagamento R$ 66,76 em 16/11/2026). Zero vendas no
+TecnoCell e zero conta no app do cliente — toda a dívida é anterior à migração.
+
+**Aviso entregue ao dono:** `docs/registros/2026-12/aviso-alma-tech.pdf` (fonte em
+`aviso-alma-tech.txt`), gerado por `scripts/recibo-pdf.mjs`, que agora aceita tamanho
+de fonte opcional na linha de comando. Base do texto: art. 5º, II e art. 170 da
+Constituição Federal, art. 3º, IV da Lei 13.874/2019 e art. 421 do Código Civil,
+com o saldo vencido como motivo objetivo. Encerramento total: sem produto, serviço,
+orçamento, reserva, encomenda, venda a prazo nem crédito, em nenhuma loja e por
+nenhum canal.
+
+**Bloqueio gravado no cadastro** (`scripts/bloquear-cliente.mjs` + inativação):
+`bloqueado_venda` = true, `nao_vender` = true com motivo, `ativo` = false e uma
+observação na ficha com o histórico e a ordem de cobrar o saldo antes de atender.
+Backup e DESFAZER em `docs/registros-banco/bloqueio-clientes-2026-12-16T17-58-37-636Z.json`
+e `docs/registros-banco/inativo-cliente-2026-12-16T17-59-06-273Z.json`. O F9 do PDV e a
+tela Fiados continuam mostrando o fiado, de propósito — a cobrança dos R$ 450,00 não
+sumiu (a tela de crediário não filtra cadastro ativo).
+
+**Regra nova no código (commit `a69a86f4`):** a tela de Ordens de Serviço era a única
+que ainda aceitava qualquer cliente. Agora `buscarClientesOS` lista só cadastro ativo
+(igual ao PDV, Pedidos e Encomendas), e `criarOS`, `criarClienteRapidoOS` e
+`gerarOSDePedido` recusam cadastro inativo ou bloqueado — pelo `pessoa_id` e também
+pelo nome digitado à mão (a OS aceita nome livre, que abriria OS com `pessoa_id` nulo
+por fora do bloqueio). Erro de banco na conferência BARRA a OS em vez de abrir no
+escuro. A decisão pura mora em `lib/bloqueio-venda.ts` (`erroCadastroSemAtendimento`
+e `nomePareceCadastro`), com 14 testes em `test/bloqueio-venda.test.ts`.
+`npm run verificar` = exit 0.
+
+**Pendente:** o commit ainda não foi para o GitHub — o `push` precisa de permissão
+elevada (gerenciador de credenciais do Windows) e o deploy da Vercel sai por conta do
+dono.
 
 ## Rodada de 15/12/2026 (fechamento) — caixa de Teresópolis conferido, corrigido e fechado
 
