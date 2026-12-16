@@ -23,10 +23,19 @@ type SB = Awaited<ReturnType<typeof createServiceClient>>
 //   fora_do_app / "fora do app"| nenhuma  (não passou pelo app nem pelo banco)
 //   Dinheiro                   | cofre da loja (senão caixa da loja) — mesma
 //                              | escolha das vendas em dinheiro (saldos-contas)
+//   rota da loja (forma_conta_loja) | a conta da rota (ex.: PIX da loja B)
 //   forma do cadastro          | conta_destino_id da forma
 //   forma desconhecida         | banco ativo (a conta única da loja)
 
-export type FormaParaConta = { nome: string | null; tipo: string | null; conta_destino_id: string | null }
+export type FormaParaConta = {
+  nome: string | null
+  tipo: string | null
+  conta_destino_id: string | null
+  // Conta da ROTA daquela loja (tabela `forma_conta_loja`), quando existe. Vem de
+  // fora porque a rota depende da loja e o núcleo abaixo é puro. Sem rota, a forma
+  // usa o conta_destino_id — que é uma conta só e serve às duas lojas.
+  conta_rota_id?: string | null
+}
 export type ContaRef = { id: string; tipo: string | null; loja_id: string | null }
 
 /**
@@ -53,13 +62,25 @@ export function resolverContaDaForma(
 
   const forma = formas.find((f) => (f.nome ?? '').toLowerCase() === texto || (f.tipo ?? '').toLowerCase() === texto)
 
+  // Fiado é dívida do cliente e vale-crédito é abatimento de saldo: nenhum dos dois
+  // é dinheiro entrando em conta. Sem esta trava eles caíam no "banco ativo" quando
+  // a loja tinha uma conta bancária só — e o fiado inflava o saldo do banco.
+  const tipoForma = (forma?.tipo ?? '').toLowerCase()
+  if (tipoForma === 'fiado' || tipoForma === 'vale_credito') return null
+  // Mesma trava pelo NOME: forma apagada/renomeada não pode virar banco.
+  if (texto.includes('fiado') || texto.includes('vale')) return null
+
   // Dinheiro não é conta bancária: cai onde as vendas em dinheiro caem — o COFRE da
   // loja (o operador deixa o troco na gaveta e guarda o resto no cofre). Sem cofre
   // cadastrado, a conta "Caixa" da loja.
-  if ((forma?.tipo ?? '') === 'dinheiro' || texto === 'dinheiro') {
+  if (tipoForma === 'dinheiro' || texto === 'dinheiro') {
     const daLoja = (tipo: string) => contas.find((c) => c.tipo === tipo && c.loja_id === lojaId)?.id ?? null
     return daLoja('cofre') ?? daLoja('caixa') ?? null
   }
+
+  // Rota da loja manda: a mesma forma PIX atende as duas lojas, e cada uma tem a
+  // sua conta. Sem rota cadastrada, cai no conta_destino_id (uma conta só).
+  if (forma?.conta_rota_id) return forma.conta_rota_id
 
   if (forma?.conta_destino_id) return forma.conta_destino_id
 
@@ -80,13 +101,23 @@ export async function contaDaForma(
 ): Promise<string | null> {
   const texto = (formaTexto ?? '').trim()
   if (!texto) return null
-  const [{ data: formas }, { data: contas }] = await Promise.all([
-    supabase.from('formas_pagamento').select('nome, tipo, conta_destino_id'),
+  const [{ data: formas }, { data: contas }, { data: rota }] = await Promise.all([
+    supabase.from('formas_pagamento').select('id, nome, tipo, conta_destino_id'),
     supabase.from('contas').select('id, tipo, loja_id').eq('ativa', true),
+    // Rota por loja (tabela pode não existir em base antiga: erro aqui não pode
+    // derrubar a baixa — cai no conta_destino_id, como era antes).
+    lojaId
+      ? supabase.from('forma_conta_loja').select('forma_id, conta_id').eq('loja_id', lojaId)
+      : Promise.resolve({ data: [] as { forma_id: string; conta_id: string }[] }),
   ])
+  const contaDaRota = new Map((rota ?? []).map((r) => [(r as { forma_id: string }).forma_id, (r as { conta_id: string }).conta_id]))
+  const formasComRota = ((formas ?? []) as (FormaParaConta & { id?: string })[]).map((f) => ({
+    ...f,
+    conta_rota_id: f.id ? (contaDaRota.get(f.id) ?? null) : null,
+  }))
   return resolverContaDaForma(
     formaTexto,
-    (formas ?? []) as FormaParaConta[],
+    formasComRota,
     (contas ?? []) as ContaRef[],
     lojaId,
   )

@@ -22,6 +22,7 @@ const contas: ContaRef[] = [
 const formas: FormaParaConta[] = [
   { nome: 'Dinheiro', tipo: 'dinheiro', conta_destino_id: null },
   { nome: 'PIX', tipo: 'pix', conta_destino_id: 'pagbank' },
+  { nome: 'Crédito Loja (Fiado)', tipo: 'fiado', conta_destino_id: null },
   { nome: 'Débito PagBank', tipo: 'cartao_debito', conta_destino_id: 'pagbank' },
   { nome: 'Vale Crédito', tipo: 'vale_credito', conta_destino_id: null },
   { nome: 'Compensação', tipo: 'compensacao', conta_destino_id: null },
@@ -73,8 +74,31 @@ test('forma desconhecida cai no banco ativo (o PIX das duas lojas é um só)', (
   assert.equal(resolverContaDaForma('Forma que não existe', formas, contas, LOJA), 'pagbank')
 })
 
-test('vale crédito sem conta de destino não inventa banco se houver mais de um', () => {
+test('forma sem conta de destino não inventa banco se houver mais de um', () => {
+  // Vale-crédito e fiado são barrados antes (não é dinheiro entrando em conta); aqui
+  // o caso é a forma comum sem destino: com um banco só ela cai nele, com dois ela
+  // não chuta.
+  const comOutros: FormaParaConta[] = [...formas, { nome: 'Outros', tipo: 'outros', conta_destino_id: null }]
   const doisBancos = [...contas, { id: 'ton', tipo: 'banco', loja_id: OUTRA }]
-  assert.equal(resolverContaDaForma('Vale Crédito', formas, doisBancos, LOJA), 'pagbank', 'banco da própria loja')
-  assert.equal(resolverContaDaForma('Vale Crédito', formas, doisBancos, null), null, 'sem loja e com dois bancos, não chuta')
+  assert.equal(resolverContaDaForma('Outros', comOutros, doisBancos, LOJA), 'pagbank', 'banco da própria loja')
+  assert.equal(resolverContaDaForma('Outros', comOutros, doisBancos, null), null, 'sem loja e com dois bancos, não chuta')
+})
+
+test('rota da loja manda sobre o destino da forma (PIX de cada loja na sua conta)', () => {
+  // PIX é UMA forma que atende as duas lojas; a rota (forma_conta_loja) decide a
+  // conta por loja. Sem isso, o PIX de Teresópolis caía na conta de Petrópolis.
+  const comRota: FormaParaConta[] = formas.map((f) =>
+    f.tipo === 'pix' ? { ...f, conta_rota_id: 'cofre-outra' } : f,
+  )
+  assert.equal(resolverContaDaForma('PIX', comRota, contas, OUTRA), 'cofre-outra', 'rota da loja vence')
+  assert.equal(resolverContaDaForma('PIX', formas, contas, OUTRA), 'pagbank', 'sem rota, cai no destino da forma')
+})
+
+test('fiado e vale-crédito não caem em conta de banco nenhuma', () => {
+  // Loja com UMA conta bancária ativa: sem a trava, o fallback "banco ativo"
+  // creditava fiado (dívida) e vale-crédito (abate saldo) no banco.
+  const umaSo = contas.filter((c) => c.tipo !== 'banco' || c.loja_id === LOJA)
+  assert.equal(resolverContaDaForma('Crédito Loja (Fiado)', formas, umaSo, LOJA), null)
+  assert.equal(resolverContaDaForma('Vale Crédito', formas, umaSo, LOJA), null)
+  assert.equal(resolverContaDaForma('Crédito Loja (Fiado)', formas, contas, LOJA), null)
 })
