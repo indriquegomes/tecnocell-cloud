@@ -29,6 +29,10 @@ module.exports = {
       cwd: __dirname,
       env: {
         BOT_WHATSAPP_LOJA: 'petropolis',
+        // Número que tem que estar logado neste bot (WhatsApp de Petrópolis).
+        // Se o QR for escaneado por outro número, o bot grava alerta em vez de
+        // atender com a identidade errada.
+        BOT_WHATSAPP_NUMERO: '24998266051',
       },
       autorestart: true,
       restart_delay: 5000,

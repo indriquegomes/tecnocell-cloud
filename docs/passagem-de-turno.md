@@ -6,7 +6,53 @@
 >
 > Regras do projeto: `AGENTS.md`. Como o sistema funciona: `docs/mapa/`.
 
-**Última atualização:** 16/12/2026 — cliente ALMA TECH ACESSÓRIOS bloqueado em todas as telas e nas duas lojas, com aviso de encerramento comercial em PDF e trava nova na tela de Ordens de Serviço.
+**Última atualização:** 16/12/2026 — cliente ALMA TECH ACESSÓRIOS bloqueado em todas as telas e nas duas lojas, com aviso de encerramento comercial em PDF e trava nova na tela de Ordens de Serviço. Também nesta data: contas de Petrópolis e Teresópolis organizadas (PIX, cartão e conta do dia) e bot do WhatsApp pausado até o QR ser escaneado.
+
+## Rodada de 16/12/2026 — contas das duas lojas (PIX, cartão) e bot do PIX do dia
+
+**Feito em Petrópolis:** a conta principal passou a ser "Conta Principal Petrópolis
+(PagBank)", banco 290, agência 0001, conta 74488464-4, chave PIX 38.216.415/0001-70,
+titular TECNOCELL CLOUD LTDA (conferido contra o comprovante do CNPJ na pasta do
+dono). A conta do cartão virou "Cartão Petrópolis (Stone)", banco 197, conta
+745262931 — antes estava como "ARQUIVADA — TON". Máquina Stone cadastrada (débito
+1,69%; crédito 3,86% em 1x a 28,58% em 21x) e duas formas novas, **Pagamento Cartão
+Crédito** e **Pagamento Cartão Débito**, ligadas a ela. As formas antigas ficaram
+fora do PDV de Petrópolis (PagBank desativadas, TON movidas para Teresópolis).
+Telefone/WhatsApp da loja corrigido para (24) 99826-6051.
+
+**Feito em Teresópolis:** "Conta Principal Teresópolis (PagBank)", banco 290, conta
+87763643-1, chave 69.719.272/0001-42, titular J V M FRANCA ELETRONICOS, ativada — é
+a mesma conta da máquina (PIX e cartão caem nela). Máquina TON atualizada: débito
+2,39%, crédito 4,99% em 1x e 5,59% de 2x a 18x; PIX 0%, então PIX da máquina e PIX
+da chave são a mesma forma. As formas de cartão de Teresópolis passaram a apontar
+para a conta dela.
+
+**Defeito corrigido no caminho (`lib/conta-da-forma.ts`):** a regra "de qual conta
+sai o dinheiro de uma forma" não lia a rota por loja (`forma_conta_loja`) e por isso
+o PIX de Teresópolis caía na conta de Petrópolis. Agora a rota manda; sem rota, cai
+no `conta_destino_id` como antes. Na mesma passada, **fiado e vale-crédito passaram
+a não cair em conta nenhuma** (antes, quando a loja tinha uma conta bancária só, o
+fallback de "banco ativo" creditava fiado — dívida — no banco). Testes em
+`test/conta-da-forma.test.ts` (11/11). A rota do PIX foi cadastrada para as duas
+lojas.
+
+**PIX do dia:** Financeiro → Contas → cartão "PIX do dia", seletor por loja
+(`lib/pix-do-dia-bot.ts`, em `configuracoes` chave `pix_do_dia:<loja>`). O bot lê a
+escolha com cache de 60s. FOUR GLASSES COMERCIO LTDA entrou como fornecedor com a
+chave 70.132.111/0001-37 — recebia as vendas de Petrópolis desde 08/12 (145
+comprovantes, R$ 18.408,47) enquanto estava cadastrada como se fosse a conta da
+loja.
+
+**Bot do WhatsApp:** os dois processos (`tecnocell-bot` e
+`tecnocell-bot-teresopolis`) e o vigia estão **em stopped**, pausados a pedido do
+dono enquanto as contas são arrumadas. Para voltar: `pm2 start ecosystem.config.cjs`
+e escanear o QR de `bot-whatsapp/data/QR-bot-<loja>.html`.
+
+**Pendências:** escanear os QRs; decidir se o PIX do dia fica no seletor ou no
+botão do título da conta a pagar; TON de Teresópolis homologada no CNPJ de Petrópolis
+(conversa com a operadora); esconder contas arquivadas da lista; 792 pagamentos de
+Petrópolis sem conta atribuída (R$ 91.122,36); "outras bandeiras" da TON (débito
+2,98% e crédito 6,78%) não cabem no cadastro, que tem uma taxa por parcela.
 
 ## Rodada de 16/12/2026 — bloqueio total do cliente ALMA TECH ACESSÓRIOS
 
