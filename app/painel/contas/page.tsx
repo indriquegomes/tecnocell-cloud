@@ -27,9 +27,10 @@ async function lerTransferencias(supabase: Awaited<ReturnType<typeof createServi
 export default async function ContasPage({
   searchParams,
 }: {
-  searchParams: Promise<{ erro?: string; editar?: string; aba?: string; okPix?: string; erroPix?: string }>
+  searchParams: Promise<{ erro?: string; editar?: string; aba?: string; okPix?: string; erroPix?: string; arquivadas?: string }>
 }) {
-  const { erro, editar, aba: abaParam, okPix, erroPix } = await searchParams
+  const { erro, editar, aba: abaParam, okPix, erroPix, arquivadas } = await searchParams
+  const mostrarArquivadas = arquivadas === '1'
   const aba: 'saldos' | 'contas' = (editar || abaParam === 'contas') ? 'contas' : 'saldos'
   const supabase = await createServiceClient()
   // leitura tolerante: se a migration do loja_id ainda não rodou, cai no select sem ela
@@ -57,6 +58,8 @@ export default async function ContasPage({
   ])
   const nomeLoja = (id?: string | null) => (lojas ?? []).find((l) => l.id === id)?.nome ?? null
   const editando = editar ? contas.find((c) => c.id === editar) : undefined
+  const arquivadasN = contas.filter((c) => !c.ativa).length
+  const contasTabela = mostrarArquivadas ? contas : contas.filter((c) => c.ativa)
   const saldoTotal = contas.filter((c) => c.ativa).reduce((s, c) => s + (saldos[c.id] ?? 0), 0)
   const contasAtivas = contas.filter((c) => c.ativa)
   const caixaTotal = contasAtivas.filter((c) => c.tipo === 'caixa').reduce((s, c) => s + (saldos[c.id] ?? 0), 0)
@@ -223,6 +226,22 @@ export default async function ContasPage({
         </form>
       </div>
 
+      <div className="flex items-center justify-between gap-3">
+        <h3 className="text-sm font-semibold text-gray-700">
+          {mostrarArquivadas ? 'Todas as contas' : 'Contas em uso'}
+        </h3>
+        {/* Arquivada é histórico: fica fora da lista para não confundir quem escolhe
+            conta no dia a dia. Um clique mostra. */}
+        {arquivadasN > 0 && (
+          <Link
+            href={mostrarArquivadas ? '/painel/contas?aba=contas' : '/painel/contas?aba=contas&arquivadas=1'}
+            className="text-xs font-medium text-gray-500 hover:text-[#1B6CA8] underline decoration-dotted"
+          >
+            {mostrarArquivadas ? 'Esconder arquivadas' : `Mostrar arquivadas (${arquivadasN})`}
+          </Link>
+        )}
+      </div>
+
       <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white shadow-sm">
         <table className="min-w-full divide-y divide-gray-100">
           <thead className="bg-gray-50">
@@ -235,10 +254,10 @@ export default async function ContasPage({
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-50">
-            {contas.length === 0 ? (
+            {contasTabela.length === 0 ? (
               <tr><td colSpan={5} className="px-4 py-10 text-center text-sm text-gray-400">Nenhuma conta.</td></tr>
-            ) : contas.map((c) => (
-              <tr key={c.id} className="hover:bg-blue-50/60 transition">
+            ) : contasTabela.map((c) => (
+              <tr key={c.id} className={`hover:bg-blue-50/60 transition ${c.ativa ? '' : 'opacity-60'}`}>
                 <td className="px-4 py-3 text-sm font-medium text-gray-800">
                   {c.tipo === 'caixa' ? '💵' : '🏦'} {c.nome}
                   {nomeLoja(c.loja_id) && <span className="ml-2 text-xs font-normal text-gray-400">· {nomeLoja(c.loja_id)}</span>}

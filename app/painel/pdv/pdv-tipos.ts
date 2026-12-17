@@ -36,6 +36,10 @@ export interface Maquina {
   taxa_debito: number
   taxas_credito: number[]
   max_parcelas: number
+  // Taxa única para cartão de OUTRA bandeira (não Visa/Master). Nulo = a máquina
+  // não tem essa taxa cadastrada e vale a taxa normal.
+  taxa_debito_outras?: number | null
+  taxa_credito_outras?: number | null
 }
 
 export interface Pessoa {
@@ -116,6 +120,9 @@ export interface PagamentoItem {
   valor: string
   maquina: string   // id da máquina de cartão ('' = nenhuma)
   parcelas: number
+  // Cartão de outra bandeira (não Visa/Master): usa a taxa de outras bandeiras da
+  // máquina. Marcado pela atendente no próprio pagamento.
+  outras?: boolean
 }
 
 export type VinculoPedidoApp = { pedidoId: string; unidade: string }

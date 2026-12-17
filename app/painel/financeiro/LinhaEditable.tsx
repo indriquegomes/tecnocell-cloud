@@ -7,7 +7,7 @@ import { TODAS_CATEGORIAS } from '@/lib/financeiro-setores'
 import { CATEGORIAS_SO_RECEITA } from '@/lib/validacao-lancamento'
 import { Badge } from '@/components/ui/badge'
 import Link from 'next/link'
-import { marcarPago, desfazerPagamento, deletarLancamento } from './actions'
+import { marcarPago, desfazerPagamento, deletarLancamento, mandarPixDoDiaParaTitulo } from './actions'
 import { BotaoExcluir } from '@/components/ui/botao-excluir'
 
 // Linha da tabela do Financeiro com EDIÇÃO INLINE: valor, forma, vencimento e
@@ -29,6 +29,7 @@ export function LinhaEditable({
     data_vencimento: string | null
     forma_pagamento: string | null
     pessoa_nome: string | null
+    pessoa_id?: string | null
     categoria: string | null
     subcategoria?: string | null
   }
@@ -49,6 +50,15 @@ export function LinhaEditable({
   const [cat, setCat] = useState(lanc.categoria ?? '')
   const [salvando, setSalvando] = useState(false)
   const [msg, setMsg] = useState('')
+  const [msgPix, setMsgPix] = useState('')
+
+  // Aponta o "PIX do dia" da loja para ESTE título: o bot passa a mandar a chave do
+  // fornecedor desta conta e o dinheiro abate esta dívida.
+  async function mandarPixDia() {
+    setMsgPix('apontando...')
+    const r = await mandarPixDoDiaParaTitulo(lanc.id)
+    setMsgPix(r.ok ? 'PIX do dia apontado para esta conta' : (r.erro ?? 'não deu para apontar'))
+  }
 
   async function salvar() {
     setSalvando(true); setMsg('')
@@ -177,6 +187,19 @@ export function LinhaEditable({
               title="Esta baixa não tem movimento de caixa ligado a ela (foi feita antes de o sistema passar a ligar). Desfazer por aqui deixaria a gaveta errada — fale com o dono."
               className="rounded-lg px-2.5 py-1 text-xs font-medium text-gray-300 cursor-not-allowed">Desfazer</button>
           )}
+          {/* Só em conta a pagar pendente com fornecedor: é o caminho de pagar a
+              obrigação pelo título, em vez de escolher fornecedor numa lista. */}
+          {!pago && lanc.tipo === 'pagar' && lanc.pessoa_id && (
+            <button
+              type="button"
+              onClick={mandarPixDia}
+              title="O bot do WhatsApp passa a mandar a chave PIX deste fornecedor: o dinheiro do dia abate esta conta."
+              className="rounded-lg px-2.5 py-1 text-xs font-medium text-[#1B6CA8] hover:bg-blue-50 transition"
+            >
+              PIX do dia para esta conta
+            </button>
+          )}
+          {msgPix && <span className="text-[11px] text-gray-500">{msgPix}</span>}
           <Link href={`/painel/financeiro/${lanc.id}/editar`} title="Abrir a edição completa" className="rounded-lg px-2.5 py-1 text-xs font-medium text-blue-600 hover:bg-blue-50 transition">Editar</Link>
           <BotaoExcluir action={deletarLancamento.bind(null, lanc.id)} mensagem="Excluir este lançamento?" />
         </div>

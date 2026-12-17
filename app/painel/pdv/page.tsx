@@ -63,7 +63,17 @@ export default async function PDVPage({ searchParams }: { searchParams?: Promise
     supabase.from('depositos').select('id, nome, loja_id').order('nome'),
     supabase.from('tabelas_preco').select('id, nome, usa_preco_custo').eq('ativa', true).or(`data_inicio.is.null,data_inicio.lte.${hoje}`).or(`data_fim.is.null,data_fim.gte.${hoje}`).order('nome'),
     supabase.from('lojas').select('id, nome, razao_social, cnpj, inscricao_estadual, telefone, whatsapp, cep, endereco, numero, complemento, bairro, cidade, uf, deposito_padrao_id, tabela_padrao_id, senha_desconto, logo_url, termos_venda').eq('ativa', true).order('nome'),
-    supabase.from('maquinas_cartao').select('id, nome, taxa_debito, taxas_credito, max_parcelas').eq('ativo', true).order('nome'),
+    // Leitura tolerante: se a migration das "outras bandeiras" ainda não rodou, a
+    // consulta falha e o PDV fica SEM máquina — aí cai no select antigo.
+    (async () => {
+      const comOutras = await supabase.from('maquinas_cartao')
+        .select('id, nome, taxa_debito, taxas_credito, max_parcelas, taxa_debito_outras, taxa_credito_outras')
+        .eq('ativo', true).order('nome')
+      if (!comOutras.error) return comOutras
+      return supabase.from('maquinas_cartao')
+        .select('id, nome, taxa_debito, taxas_credito, max_parcelas')
+        .eq('ativo', true).order('nome')
+    })(),
     // bairros de entrega por loja — pra selecionar endereço na venda (Retirada/Entrega)
     supabase.from('bairros_entrega').select('id, nome, loja_id').eq('ativo', true).order('nome'),
     // horários de entrega por rota (centro/bairro/itaipava) — Configurações

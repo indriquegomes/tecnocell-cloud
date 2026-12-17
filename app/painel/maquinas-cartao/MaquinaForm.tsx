@@ -12,6 +12,8 @@ type Maquina = {
   taxas_credito: number[]
   max_parcelas: number
   ativo: boolean
+  taxa_debito_outras?: number | null
+  taxa_credito_outras?: number | null
 }
 
 export function MaquinaForm({ maquina }: { maquina?: Maquina }) {
@@ -67,6 +69,34 @@ export function MaquinaForm({ maquina }: { maquina?: Maquina }) {
             </div>
           ))}
         </div>
+      </div>
+
+      {/* Cartão que não é Visa/Master custa mais caro. Em branco = a máquina não tem
+          essa taxa e vale a taxa normal (nada muda no PDV). */}
+      <div className="grid gap-4 sm:grid-cols-[1fr_1fr_1fr]">
+        <div>
+          <label className="mb-1.5 block text-xs font-medium text-gray-600">Outras bandeiras — débito (%)</label>
+          <input
+            name="taxa_debito_outras"
+            type="number" step="0.01" min="0"
+            defaultValue={maquina?.taxa_debito_outras ?? ''}
+            className="field text-center"
+            placeholder="ex: 2.98"
+          />
+        </div>
+        <div>
+          <label className="mb-1.5 block text-xs font-medium text-gray-600">Outras bandeiras — crédito (%)</label>
+          <input
+            name="taxa_credito_outras"
+            type="number" step="0.01" min="0"
+            defaultValue={maquina?.taxa_credito_outras ?? ''}
+            className="field text-center"
+            placeholder="ex: 6.78"
+          />
+        </div>
+        <p className="self-end text-[11px] leading-snug text-gray-400">
+          Vale para cartão que não é Visa nem Master. Em branco, a máquina usa a taxa normal.
+        </p>
       </div>
 
       {editando && (

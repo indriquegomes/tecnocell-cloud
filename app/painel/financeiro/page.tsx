@@ -111,7 +111,7 @@ export default async function FinanceiroPage({
   const pagina = Math.max(1, Number(params.pagina) || 1)
   const listaQuery = supabase
     .from('lancamentos')
-    .select('id, codigo, descricao, valor, tipo, status, data_vencimento, data_pagamento, data_competencia, forma_pagamento, pessoa_nome, categoria, subcategoria, comprovante_url', { count: 'exact' })
+    .select('id, codigo, descricao, valor, tipo, status, data_vencimento, data_pagamento, data_competencia, forma_pagamento, pessoa_nome, pessoa_id, categoria, subcategoria, comprovante_url', { count: 'exact' })
     .order(camposDB[ordemAtual] ?? 'data_vencimento', { ascending: !ordemDir })
     .range((pagina - 1) * POR_PAGINA, pagina * POR_PAGINA - 1)
   const { data: lancamentos, count: totalLista } = await aplica(listaQuery)

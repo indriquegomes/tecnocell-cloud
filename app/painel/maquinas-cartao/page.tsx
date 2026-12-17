@@ -13,10 +13,14 @@ export default async function MaquinasCartaoPage({
 }) {
   const { erro, editar } = await searchParams
   const supabase = await createServiceClient()
-  const { data: maquinas } = await supabase
+  // Leitura tolerante: sem a migration das outras bandeiras, cai no select antigo.
+  const comOutras = await supabase
     .from('maquinas_cartao')
-    .select('id, nome, taxa_debito, taxas_credito, max_parcelas, ativo')
+    .select('id, nome, taxa_debito, taxas_credito, max_parcelas, ativo, taxa_debito_outras, taxa_credito_outras')
     .order('nome')
+  const maquinas = comOutras.error
+    ? (await supabase.from('maquinas_cartao').select('id, nome, taxa_debito, taxas_credito, max_parcelas, ativo').order('nome')).data
+    : comOutras.data
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const editando = (maquinas ?? []).find((m: any) => m.id === editar) as any

@@ -80,6 +80,14 @@ async function pixDoDia(loja) {
     if (!data?.chave) return { invalido: `a chave do PIX do dia não existe mais (${escolha.rotulo})` }
     return { chave: data.chave, titular: data.favorecido || escolha.titular || null, rotulo: escolha.rotulo, origem: 'pix_do_dia' }
   }
+  // pessoa:<id> = chave guardada no próprio cadastro (pessoas.chave_pix). É a forma
+  // que o botão "PIX do dia para esta conta" usa quando o fornecedor não tem chave
+  // na tabela de chaves extras.
+  if (tipo === 'pessoa') {
+    const { data } = await sb().from('pessoas').select('nome, chave_pix').eq('id', id).maybeSingle()
+    if (!data?.chave_pix) return { invalido: `a pessoa do PIX do dia não tem mais chave (${escolha.rotulo})` }
+    return { chave: data.chave_pix, titular: data.nome || escolha.titular || null, rotulo: escolha.rotulo, origem: 'pix_do_dia' }
+  }
   return { invalido: `PIX do dia com formato desconhecido (${escolha.opcao_id})` }
 }
 

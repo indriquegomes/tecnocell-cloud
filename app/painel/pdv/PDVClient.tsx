@@ -1283,9 +1283,11 @@ export function PDVClient({ produtos: produtosIniciais, formas, pessoas: pessoas
     const val = parseFloat(p.valor) || 0
     const maq = maquinaById(p.maquina)
     if (!maq || !isCartaoForma(p.forma_id) || val <= 0) return 0
+    const outrasDeb = maq.taxa_debito_outras ?? null
+    const outrasCred = maq.taxa_credito_outras ?? null
     const pct = isDebitoForma(p.forma_id)
-      ? maq.taxa_debito
-      : (maq.taxas_credito[p.parcelas - 1] ?? 0)   // taxas_credito 0-indexed: [0]=1x
+      ? (p.outras && outrasDeb != null ? outrasDeb : maq.taxa_debito)
+      : (p.outras && outrasCred != null ? outrasCred : (maq.taxas_credito[p.parcelas - 1] ?? 0))   // taxas_credito 0-indexed: [0]=1x
     return Math.round(val * pct) / 100
   }
 
@@ -3403,6 +3405,19 @@ export function PDVClient({ produtos: produtosIniciais, formas, pessoas: pessoas
                             <span>{isCreditoForma(p.forma_id) ? `${p.parcelas}x` : 'Débito'} · {maquinaById(p.maquina)?.nome ?? ''}</span>
                             <span className="font-semibold">+ {formatBRL(taxaDoItem(p))}</span>
                           </div>
+                        )}
+                        {/* Cartão que não é Visa/Master: a máquina cobra a taxa de outras
+                            bandeiras. Só aparece quando a máquina tem essa taxa cadastrada. */}
+                        {p.maquina && (maquinaById(p.maquina)?.taxa_debito_outras != null || maquinaById(p.maquina)?.taxa_credito_outras != null) && (
+                          <label className="flex items-center gap-1.5 text-[11px] text-gray-500" title="Marque quando o cartão não for Visa nem Master: a máquina cobra a taxa de outras bandeiras.">
+                            <input
+                              type="checkbox"
+                              checked={!!p.outras}
+                              onChange={(e) => setPagamentos((prev) => prev.map((x) => (x.uid === p.uid ? { ...x, outras: e.target.checked } : x)))}
+                              className="h-3 w-3 accent-amber-600"
+                            />
+                            outra bandeira
+                          </label>
                         )}
                       </div>
                     )}

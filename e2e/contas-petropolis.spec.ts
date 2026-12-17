@@ -21,6 +21,14 @@ test('Petrópolis: contas na tela e PDV abrindo na loja certa', async ({ page })
   const opcoesPix = await page.locator('select[name="opcao_id"] option').allInnerTexts()
   expect(opcoesPix.some((t) => t.includes('Conta Principal Petrópolis (PagBank)'))).toBeTruthy()
 
+  // Arquivadas ficam fora da lista por padrão, com link para mostrar.
+  await page.goto('/painel/contas?aba=contas')
+  await expect(page.locator('tr', { hasText: 'ARQUIVADA — PIX' })).toHaveCount(0)
+  await expect(page.getByText('Mostrar arquivadas', { exact: false }).first()).toBeVisible()
+  await page.goto('/painel/contas?aba=contas&arquivadas=1')
+  await expect(page.locator('tr', { hasText: 'ARQUIVADA — PIX' }).first()).toBeVisible()
+  await expect(page.getByText('Esconder arquivadas', { exact: false }).first()).toBeVisible()
+
   await page.goto('/painel/pdv')
   await expect(page.getByText('PDV', { exact: false }).first()).toBeVisible({ timeout: 40000 })
   await expect(page.getByRole('combobox', { name: 'Loja do PDV' })).toHaveValue(/e41aa9ea/)

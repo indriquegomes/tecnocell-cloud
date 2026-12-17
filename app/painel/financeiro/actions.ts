@@ -1056,3 +1056,73 @@ export async function sugerirFinanceiro(
 
   return out
 }
+
+// ---------------------------------------------------------------------------
+// "PIX do dia" apontado para UMA conta a pagar: o cliente paga o PIX da loja
+// direto na chave do fornecedor daquele título. É o caminho da empresa (pagar
+// a obrigação pelo título), em vez de escolher fornecedor numa lista.
+//
+// Grava em `configuracoes` (`pix_do_dia:<loja_id>`), a mesma chave que o bot lê.
+// A chave vai pelo cadastro: `chave:<id>` (pessoa_chaves_pix) ou `pessoa:<id>`
+// (pessoas.chave_pix). O bot resolve a chave na hora de responder.
+// ---------------------------------------------------------------------------
+export async function mandarPixDoDiaParaTitulo(
+  lancamentoId: string,
+): Promise<{ ok: boolean; erro: string | null; rotulo?: string }> {
+  const usuario = await requirePermissao('financeiro')
+  const supabase = await createServiceClient()
+
+  const { data: l } = await supabase.from('lancamentos')
+    .select('id, descricao, valor, tipo, status, loja_id, pessoa_id, pessoa_nome')
+    .eq('id', lancamentoId).maybeSingle()
+  if (!l) return { ok: false, erro: 'Lançamento não encontrado.' }
+  if (l.tipo !== 'pagar') return { ok: false, erro: 'Só conta a pagar pode receber o PIX do dia.' }
+  if (l.status !== 'pendente') return { ok: false, erro: 'Esta conta não está pendente.' }
+  if (!l.loja_id) return { ok: false, erro: 'Conta sem loja: não sei de qual loja é o PIX do dia.' }
+  if (!l.pessoa_id) return { ok: false, erro: 'A conta não tem fornecedor cadastrado. Cadastre o fornecedor antes.' }
+
+  const [{ data: pessoa }, { data: chaves }] = await Promise.all([
+    supabase.from('pessoas').select('nome, chave_pix').eq('id', l.pessoa_id).maybeSingle(),
+    supabase.from('pessoa_chaves_pix')
+      .select('id, chave, favorecido')
+      .eq('pessoa_id', l.pessoa_id).eq('ativo', true).not('chave', 'is', null)
+      .order('id').limit(1),
+  ])
+  const nome = pessoa?.nome ?? l.pessoa_nome ?? 'Fornecedor'
+  const primeira = chaves?.[0]
+  let opcaoId: string
+  let chave: string
+  let titular: string | null
+  if (primeira) {
+    opcaoId = `chave:${primeira.id}`
+    chave = primeira.chave
+    titular = primeira.favorecido ?? nome
+  } else if (pessoa?.chave_pix) {
+    opcaoId = `pessoa:${l.pessoa_id}`
+    chave = pessoa.chave_pix
+    titular = nome
+  } else {
+    return { ok: false, erro: `O fornecedor ${nome} não tem chave PIX cadastrada.` }
+  }
+
+  const rotulo = `${nome} — ${l.descricao ?? 'conta'} (${formatBRL(l.valor ?? 0)})`
+  const { data: perfil } = await supabase.from('perfis').select('nome').eq('id', usuario.id).maybeSingle()
+  const quem = (perfil?.nome as string | undefined) || usuario.email || usuario.id
+  const valor = {
+    opcao_id: opcaoId,
+    rotulo,
+    chave,
+    titular,
+    nota: { id: l.id, descricao: l.descricao, valor: l.valor },
+    atualizado_em: new Date().toISOString(),
+    atualizado_por: quem,
+  }
+  const { error } = await supabase.from('configuracoes')
+    .upsert({ chave: `pix_do_dia:${l.loja_id}`, valor }, { onConflict: 'chave' })
+  if (error) return { ok: false, erro: error.message }
+
+  await logAtividade('pix_do_dia.mandar_para_titulo', { rotulo, chave, loja_id: l.loja_id, lancamento_id: l.id }, usuario)
+  revalidatePath('/painel/contas')
+  revalidatePath('/painel/financeiro')
+  return { ok: true, erro: null, rotulo }
+}

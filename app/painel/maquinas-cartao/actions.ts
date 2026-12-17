@@ -13,11 +13,20 @@ function campos(formData: FormData) {
   } catch { /* JSON inválido → taxas vazio (preenche com 0 depois) */ }
   // garante tamanho = max_parcelas (preenche com 0 o que faltar)
   const taxasCredito = Array.from({ length: maxP }, (_, i) => taxas[i] ?? 0)
+  // Outras bandeiras (não Visa/Master): vazio = máquina não tem essa taxa (usa a normal).
+  const numeracaoOpcional = (v: FormDataEntryValue | null) => {
+    const t = String(v ?? '').trim().replace(',', '.')
+    if (!t) return null
+    const n = Number(t)
+    return Number.isFinite(n) && n >= 0 ? n : null
+  }
   return {
     nome: (formData.get('nome') as string)?.trim() || '',
     taxa_debito: Math.max(0, parseFloat(formData.get('taxa_debito') as string) || 0),
     taxas_credito: taxasCredito,
     max_parcelas: maxP,
+    taxa_debito_outras: numeracaoOpcional(formData.get('taxa_debito_outras')),
+    taxa_credito_outras: numeracaoOpcional(formData.get('taxa_credito_outras')),
   }
 }
 
