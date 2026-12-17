@@ -51,6 +51,20 @@ baixa pode ser feita. Backup e DESFAZER:
 Resumo para a atendente na área de trabalho do dono:
 `resumo-atendente-caixa-teresopolis-17-12-2026.txt`.
 
+**CNPJ do INOVA e baixa dos R$ 1.494,00** (`scripts/arquivo/cadastrar-cnpj-inova-e-baixar-pix-17-12.mjs
+--aplicar`, ordem do dono: "ATRATIVA ACESSÓRIOS, que é o fornecedor INOVA, cadastra e lança
+agora"): o cadastro INOVA (`63fcac1fb418e8b1b3a3471e`) recebeu `cpf_cnpj =
+37.010.872/0001-40` e, com isso, os 19 comprovantes da ATRATIVA passaram a casar como
+fornecedor. Baixa pela régua do app (`abaterNaDivida`, forma "PIX do cliente ao
+fornecedor", sem conta): **R$ 1.494,00 abatidos** na nota do INOVA de Teresópolis, que
+foi de R$ 12.467,36 para **R$ 10.973,36**. Dívida total do INOVA nas duas lojas:
+R$ 29.531,70 → **R$ 28.037,70** (Teresópolis 10.973,36 + Petrópolis 17.315,94, com duas
+linhas negativas de trocas de −107,26 e −144,34). O `caixas.pix_resolucao` do caixa
+`541dfa08` foi corrigido: `naoIdentificado` zerou e a entrada "INOVA (ATRATIVA ACESSÓRIOS)
+· resolvido 1.494,00 · abatido 1.494,00 · 19 comprovantes" entrou em `fornecedores`.
+Backup e DESFAZER:
+`docs/registros-banco/2026-12/backup-cnpj-inova-baixa-1494-2026-12-17T23-47-28-738Z.json`.
+
 ## Rodada de 16/12/2026 (noite) — DENILSON PEÇAS: PIX de R$ 87,00 que deveria ser R$ 72,00
 
 **O que o dono reportou:** "denilson peças pago 75 no pix, mas quitaram 87 no sistema no

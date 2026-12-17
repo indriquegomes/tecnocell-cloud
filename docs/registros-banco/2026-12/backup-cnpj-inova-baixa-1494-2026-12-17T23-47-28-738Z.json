@@ -1,0 +1,132 @@
+{
+ "feitoEm": "2026-12-17T23:47:28.738Z",
+ "pessoa_antes": {
+  "id": "63fcac1fb418e8b1b3a3471e",
+  "nome": "INOVA",
+  "tipo": "fornecedor",
+  "pessoa_fisica": false,
+  "cpf_cnpj": null,
+  "email": null,
+  "telefone": null,
+  "cidade": null,
+  "estado": null,
+  "ultima_alteracao": null,
+  "created_at": "2026-09-04T23:38:42.443587+00:00",
+  "endereco": null,
+  "bairro": null,
+  "cep": null,
+  "limite_credito": 0,
+  "tabela_preco_id": null,
+  "ativo": true,
+  "nome_fantasia": "INOVA",
+  "data_nascimento": null,
+  "celular": null,
+  "numero": null,
+  "complemento": null,
+  "observacoes": null,
+  "rg": null,
+  "origem": "sige",
+  "vendedor_id": null,
+  "nome_norm": "inova",
+  "rotina_pagamento": null,
+  "nao_vender": false,
+  "nao_vender_motivo": null,
+  "foto_url": null,
+  "permite_fiado": false,
+  "chave_pix": "atrativaacessorioss@gmail.com",
+  "tipo_chave_pix": "E-mail",
+  "formas_pagamento": [],
+  "forma_padrao": null,
+  "obs_cobranca": null,
+  "aviso_nota": null,
+  "bloqueado_venda": false
+ },
+ "pix_resolucao_antes": {
+  "janela": {
+   "de": "2026-12-17T11:04:11.211297+00:00",
+   "ate": "2026-12-17T23:14:24.627Z"
+  },
+  "naoAbatido": 0,
+  "contaPropria": [
+   {
+    "nome": "J V M FRANCA ELETRONICOS",
+    "total": 1269,
+    "comprovantes": 10
+   }
+  ],
+  "fornecedores": [
+   {
+    "nome": "H2O",
+    "abatido": 615.9,
+    "credito": 0,
+    "resolvido": 615.9,
+    "comprovantes": 7,
+    "fornecedorId": "698ca68bab433fc39fef7b75"
+   }
+  ],
+  "naoIdentificado": {
+   "total": 1494,
+   "comprovantes": 19
+  }
+ },
+ "divida_antes": [
+  {
+   "id": "inova-rateio-ter-5bc20b8d-8872-4938-a810-4ec286c6ce91",
+   "valor": -107.26,
+   "descricao": "Trocas abatidas — peças devolvidas ao fornecedor (novembro/2026) (rateio por estoque ACESSÓRIOS: Teresópolis 42,63%)",
+   "data_vencimento": "2026-11-05T00:00:00+00:00"
+  },
+  {
+   "id": "inova-rateio-ter-8509ca27-4138-43b5-b21c-a76125a50b4c",
+   "valor": 12467.36,
+   "descricao": "INOVA — saldo devedor em 30/10/2026 (dívida total R$ 276.298,88 − pago R$ 240.803,58) (rateio por estoque ACESSÓRIOS: Teresópolis 42,63%) (abateu 2665,00 de pagamento)",
+   "data_vencimento": "2026-11-30T00:00:00+00:00"
+  }
+ ],
+ "valor": 1494,
+ "DESFAZER": {
+  "1": "update pessoas set cpf_cnpj = null where id = '63fcac1fb418e8b1b3a3471e'",
+  "2": "devolver a dívida do INOVA ao estado de \"divida_antes\" (o abatimento está no historico_pagamentos de cada nota com forma \"PIX do cliente ao fornecedor\")",
+  "3": "update caixas set pix_resolucao = '{\"janela\":{\"de\":\"2026-12-17T11:04:11.211297+00:00\",\"ate\":\"2026-12-17T23:14:24.627Z\"},\"naoAbatido\":0,\"contaPropria\":[{\"nome\":\"J V M FRANCA ELETRONICOS\",\"total\":1269,\"comprovantes\":10}],\"fornecedores\":[{\"nome\":\"H2O\",\"abatido\":615.9,\"credito\":0,\"resolvido\":615.9,\"comprovantes\":7,\"fornecedorId\":\"698ca68bab433fc39fef7b75\"}],\"naoIdentificado\":{\"total\":1494,\"comprovantes\":19}}'::jsonb where id = '541dfa08-dac5-4828-a7cd-5863f340ca41'"
+ },
+ "abatimento": {
+  "ok": true,
+  "credito": 0
+ },
+ "pix_resolucao_depois": {
+  "janela": {
+   "de": "2026-12-17T11:04:11.211297+00:00",
+   "ate": "2026-12-17T23:14:24.627Z"
+  },
+  "naoAbatido": 0,
+  "contaPropria": [
+   {
+    "nome": "J V M FRANCA ELETRONICOS",
+    "total": 1269,
+    "comprovantes": 10
+   }
+  ],
+  "fornecedores": [
+   {
+    "nome": "H2O",
+    "abatido": 615.9,
+    "credito": 0,
+    "resolvido": 615.9,
+    "comprovantes": 7,
+    "fornecedorId": "698ca68bab433fc39fef7b75"
+   },
+   {
+    "nome": "INOVA (ATRATIVA ACESSÓRIOS)",
+    "fornecedorId": "63fcac1fb418e8b1b3a3471e",
+    "resolvido": 1494,
+    "abatido": 1494,
+    "credito": 0,
+    "comprovantes": 19
+   }
+  ],
+  "naoIdentificado": {
+   "total": 0,
+   "comprovantes": 0
+  }
+ }
+}
