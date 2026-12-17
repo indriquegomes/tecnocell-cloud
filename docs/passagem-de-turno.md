@@ -37,6 +37,20 @@ de fiado recebido) = comprovantes R$ 3.378,90 → **diferença 0,00**. Gaveta n�
 PIX): esperado segue R$ 465,00. A #19929 fica como a venda válida. O MOHAMED só tem um
 fiado antigo em aberto, #18996, de R$ 4,00.
 
+**Fechamento** (`scripts/arquivo/fechar-caixa-tere-2026-12-17.mjs --aplicar`, ordem do dono
+"pode fechar"): caixa `541dfa08` fechado em 17/12 às 20:14:24 (São Paulo) com
+R$ 465,00 = valor esperado da gaveta — a loja não informou contagem diferente, e isso
+ficou escrito em `obs_fechamento`. `pix_resolucao`: **H2O R$ 615,90 abatido** (7
+comprovantes), J V M FRANCA ELETRONICOS R$ 1.269,00 como conta nossa (10 comprovantes) e
+**ATRATIVA ACESSORIOS (INOVA) R$ 1.494,00 sem baixa** (19 comprovantes) — o cadastro INOVA
+(`63fcac1fb418e8b1b3a3471e`) está sem `cpf_cnpj`; o comprovante traz o documento
+37010872/0001-40, e sem o CNPJ no cadastro `casarFornecedor` (lib/pix-destinos.ts) não
+casa (a chave é e-mail e o nome não é parecido). Assim que o CNPJ entrar no cadastro, a
+baixa pode ser feita. Backup e DESFAZER:
+`docs/registros-banco/2026-12/backup-fechar-caixa-tere-2026-12-17-2026-12-17T23-14-24-627Z.json`.
+Resumo para a atendente na área de trabalho do dono:
+`resumo-atendente-caixa-teresopolis-17-12-2026.txt`.
+
 ## Rodada de 16/12/2026 (noite) — DENILSON PEÇAS: PIX de R$ 87,00 que deveria ser R$ 72,00
 
 **O que o dono reportou:** "denilson peças pago 75 no pix, mas quitaram 87 no sistema no

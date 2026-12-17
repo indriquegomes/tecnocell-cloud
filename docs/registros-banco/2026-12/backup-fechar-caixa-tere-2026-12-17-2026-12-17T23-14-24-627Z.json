@@ -1,0 +1,58 @@
+{
+ "feitoEm": "2026-12-17T23:14:24.627Z",
+ "caixa_antes": {
+  "id": "541dfa08-dac5-4828-a7cd-5863f340ca41",
+  "status": "aberto",
+  "valor_abertura": 200,
+  "valor_fechamento": null,
+  "obs_abertura": null,
+  "obs_fechamento": null,
+  "usuario_id": null,
+  "aberto_em": "2026-12-17T11:04:11.211297+00:00",
+  "fechado_em": null,
+  "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+  "sige_caixa_id": null,
+  "aberto_por": "4156cc59-40bc-423f-9cfb-8cba467825f3",
+  "pix_resolucao": null
+ },
+ "esperado": 465,
+ "pix_destinos": [
+  {
+   "nome": "ATRATIVA ACESSORIOS PARA CELULARES",
+   "total": 1494,
+   "comprovantes": 19,
+   "fornecedorId": null,
+   "fornecedorNome": null,
+   "propria": false
+  },
+  {
+   "nome": "J V M FRANCA ELETRONICOS",
+   "total": 1269,
+   "comprovantes": 10,
+   "fornecedorId": null,
+   "fornecedorNome": null,
+   "propria": true
+  },
+  {
+   "nome": "STOR ONE LTDA",
+   "total": 615.9,
+   "comprovantes": 7,
+   "fornecedorId": "698ca68bab433fc39fef7b75",
+   "fornecedorNome": "H2O",
+   "propria": false
+  }
+ ],
+ "abatimentos": [
+  {
+   "fornecedor": "H2O",
+   "total": 615.9,
+   "ok": true,
+   "erro": null,
+   "credito": 0
+  }
+ ],
+ "DESFAZER": {
+  "1": "update caixas set status='aberto', valor_fechamento=null, obs_fechamento=null, fechado_em=null, pix_resolucao=null where id='541dfa08-dac5-4828-a7cd-5863f340ca41'",
+  "2": "devolver as notas abatidas pelo PIX do dia (histórico \"PIX do cliente ao fornecedor\")"
+ }
+}
