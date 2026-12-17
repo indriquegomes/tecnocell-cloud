@@ -6,7 +6,36 @@
 >
 > Regras do projeto: `AGENTS.md`. Como o sistema funciona: `docs/mapa/`.
 
-**Última atualização:** 16/12/2026 — cliente ALMA TECH ACESSÓRIOS bloqueado em todas as telas e nas duas lojas, com aviso de encerramento comercial em PDF e trava nova na tela de Ordens de Serviço. Também nesta data: contas de Petrópolis e Teresópolis organizadas (PIX, cartão e conta do dia) e bot do WhatsApp pausado até o QR ser escaneado.
+**Última atualização:** 17/12/2026 — venda #19915 (MOHAMED) cancelada e o recebimento de R$ 77,00 em PIX apagado do caixa de Teresópolis: a nota era a segunda do mesmo cliente, quitada com o mesmo PIX. PIX do caixa zerou a diferença.
+
+## Rodada de 17/12/2026 — MOHAMED: duas notas de R$ 77,00 com o mesmo PIX (venda #19915 cancelada)
+
+**O que a loja pediu:** "foram feitas duas notas pro mesmo cliente, ele só ficou com uma,
+as duas foram quitadas com o mesmo PIX, então está dando uma sobra no sistema no valor da
+nota... conseguiria cancelar o pagamento do sistema e a nota — nota 19915, frontal G05 com
+aro vivid, R$ 77,00". O dono confirmou: "cancela essa 19915".
+
+**O que havia:** o caixa aberto de Teresópolis de 17/12 (`541dfa08`, aberto 08:04) com PIX
+lançado R$ 3.455,90 contra R$ 3.378,90 de comprovantes — **R$ 77,00 de sobra**. Cliente
+MOHAMED (`642ebd855c7de94b6421d979`, telefone 21994945177), duas vendas do mesmo produto
+(FRONTAL MOTOROLA G05 XT2523/G15 LCD PREMIUM VIVID COM ARO), ambas de R$ 77,00:
+- #19915 (17:17:26) — lançada em fiado e quitada 13 s depois em PIX: recebimento
+  `6301e650-4174-45eb-9242-914d1094a4a8` "Fiado recebido — MOHAMED" e recebível
+  `5a4b46fb-909e-4625-9d7e-cc71301ed2ec`;
+- #19929 (18:23:30) — a mesma peça, já lançada como PIX pago.
+O comprovante do grupo é **um só**: R$ 77,00 das 17:16:37 (MOHAMED KHAYRAN → ATRATIVA
+ACESSÓRIOS). O das 18:24:01 é o mesmo PIX reenviado e o bot marcou como `apagado`, então
+não entra na conta.
+
+**Feito** (`scripts/arquivo/cancelar-venda-19915-17-12.mjs --aplicar`): `cancelar_venda` na
+#19915 (devolveu 1 frontal ao estoque e removeu o recebível) e apagado o movimento
+`6301e650` do caixa (o `cancelar_venda` não mexe em movimento do caixa).
+Backup e DESFAZER: `docs/registros-banco/2026-12/backup-cancelar-venda-19915-17-12-2026-12-17T23-11-57-096Z.json`.
+
+**Conferido depois:** PIX lançado no caixa R$ 3.378,90 (R$ 1.912,50 de vendas + R$ 1.466,40
+de fiado recebido) = comprovantes R$ 3.378,90 → **diferença 0,00**. Gaveta não mudou (era
+PIX): esperado segue R$ 465,00. A #19929 fica como a venda válida. O MOHAMED só tem um
+fiado antigo em aberto, #18996, de R$ 4,00.
 
 ## Rodada de 16/12/2026 (noite) — DENILSON PEÇAS: PIX de R$ 87,00 que deveria ser R$ 72,00
 

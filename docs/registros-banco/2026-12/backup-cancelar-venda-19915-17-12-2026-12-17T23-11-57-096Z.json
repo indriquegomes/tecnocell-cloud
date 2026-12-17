@@ -1,0 +1,65 @@
+{
+ "feitoEm": "2026-12-17T23:11:57.096Z",
+ "venda_antes": {
+  "id": "c6d79a5a-2a87-498f-9fc8-bfe00e76a4d4",
+  "data": "2026-12-17T20:17:26.181797+00:00",
+  "total": 77,
+  "desconto": 0,
+  "forma_pagamento_id": "63de417be94e938cc171c865",
+  "pessoa_id": "642ebd855c7de94b6421d979",
+  "status": "concluida",
+  "observacoes": null,
+  "created_at": "2026-12-17T20:17:26.181797+00:00",
+  "numero": 19915,
+  "vendedor_id": "8c34ac90-26ac-4fa2-97e1-6f87dec3e446",
+  "vendedor_nome": "Rodrigo Carvalho de Rezende Junior",
+  "deposito_id": "63e4dc8ede713ef765366d69",
+  "caixa_id": "541dfa08-dac5-4828-a7cd-5863f340ca41",
+  "motivo_cancelamento": null,
+  "ml_order_id": null,
+  "ml_conexao_id": null,
+  "tipo_entrega": "entrega",
+  "endereco_entrega": null,
+  "rota_entrega": "Cidade",
+  "horario_entrega": null,
+  "entregue_em": null,
+  "entregue_por": null,
+  "uso_interno": false,
+  "origem": "app"
+ },
+ "itens": [
+  {
+   "produto_id": "68cc650802122c17463eaff2",
+   "quantidade": 1,
+   "preco_unitario": 77
+  }
+ ],
+ "lancamentos_antes": [
+  {
+   "id": "5a4b46fb-909e-4625-9d7e-cc71301ed2ec",
+   "tipo": "receber",
+   "status": "pago",
+   "valor": 77,
+   "valor_pago": 77,
+   "forma_pagamento": "PIX",
+   "descricao": "A Receber — Fiado #19915"
+  }
+ ],
+ "movimentos_antes": [
+  {
+   "id": "6301e650-4174-45eb-9242-914d1094a4a8",
+   "caixa_id": "541dfa08-dac5-4828-a7cd-5863f340ca41",
+   "tipo": "recebimento",
+   "motivo": "Fiado recebido — MOHAMED",
+   "forma_pagamento": "PIX",
+   "valor": 77,
+   "created_at": "2026-12-17T20:17:39.467733+00:00",
+   "lancamento_id": "5a4b46fb-909e-4625-9d7e-cc71301ed2ec",
+   "origem": "pdv"
+  }
+ ],
+ "DESFAZER": {
+  "venda": "a venda virou cancelada com o estoque devolvido e o recebível apagado — para voltar, restaurar \"venda_antes\", reinserir \"lancamentos_antes\" e baixar 1 unidade do estoque",
+  "movimento": "reinserir \"movimentos_antes\" em movimentos_caixa"
+ }
+}
