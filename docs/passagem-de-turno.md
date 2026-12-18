@@ -6,7 +6,37 @@
 >
 > Regras do projeto: `AGENTS.md`. Como o sistema funciona: `docs/mapa/`.
 
-**Última atualização:** 17/12/2026 — venda #19915 (MOHAMED) cancelada e o recebimento de R$ 77,00 em PIX apagado do caixa de Teresópolis: a nota era a segunda do mesmo cliente, quitada com o mesmo PIX. PIX do caixa zerou a diferença.
+**Última atualização:** 18/12/2026 — vendas #20050 e #20051 (Petrópolis) canceladas a pedido do dono: foram lançadas em PIX e o cliente não fez esses pedidos. PIX do caixa de Petrópolis fechou a diferença em zero.
+
+## Rodada de 18/12/2026 — vendas #20050 e #20051 lançadas em PIX por engano (canceladas)
+
+**O que o dono mandou:** "venda 20050 e 20051 foram lançadas no PIX, mas ela nem fez esses
+pedidos, apenas cancelar o lançamento no sistema".
+
+**O que havia** (caixa aberto de Petrópolis `544350b6`, aberto 09:06):
+- #20050 — R$ 4,00 em PIX, película 3D Xiaomi Note 13, cliente LR CELL / LETICIA
+  MALHEIROS REISSINGER, 13:20:32;
+- #20051 — R$ 2,39 em PIX, a mesma película, cliente LR ASSISTENCIA TECNICA, 13:22:51.
+Os dois itens saíram do estoque do depósito `63d9054d59a9c829747233d4`. Antes do pedido, a
+loja já tinha feito duas devoluções com crédito (R$ 2,39 às 13:21:35 e R$ 4,00 às 13:22:13)
+e estornado os dois créditos às 13:25:28 e 13:25:40, então o crédito da cliente ficou em
+zero.
+
+**Feito** (`scripts/arquivo/cancelar-vendas-20050-20051.mjs --aplicar`, pelo RPC
+`cancelar_venda`): as duas vendas ficaram **cancelada**, com o recebível de cada uma
+removido (lançamentos `0ebf6a28` e `f54493e3`). A #20051 devolveu 1 unidade ao estoque; a
+#20050 devolveu 0 porque a unidade já tinha voltado pela devolução `d7bbd371` (13:22:13) —
+o que sobrou foi só a marcação. Backup e DESFAZER:
+`docs/registros-banco/2026-12/backup-cancelar-vendas-20050-20051-2026-12-18T21-18-30-844Z.json`.
+
+**Conferido depois:** o PIX de vendas do caixa de Petrópolis foi de R$ 1.756,21 para
+R$ 1.749,82 (−R$ 6,39) e o PIX lançado ficou em **R$ 3.792,07 = comprovantes R$ 3.792,07,
+diferença 0,00**. Gaveta esperada R$ 1.690,03.
+
+**Ponto que ficou como está:** a devolução `d7bbd371` (13:22:13) continua ligada à venda
+#20050, que agora está cancelada (ela devolveu estoque e o crédito dela já tinha sido
+estornado). Se o dono quiser, dá para cancelar essa devolução também para não deixar
+devolução de venda cancelada no histórico.
 
 ## Rodada de 17/12/2026 — MOHAMED: duas notas de R$ 77,00 com o mesmo PIX (venda #19915 cancelada)
 

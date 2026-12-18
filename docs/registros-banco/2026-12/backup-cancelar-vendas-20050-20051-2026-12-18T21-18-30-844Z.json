@@ -1,0 +1,174 @@
+{
+ "feitoEm": "2026-12-18T21:18:30.844Z",
+ "antes": [
+  {
+   "venda": {
+    "id": "a604e4cf-988a-4961-870e-5122ffb01c4e",
+    "data": "2026-12-18T16:20:32.43912+00:00",
+    "total": 4,
+    "desconto": 0,
+    "forma_pagamento_id": "FP003",
+    "pessoa_id": "63d91db059a9c82974728b47",
+    "status": "concluida",
+    "observacoes": null,
+    "created_at": "2026-12-18T16:20:32.43912+00:00",
+    "numero": 20050,
+    "vendedor_id": "ba49bb9e-22d8-4e47-b491-43f6c2b8ada4",
+    "vendedor_nome": "Isabella Beatriz Ferreira de Assumpcao",
+    "deposito_id": "63d9054d59a9c829747233d4",
+    "caixa_id": "544350b6-dcd1-47ad-8ac3-2896cb447ebf",
+    "motivo_cancelamento": null,
+    "ml_order_id": null,
+    "ml_conexao_id": null,
+    "tipo_entrega": "entrega",
+    "endereco_entrega": null,
+    "rota_entrega": "Bairro",
+    "horario_entrega": null,
+    "entregue_em": null,
+    "entregue_por": null,
+    "uso_interno": false,
+    "origem": "app"
+   },
+   "itens": [
+    {
+     "produto_id": "662c01984242edebc206160a",
+     "quantidade": 1,
+     "preco_unitario": 4,
+     "total_item": 4
+    }
+   ],
+   "pagamentos": [
+    {
+     "valor": 4,
+     "taxa": 0,
+     "status": "pago",
+     "forma_pagamento_id": "FP003"
+    }
+   ],
+   "lancamentos": [
+    {
+     "id": "0ebf6a28-31d4-403f-a925-f488b12600a2",
+     "codigo": null,
+     "descricao": "Venda #20050",
+     "valor": 4,
+     "data_competencia": "2026-12-18T00:00:00+00:00",
+     "data_vencimento": "2026-12-18T00:00:00+00:00",
+     "data_pagamento": "2026-12-18T00:00:00+00:00",
+     "tipo": "receber",
+     "status": "pago",
+     "forma_pagamento": null,
+     "pessoa_nome": null,
+     "created_at": "2026-12-18T16:20:32.43912+00:00",
+     "updated_at": "2026-12-18T16:20:32.43912+00:00",
+     "venda_id": "a604e4cf-988a-4961-870e-5122ffb01c4e",
+     "valor_pago": 4,
+     "historico_pagamentos": [],
+     "conta_id": null,
+     "categoria": "Vendas",
+     "pessoa_id": null,
+     "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+     "comprovante_url": null,
+     "devolucao_id": null,
+     "subcategoria": "Loja",
+     "criado_por": null
+    }
+   ]
+  },
+  {
+   "venda": {
+    "id": "ed202bd0-796f-4b2f-9df7-c5f67d39803f",
+    "data": "2026-12-18T16:22:51.0293+00:00",
+    "total": 2.39,
+    "desconto": 0,
+    "forma_pagamento_id": "FP003",
+    "pessoa_id": "6803c0189912e5a5e31591e4",
+    "status": "concluida",
+    "observacoes": null,
+    "created_at": "2026-12-18T16:22:51.0293+00:00",
+    "numero": 20051,
+    "vendedor_id": "ba49bb9e-22d8-4e47-b491-43f6c2b8ada4",
+    "vendedor_nome": "Isabella Beatriz Ferreira de Assumpcao",
+    "deposito_id": "63d9054d59a9c829747233d4",
+    "caixa_id": "544350b6-dcd1-47ad-8ac3-2896cb447ebf",
+    "motivo_cancelamento": null,
+    "ml_order_id": null,
+    "ml_conexao_id": null,
+    "tipo_entrega": "entrega",
+    "endereco_entrega": null,
+    "rota_entrega": "Bairro",
+    "horario_entrega": null,
+    "entregue_em": null,
+    "entregue_por": null,
+    "uso_interno": false,
+    "origem": "app"
+   },
+   "itens": [
+    {
+     "produto_id": "662c01984242edebc206160a",
+     "quantidade": 1,
+     "preco_unitario": 4,
+     "total_item": 2.39
+    }
+   ],
+   "pagamentos": [
+    {
+     "valor": 2.39,
+     "taxa": 0,
+     "status": "pago",
+     "forma_pagamento_id": "FP003"
+    }
+   ],
+   "lancamentos": [
+    {
+     "id": "f54493e3-dee3-4d5e-b14c-2268edc2b829",
+     "codigo": null,
+     "descricao": "Venda #20051",
+     "valor": 2.39,
+     "data_competencia": "2026-12-18T00:00:00+00:00",
+     "data_vencimento": "2026-12-18T00:00:00+00:00",
+     "data_pagamento": "2026-12-18T00:00:00+00:00",
+     "tipo": "receber",
+     "status": "pago",
+     "forma_pagamento": null,
+     "pessoa_nome": null,
+     "created_at": "2026-12-18T16:22:51.0293+00:00",
+     "updated_at": "2026-12-18T16:22:51.0293+00:00",
+     "venda_id": "ed202bd0-796f-4b2f-9df7-c5f67d39803f",
+     "valor_pago": 2.39,
+     "historico_pagamentos": [],
+     "conta_id": null,
+     "categoria": "Vendas",
+     "pessoa_id": null,
+     "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+     "comprovante_url": null,
+     "devolucao_id": null,
+     "subcategoria": "Loja",
+     "criado_por": null
+    }
+   ]
+  }
+ ],
+ "DESFAZER": "restaurar cada venda como está em \"antes\" (status, itens, pagamentos, lançamentos) e baixar 1 unidade de cada item do estoque",
+ "resultado": [
+  {
+   "numero": 20050,
+   "r": {
+    "venda_numero": 20050,
+    "imeis_devolvidos": 0,
+    "credito_estornado": 0,
+    "estoque_devolvido": 0,
+    "lancamentos_removidos": 1
+   }
+  },
+  {
+   "numero": 20051,
+   "r": {
+    "venda_numero": 20051,
+    "imeis_devolvidos": 0,
+    "credito_estornado": 0,
+    "estoque_devolvido": 1,
+    "lancamentos_removidos": 1
+   }
+  }
+ ]
+}
