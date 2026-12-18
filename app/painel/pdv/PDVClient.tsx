@@ -1259,6 +1259,7 @@ export function PDVClient({ produtos: produtosIniciais, formas, pessoas: pessoas
   const isFiadoForma = (id: string) => tipoDaForma(id) === 'fiado'
   const isDinheiroForma = (id: string) => tipoDaForma(id) === 'dinheiro'
   const isValeForma = (id: string) => tipoDaForma(id) === 'vale_credito'
+  const isPixForma = (id: string) => tipoDaForma(id) === 'pix'
 
   // Quanto do saldo do cliente está sendo usado = soma das linhas de vale. É isto que
   // vai pro RPC no parâmetro do crédito (que debita o saldo com lock e grava a linha
@@ -1282,12 +1283,17 @@ export function PDVClient({ produtos: produtosIniciais, formas, pessoas: pessoas
   const taxaDoItem = (p: PagamentoItem): number => {
     const val = parseFloat(p.valor) || 0
     const maq = maquinaById(p.maquina)
-    if (!maq || !isCartaoForma(p.forma_id) || val <= 0) return 0
+    if (!maq || val <= 0) return 0
+    // PIX passado na maquininha: taxa própria da máquina (na Ton, 0,49%), e o
+    // dinheiro cai na conta da adquirente, não na chave da loja.
+    if (isPixForma(p.forma_id)) return (maq.taxa_pix ?? 0) > 0 ? Math.round(val * (maq.taxa_pix ?? 0)) / 100 : 0
+    if (!isCartaoForma(p.forma_id)) return 0
     const outrasDeb = maq.taxa_debito_outras ?? null
-    const outrasCred = maq.taxa_credito_outras ?? null
+    const outrasCred = maq.taxas_credito_outras ?? null
+    const credOutras = outrasCred?.[p.parcelas - 1] ?? null
     const pct = isDebitoForma(p.forma_id)
       ? (p.outras && outrasDeb != null ? outrasDeb : maq.taxa_debito)
-      : (p.outras && outrasCred != null ? outrasCred : (maq.taxas_credito[p.parcelas - 1] ?? 0))   // taxas_credito 0-indexed: [0]=1x
+      : (p.outras && credOutras != null ? credOutras : (maq.taxas_credito[p.parcelas - 1] ?? 0))   // taxas_credito 0-indexed: [0]=1x
     return Math.round(val * pct) / 100
   }
 
@@ -3402,13 +3408,13 @@ export function PDVClient({ produtos: produtosIniciais, formas, pessoas: pessoas
                         )}
                         {p.maquina && (
                           <div className="flex justify-between rounded-lg border border-amber-200 bg-amber-50 px-3 py-1.5 text-xs text-amber-700">
-                            <span>{isCreditoForma(p.forma_id) ? `${p.parcelas}x` : 'Débito'} · {maquinaById(p.maquina)?.nome ?? ''}</span>
+                            <span>{isPixForma(p.forma_id) ? 'PIX na máquina' : isCreditoForma(p.forma_id) ? `${p.parcelas}x` : 'Débito'} · {maquinaById(p.maquina)?.nome ?? ''}</span>
                             <span className="font-semibold">+ {formatBRL(taxaDoItem(p))}</span>
                           </div>
                         )}
                         {/* Cartão que não é Visa/Master: a máquina cobra a taxa de outras
                             bandeiras. Só aparece quando a máquina tem essa taxa cadastrada. */}
-                        {p.maquina && (maquinaById(p.maquina)?.taxa_debito_outras != null || maquinaById(p.maquina)?.taxa_credito_outras != null) && (
+                        {p.maquina && isCartaoForma(p.forma_id) && (maquinaById(p.maquina)?.taxa_debito_outras != null || maquinaById(p.maquina)?.taxas_credito_outras != null) && (
                           <label className="flex items-center gap-1.5 text-[11px] text-gray-500" title="Marque quando o cartão não for Visa nem Master: a máquina cobra a taxa de outras bandeiras.">
                             <input
                               type="checkbox"

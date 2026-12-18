@@ -36,10 +36,12 @@ export interface Maquina {
   taxa_debito: number
   taxas_credito: number[]
   max_parcelas: number
-  // Taxa única para cartão de OUTRA bandeira (não Visa/Master). Nulo = a máquina
-  // não tem essa taxa cadastrada e vale a taxa normal.
+  // Cartão de OUTRA bandeira (não Visa/Master): débito e tabela de crédito por
+  // parcela. Nulo = a máquina não tem essa taxa e vale a taxa normal.
   taxa_debito_outras?: number | null
-  taxa_credito_outras?: number | null
+  taxas_credito_outras?: number[] | null
+  // PIX passado na maquininha (cai na conta da adquirente, não na chave da loja).
+  taxa_pix?: number | null
 }
 
 export interface Pessoa {

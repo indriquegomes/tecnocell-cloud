@@ -16,7 +16,7 @@ export default async function MaquinasCartaoPage({
   // Leitura tolerante: sem a migration das outras bandeiras, cai no select antigo.
   const comOutras = await supabase
     .from('maquinas_cartao')
-    .select('id, nome, taxa_debito, taxas_credito, max_parcelas, ativo, taxa_debito_outras, taxa_credito_outras')
+    .select('id, nome, taxa_debito, taxas_credito, max_parcelas, ativo, taxa_debito_outras, taxas_credito_outras, taxa_pix')
     .order('nome')
   const maquinas = comOutras.error
     ? (await supabase.from('maquinas_cartao').select('id, nome, taxa_debito, taxas_credito, max_parcelas, ativo').order('nome')).data

@@ -13,7 +13,8 @@ type Maquina = {
   max_parcelas: number
   ativo: boolean
   taxa_debito_outras?: number | null
-  taxa_credito_outras?: number | null
+  taxas_credito_outras?: number[] | null
+  taxa_pix?: number | null
 }
 
 export function MaquinaForm({ maquina }: { maquina?: Maquina }) {
@@ -25,14 +26,22 @@ export function MaquinaForm({ maquina }: { maquina?: Maquina }) {
   const [taxas, setTaxas] = useState<number[]>(() =>
     Array.from({ length: maquina?.max_parcelas ?? 10 }, (_, i) => maquina?.taxas_credito?.[i] ?? 0),
   )
+  // Outras bandeiras (Elo/Amex): crédito é tabela por parcela, como a de Visa/Master.
+  const [outras, setOutras] = useState<number[]>(() =>
+    Array.from({ length: maquina?.max_parcelas ?? 10 }, (_, i) => maquina?.taxas_credito_outras?.[i] ?? 0),
+  )
 
   function mudarMax(v: number) {
     const n = Math.max(1, Math.min(24, v || 1))
     setMaxParcelas(n)
     setTaxas((prev) => Array.from({ length: n }, (_, i) => prev[i] ?? 0))
+    setOutras((prev) => Array.from({ length: n }, (_, i) => prev[i] ?? 0))
   }
   function setTaxa(i: number, v: string) {
     setTaxas((prev) => prev.map((t, j) => (j === i ? (parseFloat(v) || 0) : t)))
+  }
+  function setOutra(i: number, v: string) {
+    setOutras((prev) => prev.map((t, j) => (j === i ? (parseFloat(v) || 0) : t)))
   }
 
   const action = editando ? editarMaquina.bind(null, maquina!.id) : criarMaquina
@@ -71,8 +80,8 @@ export function MaquinaForm({ maquina }: { maquina?: Maquina }) {
         </div>
       </div>
 
-      {/* Cartão que não é Visa/Master custa mais caro. Em branco = a máquina não tem
-          essa taxa e vale a taxa normal (nada muda no PDV). */}
+      {/* Cartão que não é Visa/Master custa mais caro (Elo e Amex têm a mesma tabela
+          entre si). Em branco = a máquina não tem essa taxa e vale a taxa normal. */}
       <div className="grid gap-4 sm:grid-cols-[1fr_1fr_1fr]">
         <div>
           <label className="mb-1.5 block text-xs font-medium text-gray-600">Outras bandeiras — débito (%)</label>
@@ -85,18 +94,34 @@ export function MaquinaForm({ maquina }: { maquina?: Maquina }) {
           />
         </div>
         <div>
-          <label className="mb-1.5 block text-xs font-medium text-gray-600">Outras bandeiras — crédito (%)</label>
+          <label className="mb-1.5 block text-xs font-medium text-gray-600">PIX na maquininha (%)</label>
           <input
-            name="taxa_credito_outras"
+            name="taxa_pix"
             type="number" step="0.01" min="0"
-            defaultValue={maquina?.taxa_credito_outras ?? ''}
+            defaultValue={maquina?.taxa_pix ?? ''}
             className="field text-center"
-            placeholder="ex: 6.78"
+            placeholder="ex: 0.49"
           />
         </div>
         <p className="self-end text-[11px] leading-snug text-gray-400">
-          Vale para cartão que não é Visa nem Master. Em branco, a máquina usa a taxa normal.
+          Outras bandeiras valem para cartão que não é Visa nem Master. O PIX da maquininha cai na conta da adquirente, não na chave da loja.
         </p>
+      </div>
+
+      <div>
+        <label className="mb-2 block text-xs font-medium text-gray-600">Outras bandeiras — crédito por parcela (%)</label>
+        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+          {outras.map((t, i) => (
+            <div key={i} className="flex items-center gap-1.5 rounded-lg border border-gray-200 px-2 py-1.5">
+              <span className="w-8 shrink-0 text-xs font-semibold text-gray-500">{i + 1}x</span>
+              <input type="number" step="0.01" min="0" value={t}
+                onChange={(e) => setOutra(i, e.target.value)}
+                className="w-full rounded border-0 p-0 text-sm text-center focus:outline-none focus:ring-0" />
+              <span className="text-xs text-gray-400">%</span>
+            </div>
+          ))}
+        </div>
+        <p className="mt-1 text-[11px] text-gray-400">Deixe zerado se a máquina não tem tabela própria de outras bandeiras.</p>
       </div>
 
       {editando && (
@@ -108,6 +133,7 @@ export function MaquinaForm({ maquina }: { maquina?: Maquina }) {
       )}
 
       <input type="hidden" name="taxas_credito" value={JSON.stringify(taxas)} />
+      <input type="hidden" name="taxas_credito_outras" value={JSON.stringify(outras)} />
 
       <div className="flex gap-3 pt-1">
         <SubmitButton pendingText={editando ? 'Salvando...' : 'Adicionando...'} className="rounded-xl bg-blue-600 px-6 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-60 transition">

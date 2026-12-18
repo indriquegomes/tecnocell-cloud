@@ -67,7 +67,7 @@ export default async function PDVPage({ searchParams }: { searchParams?: Promise
     // consulta falha e o PDV fica SEM máquina — aí cai no select antigo.
     (async () => {
       const comOutras = await supabase.from('maquinas_cartao')
-        .select('id, nome, taxa_debito, taxas_credito, max_parcelas, taxa_debito_outras, taxa_credito_outras')
+        .select('id, nome, taxa_debito, taxas_credito, max_parcelas, taxa_debito_outras, taxas_credito_outras, taxa_pix')
         .eq('ativo', true).order('nome')
       if (!comOutras.error) return comOutras
       return supabase.from('maquinas_cartao')

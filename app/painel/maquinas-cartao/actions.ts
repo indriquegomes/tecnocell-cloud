@@ -13,7 +13,15 @@ function campos(formData: FormData) {
   } catch { /* JSON inválido → taxas vazio (preenche com 0 depois) */ }
   // garante tamanho = max_parcelas (preenche com 0 o que faltar)
   const taxasCredito = Array.from({ length: maxP }, (_, i) => taxas[i] ?? 0)
-  // Outras bandeiras (não Visa/Master): vazio = máquina não tem essa taxa (usa a normal).
+  // Outras bandeiras (não Visa/Master): crédito é tabela por parcela, como o normal.
+  // Tudo zero = a máquina não tem essa tabela → null (vale a taxa normal).
+  let outras: number[] = []
+  try {
+    outras = (JSON.parse((formData.get('taxas_credito_outras') as string) || '[]') as unknown[])
+      .map((x) => Math.max(0, Number(x) || 0))
+  } catch { /* JSON inválido → vazio */ }
+  const taxasCreditoOutras = Array.from({ length: maxP }, (_, i) => outras[i] ?? 0)
+  const temOutrasCredito = taxasCreditoOutras.some((t) => t > 0)
   const numeracaoOpcional = (v: FormDataEntryValue | null) => {
     const t = String(v ?? '').trim().replace(',', '.')
     if (!t) return null
@@ -26,7 +34,8 @@ function campos(formData: FormData) {
     taxas_credito: taxasCredito,
     max_parcelas: maxP,
     taxa_debito_outras: numeracaoOpcional(formData.get('taxa_debito_outras')),
-    taxa_credito_outras: numeracaoOpcional(formData.get('taxa_credito_outras')),
+    taxas_credito_outras: temOutrasCredito ? taxasCreditoOutras : null,
+    taxa_pix: numeracaoOpcional(formData.get('taxa_pix')),
   }
 }
 
