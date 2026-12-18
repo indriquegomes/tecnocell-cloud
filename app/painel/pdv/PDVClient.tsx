@@ -1259,7 +1259,6 @@ export function PDVClient({ produtos: produtosIniciais, formas, pessoas: pessoas
   const isFiadoForma = (id: string) => tipoDaForma(id) === 'fiado'
   const isDinheiroForma = (id: string) => tipoDaForma(id) === 'dinheiro'
   const isValeForma = (id: string) => tipoDaForma(id) === 'vale_credito'
-  const isPixForma = (id: string) => tipoDaForma(id) === 'pix'
 
   // Quanto do saldo do cliente está sendo usado = soma das linhas de vale. É isto que
   // vai pro RPC no parâmetro do crédito (que debita o saldo com lock e grava a linha
@@ -1283,11 +1282,7 @@ export function PDVClient({ produtos: produtosIniciais, formas, pessoas: pessoas
   const taxaDoItem = (p: PagamentoItem): number => {
     const val = parseFloat(p.valor) || 0
     const maq = maquinaById(p.maquina)
-    if (!maq || val <= 0) return 0
-    // PIX passado na maquininha: taxa própria da máquina (na Ton, 0,49%), e o
-    // dinheiro cai na conta da adquirente, não na chave da loja.
-    if (isPixForma(p.forma_id)) return (maq.taxa_pix ?? 0) > 0 ? Math.round(val * (maq.taxa_pix ?? 0)) / 100 : 0
-    if (!isCartaoForma(p.forma_id)) return 0
+    if (!maq || !isCartaoForma(p.forma_id) || val <= 0) return 0
     const outrasDeb = maq.taxa_debito_outras ?? null
     const outrasCred = maq.taxas_credito_outras ?? null
     const credOutras = outrasCred?.[p.parcelas - 1] ?? null
@@ -3408,7 +3403,7 @@ export function PDVClient({ produtos: produtosIniciais, formas, pessoas: pessoas
                         )}
                         {p.maquina && (
                           <div className="flex justify-between rounded-lg border border-amber-200 bg-amber-50 px-3 py-1.5 text-xs text-amber-700">
-                            <span>{isPixForma(p.forma_id) ? 'PIX na máquina' : isCreditoForma(p.forma_id) ? `${p.parcelas}x` : 'Débito'} · {maquinaById(p.maquina)?.nome ?? ''}</span>
+                            <span>{isCreditoForma(p.forma_id) ? `${p.parcelas}x` : 'Débito'} · {maquinaById(p.maquina)?.nome ?? ''}</span>
                             <span className="font-semibold">+ {formatBRL(taxaDoItem(p))}</span>
                           </div>
                         )}

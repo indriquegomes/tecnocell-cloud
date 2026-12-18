@@ -14,7 +14,6 @@ type Maquina = {
   ativo: boolean
   taxa_debito_outras?: number | null
   taxas_credito_outras?: number[] | null
-  taxa_pix?: number | null
 }
 
 export function MaquinaForm({ maquina }: { maquina?: Maquina }) {
@@ -82,7 +81,7 @@ export function MaquinaForm({ maquina }: { maquina?: Maquina }) {
 
       {/* Cartão que não é Visa/Master custa mais caro (Elo e Amex têm a mesma tabela
           entre si). Em branco = a máquina não tem essa taxa e vale a taxa normal. */}
-      <div className="grid gap-4 sm:grid-cols-[1fr_1fr_1fr]">
+      <div className="grid gap-4 sm:grid-cols-[1fr_1fr]">
         <div>
           <label className="mb-1.5 block text-xs font-medium text-gray-600">Outras bandeiras — débito (%)</label>
           <input
@@ -93,18 +92,8 @@ export function MaquinaForm({ maquina }: { maquina?: Maquina }) {
             placeholder="ex: 2.98"
           />
         </div>
-        <div>
-          <label className="mb-1.5 block text-xs font-medium text-gray-600">PIX na maquininha (%)</label>
-          <input
-            name="taxa_pix"
-            type="number" step="0.01" min="0"
-            defaultValue={maquina?.taxa_pix ?? ''}
-            className="field text-center"
-            placeholder="ex: 0.49"
-          />
-        </div>
         <p className="self-end text-[11px] leading-snug text-gray-400">
-          Outras bandeiras valem para cartão que não é Visa nem Master. O PIX da maquininha cai na conta da adquirente, não na chave da loja.
+          Vale para cartão que não é Visa nem Master (Elo e Amex). Em branco, a máquina usa a taxa normal.
         </p>
       </div>
 

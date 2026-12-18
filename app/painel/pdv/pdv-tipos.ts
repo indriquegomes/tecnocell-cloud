@@ -40,8 +40,6 @@ export interface Maquina {
   // parcela. Nulo = a máquina não tem essa taxa e vale a taxa normal.
   taxa_debito_outras?: number | null
   taxas_credito_outras?: number[] | null
-  // PIX passado na maquininha (cai na conta da adquirente, não na chave da loja).
-  taxa_pix?: number | null
 }
 
 export interface Pessoa {

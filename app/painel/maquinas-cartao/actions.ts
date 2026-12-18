@@ -35,7 +35,6 @@ function campos(formData: FormData) {
     max_parcelas: maxP,
     taxa_debito_outras: numeracaoOpcional(formData.get('taxa_debito_outras')),
     taxas_credito_outras: temOutrasCredito ? taxasCreditoOutras : null,
-    taxa_pix: numeracaoOpcional(formData.get('taxa_pix')),
   }
 }
 
