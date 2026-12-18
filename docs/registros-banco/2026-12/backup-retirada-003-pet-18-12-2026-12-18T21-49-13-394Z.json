@@ -1,0 +1,22 @@
+{
+ "feitoEm": "2026-12-18T21:49:13.394Z",
+ "movimento_antes": {
+  "id": "ea8012e2-6438-46ab-ab2c-a357e6001a0a",
+  "caixa_id": "544350b6-dcd1-47ad-8ac3-2896cb447ebf",
+  "tipo": "retirada",
+  "motivo": "//mari",
+  "forma_pagamento": "Dinheiro",
+  "valor": 0.03,
+  "created_at": "2026-12-18T21:33:02.131819+00:00",
+  "lancamento_id": null,
+  "origem": null
+ },
+ "caixa": {
+  "id": "544350b6-dcd1-47ad-8ac3-2896cb447ebf",
+  "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+  "status": "aberto",
+  "aberto_em": "2026-12-18T12:06:15.813235+00:00"
+ },
+ "lancamento_id": "b4cbd450-5a9b-4b2f-98bb-df5478e0a8ee",
+ "DESFAZER": "update movimentos_caixa set lancamento_id = null where id = 'ea8012e2-6438-46ab-ab2c-a357e6001a0a'; delete from lancamentos where id = 'b4cbd450-5a9b-4b2f-98bb-df5478e0a8ee'"
+}

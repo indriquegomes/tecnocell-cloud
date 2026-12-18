@@ -38,6 +38,21 @@ diferença 0,00**. Gaveta esperada R$ 1.690,03.
 estornado). Se o dono quiser, dá para cancelar essa devolução também para não deixar
 devolução de venda cancelada no histórico.
 
+**Retirada de R$ 0,03 do caixa de Petrópolis (fechamento travado).** O fechamento
+respondia "Saíram R$ 0,03 do caixa sem destino: R$ 0,03 (//mari)". Era a retirada
+`ea8012e2-6438-46ab-ab2c-a357e6001a0a`, em dinheiro, às 18:33:02 do dia 18/12, sem
+`lancamento_id` — a trava da regra do dono (06/11). Ela ganhou o lançamento
+`b4cbd450-5a9b-4b2f-98bb-df5478e0a8ee` no padrão da sangria do app (pagar, pago,
+`Sangria / Retirada`, forma Dinheiro, sem conta, loja Petrópolis, descrição "Retirada do
+caixa — acerto de gaveta R$ 0,03 (motivo registrado: //mari)") e o movimento passou a
+apontar para ele (`scripts/arquivo/destinar-retirada-003-pet-18-12.mjs`). A trava soltou:
+zero retiradas em dinheiro sem destino no caixa. O valor esperado da gaveta não mudou
+(R$ 1.690,05). Lá no mesmo caixa tem também um reforço de R$ 0,05 escrito "ACERTO CX" às
+18:38:06 — reforço não trava o fechamento. Backup e DESFAZER:
+`docs/registros-banco/2026-12/backup-retirada-003-pet-18-12-2026-12-18T21-49-13-394Z.json`.
+Alternativa que fica em aberto: se em vez de destinar o dono preferir apagar a retirada de
+R$ 0,03, a gaveta esperada vai para R$ 1.690,08 (é só apagar o movimento e o lançamento).
+
 ## Rodada de 17/12/2026 — MOHAMED: duas notas de R$ 77,00 com o mesmo PIX (venda #19915 cancelada)
 
 **O que a loja pediu:** "foram feitas duas notas pro mesmo cliente, ele só ficou com uma,
