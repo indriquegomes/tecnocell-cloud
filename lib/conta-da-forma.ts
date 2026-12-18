@@ -102,7 +102,7 @@ export async function contaDaForma(
   const texto = (formaTexto ?? '').trim()
   if (!texto) return null
   const [{ data: formas }, { data: contas }, { data: rota }] = await Promise.all([
-    supabase.from('formas_pagamento').select('id, nome, tipo, conta_destino_id'),
+    supabase.from('formas_pagamento').select('id, nome, tipo, ativo, conta_destino_id, loja_id'),
     supabase.from('contas').select('id, tipo, loja_id').eq('ativa', true),
     // Rota por loja (tabela pode não existir em base antiga: erro aqui não pode
     // derrubar a baixa — cai no conta_destino_id, como era antes).
@@ -111,13 +111,24 @@ export async function contaDaForma(
       : Promise.resolve({ data: [] as { forma_id: string; conta_id: string }[] }),
   ])
   const contaDaRota = new Map((rota ?? []).map((r) => [(r as { forma_id: string }).forma_id, (r as { conta_id: string }).conta_id]))
-  const formasComRota = ((formas ?? []) as (FormaParaConta & { id?: string })[]).map((f) => ({
+  // Forma de OUTRA loja não entra: com "Pagamento Cartão Crédito" existindo nas duas
+  // lojas, o find por nome/tipo pegava sempre a primeira e mandava o crédito de
+  // Teresópolis para a conta de Petrópolis. Forma sem loja (loja_id nulo) vale para
+  // todas, como o PDV já trata.
+  //
+  // ATIVA primeiro: havia forma desativada (ex.: "Débito PagBank") casando pelo tipo
+  // antes da forma viva e devolvendo a conta de outra loja. Inativa fica só como
+  // último recurso, para baixa antiga que ainda cita o nome velho da forma.
+  const todas = ((formas ?? []) as (FormaParaConta & { id?: string; loja_id?: string | null; ativo?: boolean | null })[])
+    .filter((f) => !lojaId || !f.loja_id || f.loja_id === lojaId)
+  const ordenadas = [...todas.filter((f) => f.ativo !== false), ...todas.filter((f) => f.ativo === false)]
+  const formasDaLoja = ordenadas.map((f) => ({
     ...f,
     conta_rota_id: f.id ? (contaDaRota.get(f.id) ?? null) : null,
   }))
   return resolverContaDaForma(
     formaTexto,
-    formasComRota,
+    formasDaLoja,
     (contas ?? []) as ContaRef[],
     lojaId,
   )

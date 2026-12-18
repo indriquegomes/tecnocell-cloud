@@ -44,7 +44,7 @@ export async function opcoesPixDoDia(
   for (const lojaId of lojaIds) resultado[lojaId] = []
   if (lojaIds.length === 0) return resultado
 
-  const [contas, chaves] = await Promise.all([
+  const [contas, chaves, pessoasComChave] = await Promise.all([
     fetchAll<{ id: string; nome: string; chave_pix: string | null; titular: string | null; ativa: boolean | null; loja_id: string | null }>(
       (from, to) => supabase.from('contas')
         .select('id, nome, chave_pix, titular, ativa, loja_id')
@@ -61,18 +61,43 @@ export async function opcoesPixDoDia(
         .order('id')
         .range(from, to),
     ),
+    // Chave guardada no próprio cadastro (pessoas.chave_pix): é a que o botão
+    // "PIX do dia para esta conta" usa quando o fornecedor não tem chave em
+    // pessoa_chaves_pix. Sem listar aqui, a tela de Contas não mostrava a escolha.
+    fetchAll<{ id: string; nome: string; chave_pix: string | null; tipo: string | null }>(
+      (from, to) => supabase.from('pessoas')
+        .select('id, nome, chave_pix, tipo')
+        .in('tipo', ['fornecedor', 'ambos'])
+        .not('chave_pix', 'is', null)
+        .order('id')
+        .range(from, to),
+    ),
   ])
 
   const deFornecedor: OpcaoPix[] = []
+  const chavesVistas = new Set<string>()
   for (const k of chaves) {
     const p = Array.isArray(k.pessoas) ? k.pessoas[0] : k.pessoas
     if (!p) continue
     if (p.tipo !== 'fornecedor' && p.tipo !== 'ambos') continue
+    if (k.chave) chavesVistas.add(String(k.chave).trim().toLowerCase())
     deFornecedor.push({
       id: `chave:${k.id}`,
       rotulo: `${p.nome}${k.favorecido && k.favorecido !== p.nome ? ` (${k.favorecido})` : ''} — ${k.chave}${k.banco ? ` · ${k.banco}` : ''}`,
       chave: k.chave as string,
       titular: k.favorecido ?? p.nome,
+      origem: 'fornecedor',
+    })
+  }
+  for (const p of pessoasComChave) {
+    const chave = String(p.chave_pix ?? '').trim()
+    if (!chave) continue
+    if (chavesVistas.has(chave.toLowerCase())) continue // já aparece pela tabela de chaves extras
+    deFornecedor.push({
+      id: `pessoa:${p.id}`,
+      rotulo: `${p.nome} — ${chave}`,
+      chave,
+      titular: p.nome,
       origem: 'fornecedor',
     })
   }

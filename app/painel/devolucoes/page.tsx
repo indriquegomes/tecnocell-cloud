@@ -1,4 +1,5 @@
 import { createServiceClient, fetchAll, fetchAllIn } from '@/lib/supabase/server'
+import { contaDaForma } from '@/lib/conta-da-forma'
 import { hojeSP } from '@/lib/utils'
 import { lojasDoUsuario } from '@/lib/lojas-usuario'
 import { DevolucoesClient, type ItemDevolucaoLinha } from './DevolucoesClient'
@@ -140,6 +141,23 @@ export default async function DevolucoesPage({
     .eq('ativa', true)
     .order('nome')
 
+  // Conta certa do reembolso por loja e por tipo, resolvida com a MESMA regra do
+  // dinheiro (`contaDaForma`: rota forma/loja → conta da forma). Antes a tela chutava
+  // pelo NOME da conta e o PIX sugeria a conta do cartão.
+  const contaSugeridaPorLoja: Record<string, { pix?: string; debito?: string; credito?: string }> = {}
+  for (const l of todasLojas) {
+    const [pix, debito, credito] = await Promise.all([
+      contaDaForma(supabase, 'pix', l.id),
+      contaDaForma(supabase, 'cartao_debito', l.id),
+      contaDaForma(supabase, 'cartao_credito', l.id),
+    ])
+    contaSugeridaPorLoja[l.nome] = {
+      pix: pix ?? undefined,
+      debito: debito ?? undefined,
+      credito: credito ?? undefined,
+    }
+  }
+
   return (
     <DevolucoesClient
       linhas={linhasParaTela.map((l) => ({ ...l, estorno: estornoPorDev[l.devolucao_id] ?? null }))}
@@ -153,6 +171,7 @@ export default async function DevolucoesPage({
         nome: c.nome as string,
         loja: (c.loja_id ? nomeLoja[c.loja_id as string] : null) ?? null,
       }))}
+      contaSugeridaPorLoja={contaSugeridaPorLoja}
     />
   )
 }

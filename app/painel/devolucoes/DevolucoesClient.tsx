@@ -103,6 +103,7 @@ type Step = 'buscar' | 'itens' | 'confirmar'
 // ── Componente principal ───────────────────────────────────────────────────────
 export function DevolucoesClient({
   linhas, lojas, filtros, vendaInicial = null, contas = [], totais, limitado = false,
+  contaSugeridaPorLoja = {},
 }: {
   linhas: ItemDevolucaoLinha[]
   lojas: string[]
@@ -115,6 +116,10 @@ export function DevolucoesClient({
   vendaInicial?: string | null
   /** contas de banco — de qual sai o reembolso em PIX/cartão (dinheiro sai da gaveta) */
   contas?: { id: string; nome: string; loja: string | null }[]
+  /** Conta certa por loja e por tipo de reembolso, resolvida no servidor pela mesma
+      regra do dinheiro (rota forma/loja). Sem isso, o chute era pelo NOME da conta
+      e comprava a conta de cartão num reembolso em PIX. */
+  contaSugeridaPorLoja?: Record<string, { pix?: string; debito?: string; credito?: string }>
 }) {
   const router = useRouter()
 
@@ -343,6 +348,10 @@ export function DevolucoesClient({
   const lojaDaDevolucao = venda ? (linhas.find((l) => l.venda_id === venda.id)?.loja ?? '') : ''
   const contaSugerida = (tipo: string): string => {
     if (!precisaConta(tipo)) return ''
+    // 1) conta resolvida no servidor pela regra do dinheiro (rota forma/loja)
+    const daRegra = lojaDaDevolucao ? contaSugeridaPorLoja[lojaDaDevolucao]?.[tipo as 'pix' | 'debito' | 'credito'] : ''
+    if (daRegra) return daRegra
+    // 2) chute antigo pelo NOME da conta, só como último recurso
     const alvo = tipo === 'pix' ? 'pix' : tipo === 'debito' ? 'ton' : 'pagbank'
     const daLoja = contas.filter((c) => !lojaDaDevolucao || c.loja === lojaDaDevolucao)
     const casa = (lista: typeof contas) => lista.find((c) => c.nome.toLowerCase().includes(alvo))
