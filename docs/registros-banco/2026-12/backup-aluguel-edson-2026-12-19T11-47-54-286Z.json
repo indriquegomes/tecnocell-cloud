@@ -1,0 +1,79 @@
+{
+ "feitoEm": "2026-12-19T11:47:54.286Z",
+ "linhas_antes": [
+  {
+   "id": "1412618e-2a47-488d-9e8d-a925f0276356",
+   "valor": 2600,
+   "descricao": "aluguel loja petropolis (3/13)",
+   "status": "pendente"
+  },
+  {
+   "id": "cff8fd0d-50f1-4893-953b-8c71ab11e598",
+   "valor": 2600,
+   "descricao": "aluguel loja petropolis (4/13)",
+   "status": "pendente"
+  },
+  {
+   "id": "03ee3497-bf7a-44b5-b0e9-de0e31b35461",
+   "valor": 2600,
+   "descricao": "aluguel loja petropolis (5/13)",
+   "status": "pendente"
+  },
+  {
+   "id": "aac8d55a-9e0c-4b3f-94df-9f58eeac443a",
+   "valor": 2600,
+   "descricao": "aluguel loja petropolis (6/13)",
+   "status": "pendente"
+  },
+  {
+   "id": "c46eff11-19ea-4afc-93d4-4662a6b392b6",
+   "valor": 2600,
+   "descricao": "aluguel loja petropolis (9/13)",
+   "status": "pendente"
+  },
+  {
+   "id": "43e79e57-32c6-4ee5-9f38-144dd034b728",
+   "valor": 2600,
+   "descricao": "aluguel loja petropolis (10/13)",
+   "status": "pendente"
+  },
+  {
+   "id": "ec9e4e9f-d1a7-4234-8a07-3eb235ab81e1",
+   "valor": 2600,
+   "descricao": "aluguel loja petropolis (11/13)",
+   "status": "pendente"
+  },
+  {
+   "id": "b2c072fa-6397-4935-a258-324874fd8a58",
+   "valor": 2600,
+   "descricao": "aluguel loja petropolis (12/13)",
+   "status": "pendente"
+  },
+  {
+   "id": "1110248e-474a-4cfd-901c-9b447114475b",
+   "valor": 2600,
+   "descricao": "aluguel loja petropolis (13/13)",
+   "status": "pendente"
+  },
+  {
+   "id": "6c4459a9-cc1a-458a-ad78-459ed3b809c8",
+   "valor": 2600,
+   "descricao": "aluguel loja petropolis (2/13)",
+   "status": "pendente"
+  },
+  {
+   "id": "8ca4f6ea-a4f1-4eea-be1a-69de38c78ec3",
+   "valor": 2600,
+   "descricao": "aluguel loja petropolis (7/13)",
+   "status": "pendente"
+  },
+  {
+   "id": "6d071ad0-17cc-4c74-b5a3-0feb55212635",
+   "valor": 2600,
+   "descricao": "aluguel loja petropolis (8/13)",
+   "status": "pendente"
+  }
+ ],
+ "pessoa_id": "caffd4e4-bb61-49fb-b764-afdb8e148103",
+ "DESFAZER": "update lancamentos set pessoa_id = null where id in ('1412618e-2a47-488d-9e8d-a925f0276356','cff8fd0d-50f1-4893-953b-8c71ab11e598','03ee3497-bf7a-44b5-b0e9-de0e31b35461','aac8d55a-9e0c-4b3f-94df-9f58eeac443a','c46eff11-19ea-4afc-93d4-4662a6b392b6','43e79e57-32c6-4ee5-9f38-144dd034b728','ec9e4e9f-d1a7-4234-8a07-3eb235ab81e1','b2c072fa-6397-4935-a258-324874fd8a58','1110248e-474a-4cfd-901c-9b447114475b','6c4459a9-cc1a-458a-ad78-459ed3b809c8','8ca4f6ea-a4f1-4eea-be1a-69de38c78ec3','6d071ad0-17cc-4c74-b5a3-0feb55212635')"
+}

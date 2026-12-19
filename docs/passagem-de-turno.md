@@ -6,9 +6,46 @@
 >
 > Regras do projeto: `AGENTS.md`. Como o sistema funciona: `docs/mapa/`.
 
-**Última atualização:** 19/12/2026 — o financeiro voltou a aceitar "INOVA" como fornecedor: ficha duplicada com cópia inativa não bloqueia mais o lançamento (`lib/pessoa-por-nome.ts`).
+**Última atualização:** 19/12/2026 (tarde) — arrumação de cadastro: fichas duplicadas vazias apagadas, pagamento do "h20" (zero em vez de letra O) juntado no H2O, dívida fantasma de R$ 615,90 cancelada e aluguel do Edson Canedo ligado à ficha. conferir-divida-fornecedor: 0 problemas.
 
-## Rodada de 19/12/2026 — "Fornecedor não tem cadastro" no INOVA (ficha duplicada inativa)
+## Rodada de 19/12/2026 (tarde) — arrumação do cadastro (pedido do dono: "deixa tudo padrão")
+
+**Fichas duplicadas vazias apagadas** (`scripts/arquivo/apagar-fichas-duplicadas-vazias.mjs`):
+- `inova` (0dcb7839…, cópia inativa) — a boa é a INOVA (63fcac1f);
+- `WALLACE SAMPAIO PIMENTEL` (6974ea0b…, cópia inativa) — a boa é Wallace Sampaio
+  Pimentel (6a450c0e, com CPF).
+Nenhuma das duas tinha uma referência sequer (lançamentos, vendas, créditos, chaves, notas,
+pedidos, OS, encomendas). Backup com as linhas completas:
+`docs/registros-banco/2026-12/backup-apagar-fichas-duplicadas-2026-12-19T11-46-20-763Z.json`.
+Ficou **um** nome repetido: `nova opcao` — e os dois são ATIVOS e têm histórico (o com CPF
+tem 102 vendas, 23 lançamentos, 23 créditos e 3 pedidos; o sem CPF tem 13 lançamentos). Não
+foi mexido: precisa o dono dizer se são o mesmo cliente e qual ficha fica.
+
+**"h20" (zero no lugar da letra O) juntado no H2O** — `scripts/arquivo/padronizar-h2o-h20-e-fantasma-615.mjs`:
+o cadastro `h20` (1ba40682…, criado por engano em 05/12) tinha 8 linhas: 4 "PAGAMENTO DE
+MERCADORIA" pagos em PIX (R$ 3.095,17 · R$ 418,00 · R$ 2.592,40 · R$ 1.389,62) e 4
+créditos negativos que o abatimento gerou porque o cadastro não tem nota. As 8 linhas
+passaram para o H2O (698ca68b…) e o cadastro `h20` foi apagado. Saldo do H2O em aberto:
+**R$ −9.007,62** em 23 linhas (crédito — antes eram R$ −1.512,43 no H2O mais R$ −7.495,19
+presos no h20).
+
+**Dívida fantasma de R$ 615,90 cancelada** — linha `c8d6c617` ("PAGAMENTO DE MERCADORIA",
+pagar pendente, H2O, sem `pessoa_id`, criada em 17/12 20:45 por João Vítor Maximiano
+França). É o mesmo R$ 615,90 do PIX do dia que o fechamento de Teresópolis já abateu às
+20:14:24 na NOTA 152. Cancelada e ligada ao H2O — por nome, ela só servia para criar
+dívida falsa.
+
+**Aluguel do Edson Canedo ligado à ficha** — `scripts/arquivo/ligar-aluguel-edson-canedo.mjs`:
+as 12 parcelas pendentes do "aluguel loja petropolis" (R$ 2.600,00 cada, R$ 31.200,00)
+estavam só pelo nome; a ficha Edson Canedo (caffd4e4…) existe e as duas parcelas antigas
+pagas já estavam nela. Agora estão as 12 também.
+
+**Conferido depois:** `node scripts/conferir-divida-fornecedor.mjs` → **PROBLEMAS
+ENCONTRADOS: 0** (todos os fornecedores com "por ID" igual a "por NOME");
+`conferir-vale-tela-vs-banco.mjs` → 10 iguais, 0 dobrados, 0 diferenças;
+`conferir-fiado-por-cliente.mjs` → 0 fiado sem dono (1 ligado só pela venda);
+`npm run verificar` exit 0. Os scripts `qa-invariantes.mjs` e `qa-ligacoes.mjs` continuam
+sem rodar porque exigem `SUPABASE_ACCESS_TOKEN`, que não está no ambiente.
 
 **O que o dono reportou:** o sistema não deixava lançar pagamento do INOVA: "fala que
 fornecedor não tem cadastro aqui".
