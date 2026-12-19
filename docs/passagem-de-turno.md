@@ -6,7 +6,7 @@
 >
 > Regras do projeto: `AGENTS.md`. Como o sistema funciona: `docs/mapa/`.
 
-**Última atualização:** 19/12/2026 (tarde) — conferência do banco destravada: `qa-invariantes.mjs` e `qa-ligacoes.mjs` agora leem o `SUPABASE_ACCESS_TOKEN` de `.env.local`; falta o dono gerar o token. Arrumação de cadastro: fichas duplicadas vazias apagadas, pagamento do "h20" (zero em vez de letra O) juntado no H2O, dívida fantasma de R$ 615,90 cancelada e aluguel do Edson Canedo ligado à ficha. conferir-divida-fornecedor: 0 problemas.
+**Última atualização:** 19/12/2026 (tarde) — as duas conferências de banco rodaram pela primeira vez: qa-invariantes 46 OK / 3 falhas do mês, qa-ligacoes 34 OK / 1 falha do mês. Achado principal: 11 pagamentos de venda órfãos (R$ 297,00) deixados pela limpeza do teste e2e do PDV — teste corrigido; apagar as 11 linhas espera autorização. Também: 1 PIX de R$ 45,00 em 28/11 na chave encerrada da IG FRANCA (cliente RODOLFO SOARES pagou na chave velha), 2 notas vazias (153 e 158, ESPECIAIS SAO PAULO), chave Pix repetida nas duas contas principais ativas. Arrumação de cadastro: fichas duplicadas vazias apagadas, "h20" juntado no H2O, dívida fantasma de R$ 615,90 cancelada, aluguel do Edson Canedo ligado à ficha.
 
 ## Rodada de 19/12/2026 (tarde) — conferência do banco destravada
 
@@ -16,9 +16,48 @@ rodaram nesta máquina: o token de gestão do projeto não existe aqui nem em `.
 nem nas variáveis do Windows, nem no projeto da Vercel. Os dois passaram a ler o token
 também de `.env.local` (arquivo fora do git) e, quando ele falta, param com a mensagem
 dizendo onde criar (`https://supabase.com/dashboard/account/tokens`, token começando com
-`sbp_`). Falta o dono gerar o token e colar a linha `SUPABASE_ACCESS_TOKEN=sbp_...` em
-`.env.local`; depois é só rodar `npm run verificar:banco` e
-`node scripts/qa-ligacoes.mjs`. Commit `cc114cd0`.
+`sbp_`). O dono gerou o token em 19/12 e ele ficou em `.env.local` (fora do git); as duas
+conferências rodaram pela primeira vez. Commits `cc114cd0` (scripts) e `c5d2e96e` (e2e).
+
+**Resultado de `npm run verificar:banco` (qa-invariantes): 46 OK, 3 FALHA do mês + 3
+históricas.**
+
+- **11 pagamentos de venda sem venda — R$ 297,00** (`pagamentos_venda` cujo `venda_id` não
+  existe; todos R$ 27,00, forma FP001, entre 29/11 18:45 e 29/11 22:12 de Brasília). Causa
+  achada: a limpeza do `e2e/pdv.spec.ts` apagava `itens_venda` e `vendas` e **não** apagava
+  `pagamentos_venda` — cada execução do teste deixava um pagamento órfão. Corrigido no teste
+  (apaga o pagamento antes da venda, e falha de exclusão entra em `errosLimpeza`). As 11
+  linhas que já estão no banco **não** foram apagadas: é exclusão em produção, espera
+  autorização do dono.
+- **Chave Pix repetida entre contas — 1**: `Conta Principal Petrópolis (PagBank)`
+  (`24bff81f`) e `Conta Principal Teresópolis (PagBank)` (`46f729d4`) estão as duas ATIVAS e
+  as duas com a chave `67262680000192` (STOR ONE LTDA). Ler `docs/mapa/contas-e-pix.md`: a
+  conta é uma só; duas contas ativas com a mesma chave é cadastro, não dinheiro — decidir se
+  Teresópolis fica sem chave ou se as duas viram uma.
+- **Linha só com nome sem tipo — 1**: `pessoa_chaves_pix` `a5b0f4dc`, favorecido ARNALDO
+  RIBEIRO TAVARES FILHO (ficha ARNALDO MOTOBOY `6514946c`), `chave` nula e `tipo` nulo; as
+  outras 19 linhas de nome usam o tipo "Nome no comprovante".
+- Históricas (set/out, marcadas `hist`, nada tocado): 2 compras de mercadoria ainda na
+  categoria "Vendas" (H2O R$ 85,00 pago em 08/10 e R$ 612,00 cancelado em 26/11); 2 contas
+  com `valor_pago` acima do `valor` (ADL R$ 58,00 com R$ 135,00 pagos em 12/09; INOVA
+  R$ 769,90 com R$ 782,90 em 20/10); **6 PIX na chave da IG FRANCA (encerrada)** — 5 de
+  outubro (R$ 415,00, EDSON MIRANDA DA SILVA) e **1 novo: R$ 45,00 em 28/11 15:17 de
+  Brasília, pagador Rodolfo Soares de Oliveira Ramos**. Esse último caiu no fechamento de
+  Petrópolis de 28/11 como `naoIdentificado` (R$ 45,00), o cliente RODOLFO SOARES
+  (`63d91daf`) não tem venda nem fiado em novembro: é cliente pagando na chave velha, o
+  dinheiro não entra em conta da loja. Precisa o dono dizer se cobra do cliente.
+
+**Resultado de `node scripts/qa-ligacoes.mjs`: 34 OK, 1 FALHA do mês + 4 avisos.**
+
+- **2 notas sem item**: notas 153 e 158, fornecedor ESPECIAIS SAO PAULO (`64a962b5`),
+  criadas em 10/12, `valor_total` 0,00, `status` pendente, sem nenhuma linha em
+  `itens_nota_entrada`. Nota vazia sobrando do importador; apagar ou preencher (espera o
+  dono).
+- Avisos: 86 trocas guardando o nome antigo no texto (histórico), 10 comprovantes de
+  novembro sem valor lido, 1 nome com pendência e sem `pessoa_id` desde 11/2026 (é o próprio
+  Indrique Gomes França, 14 linhas, R$ 42.000,00 — provável retirada/empréstimo sem ficha) e
+  2 cadastros desligados com pendência (ALMA TECH ACESSÓRIOS R$ 1.236,00 e NYCOLAS SIQUEIRA
+  FERREIRA R$ 99,50).
 
 ## Rodada de 19/12/2026 (tarde) — arrumação do cadastro (pedido do dono: "deixa tudo padrão")
 
