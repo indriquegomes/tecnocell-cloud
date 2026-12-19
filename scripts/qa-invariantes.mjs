@@ -6,7 +6,26 @@
 //
 // Uso: SUPABASE_ACCESS_TOKEN=... node scripts/qa-invariantes.mjs
 // O token é de gestão do projeto (Management API), não fica no repositório.
-const TOKEN = process.env.SUPABASE_ACCESS_TOKEN
+import fs from 'node:fs'
+
+// O token é de gestão do projeto (Management API) e NÃO fica no repositório: leia do
+// ambiente ou de .env.local (que é gitignored, como as outras chaves). Para criar:
+// https://supabase.com/dashboard/account/tokens → Generate new token (começa com sbp_).
+function lerToken() {
+  if (process.env.SUPABASE_ACCESS_TOKEN) return process.env.SUPABASE_ACCESS_TOKEN.trim()
+  try {
+    const linha = fs.readFileSync('.env.local', 'utf8').split(/\r?\n/).find((l) => /^\s*SUPABASE_ACCESS_TOKEN\s*=/.test(l))
+    if (linha) return linha.slice(linha.indexOf('=') + 1).trim().replace(/^["']|["']$/g, '')
+  } catch { /* sem .env.local */ }
+  return ''
+}
+const TOKEN = lerToken()
+if (!TOKEN) {
+  console.error('Falta o SUPABASE_ACCESS_TOKEN.')
+  console.error('Crie um em https://supabase.com/dashboard/account/tokens (Generate new token) e cole em .env.local:')
+  console.error('  SUPABASE_ACCESS_TOKEN=sbp_...')
+  process.exit(2)
+}
 const URL = 'https://api.supabase.com/v1/projects/rbjwbfekkhebaschiqda/database/query'
 
 async function sql(query) {

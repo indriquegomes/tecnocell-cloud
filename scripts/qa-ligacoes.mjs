@@ -4,8 +4,28 @@
 // "a tela A está vendo o que o módulo B gravou?". Nasceu da revisão noturna: cada vez que
 // uma ponta não fala com a outra, o número na tela fica certo no banco e errado na vida.
 //
-// Uso: SUPABASE_ACCESS_TOKEN=... node scripts/qa-ligacoes.mjs   (só leitura)
-const TOKEN = process.env.SUPABASE_ACCESS_TOKEN
+// Uso: node scripts/qa-ligacoes.mjs   (só leitura)
+//
+// O token de gestão do projeto (Management API) NÃO fica no repositório: leia do
+// ambiente ou de .env.local (que é gitignored, como as outras chaves). Para criar:
+// https://supabase.com/dashboard/account/tokens → Generate new token (começa com sbp_).
+import fs from 'node:fs'
+
+function lerToken() {
+  if (process.env.SUPABASE_ACCESS_TOKEN) return process.env.SUPABASE_ACCESS_TOKEN.trim()
+  try {
+    const linha = fs.readFileSync('.env.local', 'utf8').split(/\r?\n/).find((l) => /^\s*SUPABASE_ACCESS_TOKEN\s*=/.test(l))
+    if (linha) return linha.slice(linha.indexOf('=') + 1).trim().replace(/^["']|["']$/g, '')
+  } catch { /* sem .env.local */ }
+  return ''
+}
+const TOKEN = lerToken()
+if (!TOKEN) {
+  console.error('Falta o SUPABASE_ACCESS_TOKEN.')
+  console.error('Crie um em https://supabase.com/dashboard/account/tokens (Generate new token) e cole em .env.local:')
+  console.error('  SUPABASE_ACCESS_TOKEN=sbp_...')
+  process.exit(2)
+}
 const URL = 'https://api.supabase.com/v1/projects/rbjwbfekkhebaschiqda/database/query'
 
 async function sql(query) {
