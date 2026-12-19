@@ -6,7 +6,19 @@
 >
 > Regras do projeto: `AGENTS.md`. Como o sistema funciona: `docs/mapa/`.
 
-**Última atualização:** 19/12/2026 (tarde) — arrumação de cadastro: fichas duplicadas vazias apagadas, pagamento do "h20" (zero em vez de letra O) juntado no H2O, dívida fantasma de R$ 615,90 cancelada e aluguel do Edson Canedo ligado à ficha. conferir-divida-fornecedor: 0 problemas.
+**Última atualização:** 19/12/2026 (tarde) — conferência do banco destravada: `qa-invariantes.mjs` e `qa-ligacoes.mjs` agora leem o `SUPABASE_ACCESS_TOKEN` de `.env.local`; falta o dono gerar o token. Arrumação de cadastro: fichas duplicadas vazias apagadas, pagamento do "h20" (zero em vez de letra O) juntado no H2O, dívida fantasma de R$ 615,90 cancelada e aluguel do Edson Canedo ligado à ficha. conferir-divida-fornecedor: 0 problemas.
+
+## Rodada de 19/12/2026 (tarde) — conferência do banco destravada
+
+`scripts/qa-invariantes.mjs` (50 invariantes, só leitura) e `scripts/qa-ligacoes.mjs`
+(ligação entre telas, só leitura) exigiam `SUPABASE_ACCESS_TOKEN` no ambiente e nunca
+rodaram nesta máquina: o token de gestão do projeto não existe aqui nem em `.env.local`,
+nem nas variáveis do Windows, nem no projeto da Vercel. Os dois passaram a ler o token
+também de `.env.local` (arquivo fora do git) e, quando ele falta, param com a mensagem
+dizendo onde criar (`https://supabase.com/dashboard/account/tokens`, token começando com
+`sbp_`). Falta o dono gerar o token e colar a linha `SUPABASE_ACCESS_TOKEN=sbp_...` em
+`.env.local`; depois é só rodar `npm run verificar:banco` e
+`node scripts/qa-ligacoes.mjs`. Commit `cc114cd0`.
 
 ## Rodada de 19/12/2026 (tarde) — arrumação do cadastro (pedido do dono: "deixa tudo padrão")
 
