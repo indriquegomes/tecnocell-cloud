@@ -6,7 +6,48 @@
 >
 > Regras do projeto: `AGENTS.md`. Como o sistema funciona: `docs/mapa/`.
 
-**Última atualização:** 19/12/2026 (tarde) — as duas conferências de banco rodaram pela primeira vez: qa-invariantes 46 OK / 3 falhas do mês, qa-ligacoes 34 OK / 1 falha do mês. Achado principal: 11 pagamentos de venda órfãos (R$ 297,00) deixados pela limpeza do teste e2e do PDV — teste corrigido; apagar as 11 linhas espera autorização. Também: 1 PIX de R$ 45,00 em 28/11 na chave encerrada da IG FRANCA (cliente RODOLFO SOARES pagou na chave velha), 2 notas vazias (153 e 158, ESPECIAIS SAO PAULO), chave Pix repetida nas duas contas principais ativas. Arrumação de cadastro: fichas duplicadas vazias apagadas, "h20" juntado no H2O, dívida fantasma de R$ 615,90 cancelada, aluguel do Edson Canedo ligado à ficha.
+**Última atualização:** 19/12/2026 (tarde) — **foco em dezembro, por ordem do dono: mês
+passado (set/out e novembro) não se mexe mais.** As duas conferências de banco rodaram: depois
+das correções de hoje o qa-invariantes está em **48 OK / 1 falha**, e a falha é de novembro
+(11 pagamentos de venda órfãos de 29/11, R$ 297,00). Dezembro fechou a conferência de
+invariantes sem falha nenhuma. qa-ligacoes: 34 OK / 1 falha (as duas notas vazias 153 e 158,
+de 10/12) + 4 avisos. Arrumação de cadastro: fichas duplicadas vazias apagadas, "h20" juntado
+no H2O, dívida fantasma de R$ 615,90 cancelada, aluguel do Edson Canedo ligado à ficha, tipo
+da chave de nome do ARNALDO RIBEIRO TAVARES FILHO preenchido.
+
+## Rodada de 19/12/2026 (tarde) — foco em dezembro
+
+Ordem do dono: "não quero nada de mês passado agora, vamos focar em dezembro". O que sobrou
+das duas conferências em setembro, outubro e novembro fica como está (registrado abaixo, sem
+ação): as 11 linhas de `pagamentos_venda` órfãs de 29/11 (R$ 297,00), as duas compras de
+mercadoria na categoria Vendas, as duas contas com `valor_pago` acima do `valor` e os 6 PIX
+na chave encerrada da IG FRANCA (inclusive o R$ 45,00 de 28/11 do RODOLFO SOARES). O teste
+e2e do PDV já não deixa pagamento órfão (commit `c5d2e96e`).
+
+**Feito hoje, só de dezembro:**
+
+- **Chave de nome do ARNALDO RIBEIRO TAVARES FILHO** (`pessoa_chaves_pix` `a5b0f4dc`, ficha
+  ARNALDO MOTOBOY `6514946c`, criada em 07/12): `tipo` estava nulo; preenchido
+  "Nome no comprovante", igual às outras 13 linhas sem chave
+  (`scripts/arquivo/preencher-tipo-chave-arnaldo.mjs`, backup em
+  `docs/registros-banco/2026-12/backup-tipo-chave-arnaldo-2026-12-19T12-33-58-925Z.json`).
+- **Régua 2 do qa-invariantes (chave Pix repetida entre contas)**: passou a acusar só quando
+  os **titulares são diferentes**. A chave que recebe o PIX das duas lojas é a mesma conta
+  (STOR ONE LTDA, chave `67262680000192`), cadastrada uma vez por loja porque o "PIX do dia
+  para esta conta" lista a conta da própria loja (`lib/pix-do-dia-bot.ts`). Não era erro.
+- **Dezembro sem falha no qa-invariantes.** `npm run verificar:banco` agora: 48 OK / 1 falha
+  (a de novembro).
+
+**Pendências de dezembro esperando o dono:**
+
+1. Notas **153 e 158** (ESPECIAIS SAO PAULO, criadas em 10/12, `valor_total` 0,00, pendentes,
+   sem item): apagar ou preencher.
+2. **NYCOLAS SIQUEIRA FERREIRA** (`68ade4f1`) — fiado #16424, R$ 99,50, vencido em 01/12,
+   pendente numa ficha **desligada** (7 vendas): reativar a ficha ou cobrar.
+3. **Pró-labore no nome do dono sem `pessoa_id`**: 14 linhas, R$ 42.000,00 — 2 de dezembro
+   (R$ 4.000,00 Petrópolis + R$ 2.000,00 Teresópolis, vencimento 30/12) e 12 já agendadas até
+   06/2027. Existe a ficha Indrique Gomes França (`63ff81ae`, CPF 07945454755): ligar ou
+   deixar por nome.
 
 ## Rodada de 19/12/2026 (tarde) — conferência do banco destravada
 

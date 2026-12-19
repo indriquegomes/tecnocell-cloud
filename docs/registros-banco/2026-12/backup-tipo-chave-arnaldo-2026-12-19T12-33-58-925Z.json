@@ -1,0 +1,14 @@
+{
+ "feitoEm": "2026-12-19T12:33:58.925Z",
+ "linha_antes": {
+  "id": "a5b0f4dc-2381-4a37-84f1-2c56d96b01a4",
+  "pessoa_id": "6514946c315710559f6efeb6",
+  "chave": null,
+  "tipo": null,
+  "favorecido": "ARNALDO RIBEIRO TAVARES FILHO",
+  "banco": null,
+  "ativo": true,
+  "created_at": "2026-12-07T16:45:18.25053+00:00"
+ },
+ "DESFAZER": "update pessoa_chaves_pix set tipo = null where id = 'a5b0f4dc-2381-4a37-84f1-2c56d96b01a4'"
+}

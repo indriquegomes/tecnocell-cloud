@@ -46,8 +46,12 @@ function check(nome, ok, detalhe = '', hist = false) { checks.push({ nome, ok, d
 const r1 = await um(`select count(*) n from contas where chave_pix is not null and (titular is null or trim(titular) = '')`)
 check('conta com chave Pix também tem titular', Number(r1.n) === 0, `${r1.n} sem titular`)
 
-const r2 = await um(`select count(*) n from (select chave_pix from contas where chave_pix is not null group by 1 having count(*) > 1) x`)
-check('nenhuma chave Pix repetida entre contas', Number(r2.n) === 0, `${r2.n} repetida(s)`)
+// A mesma chave em duas contas só é erro quando os titulares são diferentes: a chave que
+// recebe o PIX das duas lojas é a MESMA conta (STOR ONE LTDA), cadastrada uma vez por loja
+// porque o "PIX do dia para esta conta" lista a conta da própria loja
+// (lib/pix-do-dia-bot.ts). Titular igual = mesma conta vista por duas lojas.
+const r2 = await um(`select count(*) n from (select chave_pix from contas where chave_pix is not null group by 1 having count(distinct coalesce(titular,'')) > 1) x`)
+check('nenhuma chave Pix repetida entre contas', Number(r2.n) === 0, `${r2.n} chave(s) em titular diferente`)
 
 const r3 = await um(`select count(*) n from contas where numero_conta is not null and tipo not in ('banco')`)
 check('número de conta só em conta tipo banco', Number(r3.n) === 0, `${r3.n} fora`)
