@@ -47,6 +47,18 @@ ENCONTRADOS: 0** (todos os fornecedores com "por ID" igual a "por NOME");
 `npm run verificar` exit 0. Os scripts `qa-invariantes.mjs` e `qa-ligacoes.mjs` continuam
 sem rodar porque exigem `SUPABASE_ACCESS_TOKEN`, que não está no ambiente.
 
+**Cruzamento das telas que dependem do que foi mudado** (`scripts/arquivo/verificar-alinhamento-19-12.mjs`,
+só lê): nomes repetidos entre fichas ATIVAS = só `nova opcao` (as duas usadas — decisão do
+dono) · lançamento com `pessoa_id` que não existe mais = 0 · pagar pendente só pelo nome
+com ficha existente = 0 · ficha INOVA ativa e com CNPJ · PIX do dia das duas lojas na
+chave do INOVA e o comprovante casa com a ficha (conferido também no fechamento de
+18/12 de Teresópolis: R$ 3.872,70 abatidos) · H2O pendente por id = por nome =
+R$ −9.007,62, `h20` apagado, linha de R$ 615,90 cancelada · lembretes de pagamento às
+05:00:00 e às 08:17–08:47 o dono marcou 6 dos 8 como pagos, sobrando 2 pendentes
+corretamente · caixas abertos de 19/12 sem trava de retirada: Petrópolis com PIX igual aos
+comprovantes (diferença R$ 0,00) e Teresópolis com R$ 12,00 a mais no PIX lançado
+(R$ 385,00 contra R$ 373,00) — dia em andamento, o comprovante pode ainda chegar.
+
 **O que o dono reportou:** o sistema não deixava lançar pagamento do INOVA: "fala que
 fornecedor não tem cadastro aqui".
 
