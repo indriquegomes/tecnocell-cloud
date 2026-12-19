@@ -1,0 +1,16 @@
+{
+ "feitoEm": "2026-12-19T16:28:44.750Z",
+ "linha_antes": {
+  "id": "a5cb930e-2079-4dd7-ad46-2a7877635a99",
+  "perfil_id": "ba49bb9e-22d8-4e47-b491-43f6c2b8ada4",
+  "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+  "dia": 2,
+  "entrada": "09:00:00",
+  "saida": "19:00:00",
+  "ativo": true,
+  "created_at": "2026-12-14T13:10:13.620293+00:00",
+  "pausa_inicio": null,
+  "pausa_fim": null
+ },
+ "DESFAZER": "update escalas set pausa_inicio = null, pausa_fim = null where id = 'a5cb930e-2079-4dd7-ad46-2a7877635a99'"
+}

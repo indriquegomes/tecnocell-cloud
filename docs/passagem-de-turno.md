@@ -19,6 +19,18 @@ duplicadas vazias apagadas, "h20" juntado no
 H2O, dívida fantasma de R$ 615,90 cancelada, aluguel do Edson Canedo ligado à ficha, tipo da
 chave de nome do ARNALDO RIBEIRO TAVARES FILHO preenchido.
 
+## Rodada de 19/12/2026 (tarde) — almoço de terça na escala da Isabella
+
+Pedido do dono: "ajustar horário Isabella de terça (adicionar almoço de 13 às 14h)". Isabella
+Beatriz Ferreira de Assumpcao (perfil `ba49bb9e`), Petrópolis: a linha de **terça**
+(`escalas.dia = 2`, `a5cb930e`) era a única das cinco sem pausa (segunda, quarta, sexta e
+sábado já tinham). Gravado `pausa_inicio 13:00:00` e `pausa_fim 14:00:00`; o turno planejado
+de terça cai de 10h para 9h (entrada 09:00, saída 19:00).
+`scripts/arquivo/ajustar-escala-isabella-terca-almoco.mjs`, backup
+`docs/registros-banco/2026-12/backup-escala-isabella-terca-2026-12-19T16-28-44-750Z.json`.
+Cobertura de terça 13:00–14:00 em Petrópolis continua com Brunna Furtado Gonçalves, Marcel
+Eduardo De Azevedo Zampini e Maria Eduarda Kappler da Silva.
+
 ## Rodada de 19/12/2026 (tarde) — quatro baixas de fiado em PIX que eram dinheiro (Petrópolis)
 
 O dono avisou: quitou em PIX, mas recebeu em dinheiro. Caixa de Petrópolis `7131b354`
