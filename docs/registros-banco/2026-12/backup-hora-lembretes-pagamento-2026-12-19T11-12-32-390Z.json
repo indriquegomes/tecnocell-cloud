@@ -1,0 +1,205 @@
+{
+ "feitoEm": "2026-12-19T11:12:32.390Z",
+ "nova_hora": "05:00:00",
+ "antes": [
+  {
+   "id": "a79ddcf3-36b2-4e1a-bcdc-51dd0c780887",
+   "titulo": "Pagamento: BRUNNA FURTADO GONÇALVES",
+   "descricao": "PIX",
+   "perfil_id": "2f248009-d04e-4567-a616-3a910b9d2fd6",
+   "cargo_id": null,
+   "hora": "09:00:00",
+   "dias": [
+    6
+   ],
+   "ativo": true,
+   "criado_por": null,
+   "created_at": "2026-09-09T16:39:41.431908+00:00",
+   "updated_at": "2026-10-29T15:53:59.505508+00:00",
+   "tipo": "pagamento",
+   "valor": 656,
+   "chave_pix": "63999373000138"
+  },
+  {
+   "id": "35eca971-a4dc-4c41-8b23-ff0a27ad359a",
+   "titulo": "Pagamento: ERICK ALVES DE MATTOS",
+   "descricao": "PIX",
+   "perfil_id": "45da9f4c-ebcb-455d-8e72-351d9a3990e9",
+   "cargo_id": null,
+   "hora": "09:00:00",
+   "dias": [
+    6
+   ],
+   "ativo": true,
+   "criado_por": null,
+   "created_at": "2026-09-09T16:39:41.431908+00:00",
+   "updated_at": "2026-10-29T15:53:59.505508+00:00",
+   "tipo": "pagamento",
+   "valor": 950,
+   "chave_pix": "11959579711"
+  },
+  {
+   "id": "3764aea2-78f4-4e78-a5f5-9018c24693f2",
+   "titulo": "Pagamento: Giovane Rego da Silva",
+   "descricao": "Aviso de sabado. Valor varia por semana — lancar na mao com o valor combinado.",
+   "perfil_id": "b45d68b4-dd1c-486d-a292-d5b62694b849",
+   "cargo_id": null,
+   "hora": "09:00:00",
+   "dias": [
+    6
+   ],
+   "ativo": true,
+   "criado_por": null,
+   "created_at": "2026-10-28T13:08:18.533328+00:00",
+   "updated_at": "2026-11-09T02:50:27.89957+00:00",
+   "tipo": "pagamento",
+   "valor": null,
+   "chave_pix": null
+  },
+  {
+   "id": "02a33ff7-5ed1-4300-b595-9a52b7791736",
+   "titulo": "Pagamento: Isaac Bento Morelli",
+   "descricao": "PIX",
+   "perfil_id": "560f4f16-8979-4011-94f6-aa0b90953ed2",
+   "cargo_id": null,
+   "hora": "09:00:00",
+   "dias": [
+    6
+   ],
+   "ativo": true,
+   "criado_por": null,
+   "created_at": "2026-09-09T16:39:41.431908+00:00",
+   "updated_at": "2026-10-28T16:19:28.448486+00:00",
+   "tipo": "pagamento",
+   "valor": 600,
+   "chave_pix": null
+  },
+  {
+   "id": "84761e13-1b56-4d31-9d7d-3f1703ad5864",
+   "titulo": "Pagamento: ISABELA PONCIANO CAMARA",
+   "descricao": null,
+   "perfil_id": null,
+   "cargo_id": null,
+   "hora": "09:00:00",
+   "dias": [
+    6
+   ],
+   "ativo": false,
+   "criado_por": null,
+   "created_at": "2026-09-09T17:30:05.643228+00:00",
+   "updated_at": "2026-10-29T18:13:46.769647+00:00",
+   "tipo": "pagamento",
+   "valor": null,
+   "chave_pix": "24993117516"
+  },
+  {
+   "id": "1fe70a6e-680a-4c76-8c14-e45a68576ae5",
+   "titulo": "Pagamento: ISABELLA PEREIRA BULHÕES",
+   "descricao": "PIX",
+   "perfil_id": null,
+   "cargo_id": null,
+   "hora": "09:00:00",
+   "dias": [
+    6
+   ],
+   "ativo": false,
+   "criado_por": null,
+   "created_at": "2026-09-09T17:30:05.643228+00:00",
+   "updated_at": "2026-09-09T17:30:05.643228+00:00",
+   "tipo": "pagamento",
+   "valor": null,
+   "chave_pix": "21968948258"
+  },
+  {
+   "id": "1ed67ba1-c579-4c7c-a661-fc32f31bf104",
+   "titulo": "Pagamento: Lucas da Silva Mello",
+   "descricao": "Aviso de sabado. Valor varia por semana — lancar na mao com o valor combinado.",
+   "perfil_id": "00475e4c-d148-4868-8766-b60b7222ebce",
+   "cargo_id": null,
+   "hora": "09:00:00",
+   "dias": [
+    6
+   ],
+   "ativo": true,
+   "criado_por": null,
+   "created_at": "2026-10-28T16:27:55.916395+00:00",
+   "updated_at": "2026-11-09T02:50:27.89957+00:00",
+   "tipo": "pagamento",
+   "valor": null,
+   "chave_pix": null
+  },
+  {
+   "id": "6b9c7601-aa59-4387-a9d7-dbdbf894632c",
+   "titulo": "Pagamento: MARIA EDUARDA KAPPLER DA SILVA",
+   "descricao": "PIX",
+   "perfil_id": "c6093774-8d38-4bea-8f42-10cca2189e3c",
+   "cargo_id": null,
+   "hora": "09:00:00",
+   "dias": [
+    6
+   ],
+   "ativo": true,
+   "criado_por": null,
+   "created_at": "2026-09-09T16:39:41.431908+00:00",
+   "updated_at": "2026-10-29T11:54:42.245011+00:00",
+   "tipo": "pagamento",
+   "valor": 623.08,
+   "chave_pix": "64001237000170"
+  },
+  {
+   "id": "e213be37-86ca-4b37-b3a1-f0d9c983914f",
+   "titulo": "Pagamento: MARIANA VILA REAL CASTELLI",
+   "descricao": "PIX",
+   "perfil_id": "4b6fe389-0c65-4af9-9dbd-b4f788e2b6c0",
+   "cargo_id": null,
+   "hora": "09:00:00",
+   "dias": [
+    6
+   ],
+   "ativo": true,
+   "criado_por": null,
+   "created_at": "2026-09-09T16:39:41.431908+00:00",
+   "updated_at": "2026-10-29T15:53:59.505508+00:00",
+   "tipo": "pagamento",
+   "valor": 611.54,
+   "chave_pix": "63886068000130"
+  },
+  {
+   "id": "4400f6f8-0f16-4535-bfee-af5b21b94a56",
+   "titulo": "Pagamento: Nikollas Bernardo Leocadio",
+   "descricao": "PIX",
+   "perfil_id": "145dba40-7602-47d8-b922-27f1389c7341",
+   "cargo_id": null,
+   "hora": "09:00:00",
+   "dias": [
+    6
+   ],
+   "ativo": true,
+   "criado_por": null,
+   "created_at": "2026-09-09T16:39:41.431908+00:00",
+   "updated_at": "2026-10-28T01:03:29.121171+00:00",
+   "tipo": "pagamento",
+   "valor": 720,
+   "chave_pix": "cc33285c-99f7-4587-ade7-5e997f0c2684"
+  },
+  {
+   "id": "9de764cb-e667-4d5b-b28b-acd140d91047",
+   "titulo": "Pagamento: Vitória Ranyelle de Paiva Silva",
+   "descricao": "PIX",
+   "perfil_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+   "cargo_id": null,
+   "hora": "09:00:00",
+   "dias": [
+    6
+   ],
+   "ativo": false,
+   "criado_por": null,
+   "created_at": "2026-09-09T17:30:05.643228+00:00",
+   "updated_at": "2026-10-29T15:53:59.505508+00:00",
+   "tipo": "pagamento",
+   "valor": null,
+   "chave_pix": "21975990316"
+  }
+ ],
+ "DESFAZER": "update lembretes set hora = <antes[].hora> where id = <antes[].id>"
+}

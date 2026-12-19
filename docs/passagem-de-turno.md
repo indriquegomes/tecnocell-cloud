@@ -6,7 +6,25 @@
 >
 > Regras do projeto: `AGENTS.md`. Como o sistema funciona: `docs/mapa/`.
 
-**Última atualização:** 18/12/2026 (noite) — caixa de Teresópolis: R$ 50,00 do RENAN BENTO CALASANS DOS SANTOS passou de PIX para dinheiro e a venda #20005 (LEONARDO ROCHA) foi cancelada com o reembolso fantasma de R$ 87,00. Gaveta do sistema foi para R$ 803,00 contra R$ 805,00 contados (sobram R$ 2,00).
+**Última atualização:** 19/12/2026 — os lembretes de pagamento passaram a começar às 05:00 (Brasília) em vez das 09:00, para o dono ver os avisos logo cedo no sábado.
+
+## Rodada de 19/12/2026 — avisos de pagamento passam a aparecer às 05:00
+
+**O que o dono pediu:** "pode por pra começar os avisos às 5am brasil". Ele perguntou
+antes por que os avisos de pagamento não estavam no app no sábado de manhã (08:08): a hora
+deles era **09:00** e o lembrete só entra na barra **depois da hora marcada**
+(`lib/lembretes.ts`, `pendentesDeHoje`: hoje e antes da hora é agenda, não lembrete — e
+ainda: só o master vê pagamento, e ele fica pendente até ser marcado, não desaparece no
+dia seguinte).
+
+**Feito** (`scripts/arquivo/ajustar-hora-lembretes-pagamento-5h.mjs --aplicar`): os **11**
+lembretes com `tipo = 'pagamento'` passaram de `hora = 09:00:00` para **`05:00:00`** (os 8
+ativos e os 3 pausados, para não ficarem diferentes quando forem reativados). A hora é
+comparada em minutos do dia no fuso de São Paulo (`hojeSP`), então 05:00:00 = 05:00 em
+Brasília — sem migration. Conferido pelo próprio cálculo do app: às 08:12 o
+`pendentesDeHoje` já devolvia os 8 pagamentos ativos como pendentes, todos com hora 05:00.
+Backup e DESFAZER:
+`docs/registros-banco/2026-12/backup-hora-lembretes-pagamento-2026-12-19T11-12-32-390Z.json`.
 
 ## Rodada de 18/12/2026 (noite) — caixa de Teresópolis: os R$ 50,00 do RENAN e os R$ 87,00 do LEONARDO
 
