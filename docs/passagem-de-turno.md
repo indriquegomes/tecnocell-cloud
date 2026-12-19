@@ -6,14 +6,41 @@
 >
 > Regras do projeto: `AGENTS.md`. Como o sistema funciona: `docs/mapa/`.
 
-**Última atualização:** 19/12/2026 (tarde) — **foco em dezembro, por ordem do dono: mês
-passado (set/out e novembro) não se mexe mais.** As duas conferências de banco rodaram: depois
-das correções de hoje o qa-invariantes está em **48 OK / 1 falha**, e a falha é de novembro
-(11 pagamentos de venda órfãos de 29/11, R$ 297,00). Dezembro fechou a conferência de
-invariantes sem falha nenhuma. qa-ligacoes: 34 OK / 1 falha (as duas notas vazias 153 e 158,
-de 10/12) + 4 avisos. Arrumação de cadastro: fichas duplicadas vazias apagadas, "h20" juntado
-no H2O, dívida fantasma de R$ 615,90 cancelada, aluguel do Edson Canedo ligado à ficha, tipo
-da chave de nome do ARNALDO RIBEIRO TAVARES FILHO preenchido.
+**Última atualização:** 19/12/2026 (tarde) — quatro baixas de fiado lançadas em PIX que
+foram recebidas em dinheiro no caixa aberto de Petrópolis (DENER PEDREIRA DE AMORIM ALMEIDA
+R$ 110,00 em três fiados e BRUNA ALVES R$ 82,00): movimentos passaram para Dinheiro, gaveta
+esperada de R$ 1.173,50 para R$ 1.365,50. Ficou R$ 3,00 em aberto no fiado #20265, esperando
+o dono. **Foco em dezembro, por ordem do dono: mês passado (set/out e novembro) não se mexe
+mais.** As duas conferências de banco rodaram: depois das correções de hoje o qa-invariantes
+está em **48 OK / 1 falha**, e a falha é de novembro (11 pagamentos de venda órfãos de 29/11,
+R$ 297,00) — dezembro fechou as invariantes sem falha nenhuma. qa-ligacoes: 34 OK / 1 falha
+(as duas notas vazias 153 e 158, de 10/12) + 4 avisos. Arrumação de cadastro: fichas
+duplicadas vazias apagadas, "h20" juntado no
+H2O, dívida fantasma de R$ 615,90 cancelada, aluguel do Edson Canedo ligado à ficha, tipo da
+chave de nome do ARNALDO RIBEIRO TAVARES FILHO preenchido.
+
+## Rodada de 19/12/2026 (tarde) — quatro baixas de fiado em PIX que eram dinheiro (Petrópolis)
+
+O dono avisou: quitou em PIX, mas recebeu em dinheiro. Caixa de Petrópolis `7131b354`
+(aberto, abertura R$ 200,00 às 07:57 de Brasília). Conserto:
+`scripts/arquivo/consertar-caixa-pet-19-12-pix-para-dinheiro.mjs` (backup
+`docs/registros-banco/2026-12/backup-pix-para-dinheiro-pet-19-12-2026-12-19T16-15-18-532Z.json`),
+movimentos de caixa e linhas do `historico_pagamentos` passaram de PIX para Dinheiro:
+
+- DENER PEDREIRA DE AMORIM ALMEIDA (`685316b3`), três baixas às 13:01:19: fiado #20265
+  R$ 52,00 (movimento `f9cd3e90`), #19024 R$ 40,00 (`18f86160`), #18843 R$ 18,00
+  (`e694660e`) — R$ 110,00 no total;
+- BRUNA ALVES (`63d91da5`), fiado #20257 R$ 82,00 às 13:01:53 (`7cf77ed5`).
+
+Gaveta esperada: R$ 1.173,50 → **R$ 1.365,50** (+R$ 192,00); o PIX lançado do dia cai os
+mesmos R$ 192,00, porque nada entrou por PIX. Baixas antigas dos mesmos fiados (R$ 56,00 em
+dinheiro e R$ 52,00 + R$ 2,00 em vale-crédito no #18843) não foram tocadas.
+
+**Ficou em aberto:** a venda #20265 (bateria LG K22, R$ 55,00, fiado) recebeu R$ 52,00 —
+sobram **R$ 3,00** no fiado `34e28e95`, ainda `pendente`. Espera o dono dizer se foi desconto
+ou se o cliente pagou os R$ 55,00.
+
+Explicação gravada na área de trabalho: `explicacao-caixa-petropolis-19-12-2026.txt`.
 
 ## Rodada de 19/12/2026 (tarde) — foco em dezembro
 

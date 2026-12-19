@@ -1,0 +1,199 @@
+{
+ "feitoEm": "2026-12-19T16:15:18.532Z",
+ "movimentos_antes": [
+  {
+   "id": "18f86160-3710-4572-a54c-baea4d51745f",
+   "caixa_id": "7131b354-0b6a-4c5a-9eaf-f279226a2d28",
+   "tipo": "recebimento",
+   "motivo": "Fiado recebido — DENER PEDREIRA DE AMORIM ALMEIDA",
+   "forma_pagamento": "PIX",
+   "valor": 40,
+   "created_at": "2026-12-19T16:01:19.703218+00:00",
+   "lancamento_id": "6b76617f-a1bc-4805-9fb0-f2aa4966b603",
+   "origem": "pdv"
+  },
+  {
+   "id": "e694660e-d18e-4094-910d-7ebdf47e466a",
+   "caixa_id": "7131b354-0b6a-4c5a-9eaf-f279226a2d28",
+   "tipo": "recebimento",
+   "motivo": "Fiado recebido — DENER PEDREIRA DE AMORIM ALMEIDA",
+   "forma_pagamento": "PIX",
+   "valor": 18,
+   "created_at": "2026-12-19T16:01:19.703218+00:00",
+   "lancamento_id": "f9c4b616-e5a2-4a3e-b745-adc7c976cd05",
+   "origem": "pdv"
+  },
+  {
+   "id": "f9cd3e90-c741-4b82-9732-1622c68a7652",
+   "caixa_id": "7131b354-0b6a-4c5a-9eaf-f279226a2d28",
+   "tipo": "recebimento",
+   "motivo": "Fiado recebido — DENER PEDREIRA DE AMORIM ALMEIDA",
+   "forma_pagamento": "PIX",
+   "valor": 52,
+   "created_at": "2026-12-19T16:01:19.703218+00:00",
+   "lancamento_id": "34e28e95-c2c1-4c02-89f7-ec15328cfdb5",
+   "origem": "pdv"
+  },
+  {
+   "id": "7cf77ed5-fc76-4e3e-b9a1-5143906d33af",
+   "caixa_id": "7131b354-0b6a-4c5a-9eaf-f279226a2d28",
+   "tipo": "recebimento",
+   "motivo": "Fiado recebido — BRUNA ALVES",
+   "forma_pagamento": "PIX",
+   "valor": 82,
+   "created_at": "2026-12-19T16:01:53.67438+00:00",
+   "lancamento_id": "f6356c5e-b4b1-4544-8b72-faa7d5cee71f",
+   "origem": "pdv"
+  }
+ ],
+ "fiados_antes": [
+  {
+   "id": "34e28e95-c2c1-4c02-89f7-ec15328cfdb5",
+   "codigo": null,
+   "descricao": "A Receber — Fiado #20265",
+   "valor": 55,
+   "data_competencia": "2026-12-19T00:00:00+00:00",
+   "data_vencimento": "2026-12-19T00:00:00+00:00",
+   "data_pagamento": null,
+   "tipo": "receber",
+   "status": "pendente",
+   "forma_pagamento": "PIX",
+   "pessoa_nome": "DENER PEDREIRA DE AMORIM ALMEIDA",
+   "created_at": "2026-12-19T15:38:47.204326+00:00",
+   "updated_at": "2026-12-19T16:01:19.703218+00:00",
+   "venda_id": "0f3827cb-3f69-487f-93ad-58e2941b1957",
+   "valor_pago": 52,
+   "historico_pagamentos": [
+    {
+     "data": "2026-12-19T16:01:19.703218+00:00",
+     "forma": "PIX",
+     "valor": 52
+    }
+   ],
+   "conta_id": null,
+   "categoria": "Combinado na entrega",
+   "pessoa_id": "685316b31d256597f1e0699e",
+   "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+   "comprovante_url": null,
+   "devolucao_id": null,
+   "subcategoria": null,
+   "criado_por": null
+  },
+  {
+   "id": "6b76617f-a1bc-4805-9fb0-f2aa4966b603",
+   "codigo": null,
+   "descricao": "A Receber — Fiado #19024",
+   "valor": 96,
+   "data_competencia": "2026-12-14T00:00:00+00:00",
+   "data_vencimento": "2026-12-14T00:00:00+00:00",
+   "data_pagamento": "2026-12-19T16:01:19.703218+00:00",
+   "tipo": "receber",
+   "status": "pago",
+   "forma_pagamento": "PIX",
+   "pessoa_nome": "DENER PEDREIRA DE AMORIM ALMEIDA",
+   "created_at": "2026-12-14T14:14:45.745327+00:00",
+   "updated_at": "2026-12-19T16:01:19.703218+00:00",
+   "venda_id": "23269f39-513f-440b-aa49-361737045a06",
+   "valor_pago": 96,
+   "historico_pagamentos": [
+    {
+     "data": "2026-12-14T14:39:35.088Z",
+     "forma": "Dinheiro",
+     "valor": 56
+    },
+    {
+     "data": "2026-12-19T16:01:19.703218+00:00",
+     "forma": "PIX",
+     "valor": 40
+    }
+   ],
+   "conta_id": "24bff81f-9728-4e10-9b1b-9aad26a2952d",
+   "categoria": "Fiado (a receber)",
+   "pessoa_id": "685316b31d256597f1e0699e",
+   "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+   "comprovante_url": null,
+   "devolucao_id": null,
+   "subcategoria": null,
+   "criado_por": null
+  },
+  {
+   "id": "f6356c5e-b4b1-4544-8b72-faa7d5cee71f",
+   "codigo": null,
+   "descricao": "A Receber — Fiado #20257",
+   "valor": 82,
+   "data_competencia": "2026-12-19T00:00:00+00:00",
+   "data_vencimento": "2026-12-19T00:00:00+00:00",
+   "data_pagamento": "2026-12-19T16:01:53.67438+00:00",
+   "tipo": "receber",
+   "status": "pago",
+   "forma_pagamento": "PIX",
+   "pessoa_nome": "BRUNA ALVES",
+   "created_at": "2026-12-19T15:23:02.586976+00:00",
+   "updated_at": "2026-12-19T16:01:53.67438+00:00",
+   "venda_id": "e9dcf023-5359-4851-8d5e-7ee788fe68ea",
+   "valor_pago": 82,
+   "historico_pagamentos": [
+    {
+     "data": "2026-12-19T16:01:53.67438+00:00",
+     "forma": "PIX",
+     "valor": 82
+    }
+   ],
+   "conta_id": "24bff81f-9728-4e10-9b1b-9aad26a2952d",
+   "categoria": "Fiado (a receber)",
+   "pessoa_id": "63d91da559a9c82974728977",
+   "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+   "comprovante_url": null,
+   "devolucao_id": null,
+   "subcategoria": null,
+   "criado_por": null
+  },
+  {
+   "id": "f9c4b616-e5a2-4a3e-b745-adc7c976cd05",
+   "codigo": null,
+   "descricao": "A Receber — Fiado #18843",
+   "valor": 72,
+   "data_competencia": "2026-12-12T00:00:00+00:00",
+   "data_vencimento": "2026-12-12T00:00:00+00:00",
+   "data_pagamento": "2026-12-19T16:01:19.703218+00:00",
+   "tipo": "receber",
+   "status": "pago",
+   "forma_pagamento": "PIX",
+   "pessoa_nome": "DENER PEDREIRA DE AMORIM ALMEIDA",
+   "created_at": "2026-12-12T15:12:07.182287+00:00",
+   "updated_at": "2026-12-19T16:01:19.703218+00:00",
+   "venda_id": "7d96c16d-2dfb-44a0-b651-7e73519c9c73",
+   "valor_pago": 72,
+   "historico_pagamentos": [
+    {
+     "data": "2026-12-14T16:46:52",
+     "forma": "Vale Crédito",
+     "valor": 52,
+     "usuario": "Maria Eduarda Kappler da Silva",
+     "operacao_id": "9691906e-3294-4f38-ab5a-22192a7940ac"
+    },
+    {
+     "data": "2026-12-15T15:38:24",
+     "forma": "Vale Crédito",
+     "valor": 2,
+     "usuario": "Maria Eduarda Kappler da Silva",
+     "operacao_id": "a343cc63-2aca-4521-a009-4054edb336cd"
+    },
+    {
+     "data": "2026-12-19T16:01:19.703218+00:00",
+     "forma": "PIX",
+     "valor": 18
+    }
+   ],
+   "conta_id": "24bff81f-9728-4e10-9b1b-9aad26a2952d",
+   "categoria": "Combinado na entrega",
+   "pessoa_id": "685316b31d256597f1e0699e",
+   "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+   "comprovante_url": null,
+   "devolucao_id": null,
+   "subcategoria": null,
+   "criado_por": null
+  }
+ ],
+ "DESFAZER": "update movimentos_caixa set forma_pagamento = 'PIX' where id in ('f9cd3e90-c741-4b82-9732-1622c68a7652','18f86160-3710-4572-a54c-baea4d51745f','e694660e-d18e-4094-910d-7ebdf47e466a','7cf77ed5-fc76-4e3e-b9a1-5143906d33af'); e devolver historico_pagamentos/fiados_antes de cada lançamento"
+}
