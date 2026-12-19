@@ -1,0 +1,140 @@
+{
+ "feitoEm": "2026-12-19T10:37:36.169Z",
+ "renan": {
+  "movimento": {
+   "id": "e3e63f50-188e-4b91-92d3-bda2934f98b7",
+   "caixa_id": "145aaed4-d671-44b3-a895-52b7c908fb1b",
+   "tipo": "recebimento",
+   "motivo": "Fiado recebido — RENAN BENTO CALASANS DOS SANTOS",
+   "forma_pagamento": "PIX",
+   "valor": 50,
+   "created_at": "2026-12-18T21:40:10.765404+00:00",
+   "lancamento_id": "616d9d2a-4203-4569-b9f2-6c8c2f098b1d",
+   "origem": "pdv"
+  },
+  "lancamento": {
+   "id": "616d9d2a-4203-4569-b9f2-6c8c2f098b1d",
+   "codigo": null,
+   "descricao": "A Receber — Fiado #20144",
+   "valor": 80,
+   "data_competencia": "2026-12-18T00:00:00+00:00",
+   "data_vencimento": "2026-12-18T00:00:00+00:00",
+   "data_pagamento": null,
+   "tipo": "receber",
+   "status": "pendente",
+   "forma_pagamento": "PIX",
+   "pessoa_nome": "RENAN BENTO CALASANS DOS SANTOS",
+   "created_at": "2026-12-18T21:08:30.890742+00:00",
+   "updated_at": "2026-12-18T21:42:55.185468+00:00",
+   "venda_id": "58a6febc-de9f-40f4-9343-3d09a6827da9",
+   "valor_pago": 57,
+   "historico_pagamentos": [
+    {
+     "data": "2026-12-18T21:40:10.765404+00:00",
+     "forma": "PIX",
+     "valor": 50
+    },
+    {
+     "data": "2026-12-18T21:42:55.185468+00:00",
+     "forma": "PIX",
+     "valor": 7
+    }
+   ],
+   "conta_id": null,
+   "categoria": "Fiado (a receber)",
+   "pessoa_id": "654bec4f0b36a8ade77dd120",
+   "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+   "comprovante_url": null,
+   "devolucao_id": null,
+   "subcategoria": null,
+   "criado_por": null
+  },
+  "historico_depois": [
+   {
+    "data": "2026-12-18T21:40:10.765404+00:00",
+    "forma": "Dinheiro",
+    "valor": 50
+   },
+   {
+    "data": "2026-12-18T21:42:55.185468+00:00",
+    "forma": "PIX",
+    "valor": 7
+   }
+  ]
+ },
+ "leonardo": {
+  "venda": {
+   "id": "17eb71b3-6061-4e3f-8d70-1be357fd7d80",
+   "data": "2026-12-18T14:52:21.035643+00:00",
+   "total": 87,
+   "desconto": 0,
+   "forma_pagamento_id": "FP003",
+   "pessoa_id": "64d3e0b84c4a23dfdbd439d2",
+   "status": "concluida",
+   "observacoes": null,
+   "created_at": "2026-12-18T14:52:21.035643+00:00",
+   "numero": 20005,
+   "vendedor_id": "8c34ac90-26ac-4fa2-97e1-6f87dec3e446",
+   "vendedor_nome": "Rodrigo Carvalho de Rezende Junior",
+   "deposito_id": "63e4dc8ede713ef765366d69",
+   "caixa_id": "145aaed4-d671-44b3-a895-52b7c908fb1b",
+   "motivo_cancelamento": null,
+   "ml_order_id": null,
+   "ml_conexao_id": null,
+   "tipo_entrega": "entrega",
+   "endereco_entrega": null,
+   "rota_entrega": "Cidade",
+   "horario_entrega": null,
+   "entregue_em": null,
+   "entregue_por": null,
+   "uso_interno": false,
+   "origem": "app"
+  },
+  "lancamentos": [
+   {
+    "id": "2f17af8c-b270-4cca-b801-45bcd6bf569f",
+    "tipo": "receber",
+    "status": "pago",
+    "valor": 87,
+    "descricao": "Venda #20005"
+   }
+  ],
+  "devolucao_lancamento": {
+   "id": "27539462-ed6c-4959-9ac8-867b6884b985",
+   "codigo": null,
+   "descricao": "Devolução — LEONARDO ROCHA",
+   "valor": 87,
+   "data_competencia": "2026-12-18T00:00:00+00:00",
+   "data_vencimento": "2026-12-18T00:00:00+00:00",
+   "data_pagamento": "2026-12-18T15:00:00+00:00",
+   "tipo": "pagar",
+   "status": "pago",
+   "forma_pagamento": "pix",
+   "pessoa_nome": "LEONARDO ROCHA",
+   "created_at": "2026-12-18T14:56:36.145571+00:00",
+   "updated_at": "2026-12-18T14:56:36.398+00:00",
+   "venda_id": null,
+   "valor_pago": 87,
+   "historico_pagamentos": [],
+   "conta_id": "46f729d4-7456-431f-823b-60283533d67b",
+   "categoria": null,
+   "pessoa_id": "64d3e0b84c4a23dfdbd439d2",
+   "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+   "comprovante_url": null,
+   "devolucao_id": "0a1456ab-8acb-4669-92b8-47cd741130b6",
+   "subcategoria": null,
+   "criado_por": null
+  },
+  "cancelamento": {
+   "venda_numero": 20005,
+   "imeis_devolvidos": 0,
+   "credito_estornado": 0,
+   "estoque_devolvido": 0,
+   "lancamentos_removidos": 1
+  }
+ },
+ "DESFAZER": {
+  "A": "update movimentos_caixa set forma_pagamento='PIX' where id='e3e63f50-188e-4b91-92d3-bda2934f98b7'; update lancamentos set historico_pagamentos=<ver renan.lancamento.historico_pagamentos> where id='616d9d2a-4203-4569-b9f2-6c8c2f098b1d'",
+  "B": "restaurar a venda #20005 (status concluida) e reinserir os lançamentos de leonardo.lancamentos + devolucao_lancamento"
+ }
+}

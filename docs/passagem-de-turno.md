@@ -6,7 +6,41 @@
 >
 > Regras do projeto: `AGENTS.md`. Como o sistema funciona: `docs/mapa/`.
 
-**Última atualização:** 18/12/2026 — vendas #20050 e #20051 (Petrópolis) canceladas a pedido do dono: foram lançadas em PIX e o cliente não fez esses pedidos. PIX do caixa de Petrópolis fechou a diferença em zero.
+**Última atualização:** 18/12/2026 (noite) — caixa de Teresópolis: R$ 50,00 do RENAN BENTO CALASANS DOS SANTOS passou de PIX para dinheiro e a venda #20005 (LEONARDO ROCHA) foi cancelada com o reembolso fantasma de R$ 87,00. Gaveta do sistema foi para R$ 803,00 contra R$ 805,00 contados (sobram R$ 2,00).
+
+## Rodada de 18/12/2026 (noite) — caixa de Teresópolis: os R$ 50,00 do RENAN e os R$ 87,00 do LEONARDO
+
+**O que a loja mandou (23:13 e 23:19):** "18:40 RENAN BENTO CALASANS DOS SANTOS
+R$ 50,00 — pago em dinheiro e lançado em pix, eu (vitor) lancei errado" ·
+"11:52 LEONARDO ROCHA R$ 87,00 — quitaram ele no pix sem ele pagar, cancelar lançamento
+de pix" · "805 no caixa real, 753 sistema, diferença de 50 lançamento errado, 2 sobrando".
+
+**A) RENAN BENTO CALASANS DOS SANTOS — R$ 50,00.** O movimento `e3e63f50` (fiado #20144,
+18:40:10) estava em PIX e era dinheiro: virou **Dinheiro**, e a entrada de R$ 50,00 no
+`historico_pagamentos` do fiado também (a de R$ 7,00, das 18:42:55, continua PIX). Gaveta
+esperada: R$ 753,00 → **R$ 803,00**.
+
+**B) LEONARDO ROCHA — R$ 87,00.** O PIX das 11:52:31 é do **RICARDO DA SILVA FERREIRA**
+(o bot marcou `cliente_sistema` como "leonardo rocha" e a venda #20005 foi lançada para o
+LEONARDO). O cliente pagou uma vez só, e a venda refeita 5 minutos depois é a #20007, do
+RICARDO. Ou seja, a #20005 e a devolução dela eram fantasmas: `cancelar_venda` na #20005
+(recebível removido; estoque 0 porque a devolução `0a1456ab` já tinha devolvido a peça) e
+apagado o lançamento `27539462` "Devolução — LEONARDO ROCHA", R$ 87,00 em PIX que tirava
+dinheiro da Conta Principal Teresópolis sem nunca ter saído.
+
+**Conferido depois** (`scripts/arquivo/consertar-caixa-tere-2026-12-18.mjs --aplicar`):
+gaveta esperada **R$ 803,00** contra **R$ 805,00** contados → sobram **R$ 2,00**. Não há
+lançamento de R$ 2,00 sem registro no caixa (o único é o fiado da CENTER CEL, R$ 2,00 em
+dinheiro às 11:15:30, que já entra no esperado); pode ser engano na contagem ou a
+devolução de R$ 55,00 do MARCUS VINICIUS SANTANA LEAL (18:55:08) ter sido paga com outro
+valor. Fica para a loja reconferir ou fechar com R$ 2,00 de sobra.
+
+**Aviso que ficou no PIX do caixa:** PIX lançado **R$ 8.294,20** (R$ 2.303,50 de vendas +
+R$ 5.990,70 de fiado recebido) contra **R$ 8.507,00** de comprovantes do grupo →
+**comprovante a mais de R$ 212,80**. Antes dos dois consertos a diferença era de R$ 75,80
+(os dois lançamentos errados estavam mascarando parte do furo). Não trava o fechamento
+(é aviso), mas precisa ser investigado — não foi mexido. Backup e DESFAZER:
+`docs/registros-banco/2026-12/backup-conserto-caixa-tere-2026-12-18-2026-12-19T10-37-36-169Z.json`.
 
 ## Rodada de 18/12/2026 — vendas #20050 e #20051 lançadas em PIX por engano (canceladas)
 
