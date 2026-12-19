@@ -323,6 +323,10 @@ test('Fluxo completo de venda: login → PDV → estoque → caixa', async ({ pa
         // então some com ela: itens primeiro (FK), depois a venda.
         const { error: eItens } = await supabase.from('itens_venda').delete().eq('venda_id', vendaCriadaId)
         if (eItens) { console.error('⚠️ apagar itens do teste falhou:', eItens.message); errosLimpeza.push(`itens_venda: ${eItens.message}`) }
+        // O pagamento sai junto: a venda apagada sem apagar `pagamentos_venda`
+        // deixa pagamento sem venda (régua 40 do qa-invariantes).
+        const { error: ePag } = await supabase.from('pagamentos_venda').delete().eq('venda_id', vendaCriadaId)
+        if (ePag) { console.error('⚠️ apagar pagamentos do teste falhou:', ePag.message); errosLimpeza.push(`pagamentos_venda: ${ePag.message}`) }
         const { error: eVenda } = await supabase.from('vendas').delete().eq('id', vendaCriadaId)
         if (eVenda) { console.error('⚠️ apagar venda do teste falhou:', eVenda.message); errosLimpeza.push(`vendas: ${eVenda.message}`) }
         // Desde 29/11 a venda deixa rastro em `movimentacoes_estoque` (saída "Venda #N",
