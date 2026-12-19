@@ -6,7 +6,30 @@
 >
 > Regras do projeto: `AGENTS.md`. Como o sistema funciona: `docs/mapa/`.
 
-**Última atualização:** 19/12/2026 — os lembretes de pagamento passaram a começar às 05:00 (Brasília) em vez das 09:00, para o dono ver os avisos logo cedo no sábado.
+**Última atualização:** 19/12/2026 — o financeiro voltou a aceitar "INOVA" como fornecedor: ficha duplicada com cópia inativa não bloqueia mais o lançamento (`lib/pessoa-por-nome.ts`).
+
+## Rodada de 19/12/2026 — "Fornecedor não tem cadastro" no INOVA (ficha duplicada inativa)
+
+**O que o dono reportou:** o sistema não deixava lançar pagamento do INOVA: "fala que
+fornecedor não tem cadastro aqui".
+
+**Causa:** o erro vem de `criarLancamento` (`app/painel/financeiro/actions.ts:124`), quando
+`pessoaIdPorNome` não acha UM cadastro. A base tem **duas** fichas com `nome_norm = 'inova'`:
+`63fcac1fb418e8b1b3a3471e` ("INOVA", fornecedor, ativo, com o CNPJ 37.010.872/0001-40
+gravado em 17/12) e `0dcb7839-1dc6-408d-86c6-b4f4fb7811eb` ("inova", tipo ambos,
+**inativo**). A busca por nome devolvia null sempre que havia mais de uma — de propósito,
+para não ligar na pessoa errada —, então a cópia velha inativa travava o fornecedor.
+Na base inteira (2.156 pessoas) só há 3 nomes repetidos: `inova` (1 ativo + 1 inativo),
+`wallace sampaio pimentel` (1 ativo + 1 inativo) e `nova opcao` (2 ativos, ambíguo mesmo).
+
+**Correção** (`lib/pessoa-por-nome.ts`): extraída `escolherPessoaPorNome` — **um só ficha →
+usa ela; mais de uma → fica com a única ATIVA; dois ativos → continua null** (ambíguo de
+verdade). A busca passou a trazer `ativo` e a limitar em 10 linhas, e a rede de segurança
+dos espaços duplos usa a mesma regra. Teste novo em `test/pessoa-por-nome.test.ts` (nome
+duplicado com um ativo). `npm run verificar` exit 0. Conferido contra a base:
+`pessoaIdPorNome('INOVA')`, `'inova'` e `'Inova'` → `63fcac1fb418e8b1b3a3471e`;
+`WALLACE SAMPAIO PIMENTEL` → o cadastro ativo; `NOVA OPCAO` → null (dois ativos).
+O conserto é código: só vale depois do deploy da Vercel.
 
 ## Rodada de 19/12/2026 — avisos de pagamento passam a aparecer às 05:00
 
