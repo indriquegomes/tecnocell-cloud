@@ -3,6 +3,7 @@
 import { createServiceClient, requirePermissao } from '@/lib/supabase/server'
 import { hashSenha, verificarSenhaLiberacao } from '@/lib/senha-liberacao'
 import { chaveEntregas, montaEntregasLoja, zonasDaLoja } from '@/lib/entregas-lojas'
+import { chaveHorario, HORARIO_PADRAO } from '@/lib/horario-loja'
 
 type State = { ok: boolean; erro: string | null }
 
@@ -71,12 +72,30 @@ export async function salvarConfiguracoes(_prev: State, formData: FormData): Pro
     tolerancia_diferenca: Number.isFinite(toleranciaRaw) ? Math.min(Math.max(0, toleranciaRaw), 1000) : 100,
   }
 
+  // Horário de funcionamento da loja (que horas abre/fecha), um por loja.
+  const horariosPorLoja: { chave: string; valor: unknown }[] = []
+  for (const l of lojasCfg ?? []) {
+    const slug = (l.nome ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim()
+    const semana = formData.get(`horario_${slug}_semana`)
+    const sabado = formData.get(`horario_${slug}_sabado`)
+    const domingo = formData.get(`horario_${slug}_domingo`)
+    if (semana == null && sabado == null && domingo == null) continue
+    horariosPorLoja.push({
+      chave: chaveHorario(l.id),
+      valor: {
+        semana: ((semana as string) ?? '').trim() || HORARIO_PADRAO.semana,
+        sabado: ((sabado as string) ?? '').trim() || HORARIO_PADRAO.sabado,
+        domingo: ((domingo as string) ?? '').trim() || HORARIO_PADRAO.domingo,
+      },
+    })
+  }
+
   const [r1, r2, r3, r4, ...rLojas] = await Promise.all([
     supabase.from('configuracoes').upsert({ chave: 'empresa', valor: valorEmpresa }, { onConflict: 'chave' }),
     supabase.from('configuracoes').upsert({ chave: 'pdv', valor: valorPdv }, { onConflict: 'chave' }),
     supabase.from('configuracoes').upsert({ chave: 'entregas', valor: valorEntregas }, { onConflict: 'chave' }),
     supabase.from('configuracoes').upsert({ chave: 'trocas', valor: valorTrocas }, { onConflict: 'chave' }),
-    ...entregasPorLoja.map((e) => supabase.from('configuracoes').upsert({ chave: e.chave, valor: e.valor }, { onConflict: 'chave' })),
+    ...[...entregasPorLoja, ...horariosPorLoja].map((e) => supabase.from('configuracoes').upsert({ chave: e.chave, valor: e.valor }, { onConflict: 'chave' })),
   ])
 
   if (r1.error) return { ok: false, erro: r1.error.message }

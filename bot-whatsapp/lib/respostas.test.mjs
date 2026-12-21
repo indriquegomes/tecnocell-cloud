@@ -1,7 +1,7 @@
 // Teste do que o bot fala e do que ele cala. Roda: node --test bot-whatsapp/lib/respostas.test.mjs
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { regraPara, normaliza, textoPix, textoEntregas, escolheConta } from './respostas.mjs'
+import { regraPara, normaliza, textoPix, textoEntregas, textoHorario, escolheConta } from './respostas.mjs'
 
 test('normaliza tira acento e caixa', () => {
   assert.equal(normaliza('Qual é o PIX?'), 'qual e o pix?')
@@ -28,7 +28,6 @@ test('não confunde outro assunto com PIX: silêncio', () => {
     'tem bateria do moto g54?',
     'chave do cofre',
     'pixote', // palavra que só contém "pix" não conta
-    'vcs abrem que horas?',
     '',
   ]) assert.equal(regraPara(t), null, t)
 })
@@ -91,7 +90,35 @@ test('pergunta de entrega cai na regra de entrega, não no PIX', () => {
     assert.equal(regraPara(t)?.nome, 'entrega', t)
   }
   assert.equal(regraPara('qual o pix?')?.nome, 'pix')
-  assert.equal(regraPara('vcs abrem que horas?'), null, 'horário da loja não é entrega')
+  assert.equal(regraPara('vcs abrem que horas?')?.nome, 'horario', 'horário da loja, não entrega')
+})
+
+test('horário da loja: que horas, horário, funciona, abre, está aberto', () => {
+  for (const t of [
+    'que horas',
+    'que horas voces abrem?',
+    'qual o horario de funcionamento',
+    'horario da loja',
+    'voces funcionam no sabado?',
+    'abre hoje?',
+    'fecha que horas',
+    'ta aberto agora?',
+    'loja aberta amanha?',
+    'qual o expediente de voces',
+  ]) assert.equal(regraPara(t)?.nome, 'horario', t)
+  // pergunta de entrega não é roubada pelo horário da loja
+  assert.equal(regraPara('que horas passa a entrega?')?.nome, 'entrega')
+  assert.equal(regraPara('que horas chega?')?.nome, 'entrega')
+})
+
+test('texto do horário de funcionamento usa o padrão da casa', () => {
+  const r = textoHorario(null)
+  assert.match(r, /HORÁRIO DE FUNCIONAMENTO/)
+  assert.match(r, /Segunda a Sexta: 08h às 19h/)
+  assert.match(r, /Sábado: 08h às 17h/)
+  assert.match(r, /Domingo: fechado/)
+  const mudado = textoHorario({ semana: '09h às 18h', sabado: '09h às 13h', domingo: 'fechado' })
+  assert.match(mudado, /Segunda a Sexta: 09h às 18h/)
 })
 
 test('entrega: entende o jeito que o cliente fala', () => {

@@ -179,6 +179,32 @@ async function entregasDaLoja(loja) {
   return texto
 }
 
+// ------------------------------------------------ horário de funcionamento da loja
+// Padrão da casa: Seg-Sex 08h às 19h, Sáb 08h às 17h, Domingão fechado. Vale para as
+// duas lojas e é editável por loja (`configuracoes` chave `horario:<loja_id>`).
+export const HORARIO_PADRAO = { semana: '08h às 19h', sabado: '08h às 17h', domingo: 'fechado' }
+
+export function textoHorario(h) {
+  const dados = { ...HORARIO_PADRAO, ...(h || {}) }
+  const linhas = ['🕒 HORÁRIO DE FUNCIONAMENTO', '']
+  if (dados.semana) linhas.push(`Segunda a Sexta: ${dados.semana}`)
+  if (dados.sabado) linhas.push(`Sábado: ${dados.sabado}`)
+  if (dados.domingo) linhas.push(`Domingo: ${dados.domingo}`)
+  return linhas.join('\n').trim()
+}
+
+async function horarioDaLoja(loja) {
+  const { data, error } = await sb().from('configuracoes')
+    .select('valor')
+    .eq('chave', `horario:${loja.id}`)
+    .maybeSingle()
+  if (error) {
+    console.error(`[atend] falha ao ler o horário de funcionamento: ${error.message}`)
+    return textoHorario(null) // usa o padrão em vez de calar
+  }
+  return textoHorario(data?.valor)
+}
+
 // --------------------------------------------------------------------- regras
 // Ordem importa: a primeira que casar ganha. Regra nova entra no fim, com nome
 // curto (é o nome que aparece no log como prova de vida da mensagem).
@@ -211,6 +237,21 @@ export const REGRAS = [
       /\bpassa(r|m)?\s+(aqui|em casa|no endereco)\b/.test(t) ||
       /\bleva(r|m)?\s+(ate|aqui|ai|em casa)\b/.test(t),
     resposta: async ({ loja }) => entregasDaLoja(loja),
+  },
+  {
+    nome: 'horario',
+    // Horário da LOJA. Vem DEPOIS de entrega: "que horas passa/chega" é entrega e já
+    // foi respondido pela regra de cima. Aqui entra o resto: "que horas", "horário",
+    // "funciona", "abre/fecha", "está aberto".
+    casa: (t) =>
+      /\bque\s+horas\b/.test(t) ||
+      /\bhorario(s)?\b/.test(t) ||
+      /\b(funciona|funcionam|funcionamento|expediente)\b/.test(t) ||
+      /\b(vcs|voces|voce|loja)\s+(abre|abrem|fecha|fecham)\b/.test(t) ||
+      /\b(abre|abrem|fecha|fecham)\s+(hoje|amanha|sabado|domingo)\b/.test(t) ||
+      /\b(esta|estao|ta|tão)\s+(aberto|aberta|abertos|abertas)\b/.test(t) ||
+      /\b(loja|vcs|voces|voce)\s+(aberto|aberta|abertos|abertas|fechado|fechada)\b/.test(t),
+    resposta: async ({ loja }) => horarioDaLoja(loja),
   },
 ]
 

@@ -5,13 +5,15 @@ import { useActionState } from 'react'
 import { salvarConfiguracoes } from './actions'
 import { CampoDinheiro } from '@/components/CampoDinheiro'
 
-export function ConfigForm({ dados, dadosPdv, dadosEntregas, dadosTrocas = {}, entregasLojas = [] }: {
+export function ConfigForm({ dados, dadosPdv, dadosEntregas, dadosTrocas = {}, entregasLojas = [], horariosLojas = [] }: {
   dados: Record<string, string>
   dadosPdv: Record<string, number>
   dadosEntregas: Record<string, { semana?: string; sabado?: string }>
   dadosTrocas?: Record<string, number>
   /** Horários de entrega por loja: cada uma com as suas zonas (Cidade/Interior/Guapimirim, Itaipava/Bairro/Centro…). */
   entregasLojas?: { slug: string; nome: string; zonas: { key: string; label: string; semana: string; sabado: string }[] }[]
+  /** Horário de funcionamento da loja (que horas abre/fecha), por loja. */
+  horariosLojas?: { slug: string; nome: string; semana: string; sabado: string; domingo: string }[]
 }) {
   const [state, formAction, pending] = useActionState(salvarConfiguracoes, { ok: false, erro: null })
 
@@ -134,6 +136,30 @@ export function ConfigForm({ dados, dadosPdv, dadosEntregas, dadosTrocas = {}, e
           />
           <p className="text-xs text-gray-400 mt-1">Caixa que virar a noite aberto é avisado no dia seguinte, em vermelho.</p>
         </div>
+      </div>
+
+      <h3 className="text-sm font-semibold text-gray-700 border-b border-gray-100 pb-3 pt-2">Horário de funcionamento da loja (bot WhatsApp)</h3>
+      <p className="text-xs text-gray-400">O que o bot responde em "que horas abre", "horário da loja" e "funciona no sábado".</p>
+      <div className="space-y-4">
+        {horariosLojas.map((loja) => (
+          <div key={loja.slug} className="rounded-xl border border-gray-200 bg-white p-4">
+            <p className="mb-3 text-sm font-bold text-gray-800">{loja.nome}</p>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <div>
+                <label className="mb-1 block text-xs text-gray-600">Segunda a Sexta</label>
+                <input name={`horario_${loja.slug}_semana`} defaultValue={loja.semana} className="field" placeholder="08h às 19h" />
+              </div>
+              <div>
+                <label className="mb-1 block text-xs text-gray-600">Sábado</label>
+                <input name={`horario_${loja.slug}_sabado`} defaultValue={loja.sabado} className="field" placeholder="08h às 17h" />
+              </div>
+              <div>
+                <label className="mb-1 block text-xs text-gray-600">Domingo</label>
+                <input name={`horario_${loja.slug}_domingo`} defaultValue={loja.domingo} className="field" placeholder="fechado" />
+              </div>
+            </div>
+          </div>
+        ))}
       </div>
 
       <h3 className="text-sm font-semibold text-gray-700 border-b border-gray-100 pb-3 pt-2">Horários de entrega (bot WhatsApp)</h3>
