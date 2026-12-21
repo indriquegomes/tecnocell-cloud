@@ -1,7 +1,7 @@
 // Teste do que o bot fala e do que ele cala. Roda: node --test bot-whatsapp/lib/respostas.test.mjs
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { regraPara, normaliza, textoPix, textoEntregas, textoHorario, escolheConta } from './respostas.mjs'
+import { regraPara, normaliza, textoPix, textoEntregas, textoHorario, dentroDoHorario, escolheConta } from './respostas.mjs'
 
 test('normaliza tira acento e caixa', () => {
   assert.equal(normaliza('Qual é o PIX?'), 'qual e o pix?')
@@ -178,4 +178,22 @@ test('loja sem horário de entrega cadastrado: silêncio (null)', () => {
   assert.equal(textoEntregas({}), null)
   assert.equal(textoEntregas({ zonas: [] }), null)
   assert.equal(textoEntregas({ zonas: [{ key: 'x', label: 'X', semana: '', sabado: '  ' }] }), null)
+})
+
+test('janela de funcionamento: Seg-Sex 08-19, Sáb 08-17, Dom fechado', () => {
+  const h = { semana: '08h às 19h', sabado: '08h às 17h', domingo: 'fechado' }
+  // segunda (1) às 09:00 = 540 min -> aberto
+  assert.equal(dentroDoHorario(h, 1, 9 * 60), true)
+  // 07:59 fechado, 08:00 aberto, 18:59 aberto, 19:00 fechado
+  assert.equal(dentroDoHorario(h, 1, 7 * 60 + 59), false)
+  assert.equal(dentroDoHorario(h, 1, 8 * 60), true)
+  assert.equal(dentroDoHorario(h, 1, 18 * 60 + 59), true)
+  assert.equal(dentroDoHorario(h, 1, 19 * 60), false)
+  // sábado (6) 08-17
+  assert.equal(dentroDoHorario(h, 6, 17 * 60 + 30), false)
+  assert.equal(dentroDoHorario(h, 6, 10 * 60), true)
+  // domingo (0) fechado o dia todo
+  assert.equal(dentroDoHorario(h, 0, 10 * 60), false)
+  // sem cadastro usa o padrão da casa
+  assert.equal(dentroDoHorario(null, 1, 9 * 60), true)
 })

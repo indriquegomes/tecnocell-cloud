@@ -184,6 +184,22 @@ async function entregasDaLoja(loja) {
 // duas lojas e é editável por loja (`configuracoes` chave `horario:<loja_id>`).
 export const HORARIO_PADRAO = { semana: '08h às 19h', sabado: '08h às 17h', domingo: 'fechado' }
 
+// Lê o horário da loja (chave horario:<loja_id>), com cache curto. Devolve o objeto
+// cru de semana/sabado/domingo; sem cadastro, o padrão.
+const cacheHorario = new Map()
+export async function horarioDaLojaConfig(loja) {
+  const c = cacheHorario.get(loja.slug)
+  if (c && Date.now() - c.em < 60 * 1000) return c.valor
+  const { data, error } = await sb().from('configuracoes')
+    .select('valor')
+    .eq('chave', `horario:${loja.id}`)
+    .maybeSingle()
+  if (error) console.error(`[atend] falha ao ler o horário de funcionamento: ${error.message}`)
+  const valor = { ...HORARIO_PADRAO, ...(error ? {} : (data?.valor || {})) }
+  cacheHorario.set(loja.slug, { valor, em: Date.now() })
+  return valor
+}
+
 export function textoHorario(h) {
   const dados = { ...HORARIO_PADRAO, ...(h || {}) }
   const linhas = ['🕒 HORÁRIO DE FUNCIONAMENTO', '']
@@ -193,16 +209,31 @@ export function textoHorario(h) {
   return linhas.join('\n').trim()
 }
 
+// Janela de funcionamento: "08h às 19h" → [480, 1140] (minutos do dia). Texto com
+// "fechado" (ou que não dá para ler) = fechado o dia inteiro.
+export function parseFaixa(texto) {
+  const t = normaliza(texto || '')
+  if (!t || t.includes('fechad') || t.includes('nao abre')) return null
+  const m = t.match(/(\d{1,2})\s*h?\s*(?:as|a|-|ate)?\s*(\d{1,2})/)
+  if (!m) return null
+  const ini = Number(m[1])
+  const fim = Number(m[2])
+  if (!Number.isFinite(ini) || !Number.isFinite(fim) || fim <= ini) return null
+  return [ini * 60, fim * 60]
+}
+
+// Está dentro do horário da loja? diaSemana: 0 = domingo … 6 = sábado.
+export function dentroDoHorario(horario, diaSemana, minutos) {
+  const dados = { ...HORARIO_PADRAO, ...(horario || {}) }
+  const faixa = diaSemana === 0 ? parseFaixa(dados.domingo)
+    : diaSemana === 6 ? parseFaixa(dados.sabado)
+      : parseFaixa(dados.semana)
+  if (!faixa) return false
+  return minutos >= faixa[0] && minutos < faixa[1]
+}
+
 async function horarioDaLoja(loja) {
-  const { data, error } = await sb().from('configuracoes')
-    .select('valor')
-    .eq('chave', `horario:${loja.id}`)
-    .maybeSingle()
-  if (error) {
-    console.error(`[atend] falha ao ler o horário de funcionamento: ${error.message}`)
-    return textoHorario(null) // usa o padrão em vez de calar
-  }
-  return textoHorario(data?.valor)
+  return textoHorario(await horarioDaLojaConfig(loja))
 }
 
 // --------------------------------------------------------------------- regras

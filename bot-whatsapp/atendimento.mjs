@@ -14,7 +14,7 @@ import makeWASocket, { useMultiFileAuthState, fetchLatestBaileysVersion, Browser
 import { pino } from 'pino'
 import QRCode from 'qrcode'
 import { env, RAIZ_REPO } from '../bot/lib/env.mjs'
-import { regraPara, REGRAS } from './lib/respostas.mjs'
+import { regraPara, REGRAS, dentroDoHorario, horarioDaLojaConfig } from './lib/respostas.mjs'
 
 // Loja que este processo atende (BOT_WHATSAPP_LOJA). O id é o mesmo das lojas do
 // app — é ele que casa a conta bancária certa em contas.loja_id.
@@ -116,9 +116,21 @@ function deveLogar(chave, janelaMs) {
   return true
 }
 
-// Dono respondeu na mão = bot sai da conversa por 1h (não responde por cima).
-const pausados = new Map()
-const PAUSA_MS = 60 * 60 * 1000
+// A loja está aberta agora? Usa o MESMO horário que o bot responde em "que horas"
+// (configuracoes `horario:<loja_id>`, padrão Seg-Sex 08h-19h, Sáb 08h-17h, Dom
+// fechado) e o fuso de São Paulo. Fora do horário o bot fica em silêncio.
+// Decisão do dono (21/12): resposta imediata dentro do horário, sem pausa de 1h.
+const DIAS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+async function lojaAberta() {
+  const h = await horarioDaLojaConfig(LOJA)
+  const partes = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Sao_Paulo', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false,
+  }).formatToParts(new Date())
+  const p = Object.fromEntries(partes.map((x) => [x.type, x.value]))
+  const dia = Math.max(0, DIAS.indexOf(p.weekday))
+  const minutos = Number(p.hour) * 60 + Number(p.minute)
+  return dentroDoHorario(h, dia, minutos)
+}
 
 // Fila por conversa: o contexto e a resposta ficam em ordem, uma mensagem de cada
 // vez por cliente (duas mensagens juntas não viram duas respostas concorrentes).
@@ -322,13 +334,10 @@ async function iniciaSessao() {
     bateCoracao()
     for (const msg of messages) {
       const jid = msg.key.remoteJid || ''
-      // Mensagem do próprio número: eco do bot ou o DONO respondendo na mão.
-      if (msg.key.fromMe) {
-        if (idsEnviados.has(msg.key.id)) continue
-        const texto = msg.message?.conversation || msg.message?.extendedTextMessage?.text
-        if (texto) pausados.set(jid, Date.now()) // bot sai da conversa por 1h
-        continue
-      }
+      // Mensagem do próprio número: eco do bot ou alguém respondendo na mão. Decisão
+      // do dono (21/12): o bot NÃO pausa mais quando a equipe responde — ele responde
+      // sempre, na hora, dentro do horário da loja. Só ignora o eco.
+      if (msg.key.fromMe) continue
       // Nunca grupo, nunca status/broadcast: o bot só fala em conversa individual.
       if (jid.endsWith('@g.us') || jid === 'status@broadcast') continue
       if (!jid.endsWith('@s.whatsapp.net') && !jid.endsWith('@lid')) continue
@@ -343,16 +352,15 @@ async function iniciaSessao() {
       // Uma conversa por vez: duas mensagens seguidas do mesmo cliente ("oi" e
       // "qual o pix?") processavam em paralelo e saíam duas respostas.
       enfileira(jid, async () => {
-        const pausaAte = pausados.get(jid)
-        if (pausaAte && Date.now() - pausaAte < PAUSA_MS) {
-          // Em pausa porque o número da loja respondeu na mão nesta conversa. Antes
-          // isso era silêncio total e parecia "parou de responder PIX".
-          const min = Math.round((PAUSA_MS - (Date.now() - pausaAte)) / 60000)
-          console.log(`[atend] ${jid.replace(/@.*/, '')} em pausa (loja respondeu na mão) — faltam ${min} min para voltar a responder`)
-          return
-        }
-        if (pausaAte) pausados.delete(jid)
         try {
+          // Dentro do horário de funcionamento da loja: resposta imediata, sem pausa.
+          // Fora dele, silêncio (quem responde é a equipe, quando voltar).
+          if (!(await lojaAberta())) {
+            if (deveLogar(`fora:${LOJA.slug}`, 30 * 60 * 1000)) {
+              console.log(`[atend] fora do horário de funcionamento de ${LOJA.nome} — não respondo agora`)
+            }
+            return
+          }
           const resposta = await regra.resposta({ loja: LOJA })
           if (!resposta) return // sem dado cadastrado: melhor calar do que mandar errado
           await sock.sendMessage(jid, { text: resposta })
