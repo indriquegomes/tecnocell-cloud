@@ -94,6 +94,39 @@ test('pergunta de entrega cai na regra de entrega, não no PIX', () => {
   assert.equal(regraPara('vcs abrem que horas?'), null, 'horário da loja não é entrega')
 })
 
+test('entrega: entende o jeito que o cliente fala', () => {
+  for (const t of [
+    'voces entregam em guapimirim?',
+    'faz entrega no centro?',
+    'qual horario de voces entregam',
+    'voce entrega aqui?',
+    'quando passa aqui?',
+    'que horas passa na cidade?',
+    'que horas chega?',
+    'quando chega minha entrega',
+    'voces vao ate itaipava?',
+    'leva ate meu bairro?',
+    'tem frete gratis?',
+    'tem motoboy?',
+    'qual a rota de entrega?',
+    'passa aqui hoje?',
+    'entrega e gratis?',
+    'qual a logistica de voces?',
+  ]) assert.equal(regraPara(t)?.nome, 'entrega', t)
+})
+
+test('entrega: não responde o que não é entrega', () => {
+  for (const t of [
+    'qual o endereco da loja',
+    'vcs abrem que horas',
+    'quanto custa a tela do g20',
+    'quero 1 tela',
+    'me passa o pix',
+    'tem garantia?',
+    'oi',
+  ]) assert.notEqual(regraPara(t)?.nome, 'entrega', t)
+})
+
 test('texto de entrega junta as zonas do dia, com traço entre as horas', () => {
   const r = textoEntregas({
     zonas: [

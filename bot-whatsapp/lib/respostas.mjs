@@ -195,9 +195,21 @@ export const REGRAS = [
   },
   {
     nome: 'entrega',
-    // Mesmas palavras que o bot antigo usava: entrega/logística/frete. "Que horas
-    // me entrega" cai aqui, e não em horário de loja.
-    casa: (t) => /\bentrega(s)?\b/.test(t) || /\blogistica\b/.test(t) || /\bfrete\b/.test(t) || /\bmotoboy\b/.test(t),
+    // Cliente fala de entrega de muitos jeitos: "entrega", "entregam", "vocês
+    // entregam em X", "frete", "motoboy", "logística", "rota", "que horas passa",
+    // "quando chega". O radical "entreg" cobre entrega/entregam/entregar/entregue.
+    // Deliberadamente FORA: "endereço" (é endereço da loja, não entrega) e "horário"
+    // sozinho ("que horas abrem" é horário da loja), que só entram com a palavra
+    // entrega junto.
+    casa: (t) =>
+      /\bentreg/.test(t) ||                                // entrega, entregam, entregar, entregue…
+      /\bfrete/.test(t) || /\bmotoboy/.test(t) || /\blogistica/.test(t) ||
+      /\brotas?\b/.test(t) ||
+      /\bque\s+horas\s+(passa|passam|chega|chegam|vai|vao|leva|levam)\b/.test(t) ||
+      /\bquando\s+(passa|passam|chega|chegam|vai|vao|leva|levam)\b/.test(t) ||
+      /\b(vcs|voces|voce)\s+(passa|passam|chega|chegam|leva|levam|vai|vao)\s+(aqui|ai|ate|em|no|na|hoje)\b/.test(t) ||
+      /\bpassa(r|m)?\s+(aqui|em casa|no endereco)\b/.test(t) ||
+      /\bleva(r|m)?\s+(ate|aqui|ai|em casa)\b/.test(t),
     resposta: async ({ loja }) => entregasDaLoja(loja),
   },
 ]
