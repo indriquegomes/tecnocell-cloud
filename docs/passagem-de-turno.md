@@ -58,6 +58,31 @@ Caixa `4ff768a1` (Teresópolis, aberto 08:05, ainda aberto). Números reais do d
 Nada foi lançado no banco: os três PIX sem baixa (1.300,00 / 232,00 / 65,00) esperam o dono
 dizer quais fiados foram quitados.
 
+### Continuação — 21/12 (manhã): causa do R$ 1.300,00 achada
+
+O caixa `4ff768a1` **continua aberto** (aberto 19/12 08:05; domingo 20/12 a loja não abriu;
+segunda 21/12 as vendas já estão caindo nele). Números de agora: PIX lançado R$ 6.282,00
+(934,00 de vendas + 5.348,00 de fiado em PIX), comprovantes válidos R$ 7.865,00 (34),
+diferença ainda **R$ 1.583,00**.
+
+- **R$ 1.300,00 — o PIX de WILLIAM FERNANDES DE MORAES (LOJA CAMPISTA `63fdeca9`) foi baixado
+  em DINHEIRO.** Às 14:35 de 19/12 chegou o comprovante de R$ 1.300,00 e às 14:36 a loja deu
+  15 baixas de fiados dele somando exatamente R$ 1.300,00 (18202 R$ 23,60, 18653 R$ 45,00,
+  18680 R$ 45,00, 18702 R$ 142,00, 18840 R$ 154,00, 18878 R$ 16,00, 18879 R$ 50,00, 18905
+  R$ 76,00, 18913 R$ 92,00, 19007 R$ 114,00, 19199 R$ 82,00, 19329 R$ 49,00, 19339
+  R$ 289,00, 19408 R$ 81,00, 19539 R$ 41,40 — esta última de um fiado de R$ 55,00, ficou
+  R$ 13,60 em aberto) com `forma_pagamento = 'Dinheiro'`. Conserto: trocar as 15 para PIX
+  (movimentos + histórico). Efeito: gaveta esperada de R$ 3.048,00 para R$ 1.748,00 e PIX
+  lançado para R$ 7.582,00 — a diferença do PIX cai para R$ 283,00 (232 + 65 − 14).
+  **Espera autorização do dono** (nada foi mudado).
+- R$ 232,00 do PH CELL: nenhuma baixa em nenhum caixa desde 19/12 (as baixas dele são as de
+  21/12 08:12, 52 + 66 + 34 = R$ 152,00, do PIX de R$ 152,00 das 08:13).
+- R$ 65,00 do NATHAN DELTA: 11 baixas em PIX somando R$ 967,00; comprovantes dele somam
+  R$ 1.032,00 (967,00 + os 65,00 do comprovante apagado, PIX de 05/12).
+- R$ 14,00 do PONTO DIGITAL (13:42) segue sem comprovante.
+
+Explicação na área de trabalho: `explicacao-caixa-teresopolis-19-12-2026.txt`.
+
 ## Rodada de 19/12/2026 (tarde) — almoço de terça na escala da Isabella
 
 Pedido do dono: "ajustar horário Isabella de terça (adicionar almoço de 13 às 14h)". Isabella
