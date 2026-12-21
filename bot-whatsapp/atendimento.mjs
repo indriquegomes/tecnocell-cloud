@@ -91,6 +91,7 @@ let sockAtual = null
 let geracao = 0
 let recebeuQr = false
 let quedas = 0 // quedas seguidas com sessão válida
+let quedas500 = [] // instantes das quedas 500 recentes (badSession = sessão fora de sincronia)
 let semSessao = 0 // tentativas seguidas aguardando alguém escanear
 let respondidas = 0
 
@@ -147,6 +148,57 @@ function enfileira(jid, tarefa) {
 
 function apagaCredencial() {
   try { for (const f of fs.readdirSync(PASTA_AUTH)) fs.unlinkSync(path.join(PASTA_AUTH, f)) } catch {}
+}
+
+// ------------------------------------------------------------- ping horário
+// O bot de uma loja manda "qual o pix?" para o da outra e confere se VOLTOU resposta.
+// É o teste ponta a ponta do atendimento do WhatsApp: se a sessão sair de sincronia
+// (MessageCounterError) a mensagem não chega, e é exatamente isso que este ping pega
+// — sem depender de alguém lembrar de testar.
+//
+// Configuração (ecosystem): BOT_WHATSAPP_PING = número do outro bot (só dígitos),
+// BOT_WHATSAPP_PING_TEXTO = pergunta (padrão "qual o pix?"). Sem BOT_WHATSAPP_PING
+// desligado. A resposta é reconhecida pela conversa (mesmo jid) e NÃO é respondida
+// de volta — senão os dois bots ficariam conversando um com o outro.
+const PING_ALVO = (process.env.BOT_WHATSAPP_PING || '').replace(/\D/g, '')
+const PING_TEXTO = process.env.BOT_WHATSAPP_PING_TEXTO || 'qual o pix?'
+const PING_ESPERA_MS = 90 * 1000
+const PING_INTERVALO_MS = 60 * 60 * 1000
+let pingEspera = null // { jid, enviadoEm, texto }
+
+function pingDoOutroBot(sock) {
+  if (!PING_ALVO || !conectado || !sock) return
+  const jid = `${PING_ALVO}@s.whatsapp.net`
+  try {
+    const res = sock.sendMessage(jid, { text: PING_TEXTO })
+    pingEspera = { jid, enviadoEm: Date.now(), texto: PING_TEXTO }
+    console.log(`[atend] PING horário enviado para ${PING_ALVO}: "${PING_TEXTO}"`)
+    res?.then((r) => {
+      const real = r?.key?.remoteJid
+      if (real && pingEspera && pingEspera.enviadoEm === pingEspera.enviadoEm) {
+        pingEspera.jid = real || pingEspera.jid
+      }
+    }).catch((e) => console.error('[atend] falha ao enviar o PING:', e?.message || e))
+    const meu = pingEspera
+    setTimeout(() => {
+      if (pingEspera === meu) {
+        console.error(`[atend] PING SEM RESPOSTA em ${PING_ESPERA_MS / 1000}s — o bot de ${PING_ALVO} pode estar mudo (sessão fora de sincronia).`)
+        pingEspera = null
+      }
+    }, PING_ESPERA_MS).unref?.()
+  } catch (e) {
+    console.error('[atend] PING não pôde ser enviado:', e?.message || e)
+  }
+}
+
+// É a resposta do PING? (mesma conversa e dentro da janela de espera)
+function ehRespostaDoPing(jid) {
+  if (!pingEspera) return false
+  if (pingEspera.jid !== jid) return false
+  const seg = ((Date.now() - pingEspera.enviadoEm) / 1000).toFixed(0)
+  console.log(`[atend] PING RESPONDIDO em ${seg}s — atendimento do WhatsApp funcionando.`)
+  pingEspera = null
+  return true
 }
 
 // Página do QR: recarrega sozinha e troca o cache do PNG a cada 3s. Sem o
@@ -297,9 +349,29 @@ async function iniciaSessao() {
         reconecta(`sem sessão ${code || ''}`, ms)
         return
       }
-      // Queda de verdade. NUNCA apaga credencial aqui: 440 é conflito de vínculo e
-      // 405/409/412/500/503 são recusas transitórias — reconecta com a MESMA
-      // credencial, espaçando. Só o 401 limpa (e avisa).
+      // Queda de verdade. 440 é conflito de vínculo e 405/409/412/503 são recusas
+      // transitórias — reconecta com a MESMA credencial, espaçando.
+      //
+      // 500 é diferente: no Baileys é badSession, e na prática é a sessão fora de
+      // sincronia (MessageCounterError / "Failed to decrypt" em série). Reconectar
+      // com a mesma credencial deixa o bot "conectado e mudo" para sempre — foi o que
+      // aconteceu em 21/12 nas duas lojas. Três 500 em 10 min = credencial morta:
+      // limpa e pede QR novo (é o único jeito de voltar a ler mensagem).
+      if (code === 500) {
+        const agora = Date.now()
+        quedas500 = quedas500.filter((t) => agora - t < 10 * 60 * 1000)
+        quedas500.push(agora)
+        if (quedas500.length >= 3) {
+          console.error(`[atend] 500 em série (${quedas500.length} em 10 min) — sessão fora de sincronia. Apagando a credencial morta e gerando QR novo.`)
+          apagaCredencial()
+          quedas500 = []
+          quedas = 0
+          semSessao = 0
+          alerta(`sessão do WhatsApp de ${LOJA.nome} saiu de sincronia (500 em série: mensagens não são lidas). Escaneie o QR novo: ${ARQ_PAGINA}`)
+          reconecta('500 em série — QR novo', 2000)
+          return
+        }
+      }
       quedas++
       const base = code === 440 ? 60000 : 15000 // conflito de vínculo: espera mais
       const ms = esperaQueda(quedas, base)
@@ -342,6 +414,10 @@ async function iniciaSessao() {
       if (jid.endsWith('@g.us') || jid === 'status@broadcast') continue
       if (!jid.endsWith('@s.whatsapp.net') && !jid.endsWith('@lid')) continue
 
+      // Resposta do PING horário (o outro bot respondeu): registra e NÃO responde,
+      // senão os dois ficariam em conversa infinita.
+      if (ehRespostaDoPing(jid)) continue
+
       const texto = msg.message?.conversation || msg.message?.extendedTextMessage?.text
       const regra = texto ? regraPara(texto) : null
       // Prova de vida sem conteúdo: mostra que a mensagem chegou e qual assunto
@@ -378,6 +454,14 @@ async function iniciaSessao() {
 // emitir 'close' e o bot fica "conectado" e mudo. UM intervalo para o processo
 // inteiro — criar isso dentro de iniciaSessao deixava um timer novo a cada
 // reconexão, e cada timer podia abrir outra sessão (lado do 440 em série).
+// PING horário (só na loja que tiver BOT_WHATSAPP_PING): manda a pergunta para o
+// bot da outra loja e confere a resposta. Roda a cada hora e mais uma vez 2 min
+// depois de conectar, para pegar o problema cedo.
+if (PING_ALVO) {
+  setInterval(() => pingDoOutroBot(sockAtual), PING_INTERVALO_MS).unref?.()
+  setTimeout(() => pingDoOutroBot(sockAtual), 2 * 60 * 1000).unref?.()
+}
+
 setInterval(() => {
   if (!conectado || !sockAtual) return
   const ws = sockAtual.ws

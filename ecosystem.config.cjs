@@ -33,6 +33,12 @@ module.exports = {
         // Se o QR for escaneado por outro número, o bot grava alerta em vez de
         // atender com a identidade errada.
         BOT_WHATSAPP_NUMERO: '24998266051',
+        // PING horário: de hora em hora este bot pergunta "qual o pix?" para o bot de
+        // Teresópolis e confere se a resposta volta. Se a sessão do outro sair de
+        // sincronia (MessageCounterError), a mensagem não chega e o log grita
+        // "PING SEM RESPOSTA" em vez de ficar tudo em silêncio.
+        BOT_WHATSAPP_PING: '21977140068',
+        BOT_WHATSAPP_PING_TEXTO: 'qual o pix?',
       },
       autorestart: true,
       restart_delay: 5000,
