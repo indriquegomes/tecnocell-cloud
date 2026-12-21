@@ -41,6 +41,22 @@ duplicadas vazias apagadas, "h20" juntado no
 H2O, dívida fantasma de R$ 615,90 cancelada, aluguel do Edson Canedo ligado à ficha, tipo da
 chave de nome do ARNALDO RIBEIRO TAVARES FILHO preenchido.
 
+## Rodada de 21/12/2026 — venda #20463 cancelada (Teresópolis, duplicada no PIX)
+
+Pedido do dono: "20463 - cancelar essa venda no pix, foi lançada 2 vezes (12:22 ADRIANO SILVA
+DE SIQUEIRA)". O cliente pagou **um** PIX de R$ 15,00 às 12:21:57 (comprovante
+`E22896431202612211517F28f6a3d8c4`) e a loja lançou duas vendas do mesmo item (placa conector
+Motorola G10 XT2127/G20 XT2128-1): **#20463** às 12:22 e **#20496** às 13:29 — o comprovante
+das 13:30 é reenvio do mesmo ID e o bot marcou `duplicado`.
+
+`scripts/arquivo/cancelar-venda-20463-21-12.mjs --aplicar` (backup
+`docs/registros-banco/2026-12/backup-cancelar-venda-20463-21-12-2026-12-21T17-34-00-057Z.json`):
+`cancelar_venda` em #20463 — estoque devolvido (o depósito de Teresópolis voltou de 0 para 1),
+recebível de R$ 15,00 da venda apagado, venda `cancelada` com observação. #20496 segue
+concluída. Caixa aberto de Teresópolis `9594cd0c` (aberto 21/12 09:08) — venda em PIX não gera
+movimento de caixa, nada apagado em `movimentos_caixa`. Explicação na área de trabalho:
+`explicacao-venda-20463-teresopolis-21-12-2026.txt`.
+
 ## Rodada de 19/12/2026 (tarde) — conferência do PIX do caixa de Teresópolis (dia 19)
 
 Caixa `4ff768a1` (Teresópolis, aberto 08:05, ainda aberto). Números reais do dia:
