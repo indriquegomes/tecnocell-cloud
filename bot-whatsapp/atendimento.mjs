@@ -39,6 +39,29 @@ const NUMERO_ESPERADO = (process.env.BOT_WHATSAPP_NUMERO || '').replace(/\D/g, '
 
 const logger = pino({ level: 'silent' })
 
+// Hora em toda linha: sem isso não dava para dizer QUANDO a conexão caiu — o log do
+// PM2 não tem carimbo e as quedas ficavam sem data, o que trava a investigação.
+// Também conta as falhas de decriptação do libsignal (MessageCounterError / "Failed
+// to decrypt"): é o sintoma de sessão fora de sincronia antes do 500 aparecer.
+const falhasDecript = []
+for (const nivel of ['log', 'error', 'warn']) {
+  const original = console[nivel].bind(console)
+  console[nivel] = (...args) => {
+    const texto = args.map((a) => (typeof a === 'string' ? a : (a?.message ?? ''))).join(' ')
+    if (/MessageCounterError|Failed to decrypt/.test(texto)) {
+      falhasDecript.push(Date.now())
+      while (falhasDecript.length > 200) falhasDecript.shift()
+    }
+    original(new Date().toISOString(), ...args)
+  }
+}
+// De 5 em 5 minutos: se a sessão estiver perdendo mensagem para decriptar, avisa.
+setInterval(() => {
+  const corte = Date.now() - 5 * 60 * 1000
+  const recentes = falhasDecript.filter((t) => t >= corte).length
+  if (recentes > 0) console.error(`[atend] ${recentes} mensagem(ns) não decifrada(s) nos últimos 5 min (MessageCounterError) — sessão fora de sincronia`)
+}, 5 * 60 * 1000).unref?.()
+
 // Rede de segurança: nada de erro solto derrubar o processo (cair = sessão sai de
 // sincronia e precisa de QR de novo).
 process.on('unhandledRejection', (e) => console.error('[atend] rejeicao nao tratada:', e))
@@ -94,6 +117,11 @@ let quedas = 0 // quedas seguidas com sessão válida
 let quedas500 = [] // instantes das quedas 500 recentes (badSession = sessão fora de sincronia)
 let semSessao = 0 // tentativas seguidas aguardando alguém escanear
 let respondidas = 0
+// true quando o número logado não é o da loja (QR escaneado com o celular errado).
+// Nesse estado o bot NÃO responde nada: melhor calar do que atender um cliente de
+// Teresópolis com a identidade de Petrópolis (foi o que criou sessão duplicada em
+// 21/12: o mesmo número em duas pastas, o WhatsApp derrubou uma e as duas caíram).
+let identidadeErrada = false
 
 const esperaSemSessao = (n) => Math.min(2000 * Math.pow(2, Math.max(0, n - 1)), 20000) // 2s → 20s (QR fresco)
 // Queda com sessão: 15s → 30min. Espaçar é o que evita o servidor invalidar a
@@ -393,10 +421,13 @@ async function iniciaSessao() {
       // dígito dos celulares brasileiros aparece e some entre cadastro e WhatsApp.
       const logado = String(sock.user?.id || '').split(/[:@]/)[0].replace(/\D/g, '')
       if (NUMERO_ESPERADO && logado && logado.slice(-8) !== NUMERO_ESPERADO.slice(-8)) {
-        alerta(`o número logado (${logado}) NÃO é o de ${LOJA.nome} (${NUMERO_ESPERADO}). O bot está atendendo com a identidade errada — pare e reconecte com o WhatsApp certo.`)
-      } else if (NUMERO_ESPERADO) {
-        console.log(`[atend] número conferido: ${logado} é o de ${LOJA.nome}`)
+        identidadeErrada = true
+        alerta(`o número logado (${logado}) NÃO é o de ${LOJA.nome} (${NUMERO_ESPERADO}). O bot está conectado com o WhatsApp errado — NÃO vai responder nada. Apague a pasta auth_${SLUG} e escaneie o QR com o celular de ${LOJA.nome}.`)
+        try { sock.end?.(new Error('numero errado')) } catch {}
+        return
       }
+      identidadeErrada = false
+      if (NUMERO_ESPERADO) console.log(`[atend] número conferido: ${logado} é o de ${LOJA.nome}`)
       console.log(`[atend] conectado como ${LOJA.nome}. Assuntos que ele responde: ${REGRAS.map((r) => r.nome).join(', ') || '(nenhum)'}.`)
     }
   })
@@ -406,6 +437,8 @@ async function iniciaSessao() {
     bateCoracao()
     for (const msg of messages) {
       const jid = msg.key.remoteJid || ''
+      // Número errado logado: NÃO responde nada (silêncio total acontece).
+      if (identidadeErrada) continue
       // Mensagem do próprio número: eco do bot ou alguém respondendo na mão. Decisão
       // do dono (21/12): o bot NÃO pausa mais quando a equipe responde — ele responde
       // sempre, na hora, dentro do horário da loja. Só ignora o eco.

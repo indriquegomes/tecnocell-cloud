@@ -11,7 +11,7 @@
 // problema de verdade não virar tempestade de reinício.
 import fs from 'node:fs'
 import path from 'node:path'
-import { exec } from 'node:child_process'
+import { exec, execSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 
 const DIR = path.dirname(fileURLToPath(import.meta.url))
@@ -28,6 +28,16 @@ const APPS = [
 
 const ultimoReinicio = new Map()
 
+// Loja desligada de propósito (pm2 stop) tem heartbeat velho por definição. Reiniciar
+// aí é acordar o bot pelas costas de quem parou — cria QR à toa e, pior, abre sessão
+// numa pasta que deveria ficar quieta. Só vigia app que está ONLINE.
+function appOnline(app) {
+  try {
+    const j = JSON.parse(execSync('pm2 jlist', { encoding: 'utf8' }))
+    return (j.find((p) => p.name === app)?.pm2_env?.status ?? '') === 'online'
+  } catch { return false }
+}
+
 function checar({ slug, app }) {
   const arq = path.join(DATA, `heartbeat_${slug}.txt`)
   let t = null
@@ -37,6 +47,7 @@ function checar({ slug, app }) {
   if (t === null || !Number.isFinite(t)) return
   const idade = Date.now() - t
   if (idade <= LIMITE_MS) return
+  if (!appOnline(app)) return // app parado de propósito: não acorda
   if (Date.now() - (ultimoReinicio.get(app) || 0) < MIN_ENTRE_REINICIOS_MS) {
     console.log(`[monitor] ${app}: heartbeat velho (${Math.round(idade / 60000)} min) mas reiniciei há pouco — esperando`)
     return
