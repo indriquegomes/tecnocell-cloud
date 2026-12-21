@@ -14,7 +14,7 @@ import makeWASocket, { useMultiFileAuthState, fetchLatestBaileysVersion, Browser
 import { pino } from 'pino'
 import QRCode from 'qrcode'
 import { env, RAIZ_REPO } from '../bot/lib/env.mjs'
-import { regraPara } from './lib/respostas.mjs'
+import { regraPara, REGRAS } from './lib/respostas.mjs'
 
 // Loja que este processo atende (BOT_WHATSAPP_LOJA). O id é o mesmo das lojas do
 // app — é ele que casa a conta bancária certa em contas.loja_id.
@@ -313,7 +313,7 @@ async function iniciaSessao() {
       } else if (NUMERO_ESPERADO) {
         console.log(`[atend] número conferido: ${logado} é o de ${LOJA.nome}`)
       }
-      console.log(`[atend] conectado como ${LOJA.nome}. Assuntos que ele responde: ${regraPara('pix') ? 'PIX (chave do dia)' : '(nenhum)'}.`)
+      console.log(`[atend] conectado como ${LOJA.nome}. Assuntos que ele responde: ${REGRAS.map((r) => r.nome).join(', ') || '(nenhum)'}.`)
     }
   })
 
@@ -344,7 +344,13 @@ async function iniciaSessao() {
       // "qual o pix?") processavam em paralelo e saíam duas respostas.
       enfileira(jid, async () => {
         const pausaAte = pausados.get(jid)
-        if (pausaAte && Date.now() - pausaAte < PAUSA_MS) return
+        if (pausaAte && Date.now() - pausaAte < PAUSA_MS) {
+          // Em pausa porque o número da loja respondeu na mão nesta conversa. Antes
+          // isso era silêncio total e parecia "parou de responder PIX".
+          const min = Math.round((PAUSA_MS - (Date.now() - pausaAte)) / 60000)
+          console.log(`[atend] ${jid.replace(/@.*/, '')} em pausa (loja respondeu na mão) — faltam ${min} min para voltar a responder`)
+          return
+        }
         if (pausaAte) pausados.delete(jid)
         try {
           const resposta = await regra.resposta({ loja: LOJA })
