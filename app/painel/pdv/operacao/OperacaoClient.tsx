@@ -632,6 +632,17 @@ export function PixDoDiaCard({
           </div>
           {typeof pixDoCaixa === 'number' && pixDoCaixa > 0.005 && (() => {
             const dif = Math.round((totalGeral - pixDoCaixa) * 100) / 100
+            // Sobra de comprovante que cabe inteira nos comprovantes de PIX de OUTRO dia
+            // (repassados no grupo agora) não é furo: aquele dinheiro entrou no caixa do
+            // dia do Pix. Vira conferência, não alarme.
+            const outroDia = avisos?.valorOutroDia ?? 0
+            if (dif > 0.005 && outroDia + 0.005 >= dif) {
+              return (
+                <p className="text-[11px] font-medium text-green-700">
+                  ✓ Confere: a sobra de {fmt(dif)} é comprovante de PIX de outro dia, repassado no grupo agora — o dinheiro entrou no caixa do dia do Pix.
+                </p>
+              )
+            }
             return Math.abs(dif) < 0.005 ? (
               <p className="text-[11px] font-medium text-green-700">✓ Confere com o PIX lançado no caixa.</p>
             ) : (
@@ -649,7 +660,7 @@ export function PixDoDiaCard({
 
       {/* ERRO HUMANO — o que ficou fora da conta tem nome e valor. Sem esta caixa,
           comprovante repetido ou do grupo errado viraria dívida baixada. */}
-      {avisos && (avisos.cruzados + avisos.repetidos + avisos.naoLidos + avisos.semDestino + avisos.naoComprovante + avisos.apagados + (avisos.daSessaoAnterior ?? 0)) > 0 && (
+      {avisos && (avisos.cruzados + avisos.repetidos + avisos.naoLidos + avisos.semDestino + avisos.naoComprovante + avisos.apagados + (avisos.outroDia ?? 0) + (avisos.daSessaoAnterior ?? 0)) > 0 && (
         <div className="mt-3 space-y-1 rounded-xl border border-amber-200 bg-amber-50/80 px-3.5 py-2.5 text-xs leading-snug text-amber-800">
           <p className="font-semibold">Conferência dos comprovantes</p>
           {(avisos.daSessaoAnterior ?? 0) > 0 && (
@@ -672,6 +683,9 @@ export function PixDoDiaCard({
           )}
           {avisos.apagados > 0 && (
             <p>🗑 {avisos.apagados} comprovante{avisos.apagados === 1 ? '' : 's'} apagado{avisos.apagados === 1 ? '' : 's'} do grupo — contam como válidos (o grupo apaga sozinho). Se algum foi CANCELADO, desconte antes de dar baixa.</p>
+          )}
+          {(avisos.outroDia ?? 0) > 0 && (
+            <p>📅 {avisos.outroDia} comprovante{(avisos.outroDia ?? 0) === 1 ? '' : 's'} de {fmt(avisos.valorOutroDia ?? 0)} {avisos.outroDia === 1 ? 'é' : 'são'} de Pix de OUTRO dia, repassado{(avisos.outroDia ?? 0) === 1 ? '' : 's'} no grupo agora — {avisos.outroDia === 1 ? 'fica' : 'ficam'} fora da conta deste caixa, porque o dinheiro é do dia do Pix.</p>
           )}
         </div>
       )}

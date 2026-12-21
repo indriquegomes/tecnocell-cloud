@@ -6,7 +6,23 @@
 >
 > Regras do projeto: `AGENTS.md`. Como o sistema funciona: `docs/mapa/`.
 
-**Última atualização:** 19/12/2026 (tarde) — PIX do caixa de Teresópolis do dia 19 conferido:
+**Última atualização:** 21/12/2026 (manhã) — **PIX do caixa de Teresópolis 19/12 fechado**
+(caixa `4ff768a1`, ainda aberto desde 19/12 08:05). Aplicado com autorização do dono:
+15 baixas da LOJA CAMPISTA (WILLIAM FERNANDES DE MORAES) de R$ 1.300,00 passaram de
+Dinheiro para PIX; o recebimento de R$ 14,00 do PONTO DIGITAL passou de PIX para Dinheiro
+(ele não pagou em PIX); R$ 65,00 do NATHAN DELTA baixados em PIX nos fiados mais antigos em
+aberto (#18106 R$ 4,00, #19578 R$ 49,63, #19611 R$ 11,37). O comprovante de R$ 232,00 do
+PH CELL é um Pix de 18/12 já baixado em 18/12 (#19943 214,00 + #19374 14,00 + #19305 4,00).
+Ficou: PIX lançado R$ 7.633,00 contra R$ 7.865,00 de comprovantes, sobra de R$ 232,00 que é
+exatamente esse comprovante de outro dia. Gaveta esperada R$ 3.048,00 → R$ 1.762,00.
+**Para não repetir o erro no PIX, duas correções de tela:** (1) o quadro "PIX do dia" somava
+só o PIX das vendas e escondia o fiado recebido em PIX — `pixDosClientesNoTurno`
+(`lib/pix-pendentes.ts`); (2) comprovante de Pix de OUTRO dia repassado no grupo agora passou
+a ser contado à parte (`outroDia`/`valorOutroDia` em `separarComprovantes`) e a sobra que cabe
+inteira nele virou conferência em vez de erro. Testes em `test/pix-conciliacao.test.ts` e
+`test/pix-destinos.test.ts`; regra escrita em `docs/mapa/contas-e-pix.md`.
+
+**Histórico do mesmo dia (Teresópolis 19/12 conferido no começo da manhã):**
 o quadro "PIX do dia" comparava os comprovantes só com o PIX das vendas (R$ 934,00) e
 escondia o fiado recebido em PIX (R$ 5.196,00) — corrigido, agora mostra R$ 6.130,00. A
 diferença real é R$ 1.583,00 de comprovante a mais, explicada: R$ 1.300,00 de WILLIAM

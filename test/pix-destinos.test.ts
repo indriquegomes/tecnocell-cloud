@@ -257,3 +257,25 @@ test('a soma dos validos com os avisos explica todos os comprovantes recebidos',
   assert.equal(contados, itens.length)
 })
 
+test('Pix de OUTRO dia repassado no grupo agora é contado à parte (não some da conta)', () => {
+  // Teresópolis 19/12/2026: o comprovante de R$ 232,00 do PH CELL era um Pix de 18/12
+  // repassado no grupo no dia seguinte. Ele continua valendo (o dinheiro existe), mas
+  // fica marcado — é ele que explica o "comprovante a mais" na conferência do caixa.
+  const s = separarComprovantes([
+    { valor: 232, destinatario: 'STOR ONE LTDA', transacaoId: 'E1', status: 'apagado', dia: '2026-12-18', recebidoDia: '2026-12-19' },
+    { valor: 90, destinatario: 'STOR ONE LTDA', transacaoId: 'E2', status: 'extraido', dia: '2026-12-19', recebidoDia: '2026-12-19' },
+  ])
+  assert.equal(s.outroDia, 1)
+  assert.equal(s.valorOutroDia, 232)
+  assert.equal(s.validos.length, 2)
+  assert.equal(agruparPorDestino(s.validos)[0].total, 322)
+})
+
+test('comprovante sem a data do Pix (print cortado) não é marcado como de outro dia', () => {
+  const s = separarComprovantes([
+    { valor: 40, destinatario: 'STOR ONE LTDA', transacaoId: 'E1', status: 'extraido', dia: null, recebidoDia: '2026-12-19' },
+  ])
+  assert.equal(s.outroDia, 0)
+  assert.equal(s.validos.length, 1)
+})
+

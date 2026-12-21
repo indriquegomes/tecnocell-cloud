@@ -1,6 +1,7 @@
 import type { createServiceClient } from '@/lib/supabase/server'
 import { agruparPorDestino, casarFornecedor, ehContaPropria, normNome, separarComprovantes } from '@/lib/pix-destinos'
 import { fetchAll } from '@/lib/paginar'
+import { diaSP } from '@/lib/utils'
 
 type SB = Awaited<ReturnType<typeof createServiceClient>>
 
@@ -32,7 +33,7 @@ export async function resolverPixDoDia(
 
   const [{ data: comps }, fornecedores, chaves, contasProprias, lojas] = await Promise.all([
     supabase.from('comprovantes_pix')
-      .select('valor, destinatario, extraido_raw, transacao_id, status, pagador, data_pix')
+      .select('valor, destinatario, extraido_raw, transacao_id, status, pagador, data_pix, recebido_em')
       .eq('telegram_chat_id', chat).neq('status', 'furo')
       // Pix de OUTRO dia (o bot marca `data_divergente` quando o ID do Pix tem outra
       // data) não entra no dia em que foi mandado: o dinheiro é do dia dele. Sem isso,
@@ -49,7 +50,7 @@ export async function resolverPixDoDia(
     supabase.from('lojas').select('nome, cnpj'),
   ])
 
-  const meus = (comps ?? []) as { valor: number | null; destinatario: string | null; extraido_raw: unknown; transacao_id: string | null; status: string | null; pagador: string | null; data_pix: string | null }[]
+  const meus = (comps ?? []) as { valor: number | null; destinatario: string | null; extraido_raw: unknown; transacao_id: string | null; status: string | null; pagador: string | null; data_pix: string | null; recebido_em: string | null }[]
   const txMinhas = [...new Set(meus.map((c) => c.transacao_id).filter(Boolean))] as string[]
   let txDoOutroGrupo: string[] = []
   if (txMinhas.length > 0) {
@@ -66,6 +67,7 @@ export async function resolverPixDoDia(
     status: c.status ?? null,
     pagador: c.pagador ?? null,
     dia: c.data_pix ?? null,
+    recebidoDia: c.recebido_em ? diaSP(c.recebido_em) : null,
   })), { transacoesDoOutroGrupo: txDoOutroGrupo })
 
   // "Nossa conta" = CNPJ de QUALQUER loja da rede + chave cadastrada em conta.

@@ -19,6 +19,9 @@ export type ItemPix = {
   pagador?: string | null
   /** dia do Pix (AAAA-MM-DD) — idem */
   dia?: string | null
+  /** dia em que o comprovante chegou no grupo (AAAA-MM-DD) — para pegar o Pix de outro
+   *  dia repassado agora: o dinheiro é do dia do Pix, não do dia da foto */
+  recebidoDia?: string | null
 }
 
 export type DestinoPix = {
@@ -180,6 +183,11 @@ export function separarComprovantes(
   valorCruzado: number
   /** comprovante apagado do grupo — o app considera válido, mas avisa */
   apagados: number
+  /** Pix de OUTRO dia repassado no grupo agora: o dinheiro é do dia do Pix, não do dia
+   *  em que a foto chegou. Continua valendo (o dinheiro existe), mas é contado à parte —
+   *  é o que explica o "comprovante a mais" quando ele já entrou no caixa do dia do Pix */
+  outroDia: number
+  valorOutroDia: number
 } {
   const outroGrupo = new Set(
     [...(opcoes.transacoesDoOutroGrupo ?? [])].map((t) => String(t ?? '').trim()).filter(Boolean),
@@ -196,6 +204,8 @@ export function separarComprovantes(
     cruzados: [] as ItemPix[],
     valorCruzado: 0,
     apagados: 0,
+    outroDia: 0,
+    valorOutroDia: 0,
   }
   for (const it of itens ?? []) {
     const st = String(it.status ?? '').trim().toLowerCase()
@@ -230,6 +240,16 @@ export function separarComprovantes(
       }
     }
 
+    // Pix de OUTRO dia repassado agora (o cliente manda de novo o comprovante de ontem):
+    // conta como válido (o dinheiro existe), mas fica marcado — é ele que explica o
+    // "comprovante a mais" quando o dinheiro já entrou no caixa do dia do Pix.
+    const diaPix = String(it.dia ?? '').slice(0, 10)
+    const diaChegou = String(it.recebidoDia ?? '').slice(0, 10)
+    if (diaPix && diaChegou && diaPix !== diaChegou) {
+      r.outroDia++
+      if (temValor) r.valorOutroDia += valor
+    }
+
     if (st === 'ilegivel' || st === 'recebido' || !temValor) { r.naoLidos++; continue }
     if (st === 'incompleto' || !String(it.destinatario ?? '').trim()) {
       r.semDestino++
@@ -243,6 +263,7 @@ export function separarComprovantes(
   r.valorRepetido = arred(r.valorRepetido)
   r.valorSemDestino = arred(r.valorSemDestino)
   r.valorCruzado = arred(r.valorCruzado)
+  r.valorOutroDia = arred(r.valorOutroDia)
   return r
 }
 
@@ -263,6 +284,9 @@ export type PixAvisos = {
   cruzados: number
   valorCruzado: number
   apagados: number
+  /** Pix de outro dia repassado no grupo agora — fora da conta deste caixa, com aviso */
+  outroDia?: number
+  valorOutroDia?: number
   /** comprovantes de hoje que ficaram na sessão anterior deste caixa (caixa fechado no meio do dia) */
   daSessaoAnterior?: number
 }

@@ -1,6 +1,6 @@
 import { createServiceClient, requireAuth, fetchAll } from '@/lib/supabase/server'
 import { lojasDoUsuario } from '@/lib/lojas-usuario'
-import { hojeSP, formatBRL } from '@/lib/utils'
+import { hojeSP, diaSP, formatBRL } from '@/lib/utils'
 import { pixSemComprovante, pixDosClientesNoTurno } from '@/lib/pix-pendentes'
 import { agruparPorDestino, casarFornecedor, ehContaPropria, normNome, separarComprovantes, type ChavePixRef, type DestinoNaTela, type FornecedorRef, type PixAvisos } from '@/lib/pix-destinos'
 import { carregarDevolucoesCaixa, aplicarEstornosPix } from '@/lib/devolucoes-caixa'
@@ -419,7 +419,7 @@ let estornosPixOutroDia = 0
   // quem recebeu, quanto, e quanto ainda se deve àquele fornecedor. Não baixa
   // nada sozinho — a baixa é um clique (ver baixarPixDoFornecedor em actions.ts).
   let pixDestinos: DestinoNaTela[] = []
-  let pixAvisos: PixAvisos = { repetidos: 0, valorRepetido: 0, naoComprovante: 0, naoLidos: 0, semDestino: 0, valorSemDestino: 0, cruzados: 0, valorCruzado: 0, apagados: 0, daSessaoAnterior: 0 }
+  let pixAvisos: PixAvisos = { repetidos: 0, valorRepetido: 0, naoComprovante: 0, naoLidos: 0, semDestino: 0, valorSemDestino: 0, cruzados: 0, valorCruzado: 0, apagados: 0, outroDia: 0, valorOutroDia: 0, daSessaoAnterior: 0 }
   // Troco fixo da loja (saldo inicial da conta Caixa) — base do aviso de abertura
   // diferente do troco quando o turno troca no meio do dia.
   let trocoPadrao = 0
@@ -431,12 +431,12 @@ let estornosPixOutroDia = 0
       chat
         ? supabase
             .from('comprovantes_pix')
-            .select('valor, destinatario, extraido_raw, transacao_id, status, pagador, data_pix')
+            .select('valor, destinatario, extraido_raw, transacao_id, status, pagador, data_pix, recebido_em')
             .eq('telegram_chat_id', chat)
             .neq('status', 'furo')
             .gte('recebido_em', caixaAberto.aberto_em)
             .order('recebido_em')
-        : Promise.resolve({ data: [] as { valor: number | null; destinatario: string | null; extraido_raw: unknown; transacao_id: string | null; status: string | null; pagador: string | null; data_pix: string | null }[] }),
+        : Promise.resolve({ data: [] as { valor: number | null; destinatario: string | null; extraido_raw: unknown; transacao_id: string | null; status: string | null; pagador: string | null; data_pix: string | null; recebido_em: string | null }[] }),
       // `ambos` também é fornecedor: 43 dos cadastros estão marcados assim (H2O e ADL
       // entre eles) e filtrar só por 'fornecedor' escondia a dívida deles — o
       // comprovante caía em "não identificado" e a baixa não acontecia.
@@ -466,7 +466,7 @@ let estornosPixOutroDia = 0
     // MESMO Pix postado no grupo da outra loja: o bot avisa nas duas, mas quem
     // decide é gente. Enquanto ninguém decidir, não soma em loja nenhuma —
     // contar nos dois lados é baixar dívida de fornecedor duas vezes.
-    const meus = (compsRes.data ?? []) as { valor: number | null; destinatario: string | null; extraido_raw: unknown; transacao_id: string | null; status: string | null; pagador: string | null; data_pix: string | null }[]
+    const meus = (compsRes.data ?? []) as { valor: number | null; destinatario: string | null; extraido_raw: unknown; transacao_id: string | null; status: string | null; pagador: string | null; data_pix: string | null; recebido_em: string | null }[]
     const txMinhas = [...new Set(meus.map((c) => c.transacao_id).filter(Boolean))] as string[]
     let txDoOutroGrupo: string[] = []
     if (chat && txMinhas.length > 0) {
@@ -487,6 +487,7 @@ let estornosPixOutroDia = 0
         status: c.status ?? null,
         pagador: c.pagador ?? null,
         dia: c.data_pix ?? null,
+        recebidoDia: c.recebido_em ? diaSP(c.recebido_em) : null,
       })),
       { transacoesDoOutroGrupo: txDoOutroGrupo },
     )
@@ -500,6 +501,8 @@ let estornosPixOutroDia = 0
       cruzados: sep.cruzados.length,
       valorCruzado: sep.valorCruzado,
       apagados: sep.apagados,
+      outroDia: sep.outroDia,
+      valorOutroDia: sep.valorOutroDia,
       daSessaoAnterior: 0,
     }
 
