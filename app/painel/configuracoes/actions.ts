@@ -2,6 +2,7 @@
 
 import { createServiceClient, requirePermissao } from '@/lib/supabase/server'
 import { hashSenha, verificarSenhaLiberacao } from '@/lib/senha-liberacao'
+import { chaveEntregas, montaEntregasLoja, zonasDaLoja } from '@/lib/entregas-lojas'
 
 type State = { ok: boolean; erro: string | null }
 
@@ -31,15 +32,36 @@ export async function salvarConfiguracoes(_prev: State, formData: FormData): Pro
     hora_fechar_sabado: (formData.get('hora_fechar_sabado') as string) || '16:30',
   }
 
-  // Horários de entrega do bot WhatsApp — fonte de verdade lida pelo bot (info.mjs).
-  const zona = (prefixo: string) => ({
-    semana: ((formData.get(`entregas_${prefixo}_semana`) as string) ?? '').trim(),
-    sabado: ((formData.get(`entregas_${prefixo}_sabado`) as string) ?? '').trim(),
-  })
-  const valorEntregas = {
-    itaipava: zona('itaipava'),
-    bairro: zona('bairro'),
-    centro: zona('centro'),
+  // Horários de entrega do bot do WhatsApp — UM JOGO POR LOJA (zonas próprias de cada
+  // uma: Cidade/Interior/Guapimirim em Teresópolis; Itaipava/Bairro/Centro em Petrópolis).
+  // A chave antiga `entregas` continua sendo gravada com os dados de Petrópolis porque
+  // é o que o bot antigo (run.mjs) lê.
+  const valorEntregas: Record<string, { semana: string; sabado: string }> = {}
+
+  // Zonas por loja: cada campo do formulário se chama entregas_<slug>_<zona>_<dia>.
+  const { data: lojasCfg } = await supabase.from('lojas').select('id, nome')
+  const entregasPorLoja: { chave: string; valor: unknown }[] = []
+  for (const l of lojasCfg ?? []) {
+    const zonas = zonasDaLoja(l.nome)
+    if (zonas.length === 0) continue
+    const slug = (l.nome ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim()
+    const dados: Record<string, { semana?: string; sabado?: string }> = {}
+    for (const z of zonas) {
+      dados[z.key] = {
+        semana: ((formData.get(`entregas_${slug}_${z.key}_semana`) as string) ?? '').trim(),
+        sabado: ((formData.get(`entregas_${slug}_${z.key}_sabado`) as string) ?? '').trim(),
+      }
+    }
+    entregasPorLoja.push({ chave: chaveEntregas(l.id), valor: montaEntregasLoja(l.nome, dados) })
+  }
+  // Petrópolis continua alimentando a chave antiga a partir do campo novo.
+  const slugPet = 'petropolis'
+  for (const k of ['itaipava', 'bairro', 'centro'] as const) {
+    const sem = formData.get(`entregas_${slugPet}_${k}_semana`)
+    const sab = formData.get(`entregas_${slugPet}_${k}_sabado`)
+    if (sem != null || sab != null) {
+      valorEntregas[k] = { semana: ((sem as string) ?? '').trim(), sabado: ((sab as string) ?? '').trim() }
+    }
   }
 
   // Tolerância de diferença no retorno da troca com fornecedor (em reais).
@@ -49,17 +71,19 @@ export async function salvarConfiguracoes(_prev: State, formData: FormData): Pro
     tolerancia_diferenca: Number.isFinite(toleranciaRaw) ? Math.min(Math.max(0, toleranciaRaw), 1000) : 100,
   }
 
-  const [r1, r2, r3, r4] = await Promise.all([
+  const [r1, r2, r3, r4, ...rLojas] = await Promise.all([
     supabase.from('configuracoes').upsert({ chave: 'empresa', valor: valorEmpresa }, { onConflict: 'chave' }),
     supabase.from('configuracoes').upsert({ chave: 'pdv', valor: valorPdv }, { onConflict: 'chave' }),
     supabase.from('configuracoes').upsert({ chave: 'entregas', valor: valorEntregas }, { onConflict: 'chave' }),
     supabase.from('configuracoes').upsert({ chave: 'trocas', valor: valorTrocas }, { onConflict: 'chave' }),
+    ...entregasPorLoja.map((e) => supabase.from('configuracoes').upsert({ chave: e.chave, valor: e.valor }, { onConflict: 'chave' })),
   ])
 
   if (r1.error) return { ok: false, erro: r1.error.message }
   if (r2.error) return { ok: false, erro: r2.error.message }
   if (r3.error) return { ok: false, erro: r3.error.message }
   if (r4.error) return { ok: false, erro: r4.error.message }
+  for (const r of rLojas) if (r.error) return { ok: false, erro: r.error.message }
   return { ok: true, erro: null }
 }
 

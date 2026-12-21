@@ -5,11 +5,13 @@ import { useActionState } from 'react'
 import { salvarConfiguracoes } from './actions'
 import { CampoDinheiro } from '@/components/CampoDinheiro'
 
-export function ConfigForm({ dados, dadosPdv, dadosEntregas, dadosTrocas = {} }: {
+export function ConfigForm({ dados, dadosPdv, dadosEntregas, dadosTrocas = {}, entregasLojas = [] }: {
   dados: Record<string, string>
   dadosPdv: Record<string, number>
   dadosEntregas: Record<string, { semana?: string; sabado?: string }>
   dadosTrocas?: Record<string, number>
+  /** Horários de entrega por loja: cada uma com as suas zonas (Cidade/Interior/Guapimirim, Itaipava/Bairro/Centro…). */
+  entregasLojas?: { slug: string; nome: string; zonas: { key: string; label: string; semana: string; sabado: string }[] }[]
 }) {
   const [state, formAction, pending] = useActionState(salvarConfiguracoes, { ok: false, erro: null })
 
@@ -135,30 +137,30 @@ export function ConfigForm({ dados, dadosPdv, dadosEntregas, dadosTrocas = {} }:
       </div>
 
       <h3 className="text-sm font-semibold text-gray-700 border-b border-gray-100 pb-3 pt-2">Horários de entrega (bot WhatsApp)</h3>
-      <p className="text-xs text-gray-400">O que o bot responde quando perguntam de entrega/logística/frete. Separe os horários por vírgula.</p>
-      <div className="space-y-4">
-        {([
-          ['itaipava', 'Itaipava'],
-          ['bairro', 'Bairro'],
-          ['centro', 'Centro'],
-        ] as const).map(([key, label]) => {
-          const z = dadosEntregas[key] ?? {}
-          return (
-            <div key={key} className="rounded-lg border border-gray-100 bg-gray-50 p-3">
-              <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-500">{label}</p>
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="mb-1 block text-xs text-gray-600">Seg a Sex</label>
-                  <input name={`entregas_${key}_semana`} defaultValue={z.semana ?? ''} className="field" placeholder="11h30, 16h30" />
+      <p className="text-xs text-gray-400">O que o bot responde quando perguntam de entrega. Cada loja tem as suas zonas. Separe os horários por vírgula, ex: 10h, 13h, 15h.</p>
+      <div className="space-y-5">
+        {entregasLojas.map((loja) => (
+          <div key={loja.slug} className="rounded-xl border border-gray-200 bg-white p-4">
+            <p className="mb-3 text-sm font-bold text-gray-800">{loja.nome}</p>
+            <div className="space-y-3">
+              {loja.zonas.map((z) => (
+                <div key={z.key} className="rounded-lg border border-gray-100 bg-gray-50 p-3">
+                  <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-500">{z.label}</p>
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <label className="mb-1 block text-xs text-gray-600">Seg a Sex</label>
+                      <input name={`entregas_${loja.slug}_${z.key}_semana`} defaultValue={z.semana} className="field" placeholder="10h, 13h, 15h, 17h" />
+                    </div>
+                    <div>
+                      <label className="mb-1 block text-xs text-gray-600">Sábado</label>
+                      <input name={`entregas_${loja.slug}_${z.key}_sabado`} defaultValue={z.sabado} className="field" placeholder="10h, 12h, 14h" />
+                    </div>
+                  </div>
                 </div>
-                <div>
-                  <label className="mb-1 block text-xs text-gray-600">Sábado</label>
-                  <input name={`entregas_${key}_sabado`} defaultValue={z.sabado ?? ''} className="field" placeholder="11h30, 15h30" />
-                </div>
-              </div>
+              ))}
             </div>
-          )
-        })}
+          </div>
+        ))}
       </div>
 
       <div className="pt-2">

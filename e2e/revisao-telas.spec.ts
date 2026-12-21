@@ -11,6 +11,7 @@ const TELAS: { url: string; espera: string }[] = [
   { url: '/painel/financeiro?tipo=pagar&status=pendente', espera: 'PIX do dia para esta conta' },
   { url: '/painel/maquinas-cartao', espera: 'Outras bandeiras' },
   { url: '/painel/pdv', espera: 'Loja ativa' },
+  { url: '/painel/configuracoes', espera: 'Horários de entrega' },
 ]
 
 test('telas mexidas abrem sem erro', async ({ page }) => {

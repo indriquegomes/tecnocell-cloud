@@ -142,6 +142,43 @@ export function textoPix(p) {
   return `💠 Chave PIX da loja:\n${p.chave}${p.titular ? `\nTitular: ${p.titular}` : ''}\n\nEnvie o comprovante completo e atenção ao nome do PIX. Obrigado!`
 }
 
+// ------------------------------------------------------ horários de entrega
+// Um jogo por loja, em `configuracoes` chave `entregas:<loja_id>` (editado em
+// Configurações → Horários de entrega). Sem cadastro para a loja = silêncio: melhor
+// calar do que mandar horário errado.
+export function textoEntregas(dados) {
+  const zonas = (dados?.zonas ?? []).filter((z) => (z.semana || '').trim() || (z.sabado || '').trim())
+  if (zonas.length === 0) return null
+  const lista = (s) => String(s || '').split(',').map((x) => x.trim()).filter(Boolean).join(' - ')
+  const linhas = ['📦 HORÁRIO DE ENTREGAS', '']
+  const semana = zonas.filter((z) => (z.semana || '').trim())
+  const sabado = zonas.filter((z) => (z.sabado || '').trim())
+  if (semana.length) {
+    linhas.push('🗓️ Segunda a Sexta-feira')
+    for (const z of semana) linhas.push(`${z.label}: ${lista(z.semana)}`)
+    linhas.push('')
+  }
+  if (sabado.length) {
+    linhas.push('🗓️ Sábado')
+    for (const z of sabado) linhas.push(`${z.label}: ${lista(z.sabado)}`)
+  }
+  return linhas.join('\n').trim()
+}
+
+async function entregasDaLoja(loja) {
+  const { data, error } = await sb().from('configuracoes')
+    .select('valor')
+    .eq('chave', `entregas:${loja.id}`)
+    .maybeSingle()
+  if (error) {
+    console.error(`[atend] falha ao ler os horários de entrega: ${error.message}`)
+    return null
+  }
+  const texto = textoEntregas(data?.valor)
+  if (!texto) console.log(`[atend] ${loja.nome} não tem horário de entrega cadastrado — vou ficar em silêncio nesse assunto`)
+  return texto
+}
+
 // --------------------------------------------------------------------- regras
 // Ordem importa: a primeira que casar ganha. Regra nova entra no fim, com nome
 // curto (é o nome que aparece no log como prova de vida da mensagem).
@@ -155,6 +192,13 @@ export const REGRAS = [
       const p = await chavePix(loja)
       return p ? textoPix(p) : null
     },
+  },
+  {
+    nome: 'entrega',
+    // Mesmas palavras que o bot antigo usava: entrega/logística/frete. "Que horas
+    // me entrega" cai aqui, e não em horário de loja.
+    casa: (t) => /\bentrega(s)?\b/.test(t) || /\blogistica\b/.test(t) || /\bfrete\b/.test(t) || /\bmotoboy\b/.test(t),
+    resposta: async ({ loja }) => entregasDaLoja(loja),
   },
 ]
 

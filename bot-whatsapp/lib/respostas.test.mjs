@@ -1,7 +1,7 @@
 // Teste do que o bot fala e do que ele cala. Roda: node --test bot-whatsapp/lib/respostas.test.mjs
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { regraPara, normaliza, textoPix, escolheConta } from './respostas.mjs'
+import { regraPara, normaliza, textoPix, textoEntregas, escolheConta } from './respostas.mjs'
 
 test('normaliza tira acento e caixa', () => {
   assert.equal(normaliza('Qual é o PIX?'), 'qual e o pix?')
@@ -84,4 +84,38 @@ test('só conta desativada com chave: usa mesmo assim, mas avisa (inativa true)'
   const e = escolheConta([{ nome: 'ARQUIVADA — PagBank Teresópolis', chave_pix: '69.719.272/0001-42', ativa: false }])
   assert.equal(e.conta.nome, 'ARQUIVADA — PagBank Teresópolis')
   assert.equal(e.inativa, true)
+})
+
+test('pergunta de entrega cai na regra de entrega, não no PIX', () => {
+  for (const t of ['horario de entrega', 'que horas me entrega?', 'tem entrega hoje?', 'qual a logistica?', 'frete', 'manda de motoboy?']) {
+    assert.equal(regraPara(t)?.nome, 'entrega', t)
+  }
+  assert.equal(regraPara('qual o pix?')?.nome, 'pix')
+  assert.equal(regraPara('vcs abrem que horas?'), null, 'horário da loja não é entrega')
+})
+
+test('texto de entrega junta as zonas do dia, com traço entre as horas', () => {
+  const r = textoEntregas({
+    zonas: [
+      { key: 'cidade', label: 'Cidade', semana: '10h, 13h, 15h, 17h', sabado: '10h, 12h, 14h' },
+      { key: 'interior', label: 'Interior', semana: '10h, 15h', sabado: '10h' },
+      { key: 'guapimirim', label: 'Guapimirim', semana: '12h', sabado: '12h' },
+    ],
+  })
+  assert.match(r, /HORÁRIO DE ENTREGAS/)
+  assert.match(r, /Segunda a Sexta-feira/)
+  assert.match(r, /Cidade: 10h - 13h - 15h - 17h/)
+  assert.match(r, /Sábado/)
+  assert.match(r, /Interior: 10h/)
+  assert.match(r, /Guapimirim: 12h/)
+  // dia sem horário não vira linha solta
+  const soSemana = textoEntregas({ zonas: [{ key: 'cidade', label: 'Cidade', semana: '10h', sabado: '' }] })
+  assert.doesNotMatch(soSemana, /Sábado/)
+})
+
+test('loja sem horário de entrega cadastrado: silêncio (null)', () => {
+  assert.equal(textoEntregas(null), null)
+  assert.equal(textoEntregas({}), null)
+  assert.equal(textoEntregas({ zonas: [] }), null)
+  assert.equal(textoEntregas({ zonas: [{ key: 'x', label: 'X', semana: '', sabado: '  ' }] }), null)
 })
