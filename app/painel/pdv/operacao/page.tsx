@@ -1,7 +1,7 @@
 import { createServiceClient, requireAuth, fetchAll } from '@/lib/supabase/server'
 import { lojasDoUsuario } from '@/lib/lojas-usuario'
 import { hojeSP, formatBRL } from '@/lib/utils'
-import { pixSemComprovante } from '@/lib/pix-pendentes'
+import { pixSemComprovante, pixDosClientesNoTurno } from '@/lib/pix-pendentes'
 import { agruparPorDestino, casarFornecedor, ehContaPropria, normNome, separarComprovantes, type ChavePixRef, type DestinoNaTela, type FornecedorRef, type PixAvisos } from '@/lib/pix-destinos'
 import { carregarDevolucoesCaixa, aplicarEstornosPix } from '@/lib/devolucoes-caixa'
 import { grupoDoTelegram } from '@/lib/pix-do-dia'
@@ -379,6 +379,7 @@ let estornosPixOutroDia = 0
 
     // FIADO RECEBIDO — dinheiro que entrou sem ser venda. Antes não entrava em lugar
     // nenhum: a gaveta tinha R$50 a mais e o fechamento acusava SOBRA falsa.
+    let fiadoPixRecebido = 0
     for (const m of movimentos.filter((x) => x.tipo === 'recebimento')) {
       const t = tipoDoTexto(m.forma_pagamento)
       const v = Number(m.valor) || 0
@@ -389,6 +390,10 @@ let estornosPixOutroDia = 0
         recebidosDinheiro += v
       } else {
         porTipo[t] = (porTipo[t] ?? 0) + v   // PIX/cartão: aparece na linha do tipo, pra conferir
+        // Fiado quitado em PIX TAMBÉM entra na chave da loja e aparece no grupo: sem
+        // somar aqui, o "PIX do dia" comparava os comprovantes com o PIX só das vendas
+        // e acusava comprovante a mais do tamanho exato do fiado recebido em PIX.
+        if (t === 'pix') fiadoPixRecebido += v
       }
       // "Recebimentos por Forma" conta TODO recebimento do dia, dinheiro
       // incluído — é recebimento, não venda (pedido do dono 27/08: "contar
@@ -404,6 +409,9 @@ let estornosPixOutroDia = 0
         valorForma: v, totalVenda: v, fiado: true,
       })
     }
+    // PIX que os clientes mandaram no dia = PIX das vendas + fiado quitado em PIX
+    // (é o que a planilha de comprovantes soma; reforço/retirada em PIX ficam fora).
+    pixBruto = pixDosClientesNoTurno(pixBruto, fiadoPixRecebido)
   }
 
   // ─── PIX do dia por destino (conferência do dono, feita no Telegram) ───────

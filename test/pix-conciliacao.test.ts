@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { aplicarEstornosPix, vendasIntegralmenteDevolvidas, resumirEstornosPix, estornosPixPorDiaDaVenda } from '../lib/devolucoes-caixa.ts'
 import { diaConfiavel } from '../lib/pix-saida.ts'
-import { pixSemComprovante } from '../lib/pix-pendentes.ts'
+import { pixSemComprovante, pixDosClientesNoTurno } from '../lib/pix-pendentes.ts'
 
 test('Pix devolvido zera líquido do turno sem alterar dinheiro e conserva histórico', () => {
   const original = { PIX: 135, Dinheiro: 70 }
@@ -70,4 +70,17 @@ test('data coerente com o envio é respeitada', () => {
   assert.deepEqual(diaConfiavel('2026-11-28', '2026-12-02'), { dia: '2026-11-28', estimado: false })
   // sem data: usa o envio e marca estimado
   assert.deepEqual(diaConfiavel(null, '2026-12-02'), { dia: '2026-12-02', estimado: true })
+})
+
+test('PIX do dia: o fiado quitado em PIX entra no total que se compara com os comprovantes', () => {
+  // Teresópolis 19/12/2026: PIX das vendas R$ 934,00 + fiado recebido em PIX R$ 5.196,00.
+  // Comparar só o PIX das vendas acusava R$ 6.779,00 de "comprovante a mais" quando a
+  // diferença real era R$ 1.583,00.
+  const pixDasVendas = 934
+  const fiadoPix = 5196
+  const comprovantes = 7713
+  assert.equal(pixDosClientesNoTurno(pixDasVendas, fiadoPix), 6130)
+  assert.equal(Math.round((comprovantes - pixDosClientesNoTurno(pixDasVendas, fiadoPix)) * 100) / 100, 1583)
+  assert.equal(pixDosClientesNoTurno(pixDasVendas, 0), 934, 'sem fiado em PIX o total é o das vendas')
+  assert.equal(pixDosClientesNoTurno(0, 0), 0)
 })

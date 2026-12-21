@@ -1,5 +1,14 @@
 export type PixVenda = { id: string; cliente: string | null; valor: number; hora: string; status?: string; devolvidaIntegral?: boolean }
 
+// PIX que os clientes mandaram no turno = PIX das vendas (bruto, antes do estorno) + fiado
+// quitado em PIX. É esse total que se compara com a soma dos comprovantes do grupo do
+// Telegram: o fiado pago em PIX também cai na mesma chave e tem comprovante. Comparar só o
+// PIX das vendas acusa "comprovante a mais" do tamanho exato do fiado recebido em PIX.
+// Reforço e retirada em PIX ficam fora: é dinheiro nosso mudando de bolso.
+export function pixDosClientesNoTurno(pixDasVendas: number, fiadoRecebidoPix: number): number {
+  return Math.round(((Number(pixDasVendas) || 0) + (Number(fiadoRecebidoPix) || 0)) * 100) / 100
+}
+
 // Casa PIX do sistema com comprovantes. Em camadas:
 // 1) valor EXATO (1 a 1); 2) SOMA de 2 (ex: 1 Pix de R$65 = R$45 venda + R$20 fiado);
 // 3) SOMA de 3. Tolerância de centavo. Retorna os PIX que ficaram SEM comprovante.

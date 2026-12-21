@@ -6,7 +6,13 @@
 >
 > Regras do projeto: `AGENTS.md`. Como o sistema funciona: `docs/mapa/`.
 
-**Última atualização:** 19/12/2026 (tarde) — quatro baixas de fiado lançadas em PIX que
+**Última atualização:** 19/12/2026 (tarde) — PIX do caixa de Teresópolis do dia 19 conferido:
+o quadro "PIX do dia" comparava os comprovantes só com o PIX das vendas (R$ 934,00) e
+escondia o fiado recebido em PIX (R$ 5.196,00) — corrigido, agora mostra R$ 6.130,00. A
+diferença real é R$ 1.583,00 de comprovante a mais, explicada: R$ 1.300,00 de WILLIAM
+FERNANDES DE MORAES (LOJA CAMPISTA), R$ 232,00 de Paulo Henrique da Silva Machado (PH CELL,
+comprovante apagado), R$ 65,00 de NATHAN DELTA e −R$ 14,00 de PONTO DIGITAL sem comprovante.
+Os três primeiros esperam o dono dizer quais fiados foram quitados. Quatro baixas de fiado lançadas em PIX que
 foram recebidas em dinheiro no caixa aberto de Petrópolis (DENER PEDREIRA DE AMORIM ALMEIDA
 R$ 110,00 em três fiados e BRUNA ALVES R$ 82,00): movimentos passaram para Dinheiro, gaveta
 esperada de R$ 1.173,50 para R$ 1.365,50. Ficou R$ 3,00 em aberto no fiado #20265, esperando
@@ -18,6 +24,39 @@ R$ 297,00) — dezembro fechou as invariantes sem falha nenhuma. qa-ligacoes: 34
 duplicadas vazias apagadas, "h20" juntado no
 H2O, dívida fantasma de R$ 615,90 cancelada, aluguel do Edson Canedo ligado à ficha, tipo da
 chave de nome do ARNALDO RIBEIRO TAVARES FILHO preenchido.
+
+## Rodada de 19/12/2026 (tarde) — conferência do PIX do caixa de Teresópolis (dia 19)
+
+Caixa `4ff768a1` (Teresópolis, aberto 08:05, ainda aberto). Números reais do dia:
+
+- PIX lançado no caixa: **R$ 934,00** de vendas (13 vendas) + **R$ 5.196,00** de fiado
+  recebido em PIX (62 recebimentos) = **R$ 6.130,00**.
+- Comprovantes válidos no grupo de Teresópolis desde a abertura: **R$ 7.713,00** (33 — os
+  reenvios de 373,00 e 4,00 com o mesmo ID de transação e o `duplicado` de 373,00 ficam
+  fora; 2 comprovantes `apagado` entram, como a régua manda).
+- Diferença: **R$ 1.583,00 de comprovante a mais**, explicada ao centavo:
+  1. **R$ 1.300,00** de WILLIAM FERNANDES DE MORAES (LOJA CAMPISTA `63fdeca9`) às 14:35 —
+     comprovante válido e nada lançado: nenhuma venda, fiado baixado ou recebimento de
+     R$ 1.300,00 no dia. Os fiados em aberto dele são 9 e somam R$ 460,60.
+  2. **R$ 232,00** de Paulo Henrique da Silva Machado (PH CELL `6419d9ef`) às 09:17 —
+     comprovante marcado `apagado` (o PIX é de 18/12 21:36, reenviado no dia seguinte) e nada
+     lançado. Em aberto dele: R$ 234,00 (82 + 34 + 52 + 66).
+  3. **R$ 65,00** — NATHAN DELTA: o PIX de 10:09 de R$ 967,00 entrou no caixa como R$ 902,00
+     (as baixas das 10:21 somam 902,00; a de 65,00 às 09:34 é do comprovante de 65,00 que
+     ficou `apagado`). Falta uma baixa de R$ 65,00.
+  4. **−R$ 14,00** — PIX de PONTO DIGITAL às 13:42 lançado no caixa sem comprovante no grupo
+     (é o único item da lista "PIX sem comprovante").
+  Conferido: 1.300 + 232 + 65 − 14 = 1.583.
+- **Defeito de tela corrigido (a causa do "não bate")**: o quadro "PIX do dia — quem recebeu"
+  mostrava em "PIX lançado no caixa (antes de devoluções)" só o PIX das VENDAS (R$ 934,00) e
+  não somava o fiado quitado em PIX (R$ 5.196,00) — o aviso aparecia como R$ 6.779,00 de
+  comprovante a mais. `pixDosClientesNoTurno` (`lib/pix-pendentes.ts`) agora soma as duas
+  coisas e a tela mostra R$ 6.130,00, igual ao fechamento. Teste novo em
+  `test/pix-conciliacao.test.ts`. Reforço e retirada em PIX seguem fora desse número (não é
+  PIX de cliente).
+
+Nada foi lançado no banco: os três PIX sem baixa (1.300,00 / 232,00 / 65,00) esperam o dono
+dizer quais fiados foram quitados.
 
 ## Rodada de 19/12/2026 (tarde) — almoço de terça na escala da Isabella
 
