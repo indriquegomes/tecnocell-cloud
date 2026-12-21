@@ -1,0 +1,428 @@
+{
+ "feitoEm": "2026-12-21T11:46:58.917Z",
+ "movimentos_campista_antes": [
+  {
+   "id": "7b6c67e9-b768-4964-aff8-0a90aad67e43",
+   "caixa_id": "4ff768a1-b210-4cf4-9010-995179697aeb",
+   "tipo": "recebimento",
+   "motivo": "Fiado recebido — LOJA CAMPISTA (William Fernandes de Moraes )",
+   "forma_pagamento": "Dinheiro",
+   "valor": 92,
+   "created_at": "2026-12-19T17:36:00.26329+00:00",
+   "lancamento_id": "0f3c887e-2b8f-44ba-9849-7482d7444602",
+   "origem": "pdv"
+  },
+  {
+   "id": "219d981a-3e2b-419b-9dc7-a8dc73dd09c5",
+   "caixa_id": "4ff768a1-b210-4cf4-9010-995179697aeb",
+   "tipo": "recebimento",
+   "motivo": "Fiado recebido — LOJA CAMPISTA (William Fernandes de Moraes )",
+   "forma_pagamento": "Dinheiro",
+   "valor": 49,
+   "created_at": "2026-12-19T17:36:00.26329+00:00",
+   "lancamento_id": "20fd47a8-3b54-4909-a78b-6c0cb77f3bc3",
+   "origem": "pdv"
+  },
+  {
+   "id": "3213600c-08a2-4764-b3e9-c8e84b3b4485",
+   "caixa_id": "4ff768a1-b210-4cf4-9010-995179697aeb",
+   "tipo": "recebimento",
+   "motivo": "Fiado recebido — LOJA CAMPISTA (William Fernandes de Moraes )",
+   "forma_pagamento": "Dinheiro",
+   "valor": 45,
+   "created_at": "2026-12-19T17:36:00.26329+00:00",
+   "lancamento_id": "248b7096-6e44-44fb-bd6c-68afccbbd85b",
+   "origem": "pdv"
+  },
+  {
+   "id": "7e419b5d-e454-4f72-b149-570b6a5d3e1c",
+   "caixa_id": "4ff768a1-b210-4cf4-9010-995179697aeb",
+   "tipo": "recebimento",
+   "motivo": "Fiado recebido — LOJA CAMPISTA (William Fernandes de Moraes )",
+   "forma_pagamento": "Dinheiro",
+   "valor": 154,
+   "created_at": "2026-12-19T17:36:00.26329+00:00",
+   "lancamento_id": "2b39343a-310c-4f99-b81d-c822b083c4aa",
+   "origem": "pdv"
+  },
+  {
+   "id": "eb17d86f-d3d4-4e04-bcea-33e049d9a91d",
+   "caixa_id": "4ff768a1-b210-4cf4-9010-995179697aeb",
+   "tipo": "recebimento",
+   "motivo": "Fiado recebido — LOJA CAMPISTA (William Fernandes de Moraes )",
+   "forma_pagamento": "Dinheiro",
+   "valor": 114,
+   "created_at": "2026-12-19T17:36:00.26329+00:00",
+   "lancamento_id": "339b7b33-fdb4-496f-aefa-c1ad40810de9",
+   "origem": "pdv"
+  },
+  {
+   "id": "0ebb68b6-f17e-4863-b429-2100ab911c5f",
+   "caixa_id": "4ff768a1-b210-4cf4-9010-995179697aeb",
+   "tipo": "recebimento",
+   "motivo": "Fiado recebido — LOJA CAMPISTA (William Fernandes de Moraes )",
+   "forma_pagamento": "Dinheiro",
+   "valor": 23.6,
+   "created_at": "2026-12-19T17:36:00.26329+00:00",
+   "lancamento_id": "591db37b-e9d0-4376-ba3d-05264ff772dc",
+   "origem": "pdv"
+  },
+  {
+   "id": "76508a27-74b1-4541-91e0-476ab94207a4",
+   "caixa_id": "4ff768a1-b210-4cf4-9010-995179697aeb",
+   "tipo": "recebimento",
+   "motivo": "Fiado recebido — LOJA CAMPISTA (William Fernandes de Moraes )",
+   "forma_pagamento": "Dinheiro",
+   "valor": 50,
+   "created_at": "2026-12-19T17:36:00.26329+00:00",
+   "lancamento_id": "7ba3a7a4-b15a-4f76-a012-55e54460feee",
+   "origem": "pdv"
+  },
+  {
+   "id": "8fff5148-88e4-44dc-8ed0-99f0a9d056ca",
+   "caixa_id": "4ff768a1-b210-4cf4-9010-995179697aeb",
+   "tipo": "recebimento",
+   "motivo": "Fiado recebido — LOJA CAMPISTA (William Fernandes de Moraes )",
+   "forma_pagamento": "Dinheiro",
+   "valor": 142,
+   "created_at": "2026-12-19T17:36:00.26329+00:00",
+   "lancamento_id": "8054abf6-cdb7-4472-9b01-004d3f92729c",
+   "origem": "pdv"
+  },
+  {
+   "id": "724be508-e546-425b-a975-a4db48eb75b0",
+   "caixa_id": "4ff768a1-b210-4cf4-9010-995179697aeb",
+   "tipo": "recebimento",
+   "motivo": "Fiado recebido — LOJA CAMPISTA (William Fernandes de Moraes )",
+   "forma_pagamento": "Dinheiro",
+   "valor": 289,
+   "created_at": "2026-12-19T17:36:00.26329+00:00",
+   "lancamento_id": "837bedd0-e645-449c-9f72-20e80b4ae8aa",
+   "origem": "pdv"
+  },
+  {
+   "id": "9135b1b2-ed79-4fca-812a-00868f4599ba",
+   "caixa_id": "4ff768a1-b210-4cf4-9010-995179697aeb",
+   "tipo": "recebimento",
+   "motivo": "Fiado recebido — LOJA CAMPISTA (William Fernandes de Moraes )",
+   "forma_pagamento": "Dinheiro",
+   "valor": 41.4,
+   "created_at": "2026-12-19T17:36:00.26329+00:00",
+   "lancamento_id": "8b371e33-5927-4e6f-8bfb-8cc700ccebef",
+   "origem": "pdv"
+  },
+  {
+   "id": "811bd683-2d99-4cc6-8c0d-e381b9cd81e4",
+   "caixa_id": "4ff768a1-b210-4cf4-9010-995179697aeb",
+   "tipo": "recebimento",
+   "motivo": "Fiado recebido — LOJA CAMPISTA (William Fernandes de Moraes )",
+   "forma_pagamento": "Dinheiro",
+   "valor": 76,
+   "created_at": "2026-12-19T17:36:00.26329+00:00",
+   "lancamento_id": "8f1e1d3c-240b-4801-8d0b-de309321cc58",
+   "origem": "pdv"
+  },
+  {
+   "id": "a487dbe3-ff4d-4b68-9802-4cd2adbcca7a",
+   "caixa_id": "4ff768a1-b210-4cf4-9010-995179697aeb",
+   "tipo": "recebimento",
+   "motivo": "Fiado recebido — LOJA CAMPISTA (William Fernandes de Moraes )",
+   "forma_pagamento": "Dinheiro",
+   "valor": 82,
+   "created_at": "2026-12-19T17:36:00.26329+00:00",
+   "lancamento_id": "bc4a59e4-0c80-41ce-8f99-36a69069e5ee",
+   "origem": "pdv"
+  },
+  {
+   "id": "5db295f9-12f9-4a6c-9688-a450ea25cfba",
+   "caixa_id": "4ff768a1-b210-4cf4-9010-995179697aeb",
+   "tipo": "recebimento",
+   "motivo": "Fiado recebido — LOJA CAMPISTA (William Fernandes de Moraes )",
+   "forma_pagamento": "Dinheiro",
+   "valor": 45,
+   "created_at": "2026-12-19T17:36:00.26329+00:00",
+   "lancamento_id": "d36486b1-c443-4d17-bdeb-724b27658118",
+   "origem": "pdv"
+  },
+  {
+   "id": "e01687d7-cdde-40ff-87d8-ddf8ae50a5c1",
+   "caixa_id": "4ff768a1-b210-4cf4-9010-995179697aeb",
+   "tipo": "recebimento",
+   "motivo": "Fiado recebido — LOJA CAMPISTA (William Fernandes de Moraes )",
+   "forma_pagamento": "Dinheiro",
+   "valor": 16,
+   "created_at": "2026-12-19T17:36:00.26329+00:00",
+   "lancamento_id": "e61d2f4e-5d4e-4733-8b9b-b84881deeca9",
+   "origem": "pdv"
+  },
+  {
+   "id": "e5d1a938-1bba-4c16-aeab-fa7595e85f21",
+   "caixa_id": "4ff768a1-b210-4cf4-9010-995179697aeb",
+   "tipo": "recebimento",
+   "motivo": "Fiado recebido — LOJA CAMPISTA (William Fernandes de Moraes )",
+   "forma_pagamento": "Dinheiro",
+   "valor": 81,
+   "created_at": "2026-12-19T17:36:00.26329+00:00",
+   "lancamento_id": "e7939832-72c5-470e-8e8e-58e056eda889",
+   "origem": "pdv"
+  }
+ ],
+ "lancamentos_campista_antes": [
+  {
+   "id": "0f3c887e-2b8f-44ba-9849-7482d7444602",
+   "descricao": "A Receber — Fiado #18913",
+   "valor": 92,
+   "valor_pago": 92,
+   "status": "pago",
+   "historico_pagamentos": [
+    {
+     "data": "2026-12-19T17:36:00.26329+00:00",
+     "forma": "Dinheiro",
+     "valor": 92
+    }
+   ]
+  },
+  {
+   "id": "20fd47a8-3b54-4909-a78b-6c0cb77f3bc3",
+   "descricao": "A Receber — Fiado #19329",
+   "valor": 49,
+   "valor_pago": 49,
+   "status": "pago",
+   "historico_pagamentos": [
+    {
+     "data": "2026-12-19T17:36:00.26329+00:00",
+     "forma": "Dinheiro",
+     "valor": 49
+    }
+   ]
+  },
+  {
+   "id": "248b7096-6e44-44fb-bd6c-68afccbbd85b",
+   "descricao": "A Receber — Fiado #18680",
+   "valor": 45,
+   "valor_pago": 45,
+   "status": "pago",
+   "historico_pagamentos": [
+    {
+     "data": "2026-12-19T17:36:00.26329+00:00",
+     "forma": "Dinheiro",
+     "valor": 45
+    }
+   ]
+  },
+  {
+   "id": "2b39343a-310c-4f99-b81d-c822b083c4aa",
+   "descricao": "A Receber — Fiado #18840",
+   "valor": 154,
+   "valor_pago": 154,
+   "status": "pago",
+   "historico_pagamentos": [
+    {
+     "data": "2026-12-19T17:36:00.26329+00:00",
+     "forma": "Dinheiro",
+     "valor": 154
+    }
+   ]
+  },
+  {
+   "id": "339b7b33-fdb4-496f-aefa-c1ad40810de9",
+   "descricao": "A Receber — Fiado #19007",
+   "valor": 114,
+   "valor_pago": 114,
+   "status": "pago",
+   "historico_pagamentos": [
+    {
+     "data": "2026-12-19T17:36:00.26329+00:00",
+     "forma": "Dinheiro",
+     "valor": 114
+    }
+   ]
+  },
+  {
+   "id": "591db37b-e9d0-4376-ba3d-05264ff772dc",
+   "descricao": "A Receber — Fiado #18202",
+   "valor": 56,
+   "valor_pago": 56,
+   "status": "pago",
+   "historico_pagamentos": [
+    {
+     "data": "2026-12-19T13:54:38",
+     "forma": "Vale Crédito",
+     "valor": 32.4,
+     "usuario": "João Vítor Maximiano França",
+     "operacao_id": "b2de382f-9502-4b82-afc7-857886ec165f"
+    },
+    {
+     "data": "2026-12-19T17:36:00.26329+00:00",
+     "forma": "Dinheiro",
+     "valor": 23.6
+    }
+   ]
+  },
+  {
+   "id": "7ba3a7a4-b15a-4f76-a012-55e54460feee",
+   "descricao": "A Receber — Fiado #18879",
+   "valor": 50,
+   "valor_pago": 50,
+   "status": "pago",
+   "historico_pagamentos": [
+    {
+     "data": "2026-12-19T17:36:00.26329+00:00",
+     "forma": "Dinheiro",
+     "valor": 50
+    }
+   ]
+  },
+  {
+   "id": "8054abf6-cdb7-4472-9b01-004d3f92729c",
+   "descricao": "A Receber — Fiado #18702",
+   "valor": 142,
+   "valor_pago": 142,
+   "status": "pago",
+   "historico_pagamentos": [
+    {
+     "data": "2026-12-19T17:36:00.26329+00:00",
+     "forma": "Dinheiro",
+     "valor": 142
+    }
+   ]
+  },
+  {
+   "id": "837bedd0-e645-449c-9f72-20e80b4ae8aa",
+   "descricao": "A Receber — Fiado #19339",
+   "valor": 289,
+   "valor_pago": 289,
+   "status": "pago",
+   "historico_pagamentos": [
+    {
+     "data": "2026-12-19T17:36:00.26329+00:00",
+     "forma": "Dinheiro",
+     "valor": 289
+    }
+   ]
+  },
+  {
+   "id": "8b371e33-5927-4e6f-8bfb-8cc700ccebef",
+   "descricao": "A Receber — Fiado #19539",
+   "valor": 55,
+   "valor_pago": 41.4,
+   "status": "pendente",
+   "historico_pagamentos": [
+    {
+     "data": "2026-12-19T17:36:00.26329+00:00",
+     "forma": "Dinheiro",
+     "valor": 41.4
+    }
+   ]
+  },
+  {
+   "id": "8f1e1d3c-240b-4801-8d0b-de309321cc58",
+   "descricao": "A Receber — Fiado #18905",
+   "valor": 76,
+   "valor_pago": 76,
+   "status": "pago",
+   "historico_pagamentos": [
+    {
+     "data": "2026-12-19T17:36:00.26329+00:00",
+     "forma": "Dinheiro",
+     "valor": 76
+    }
+   ]
+  },
+  {
+   "id": "bc4a59e4-0c80-41ce-8f99-36a69069e5ee",
+   "descricao": "A Receber — Fiado #19199",
+   "valor": 82,
+   "valor_pago": 82,
+   "status": "pago",
+   "historico_pagamentos": [
+    {
+     "data": "2026-12-19T17:36:00.26329+00:00",
+     "forma": "Dinheiro",
+     "valor": 82
+    }
+   ]
+  },
+  {
+   "id": "d36486b1-c443-4d17-bdeb-724b27658118",
+   "descricao": "A Receber — Fiado #18653",
+   "valor": 45,
+   "valor_pago": 45,
+   "status": "pago",
+   "historico_pagamentos": [
+    {
+     "data": "2026-12-19T17:36:00.26329+00:00",
+     "forma": "Dinheiro",
+     "valor": 45
+    }
+   ]
+  },
+  {
+   "id": "e61d2f4e-5d4e-4733-8b9b-b84881deeca9",
+   "descricao": "A Receber — Fiado #18878",
+   "valor": 16,
+   "valor_pago": 16,
+   "status": "pago",
+   "historico_pagamentos": [
+    {
+     "data": "2026-12-19T17:36:00.26329+00:00",
+     "forma": "Dinheiro",
+     "valor": 16
+    }
+   ]
+  },
+  {
+   "id": "e7939832-72c5-470e-8e8e-58e056eda889",
+   "descricao": "A Receber — Fiado #19408",
+   "valor": 81,
+   "valor_pago": 81,
+   "status": "pago",
+   "historico_pagamentos": [
+    {
+     "data": "2026-12-19T17:36:00.26329+00:00",
+     "forma": "Dinheiro",
+     "valor": 81
+    }
+   ]
+  }
+ ],
+ "movimento_ponto_antes": {
+  "id": "714bc7c4-9126-447c-85a9-1e7576f95d16",
+  "caixa_id": "4ff768a1-b210-4cf4-9010-995179697aeb",
+  "tipo": "recebimento",
+  "motivo": "Fiado recebido — PONTO DIGITAL",
+  "forma_pagamento": "PIX",
+  "valor": 14,
+  "created_at": "2026-12-19T16:42:40.64739+00:00",
+  "lancamento_id": "cb360766-81a4-4275-900c-06c18dd5ca5a",
+  "origem": "pdv"
+ },
+ "lancamento_ponto_antes": {
+  "id": "cb360766-81a4-4275-900c-06c18dd5ca5a",
+  "descricao": "A Receber — Fiado #20028",
+  "valor": 111,
+  "valor_pago": 111,
+  "historico_pagamentos": [
+   {
+    "data": "2026-12-19T13:16:15",
+    "forma": "Vale Crédito",
+    "valor": 23,
+    "usuario": "Rodrigo Carvalho de Rezende Junior",
+    "operacao_id": "2c2a30cf-b216-45db-836d-1d1cc15c3249"
+   },
+   {
+    "data": "2026-12-19T13:22:39",
+    "forma": "Vale Crédito",
+    "valor": 74,
+    "usuario": "Rodrigo Carvalho de Rezende Junior",
+    "operacao_id": "27fb8333-6689-4f14-847d-5615b4be91a2"
+   },
+   {
+    "data": "2026-12-19T16:42:40.461Z",
+    "forma": "PIX",
+    "valor": 14
+   }
+  ]
+ },
+ "DESFAZER": "devolver forma_pagamento PIX->Dinheiro nos movimentos/históricos da LOJA CAMPISTA, Dinheiro->PIX no PONTO DIGITAL, e apagar as baixas/movimentos do NATHAN listados no backup"
+}

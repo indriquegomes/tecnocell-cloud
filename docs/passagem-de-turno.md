@@ -83,6 +83,31 @@ diferença ainda **R$ 1.583,00**.
 
 Explicação na área de trabalho: `explicacao-caixa-teresopolis-19-12-2026.txt`.
 
+### Conserto aplicado (21/12, autorizado pelo dono)
+
+`scripts/arquivo/consertar-caixa-tere-19-12-pix.mjs --aplicar` (backup
+`docs/registros-banco/2026-12/backup-caixa-tere-19-12-pix-2026-12-21T11-46-58-917Z.json`):
+
+1. **LOJA CAMPISTA**: as 15 baixas de R$ 1.300,00 (14:36 de 19/12) passaram de Dinheiro para
+   PIX, no movimento e na linha do `historico_pagamentos` de cada fiado.
+2. **PONTO DIGITAL**: o recebimento de R$ 14,00 das 13:42 (movimento `714bc7c4`, fiado #20028
+   `cb360766`) passou de PIX para Dinheiro — o dono confirmou que o PONTO DIGITAL não fez
+   pagamento em PIX.
+3. **NATHAN DELTA**: R$ 65,00 baixados em PIX via `receber_fiado_reais` nos fiados mais
+   antigos em aberto da loja (FIFO): #18106 R$ 4,00 (quitado), #19578 R$ 49,63 (quitado) e
+   #19611 R$ 11,37 (parcial, ficam R$ 40,63 em aberto), com movimento de recebimento em PIX
+   no caixa. O #20112 (R$ 137,00) é de Petrópolis e não entrou.
+4. **PH CELL R$ 232,00: não era furo.** O comprovante apagado de 19/12 09:17 é o PIX de
+   18/12 18:36, já baixado no caixa de 18/12 às 18:57 em três fiados: #19943 R$ 214,00,
+   #19374 R$ 14,00 e #19305 R$ 4,00 (R$ 232,00 no total). O dono confirmou que as notas em
+   aberto foram quitadas.
+
+**Como ficou:** PIX lançado no caixa **R$ 7.633,00** (934,00 de vendas + 6.699,00 de fiado em
+PIX) contra R$ 7.865,00 de comprovantes — a diferença de **R$ 232,00 é o comprovante repetido
+do PH CELL**; sem ele o PIX fecha exatamente. Gaveta esperada: R$ 3.048,00 → **R$ 1.762,00**
+(−1.300,00 do LOJA CAMPISTA + 14,00 do PONTO DIGITAL). O caixa segue aberto desde 19/12 08:05
+e a loja precisa fechar e abrir um novo.
+
 ## Rodada de 19/12/2026 (tarde) — almoço de terça na escala da Isabella
 
 Pedido do dono: "ajustar horário Isabella de terça (adicionar almoço de 13 às 14h)". Isabella
