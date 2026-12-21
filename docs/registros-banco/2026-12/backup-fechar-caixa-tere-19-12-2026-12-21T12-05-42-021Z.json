@@ -1,0 +1,24 @@
+{
+ "feitoEm": "2026-12-21T12:05:42.021Z",
+ "caixa_antes": {
+  "id": "4ff768a1-b210-4cf4-9010-995179697aeb",
+  "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+  "status": "aberto",
+  "valor_abertura": 200,
+  "aberto_em": "2026-12-19T11:05:53.792369+00:00",
+  "fechado_em": null
+ },
+ "valor_esperado": 1762,
+ "valor_fechamento": 1762,
+ "destinos_pix": [
+  {
+   "nome": "STOR ONE LTDA",
+   "total": 7865,
+   "comprovantes": 34,
+   "fornecedorId": "698ca68bab433fc39fef7b75",
+   "fornecedorNome": "H2O",
+   "propria": true
+  }
+ ],
+ "DESFAZER": "update caixas set status='aberto', valor_fechamento=null, obs_fechamento=null, fechado_em=null, pix_resolucao=null where id='4ff768a1-b210-4cf4-9010-995179697aeb'"
+}

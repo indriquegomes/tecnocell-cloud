@@ -121,8 +121,26 @@ Explicação na área de trabalho: `explicacao-caixa-teresopolis-19-12-2026.txt`
 **Como ficou:** PIX lançado no caixa **R$ 7.633,00** (934,00 de vendas + 6.699,00 de fiado em
 PIX) contra R$ 7.865,00 de comprovantes — a diferença de **R$ 232,00 é o comprovante repetido
 do PH CELL**; sem ele o PIX fecha exatamente. Gaveta esperada: R$ 3.048,00 → **R$ 1.762,00**
-(−1.300,00 do LOJA CAMPISTA + 14,00 do PONTO DIGITAL). O caixa segue aberto desde 19/12 08:05
-e a loja precisa fechar e abrir um novo.
+(−1.300,00 do LOJA CAMPISTA + 14,00 do PONTO DIGITAL).
+
+### Caixa fechado em 21/12 09:05
+
+`scripts/arquivo/fechar-caixa-tere-2026-12-19.mjs --aplicar` (backup
+`docs/registros-banco/2026-12/backup-fechar-caixa-tere-19-12-2026-12-21T12-05-42-021Z.json`),
+mesma régua do botão "Fechar caixa":
+
+- sem retirada/sangria em dinheiro sem destino (bloqueio do dono) — nada a travar;
+- esperado pelo RPC `calcular_valor_esperado`: **R$ 1.762,00** (troco 200,00 + vendas em
+  dinheiro 478,00 + fiado recebido em dinheiro 1.084,00 − retiradas 0,00);
+- a loja não informou contagem diferente: fechou com **R$ 1.762,00**, divergência zero
+  (limite configurado R$ 20,00) e isso registrado em `obs_fechamento`;
+- PIX do dia do fechamento: **R$ 7.865,00 em 34 comprovantes, todos da conta da loja
+  (STOR ONE LTDA)** — nenhum fornecedor, nada abatido; rastro em `caixas.pix_resolucao`;
+- `fechado_em` 21/12 09:05 de Brasília.
+
+Teresópolis ficou **sem caixa aberto** — a funcionária abre o novo (as vendas de 21/12 são
+todas em fiado e vale-crédito, nenhum dinheiro entrou depois do fechamento). Explicação
+atualizada na área de trabalho: `explicacao-caixa-teresopolis-19-12-2026.txt`.
 
 ## Rodada de 19/12/2026 (tarde) — almoço de terça na escala da Isabella
 
