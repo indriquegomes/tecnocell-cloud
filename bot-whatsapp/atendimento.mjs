@@ -345,6 +345,13 @@ async function iniciaSessao() {
       sock.ev.removeAllListeners()
       clearTimeout(vigia)
       const code = lastDisconnect?.error?.output?.statusCode
+      // Motivo legível do fechamento: sem isto, "500" não diz se foi conflito de
+      // sessão, erro de stream ou o servidor recusando o vínculo (o que decidiu o
+      // diagnóstico de 22/12, com queda de hora em hora em ~50 min).
+      const motivo = lastDisconnect?.error?.output?.payload?.message
+        || lastDisconnect?.error?.message
+        || ''
+      console.log(`[atend] fechou: código ${code ?? '(sem código)'}${motivo ? ` — ${motivo}` : ''}`)
 
       if (code === CODIGO_BANIDO) {
         alerta(`conta BANIDA pelo WhatsApp (403) em ${LOJA.nome}. Parando este número — precisa de número novo.`)
