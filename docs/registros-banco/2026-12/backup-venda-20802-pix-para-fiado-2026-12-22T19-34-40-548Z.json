@@ -1,0 +1,52 @@
+{
+ "feitoEm": "2026-12-22T19:34:40.548Z",
+ "venda": {
+  "id": "a81b6220-4715-48e5-9a4c-2e1d444e351e",
+  "numero": 20802,
+  "total": 50,
+  "status": "concluida",
+  "caixa_id": "768bca2a-a138-43e2-a15d-057ec82f35de",
+  "pessoa_id": "64274bbe8b790439c8eb428a",
+  "created_at": "2026-12-22T19:00:44.614666+00:00"
+ },
+ "pagamentos_antes": [
+  {
+   "id": "eb8544ed-24b5-477e-8d6e-bced33907eb1",
+   "venda_id": "a81b6220-4715-48e5-9a4c-2e1d444e351e",
+   "forma_pagamento_id": "FP003",
+   "valor": 50,
+   "taxa": 0,
+   "maquina": null,
+   "parcelas": 1,
+   "status": "pago",
+   "created_at": "2026-12-22T19:00:44.614666+00:00"
+  }
+ ],
+ "lancamento_antes": {
+  "id": "74182b1b-b471-4ab1-af3b-93efa8a514d2",
+  "codigo": null,
+  "descricao": "Venda #20802",
+  "valor": 50,
+  "data_competencia": "2026-12-22T00:00:00+00:00",
+  "data_vencimento": "2026-12-22T00:00:00+00:00",
+  "data_pagamento": "2026-12-22T00:00:00+00:00",
+  "tipo": "receber",
+  "status": "pago",
+  "forma_pagamento": null,
+  "pessoa_nome": null,
+  "created_at": "2026-12-22T19:00:44.614666+00:00",
+  "updated_at": "2026-12-22T19:00:44.614666+00:00",
+  "venda_id": "a81b6220-4715-48e5-9a4c-2e1d444e351e",
+  "valor_pago": 50,
+  "historico_pagamentos": [],
+  "conta_id": null,
+  "categoria": "Vendas",
+  "pessoa_id": null,
+  "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+  "comprovante_url": null,
+  "devolucao_id": null,
+  "subcategoria": "Loja",
+  "criado_por": null
+ },
+ "DESFAZER": "update pagamentos_venda set forma_pagamento_id='FP003', status='pago' where venda_id='a81b6220-4715-48e5-9a4c-2e1d444e351e'; update lancamentos set descricao='Venda #20802', status='pago', valor_pago=50, data_pagamento='2026-12-22T00:00:00+00:00', pessoa_id=null, pessoa_nome=null, categoria='Vendas' where id='74182b1b-b471-4ab1-af3b-93efa8a514d2'"
+}

@@ -41,6 +41,26 @@ duplicadas vazias apagadas, "h20" juntado no
 H2O, dívida fantasma de R$ 615,90 cancelada, aluguel do Edson Canedo ligado à ficha, tipo da
 chave de nome do ARNALDO RIBEIRO TAVARES FILHO preenchido.
 
+## Rodada de 22/12/2026 — venda #20802 saiu do PIX e voltou para fiado (JR SMART, Petrópolis)
+
+Pedido do dono: "em petrópolis quitamos uma nota por engano, na verdade era para ser tirada
+como crédito loja e não PIX. Essa venda ainda não foi paga, aí ela precisa estar aberta no
+sistema — venda 20802, cliente JR SMART". Venda `a81b6220` (#20802, R$ 50,00, 22/12 16:00,
+caixa de Petrópolis `768bca2a`) estava com o pagamento em PIX e o a receber `74182b1b`
+("Venda #20802") pago. **Não existe comprovante de R$ 50,00 no grupo de Petrópolis em 22/12**
+— confirma que não houve PIX.
+
+`scripts/arquivo/trocar-venda-20802-pix-para-fiado.mjs --aplicar` (backup
+`docs/registros-banco/2026-12/backup-venda-20802-pix-para-fiado-2026-12-22T19-34-40-548Z.json`):
+`pagamentos_venda` foi de `FP003`/`pago` para `63de417be94e938cc171c865` (Crédito Loja (Fiado))
+/`pendente`, e o lançamento virou "A Receber — Fiado #20802" (pendente, `valor_pago` 0, sem
+`data_pagamento`, categoria "Fiado (a receber)", `pessoa_id` do JONATHAN MEDEIROS DA ROCHA
+SANTOS (JR SMART) `64274bbe`). No caixa de Petrópolis o PIX lançado cai R$ 50,00 e o fiado
+sobe R$ 50,00; nenhum movimento de caixa foi tocado (venda em PIX não gera movimento).
+Fiados em aberto do cliente agora: 20802 R$ 50,00, 20793 R$ 166,00, 20762 R$ 49,00, 20683
+R$ 87,00, 20406 R$ 179,00, 20399 R$ 170,00 e 20112 R$ 24,40. Explicação na área de trabalho:
+`explicacao-venda-20802-jr-smart-petropolis-22-12-2026.txt`.
+
 ## Rodada de 22/12/2026 — baixa a mais de R$ 10,00 no fiado #20428 (CLEITON ZIMBRAO, Petrópolis)
 
 Pedido do dono: "em petrópolis quitamos 10 reais a mais no pix na venda do cliente cleiton
