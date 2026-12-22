@@ -1,0 +1,47 @@
+{
+ "feitoEm": "2026-12-22T15:06:46.796Z",
+ "lancamento_antes": {
+  "id": "d8a49020-dad7-4471-9a0d-ea555e22e661",
+  "codigo": null,
+  "descricao": "A Receber — Fiado #20428",
+  "valor": 112,
+  "data_competencia": "2026-12-21T00:00:00+00:00",
+  "data_vencimento": "2026-12-21T00:00:00+00:00",
+  "data_pagamento": null,
+  "tipo": "receber",
+  "status": "pendente",
+  "forma_pagamento": "PIX",
+  "pessoa_nome": "CLEITON ZIMBRAO MENEIROS IGNACIO",
+  "created_at": "2026-12-21T14:22:57.542675+00:00",
+  "updated_at": "2026-12-22T12:54:12.693483+00:00",
+  "venda_id": "ea73939e-8f59-49fe-bc03-f001d69f3d68",
+  "valor_pago": 72,
+  "historico_pagamentos": [
+   {
+    "data": "2026-12-22T12:54:12.666Z",
+    "forma": "PIX",
+    "valor": 72
+   }
+  ],
+  "conta_id": null,
+  "categoria": "Fiado (a receber)",
+  "pessoa_id": "63d91daf59a9c82974728b18",
+  "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+  "comprovante_url": null,
+  "devolucao_id": null,
+  "subcategoria": null,
+  "criado_por": null
+ },
+ "movimento_antes": {
+  "id": "fdc0b579-373d-4d42-8374-5f0c11f87767",
+  "caixa_id": "768bca2a-a138-43e2-a15d-057ec82f35de",
+  "tipo": "recebimento",
+  "motivo": "Fiado recebido — CLEITON ZIMBRAO MENEIROS IGNACIO",
+  "forma_pagamento": "PIX",
+  "valor": 72,
+  "created_at": "2026-12-22T12:54:12.873533+00:00",
+  "lancamento_id": "d8a49020-dad7-4471-9a0d-ea555e22e661",
+  "origem": "pdv"
+ },
+ "DESFAZER": "update lancamentos set valor_pago = 72, historico_pagamentos = '[{\"data\":\"2026-12-22T12:54:12.666Z\",\"forma\":\"PIX\",\"valor\":72}]'::jsonb where id = 'd8a49020-dad7-4471-9a0d-ea555e22e661'; update movimentos_caixa set valor = 72 where id = 'fdc0b579-373d-4d42-8374-5f0c11f87767'"
+}

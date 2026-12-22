@@ -41,6 +41,22 @@ duplicadas vazias apagadas, "h20" juntado no
 H2O, dívida fantasma de R$ 615,90 cancelada, aluguel do Edson Canedo ligado à ficha, tipo da
 chave de nome do ARNALDO RIBEIRO TAVARES FILHO preenchido.
 
+## Rodada de 22/12/2026 — baixa a mais de R$ 10,00 no fiado #20428 (CLEITON ZIMBRAO, Petrópolis)
+
+Pedido do dono: "em petrópolis quitamos 10 reais a mais no pix na venda do cliente cleiton
+zimbrao (...) dessa nota, quite apenas 62,00 e nao 72,00". O comprovante no grupo de
+Petrópolis é de **R$ 62,00** às 09:54:02 (pagador Cleiton Zimbrão Medeiros Ignácio) e a baixa
+foi lançada às 09:54:12 em PIX de **R$ 72,00** no fiado `d8a49020` (#20428, venda `ea73939e`,
+R$ 112,00, caixa de Petrópolis `768bca2a`).
+
+`scripts/arquivo/ajustar-fiado-20428-cleiton-22-12.mjs --aplicar` (backup
+`docs/registros-banco/2026-12/backup-fiado-20428-cleiton-22-12-2026-12-22T15-06-46-796Z.json`):
+baixa e movimento `fdc0b579` passaram de R$ 72,00 para **R$ 62,00**; o fiado ficou com
+**R$ 50,00 em aberto** (venda 112,00 − 62,00). PIX lançado do caixa de Petrópolis cai R$ 10,00;
+gaveta esperada não muda (R$ 1.035,00; PIX não mexe em dinheiro). A outra venda do cliente
+(fiado #20426, R$ 157,00, baixa no caixa de Teresópolis `0e33a749`) não foi tocada.
+Explicação na área de trabalho: `explicacao-fiado-20428-cleiton-petropolis-22-12-2026.txt`.
+
 ## Rodada de 21/12/2026 — venda #20463 cancelada (Teresópolis, duplicada no PIX)
 
 Pedido do dono: "20463 - cancelar essa venda no pix, foi lançada 2 vezes (12:22 ADRIANO SILVA
