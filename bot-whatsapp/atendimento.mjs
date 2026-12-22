@@ -344,9 +344,14 @@ async function iniciaSessao() {
       conectado = false
       sock.ev.removeAllListeners()
       clearTimeout(vigia)
-      // Número errado logado: NÃO reconecta. Reconectar leria a mesma credencial errada
-      // e viraria um laço de 15 em 15 segundos. Fica parado até alguém trocar o QR.
-      if (identidadeErrada) return
+      // Número errado logado (QR escaneado com o celular de outra loja): a credencial
+      // já foi apagada no 'open'. Aqui volta para o modo QR — assim o processo fica
+      // vivo esperando o QR certo, em vez de morrer e reiniciar em laço.
+      if (identidadeErrada) {
+        identidadeErrada = false
+        reconecta('número errado — QR novo', 2000)
+        return
+      }
       const code = lastDisconnect?.error?.output?.statusCode
       // Motivo legível do fechamento: sem isto, "500" não diz se foi conflito de
       // sessão, erro de stream ou o servidor recusando o vínculo (o que decidiu o
@@ -432,7 +437,8 @@ async function iniciaSessao() {
       const logado = String(sock.user?.id || '').split(/[:@]/)[0].replace(/\D/g, '')
       if (NUMERO_ESPERADO && logado && logado.slice(-8) !== NUMERO_ESPERADO.slice(-8)) {
         identidadeErrada = true
-        alerta(`o número logado (${logado}) NÃO é o de ${LOJA.nome} (${NUMERO_ESPERADO}). O bot está conectado com o WhatsApp errado — NÃO vai responder nada. Apague a pasta auth_${SLUG} e escaneie o QR com o celular de ${LOJA.nome}.`)
+        alerta(`o número logado (${logado}) NÃO é o de ${LOJA.nome} (${NUMERO_ESPERADO}). Apaguei a credencial desse número errado e estou pedindo QR novo — escaneie com o celular de ${LOJA.nome}.`)
+        apagaCredencial() // não guarda credencial de número errado
         try { sock.end?.(new Error('numero errado')) } catch {}
         return
       }
