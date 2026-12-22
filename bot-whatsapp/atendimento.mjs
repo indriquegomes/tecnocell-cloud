@@ -344,6 +344,9 @@ async function iniciaSessao() {
       conectado = false
       sock.ev.removeAllListeners()
       clearTimeout(vigia)
+      // Número errado logado: NÃO reconecta. Reconectar leria a mesma credencial errada
+      // e viraria um laço de 15 em 15 segundos. Fica parado até alguém trocar o QR.
+      if (identidadeErrada) return
       const code = lastDisconnect?.error?.output?.statusCode
       // Motivo legível do fechamento: sem isto, "500" não diz se foi conflito de
       // sessão, erro de stream ou o servidor recusando o vínculo (o que decidiu o
