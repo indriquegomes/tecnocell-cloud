@@ -310,11 +310,19 @@ async function iniciaSessao() {
   sockAtual = sock
 
   // Gravação de creds serializada (EBUSY corrompe o arquivo e derruba a sessão).
+  // Número errado NÃO grava: a fila reescrevia o creds.json depois de a credencial
+  // errada ter sido apagada, ressuscitando o número errado e virando laço. A checagem
+  // é pelo próprio creds (me.id), não por flag: durante o pareamento ainda não há
+  // me.id, então salvar continua liberado até escanear.
   let fila = Promise.resolve()
   sock.ev.on('creds.update', () => {
-    fila = fila.then(() => saveCreds())
-      .then(() => { try { fs.copyFileSync(path.join(PASTA_AUTH, 'creds.json'), path.join(PASTA_AUTH, 'creds.json.bak')) } catch {} })
-      .catch((e) => console.error('[atend] falha ao salvar credenciais:', e?.message || e))
+    fila = fila.then(() => {
+      const idAtual = String(state?.creds?.me?.id || '').split(/[:@]/)[0].replace(/\D/g, '')
+      if (NUMERO_ESPERADO && idAtual && idAtual.slice(-8) !== NUMERO_ESPERADO.slice(-8)) return
+      return saveCreds().then(() => {
+        try { fs.copyFileSync(path.join(PASTA_AUTH, 'creds.json'), path.join(PASTA_AUTH, 'creds.json.bak')) } catch {}
+      })
+    }).catch((e) => console.error('[atend] falha ao salvar credenciais:', e?.message || e))
   })
 
   let fechando = false
