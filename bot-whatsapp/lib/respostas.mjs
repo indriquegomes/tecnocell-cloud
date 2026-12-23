@@ -265,6 +265,12 @@ export const REGRAS = [
       /\bque\s+horas\s+(passa|passam|chega|chegam|vai|vao|leva|levam)\b/.test(t) ||
       /\bquando\s+(passa|passam|chega|chegam|vai|vao|leva|levam)\b/.test(t) ||
       /\b(vcs|voces|voce)\s+(passa|passam|chega|chegam|leva|levam|vai|vao)\s+(aqui|ai|ate|em|no|na|hoje)\b/.test(t) ||
+      // "vocês vão passar hoje?", "vocês vão entregar amanhã?": o verbo auxiliar
+      // (vão/vai/vamos) vinha entre o sujeito e o verbo e derrubava a regra.
+      /\b(vcs|voces|voce|loja)\s+(vai|vao|vamos)\s+(passar|entregar|levar|mandar|buscar|pegar|buscar)\b/.test(t) ||
+      // "meu pedido chega hoje?", "a encomenda sai hoje?" — quem chega é o pedido,
+      // não a loja: sem o sujeito a frase não casava com nada.
+      /\b(pedido|encomenda|sedex|compra|mercadoria)\s+(chega|chegam|vai|vao|sai|saiu|ta saindo|esta saindo)\b/.test(t) ||
       /\bpassa(r|m)?\s+(aqui|em casa|no endereco)\b/.test(t) ||
       /\bleva(r|m)?\s+(ate|aqui|ai|em casa)\b/.test(t),
     resposta: async ({ loja }) => entregasDaLoja(loja),
@@ -278,9 +284,26 @@ export const REGRAS = [
       /\bque\s+horas\b/.test(t) ||
       /\bhorario(s)?\b/.test(t) ||
       /\b(funciona|funcionam|funcionamento|expediente)\b/.test(t) ||
+      // "aberto agora?", "está aberto?": a palavra sozinha já é o assunto (a loja
+      // não fala de "caixa aberto" com cliente).
+      /\b(aberto|aberta|abertos|abertas|fechado|fechada)\b/.test(t) ||
+      // "abre no domingo?", "domingo abre?", "atendem hoje?", "abrem as 8?": verbo da
+      // loja junto de dia ou hora, em qualquer ordem. Antes só casava "abre hoje".
+      new RegExp(
+        `\\b(abre|abrem|fecha|fecham|funciona|funcionam|atende|atendem|atendendo|trabalha|trabalham)\\b`
+        + `(\\s+(no|na|nesse|neste|de|em|a|as|ate|pra|para))?\\s+`
+        + `(hoje|amanha|agora|cedo|tarde|manha|sabado|domingo|segunda|terca|quarta|quinta|sexta|feriado|fim de semana|\\d{1,2}\\s*h?)`
+        + `|\\b(hoje|amanha|sabado|domingo|segunda|terca|quarta|quinta|sexta|feriado|fim de semana)\\s+`
+        + `(abre|abrem|fecha|fecham|funciona|funcionam|atende|atendem)`,
+      ).test(t) ||
+      // "tão atendendo?", "tá atendendo?": a mesma forma de "tá aberto". O texto é
+      // normalizado sem acento, então "tão" aqui só casa escrito "tao".
+      /\b(esta|estao|ta|tao)\s+(aberto|aberta|abertos|abertas|atendendo|funcionando)\b/.test(t) ||
+      // "posso ir hoje?", "consigo retirar amanhã?", "retirada na loja hoje?": é
+      // pergunta de horário com outras palavras.
+      /\b(posso|consigo|da pra|da para|tem como)\s+(eu|a gente|nos|voces|vcs)?\s*(ir|passar|retirar|buscar|pegar|levar)\b[^?]{0,40}\b(hoje|amanha|agora|sabado|domingo|na loja)\b/.test(t) ||
+      /\b(retirada|retirar|buscar|pegar)\b[^?]{0,30}\b(hoje|amanha|agora|sabado|domingo|na loja)\b/.test(t) ||
       /\b(vcs|voces|voce|loja)\s+(abre|abrem|fecha|fecham)\b/.test(t) ||
-      /\b(abre|abrem|fecha|fecham)\s+(hoje|amanha|sabado|domingo)\b/.test(t) ||
-      /\b(esta|estao|ta|tão)\s+(aberto|aberta|abertos|abertas)\b/.test(t) ||
       /\b(loja|vcs|voces|voce)\s+(aberto|aberta|abertos|abertas|fechado|fechada)\b/.test(t),
     resposta: async ({ loja }) => horarioDaLoja(loja),
   },

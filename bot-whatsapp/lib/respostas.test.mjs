@@ -142,6 +142,39 @@ test('entrega: entende o jeito que o cliente fala', () => {
   ]) assert.equal(regraPara(t)?.nome, 'entrega', t)
 })
 
+test('entrega: verbo auxiliar e o pedido como sujeito também casam', () => {
+  // "vocês vão passar" e "meu pedido chega" não casavam: o verbo auxiliar ficava
+  // entre o sujeito e o verbo, e o sujeito era o pedido, não a loja.
+  for (const t of [
+    'voces vao passar hoje?',
+    'voces vao entregar amanha?',
+    'vai passar aqui hoje?',
+    'meu pedido chega hoje?',
+    'a encomenda sai hoje?',
+  ]) assert.equal(regraPara(t)?.nome, 'entrega', t)
+})
+
+test('horário: dia e hora em qualquer ordem', () => {
+  for (const t of [
+    'abre no domingo?',
+    'domingo abre?',
+    'sabado funciona?',
+    'voces atendem hoje?',
+    'atendem no domingo?',
+    'tão atendendo?',
+    'aberto agora?',
+    'abrem as 8?',
+    'fecham as 18?',
+    'posso retirar hoje?',
+    'tem como eu ir hoje?',
+    'retirada na loja hoje?',
+  ]) assert.equal(regraPara(t)?.nome, 'horario', t)
+  // não virou regra de qualquer coisa: assunto de produto continua em silêncio
+  for (const t of ['quanto custa iphone 13?', 'voces tem pelicula?', 'aceita cartao?', 'oi']) {
+    assert.equal(regraPara(t), null, t)
+  }
+})
+
 test('entrega: não responde o que não é entrega', () => {
   for (const t of [
     'qual o endereco da loja',
