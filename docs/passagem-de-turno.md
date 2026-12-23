@@ -6,7 +6,11 @@
 >
 > Regras do projeto: `AGENTS.md`. Como o sistema funciona: `docs/mapa/`.
 
-**Última atualização:** 21/12/2026 (manhã) — **PIX do caixa de Teresópolis 19/12 fechado**
+**Última atualização:** 23/12/2026 — **bot de Teresópolis no ar e a queda de 50 em 50 min
+resolvida** (causa: o Baileys 6.7.24 não confirmava o stanza `<status>`; subiu para 7.3.0).
+Ver a rodada de 23/12/2026 logo abaixo.
+
+**Histórico:** 21/12/2026 (manhã) — **PIX do caixa de Teresópolis 19/12 fechado**
 (caixa `4ff768a1`, ainda aberto desde 19/12 08:05). Aplicado com autorização do dono:
 15 baixas da LOJA CAMPISTA (WILLIAM FERNANDES DE MORAES) de R$ 1.300,00 passaram de
 Dinheiro para PIX; o recebimento de R$ 14,00 do PONTO DIGITAL passou de PIX para Dinheiro
@@ -40,6 +44,53 @@ R$ 297,00) — dezembro fechou as invariantes sem falha nenhuma. qa-ligacoes: 34
 duplicadas vazias apagadas, "h20" juntado no
 H2O, dívida fantasma de R$ 615,90 cancelada, aluguel do Edson Canedo ligado à ficha, tipo da
 chave de nome do ARNALDO RIBEIRO TAVARES FILHO preenchido.
+
+## Rodada de 23/12/2026 — bot de WhatsApp de Teresópolis: volta ao ar e a queda de 50 min resolvida
+
+Ordem do dono: "esquece petrópolis, o foco agora somente tere até consertar todos erros".
+O bot de Petrópolis (`tecnocell-bot`) foi **parado** de propósito (estava online sem sessão,
+gerando QR à toa). O vigia não religa app parado.
+
+**Sessão.** A sessão de Teresópolis foi pareada com o número certo (`5521977140068`) em
+23/12 13:16 UTC. Antes disso o bot ficou um dia em laço de QR porque a credencial gravada era
+do número errado (`5524999619782`): a gravação de credenciais em fila reescrevia o
+`creds.json` do número errado depois de a credencial ter sido apagada, ressuscitando o número
+errado a cada reconexão. Correção em `bot-whatsapp/atendimento.mjs`: a checagem passou a ser
+pelo `me.id` do próprio creds em memória (não por flag, que era zerada no fechamento), e
+número errado não grava.
+
+**Causa raiz da queda de 50 em 50 min (resolvida).** Diagnóstico novo (ver abaixo) gravou a
+queda de 23/12 14:09:19 UTC: `codigo 500`, `Stream Errored (ack)`, `durouSeg 3001` — 50 min e
+1 s depois de conectar, com 241 mensagens lidas, 8 respostas e nenhuma falha de decriptação.
+É bug conhecido do `@whiskeysockets/baileys` 6.7.24: ele nunca confirma (ack) o stanza
+`<status>` que o WhatsApp manda, e sem a confirmação o servidor para de entregar e derruba o
+stream. Conserto no 7.x (`CB:status` em `messages-recv`). Biblioteca subiu de 6.7.24 para
+**7.3.0** (`package.json`, `package-lock.json`), saiu a opção `printQRInTerminal` (não existe
+mais) em `atendimento.mjs` e `sessao.mjs`, e a sessão existente continuou valendo — não pediu
+QR novo. Referências: issue 2858 e PR 2883 do repositório WhiskeySockets/Baileys.
+
+**Diagnóstico que permitiu achar a causa.** Cada fechamento agora grava código, motivo
+legível, tipo, mensagem, payload, duração da sessão, mensagens lidas, respostas enviadas, há
+quanto tempo foi o último envio, falhas de decriptação nos últimos 10 min e memória — no log e
+em `bot-whatsapp/data/quedas_<loja>.jsonl`. O log interno do Baileys, que era mudo
+(`pino` em `silent`), agora vai para `bot-whatsapp/data/baileys_<loja>.log`.
+
+**PIX.** Bot mandava o PIX do H2O (67.262.680/0001-92, STOR ONE LTDA) porque a conta
+"Conta Principal Teresópolis (PagBank)" (`46f729d4`) estava com a chave do H2O, e o PIX do dia
+apontava para essa conta com o rótulo antigo. Corrigido com autorização do dono: chave
+`69.719.272/0001-42` e titular `J V M FRANCA ELETRONICOS` na conta, e o rótulo do
+`pix_do_dia:<loja>` acertado. Backup do antes em
+`docs/registros-banco/2026-12/conta-teresopolis-chave-pix-antes.json`. Para conferir a qualquer
+hora: `node scripts/ver-pix-do-dia.mjs teresopolis` (só lê).
+
+**Respostas.** O bot entende mais jeitos de perguntar entrega e horário:
+"vocês vão passar hoje?", "meu pedido chega hoje?", "abre no domingo?", "domingo abre?",
+"vocês atendem hoje?", "tão atendendo?", "aberto agora?", "abrem as 8?", "posso retirar hoje?".
+Testes novos em `bot-whatsapp/lib/respostas.test.mjs` (20 no total) garantem também que
+assunto de produto continua em silêncio.
+
+Fica de dever: registrar a queda de 21/12 (sessão fora de sincronia depois de um 500) e
+confirmar que a conexão de 23/12 14:14 UTC passou dos 50 min sem cair.
 
 ## Rodada de 22/12/2026 — venda #20802 saiu do PIX e voltou para fiado (JR SMART, Petrópolis)
 

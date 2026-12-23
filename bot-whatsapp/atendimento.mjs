@@ -43,6 +43,12 @@ const ARQ_BAILEYS_LOG = path.join(DIR, `baileys_${SLUG}.log`)
 // chave errada e venda creditada na loja errada. Vazio = não confere.
 const NUMERO_ESPERADO = (process.env.BOT_WHATSAPP_NUMERO || '').replace(/\D/g, '')
 
+// O log do Baileys é só para investigar queda: guarda o arquivo atual e começa outro
+// quando passa de 5 MB, senão em uma semana vira um arquivo gigante no disco.
+try {
+  if (fs.statSync(ARQ_BAILEYS_LOG).size > 5 * 1024 * 1024) fs.renameSync(ARQ_BAILEYS_LOG, `${ARQ_BAILEYS_LOG}.1`)
+} catch { /* arquivo ainda não existe */ }
+
 const logger = pino(
   { level: process.env.BOT_WHATSAPP_LOG_BAILEYS || 'warn', base: undefined },
   fs.createWriteStream(ARQ_BAILEYS_LOG, { flags: 'a' }),
