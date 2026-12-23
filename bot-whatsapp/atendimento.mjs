@@ -31,13 +31,22 @@ const ARQ_PAGINA = path.join(DIR, `QR-bot-${SLUG}.html`)
 const ARQ_HEARTBEAT = path.join(DIR, `heartbeat_${SLUG}.txt`)
 const ARQ_ALERTA = path.join(DIR, `ALERTA-${SLUG}.txt`)
 const ARQ_LOCK = path.join(DIR, `bot-${SLUG}.lock`)
+// Histórico das quedas de conexão em uma linha JSON cada (para medir intervalo,
+// duração da sessão e o que o bot estava fazendo na hora sem abrir o log do PM2).
+const ARQ_QUEDAS = path.join(DIR, `quedas_${SLUG}.jsonl`)
+// O que o Baileys sabe da queda (erro de websocket, retry, decriptação) não aparece
+// com o logger mudo: vai para arquivo, senão a investigação só tem o nosso lado.
+const ARQ_BAILEYS_LOG = path.join(DIR, `baileys_${SLUG}.log`)
 
 // Número que DEVE estar logado nesta loja (BOT_WHATSAPP_NUMERO no ecosystem). É a
 // trava que impede o bot de Teresópolis atender sendo Petrópolis: número errado,
 // chave errada e venda creditada na loja errada. Vazio = não confere.
 const NUMERO_ESPERADO = (process.env.BOT_WHATSAPP_NUMERO || '').replace(/\D/g, '')
 
-const logger = pino({ level: 'silent' })
+const logger = pino(
+  { level: process.env.BOT_WHATSAPP_LOG_BAILEYS || 'warn', base: undefined },
+  fs.createWriteStream(ARQ_BAILEYS_LOG, { flags: 'a' }),
+)
 
 // Hora em toda linha: sem isso não dava para dizer QUANDO a conexão caiu — o log do
 // PM2 não tem carimbo e as quedas ficavam sem data, o que trava a investigação.
@@ -117,6 +126,10 @@ let quedas = 0 // quedas seguidas com sessão válida
 let quedas500 = [] // instantes das quedas 500 recentes (badSession = sessão fora de sincronia)
 let semSessao = 0 // tentativas seguidas aguardando alguém escanear
 let respondidas = 0
+// Estado da sessão atual, para o diagnóstico da queda: saber se o bot caiu quieto
+// (nada chegou, nada saiu) ou no meio do atendimento muda a conclusão.
+let conectadoEm = 0
+const sessao = { lidas: 0, respostas: 0, ultimoEnvio: 0 }
 // true quando o número logado não é o da loja (QR escaneado com o celular errado).
 // Nesse estado o bot NÃO responde nada: melhor calar do que atender um cliente de
 // Teresópolis com a identidade de Petrópolis (foi o que criou sessão duplicada em
@@ -300,6 +313,8 @@ async function iniciaSessao() {
   const _send = sock.sendMessage.bind(sock)
   sock.sendMessage = async (jid, content, ...rest) => {
     const res = await _send(jid, content, ...rest)
+    sessao.ultimoEnvio = Date.now()
+    sessao.respostas++
     const id = res?.key?.id
     if (id) { idsEnviados.add(id); if (idsEnviados.size > 300) { let n = 0; for (const k of idsEnviados) { idsEnviados.delete(k); if (++n >= 150) break } } }
     return res
@@ -369,6 +384,29 @@ async function iniciaSessao() {
         || ''
       console.log(`[atend] fechou: código ${code ?? '(sem código)'}${motivo ? ` — ${motivo}` : ''}`)
 
+      // Diagnóstico da queda: com o quê o servidor fechou, quanto tempo a sessão
+      // durou e o que o bot estava fazendo. Sem isto "500" não diz nada e a
+      // investigação vira chute. Vai para o log e para quedas_<loja>.jsonl.
+      try {
+        const agoraD = Date.now()
+        const diag = {
+          quando: new Date(agoraD).toISOString(),
+          codigo: code ?? null,
+          motivo,
+          tipo: lastDisconnect?.error?.type || lastDisconnect?.error?.name || null,
+          mensagem: String(lastDisconnect?.error?.message || '').slice(0, 200),
+          payload: lastDisconnect?.error?.output?.payload || null,
+          durouSeg: conectadoEm ? Math.round((agoraD - conectadoEm) / 1000) : 0,
+          lidas: sessao.lidas,
+          respostas: sessao.respostas,
+          ultimoEnvioHaSeg: sessao.ultimoEnvio ? Math.round((agoraD - sessao.ultimoEnvio) / 1000) : null,
+          naoDecifradas: falhasDecript.filter((t) => agoraD - t < 10 * 60 * 1000).length,
+          memMB: Math.round(process.memoryUsage().rss / 1048576),
+        }
+        console.error(`[atend] DIAGNOSTICO da queda: ${JSON.stringify(diag)}`)
+        fs.appendFileSync(ARQ_QUEDAS, JSON.stringify(diag) + '\n')
+      } catch (e) { console.error('[atend] falha no diagnostico da queda:', e?.message || e) }
+
       if (code === CODIGO_BANIDO) {
         alerta(`conta BANIDA pelo WhatsApp (403) em ${LOJA.nome}. Parando este número — precisa de número novo.`)
         return
@@ -435,6 +473,10 @@ async function iniciaSessao() {
     if (connection === 'open') {
       if (minhaGeracao !== geracao) { try { sock.end?.(new Error('socket duplicado')) } catch {} return }
       conectado = true
+      conectadoEm = Date.now()
+      sessao.lidas = 0
+      sessao.respostas = 0
+      sessao.ultimoEnvio = 0
       clearTimeout(vigia)
       quedas = 0
       semSessao = 0
@@ -459,6 +501,7 @@ async function iniciaSessao() {
   sock.ev.on('messages.upsert', async ({ messages, type }) => {
     if (type !== 'notify') return
     bateCoracao()
+    sessao.lidas += messages.length
     for (const msg of messages) {
       const jid = msg.key.remoteJid || ''
       // Número errado logado: NÃO responde nada (silêncio total acontece).
