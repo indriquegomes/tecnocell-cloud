@@ -89,8 +89,12 @@ hora: `node scripts/ver-pix-do-dia.mjs teresopolis` (só lê).
 Testes novos em `bot-whatsapp/lib/respostas.test.mjs` (20 no total) garantem também que
 assunto de produto continua em silêncio.
 
-Fica de dever: registrar a queda de 21/12 (sessão fora de sincronia depois de um 500) e
-confirmar que a conexão de 23/12 14:14 UTC passou dos 50 min sem cair.
+**Confirmado às 12:11 de 23/12 (15:11 UTC):** a conexão aberta às 14:14:17 UTC passou de 56
+minutos sem uma única queda — recebendo mensagem e respondendo (10 respostas no período). O
+último registro de queda em `quedas_teresopolis.jsonl` continua sendo o de 14:09:19 UTC, de
+antes do upgrade. A queda de 50 em 50 min morreu.
+
+Fica de dever: registrar a queda de 21/12 (sessão fora de sincronia depois de um 500).
 
 ## Rodada de 22/12/2026 — venda #20802 saiu do PIX e voltou para fiado (JR SMART, Petrópolis)
 
