@@ -162,7 +162,7 @@ export async function iniciaSessao({ slug, depositoId, pastaAuth }) {
   // a causa provável do "bot parou de responder". O mapa lid->telefone NÃO depende
   // disso: ele vem de sock.onWhatsApp() (lib/lid-telefone.mjs) + contacts.upsert.
   // Identifica como Chrome normal (não o 'Baileys' default) — reduz queda de sessão.
-  const sock = makeWASocket({ version, auth: state, logger, printQRInTerminal: false, browser: Browsers.ubuntu('Chrome') })
+  const sock = makeWASocket({ version, auth: state, logger, browser: Browsers.ubuntu('Chrome') })
 
   // Rastreia os ids das mensagens que o PRÓPRIO bot envia — pra distinguir a
   // resposta manual do DONO (mesmo número, outro aparelho) do eco da mensagem

@@ -19,7 +19,7 @@
     "@supabase/ssr": "^0.10.3",
     "@supabase/supabase-js": "^2.112.2",
     "@types/jsbarcode": "^3.11.4",
-    "@whiskeysockets/baileys": "^6.7.24",
+    "@whiskeysockets/baileys": "^7.3.0",
     "clsx": "^2.1.1",
     "exceljs": "^4.4.0",
     "jsbarcode": "^3.12.3",

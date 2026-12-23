@@ -305,7 +305,6 @@ async function iniciaSessao() {
   const { version } = await fetchLatestBaileysVersion()
   const sock = makeWASocket({
     version, auth: state, logger,
-    printQRInTerminal: false,
     browser: Browsers.ubuntu('Chrome'), // Chrome normal; o padrão 'Baileys' cai mais
   })
 
