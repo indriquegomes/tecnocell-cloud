@@ -1,0 +1,60 @@
+{
+ "feitoEm": "2026-12-24T11:41:45.301Z",
+ "caixa_antes": {
+  "id": "b748c1d0-7a13-43a0-b442-e7dcec08e29c",
+  "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+  "status": "aberto",
+  "valor_abertura": 200,
+  "aberto_em": "2026-12-23T10:56:52.710458+00:00",
+  "fechado_em": null
+ },
+ "venda_21129": {
+  "id": "e2ab1409-9906-4d3d-b9dc-288a7de26b29",
+  "numero": 21129,
+  "total": 12.5,
+  "status": "concluida"
+ },
+ "item_21129": {
+  "id": "41dafa19-d3ae-451d-8588-e02f07f10e13",
+  "preco_unitario": 12.5,
+  "total_item": 12.5
+ },
+ "pagamento_21129": {
+  "id": "118e9389-f17d-4a99-83ec-b83628b2b908",
+  "valor": 12.5
+ },
+ "lancamento_21129": {
+  "id": "c4b8c924-55df-435c-b122-6e1265694be2",
+  "valor": 12.5,
+  "valor_pago": 12.5,
+  "status": "pago"
+ },
+ "valor_esperado": 2576.63,
+ "destinos_pix": [
+  {
+   "nome": "JOAO VITOR MAXIMIANO FRANCA",
+   "total": 5216.75,
+   "comprovantes": 52,
+   "fornecedorId": "6446ebdd376cd5a237c93a82",
+   "fornecedorNome": "TECNOCELL PETROPOLIS",
+   "propria": true
+  },
+  {
+   "nome": "STOR ONE LTDA",
+   "total": 255,
+   "comprovantes": 3,
+   "fornecedorId": null,
+   "fornecedorNome": null,
+   "propria": true
+  },
+  {
+   "nome": "FERNANDES D S R C S L",
+   "total": 141.5,
+   "comprovantes": 1,
+   "fornecedorId": "6537e9a5252e1067daf498a3",
+   "fornecedorNome": "ZL",
+   "propria": false
+  }
+ ],
+ "DESFAZER": "update vendas set total=12.5 where id='e2ab1409-9906-4d3d-b9dc-288a7de26b29'; update itens_venda set preco_unitario=12.5, total_item=12.5 where id='41dafa19-d3ae-451d-8588-e02f07f10e13'; update pagamentos_venda set valor=12.5 where id='118e9389-f17d-4a99-83ec-b83628b2b908'; update lancamentos set valor=12.5, valor_pago=12.5 where id='c4b8c924-55df-435c-b122-6e1265694be2'; update caixas set status='aberto', valor_fechamento=null, obs_fechamento=null, fechado_em=null, pix_resolucao=null where id='b748c1d0-7a13-43a0-b442-e7dcec08e29c'"
+}

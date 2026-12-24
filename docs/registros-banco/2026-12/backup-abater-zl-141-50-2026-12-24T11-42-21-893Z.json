@@ -1,0 +1,30 @@
+{
+ "feitoEm": "2026-12-24T11:42:21.893Z",
+ "notas_antes": [
+  {
+   "id": "1c58a7fc-b47c-4ac9-aa2f-816b4df3a72b",
+   "descricao": "COMPRA MERCADORIA - NOTA 156",
+   "valor": 225,
+   "data_vencimento": "2026-12-10T00:00:00+00:00"
+  },
+  {
+   "id": "bc31f0fb-d2b2-4294-9dea-3a1582fc9293",
+   "descricao": "COMPRA MERCADORIA - NOTA 160",
+   "valor": 2440,
+   "data_vencimento": "2026-12-11T00:00:00+00:00"
+  },
+  {
+   "id": "a04077a5-3ff6-4b89-942f-cd2ad38c3a76",
+   "descricao": "COMPRA MERCADORIA - NOTA 169",
+   "valor": 2560,
+   "data_vencimento": "2026-12-21T00:00:00+00:00"
+  },
+  {
+   "id": "473b2789-0f6f-476b-ab13-a836e7c84b45",
+   "descricao": "COMPRA MERCADORIA - NOTA 180",
+   "valor": 435,
+   "data_vencimento": "2026-12-23T00:00:00+00:00"
+  }
+ ],
+ "DESFAZER": "devolver 141,50 à nota mais antiga da ZL de Petrópolis (o abatimento encolheu o valor dela)"
+}

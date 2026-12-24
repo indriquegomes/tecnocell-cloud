@@ -37,6 +37,13 @@ export async function abaterNaDivida(
    * qual pedaço da nota devolver (lib/estorno-abatimento.ts).
    */
   origemLancamentoId: string | null = null,
+  /**
+   * id do caixa que fez o abatimento (fechamento de caixa). Vai gravado no histórico e é o
+   * que permite ao fechamento saber o que ESTE caixa já abateu: pelo relógio, o abatimento
+   * de um caixa aberto depois (na outra loja, no mesmo dia) passava por "desta sessão" e a
+   * baixa daquele PIX nunca acontecia.
+   */
+  caixaId: string | null = null,
 ): Promise<{ ok: boolean; erro?: string; credito: number }> {
   let qPend = supabase.from('lancamentos')
     .select('id, valor, valor_pago, descricao, data_vencimento, historico_pagamentos')
@@ -58,14 +65,14 @@ export async function abaterNaDivida(
     // histórico do pagamento fica registrado na própria nota (é o que a tela mostra
     // quando alguém abre o lançamento para saber como aquela dívida foi baixada)
     const historico = Array.isArray(p.historico_pagamentos)
-      ? (p.historico_pagamentos as { valor: number; forma: string; data: string }[])
+      ? (p.historico_pagamentos as { valor: number; forma: string; data: string; caixa_id?: string | null }[])
       : []
     const { error } = await supabase.from('lancamentos').update({
       valor: novoValor,
       // zerou a nota: sai da lista de pendentes sem inventar pagamento
       status: novoValor <= 0.005 ? 'cancelado' : 'pendente',
       descricao: `${p.descricao ?? 'Mercadoria'} (abateu ${abater.toFixed(2).replace('.', ',')} de ${rotulo})`,
-      historico_pagamentos: [...historico, { valor: abater, forma: rotulo, data: new Date().toISOString(), lancamento_id: origemLancamentoId }],
+      historico_pagamentos: [...historico, { valor: abater, forma: rotulo, data: new Date().toISOString(), lancamento_id: origemLancamentoId, caixa_id: caixaId }],
       updated_at: new Date().toISOString(),
     }).eq('id', p.id)
     if (error) return { ok: false, erro: `Não deu pra abater em ${p.descricao ?? 'nota'}: ${error.message}`, credito: 0 }
@@ -92,7 +99,7 @@ export async function abaterNaDivida(
       data_vencimento: hoje,
       // o crédito também leva o carimbo da baixa: é o que permite "Desfazer" tirar este
       // crédito de cena junto com o abatimento (senão sobraria saldo a favor do fornecedor)
-      historico_pagamentos: [{ valor: credito, forma: rotulo, data: new Date().toISOString(), lancamento_id: origemLancamentoId }],
+      historico_pagamentos: [{ valor: credito, forma: rotulo, data: new Date().toISOString(), lancamento_id: origemLancamentoId, caixa_id: caixaId }],
       updated_at: new Date().toISOString(),
     })
     if (error) return { ok: false, erro: `Abatimento aplicado, mas o crédito de ${credito.toFixed(2)} não gravou: ${error.message}`, credito: 0 }

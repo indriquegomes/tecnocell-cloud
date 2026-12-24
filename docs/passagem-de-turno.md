@@ -6,13 +6,16 @@
 >
 > Regras do projeto: `AGENTS.md`. Como o sistema funciona: `docs/mapa/`.
 
-**Última atualização:** 24/12/2026 (manhã) — **caixa de Teresópolis de 23/12 fechado** em
-24/12 08:02 com R$ 1.756,00 (fechado com o esperado, a loja não informou contagem diferente).
-Antes de fechar: venda #21039 (R$ 98,00, PIX) cancelada por duplicidade — o MOHAMED já tinha as
-duas peças no fiado (#20980 R$ 67,00 e #21012 R$ 31,00); **PIX do dia consertado**: a chave da
-STOR ONE (67.262.680/0001-92) não estava em nenhuma conta e a ficha do H2O estava com esse CNPJ,
-então o fechamento ia abater R$ 751,00 da dívida do H2O com dinheiro nosso. Ver a rodada de
-24/12/2026 logo abaixo.
+**Última atualização:** 24/12/2026 (manhã) — **os dois caixas de 23/12 fechados**:
+Teresópolis em 24/12 08:02 com R$ 1.756,00 e Petrópolis em 24/12 08:41 com R$ 2.576,63 (os dois
+com o esperado da gaveta, a loja não informou contagem diferente). Teresópolis: venda #21039
+(R$ 98,00) cancelada por duplicidade e **PIX do dia consertado** (a chave da STOR ONE não estava
+em conta nenhuma e a ficha do H2O estava com esse CNPJ — o fechamento ia abater R$ 751,00 do H2O).
+Petrópolis: comprovante de R$ 353,00 lido com dois IDs (contava duas vezes), venda #21080 de
+254,00 → 229,00, #20982 que era PIX e estava em vale-crédito (crédito do IGOR PAULINO ROCHA
+restituído: R$ 11,00 → R$ 66,00) e #21129 de 12,50 → 12,90. Sobrou **R$ 66,00** de PIX lançado
+sem comprovante: a venda #20978 (bateria do IGOR, devolvida com crédito de R$ 66,00). Ver as duas
+rodadas de 24/12/2026 logo abaixo.
 
 **Histórico:** 23/12/2026 — **bot de Teresópolis no ar e a queda de 50 em 50 min
 resolvida** (causa: o Baileys 6.7.24 não confirmava o stanza `<status>`; subiu para 7.3.0).
@@ -51,6 +54,34 @@ R$ 297,00) — dezembro fechou as invariantes sem falha nenhuma. qa-ligacoes: 34
 duplicadas vazias apagadas, "h20" juntado no
 H2O, dívida fantasma de R$ 615,90 cancelada, aluguel do Edson Canedo ligado à ficha, tipo da
 chave de nome do ARNALDO RIBEIRO TAVARES FILHO preenchido.
+
+### Continuação — 24/12 (08:43): Petrópolis ajustado e caixa fechado
+
+Ordem do dono: "o de pet pode fazer as alterações". `scripts/arquivo/ajustar-venda-21129-e-fechar-pet-23-12.mjs
+--aplicar` (backup `docs/registros-banco/2026-12/backup-fechar-caixa-pet-23-12-2026-12-24T11-41-45-301Z.json`)
+e `scripts/arquivo/abater-zl-141-50-23-12.mjs` (backup
+`docs/registros-banco/2026-12/backup-abater-zl-141-50-2026-12-24T11-42-21-893Z.json`):
+
+- **Venda #21129 (VITOR HUGO DE JESUS, carregador A'Gold)** passou de R$ 12,50 para **R$ 12,90**
+  (comprovante das 18:09 é de 12,90, pagador VITOR HUGO DE JESUS BRITES) — era o R$ 0,40.
+- **Caixa `b748c1d0` fechado em 24/12 08:41 com R$ 2.576,63** (esperado do RPC, divergência
+  zero, sem retirada sem destino). PIX do dia: JOAO VITOR MAXIMIANO FRANCA R$ 5.216,75 (52) e
+  STOR ONE LTDA R$ 255,00 (3) como conta própria, e **ZL R$ 141,50** (1 comprovante — JOSE A. R.
+  P. pagou na chave da FERNANDES D. S. R. C. S. L., doc 17.966.582/0001-68, 12:48).
+- **BUG ACHADO E CORRIGIDO no abatimento automático**: o fechamento não abateu os R$ 141,50 da ZL
+  porque a conta de "o que este caixa já abateu" olhava só o relógio (`data >= aberto_em`), e o
+  abatimento do fechamento de **Teresópolis** (23/12 11:23 UTC, ZL R$ 366,00 + crédito R$ 1.125,00)
+  caiu dentro da janela de Petrópolis e passou por "desta sessão". `abaterNaDivida`
+  (`lib/abater-divida.ts`) agora grava `caixa_id` no histórico e `baixarPixDoDiaAutomatico`
+  (`app/painel/pdv/operacao/actions.ts`) filtra pelo carimbo do caixa, com a data só como
+  reserva para o que foi gravado antes. Os R$ 141,50 foram abatidos na mão: **NOTA 156 da ZL de
+  R$ 225,00 para R$ 83,50**.
+- Conferência final do PIX de Petrópolis: lançado **R$ 5.679,25** (72) contra **R$ 5.613,25**
+  (56 comprovantes) — **R$ 66,00 de PIX sem comprovante**, que é a **venda #20978** (bateria
+  Motorola G73 do IGOR PAULINO ROCHA, 12:50, devolvida às 12:52 com crédito de R$ 66,00). Não foi
+  mexido: é crédito de cliente. Espera a loja dizer se houve pagamento (pedir o comprovante) ou
+  se o crédito não devia existir.
+- Explicação atualizada na área de trabalho: `explicacao-pix-petropolis-23-12-2026.txt`.
 
 ## Rodada de 24/12/2026 (manhã) — PIX do caixa de Petrópolis de 23/12: comprovante lido errado, #21080 e o crédito do IGOR
 

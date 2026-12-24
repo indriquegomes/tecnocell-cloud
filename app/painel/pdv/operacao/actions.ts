@@ -233,10 +233,15 @@ async function baixarPixDoDiaAutomatico(
       const { data: notasHoje } = await supabase.from('lancamentos')
         .select('historico_pagamentos')
         .eq('tipo', 'pagar').eq('pessoa_id', d.fornecedorId!).gte('data_vencimento', mesDaSessao)
+      // "desta sessão" é o carimbo do caixa no histórico; pela data só vale para o que foi
+      // gravado antes do carimbo existir. Sem isso, o abatimento do fechamento da OUTRA loja,
+      // que fecha no mesmo dia depois deste, passava por "já abatido aqui" e a baixa deste
+      // PIX nunca acontecia (Petrópolis 23/12/2026: R$ 141,50 da ZL ficaram sem baixa).
       const jaAbatido = (notasHoje ?? []).reduce((t, n) => {
-        const hist = Array.isArray(n.historico_pagamentos) ? (n.historico_pagamentos as { valor: number; forma: string; data: string }[]) : []
+        const hist = Array.isArray(n.historico_pagamentos) ? (n.historico_pagamentos as { valor: number; forma: string; data: string; caixa_id?: string | null }[]) : []
         return t + hist
-          .filter((h) => h.forma === 'PIX do cliente ao fornecedor' && new Date(h.data).getTime() >= desdeMs)
+          .filter((h) => h.forma === 'PIX do cliente ao fornecedor'
+            && (h.caixa_id ? h.caixa_id === caixaId : new Date(h.data).getTime() >= desdeMs))
           .reduce((s, h) => s + Number(h.valor ?? 0), 0)
       }, 0)
       const falta = Math.round((d.total - jaAbatido) * 100) / 100
@@ -254,6 +259,8 @@ async function baixarPixDoDiaAutomatico(
         `Crédito de PIX do cliente — ${d.fornecedorNome ?? d.nome} (fechamento de caixa)`,
         'PIX do cliente ao fornecedor',
         d.fornecedorId,
+        null,
+        caixaId,
       )
       if (!r.ok) {
         console.error('fecharCaixa: baixa automática do PIX do dia falhou para', d.fornecedorNome, r.erro)
