@@ -130,6 +130,7 @@ let geracao = 0
 let recebeuQr = false
 let quedas = 0 // quedas seguidas com sessão válida
 let quedas500 = [] // instantes das quedas 500 recentes (badSession = sessão fora de sincronia)
+let conflitos = [] // instantes dos conflitos de vínculo (401 conflict) recentes
 let semSessao = 0 // tentativas seguidas aguardando alguém escanear
 let respondidas = 0
 // Estado da sessão atual, para o diagnóstico da queda: saber se o bot caiu quieto
@@ -417,8 +418,32 @@ async function iniciaSessao() {
         return
       }
       if (code === CODIGO_SESSAO_MORTA) {
-        // Único caso em que apagar a credencial é correto: o WhatsApp encerrou o vínculo.
-        console.error(`[atend] sessão encerrada pelo WhatsApp (401) — limpando credencial e gerando QR novo`)
+        // 401 tem DUAS origens: logout de verdade (a credencial morreu) e CONFLITO —
+        // o WhatsApp manda <stream:error><conflict/></stream:error> quando outra
+        // conexão assume o mesmo vínculo, e o Baileys traduz conflito sem
+        // type="replaced" também para 401 (getErrorCodeFromStreamError). Apagar a
+        // credencial num conflito custa um QR novo à toa: a sessão pode estar viva.
+        // Conflito = reconecta com a mesma credencial; só depois de 3 conflitos em
+        // 10 min é que a sessão é dada como morta.
+        const noErro = lastDisconnect?.error?.data
+        const ehConflito = Array.isArray(noErro?.content) && noErro.content.some((c) => c?.tag === 'conflict')
+        if (ehConflito) {
+          const agora = Date.now()
+          conflitos = conflitos.filter((t) => agora - t < 10 * 60 * 1000)
+          conflitos.push(agora)
+          if (conflitos.length < 3) {
+            quedas++
+            const ms = esperaQueda(quedas, 15000)
+            console.error(`[atend] conflito de vínculo (401 conflict) — reconectando em ${Math.round(ms / 1000)}s com a mesma credencial (${conflitos.length} em 10 min)`)
+            reconecta('conflito 401', ms)
+            return
+          }
+          console.error(`[atend] conflito em série (${conflitos.length} em 10 min) — a sessão não volta. Limpando credencial e gerando QR novo.`)
+          conflitos = []
+        } else {
+          // Único caso em que apagar a credencial é correto: o WhatsApp encerrou o vínculo.
+          console.error(`[atend] sessão encerrada pelo WhatsApp (401) — limpando credencial e gerando QR novo`)
+        }
         apagaCredencial()
         quedas = 0
         semSessao = 0
@@ -479,6 +504,7 @@ async function iniciaSessao() {
       if (minhaGeracao !== geracao) { try { sock.end?.(new Error('socket duplicado')) } catch {} return }
       conectado = true
       conectadoEm = Date.now()
+      conflitos = []
       sessao.lidas = 0
       sessao.respostas = 0
       sessao.ultimoEnvio = 0
