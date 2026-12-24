@@ -6,7 +6,23 @@
 >
 > Regras do projeto: `AGENTS.md`. Como o sistema funciona: `docs/mapa/`.
 
-**Última atualização:** 24/12/2026 (manhã) — **os dois caixas de 23/12 fechados**:
+**Última atualização:** 24/12/2026 (tarde) — **a chave 67.262.680/0001-92 (STOR ONE LTDA) é da
+H2O**. Ordem do dono: "a única verdade é que essa conta é da H2O, conserta qualquer coisa que
+não seja isso". Desfeito o conserto da manhã que tirava o CNPJ/chave da ficha do H2O: a ficha
+`698ca68b` voltou com `cpf_cnpj` e `chave_pix` = 67.262.680/0001-92, a chave `64ee28c7` voltou a
+ficar **ativa** e a conta `f20124d6` ("STOR ONE LTDA — chave antiga (PIX de cliente)", criada de
+manhã em Petrópolis) foi **apagada** — ninguém a usava (zero lançamentos, zero movimento, zero
+PIX do dia). Backup do antes:
+`docs/registros-banco/2026-12/backup-stor-one-e-h2o-antes-de-restaurar-2026-12-24.json`.
+Conferido com `scripts/checa-pix-destinos.ts`: os comprovantes da STOR ONE voltaram a sair como
+**fornecedor H2O** (R$ 751,00 em Teresópolis e R$ 255,00 em Petrópolis no caixa de 23/12) e o
+H2O voltou a aparecer no "PIX do dia" das duas lojas. **Fica de dever:** esses R$ 1.006,00 foram
+"direto ao fornecedor" e os fechamentos de 23/12 não abateram nada da dívida do H2O — o dono
+precisa autorizar o abatimento. Além disso, o cadastro de contas ganhou porteira
+(`lib/chave-conta.ts`): chave de fornecedor **ativo** não entra em conta da loja; compara só
+letras e dígitos, porque a mesma chave vive em formatos diferentes (com e sem pontuação).
+
+**Histórico:** 24/12/2026 (manhã) — **os dois caixas de 23/12 fechados**:
 Teresópolis em 24/12 08:02 com R$ 1.756,00 e Petrópolis em 24/12 08:41 com R$ 2.576,63 (os dois
 com o esperado da gaveta, a loja não informou contagem diferente). Teresópolis: venda #21039
 (R$ 98,00) cancelada por duplicidade e **PIX do dia consertado** (a chave da STOR ONE não estava
