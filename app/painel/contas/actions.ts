@@ -11,6 +11,8 @@ import { redirect } from 'next/navigation'
 // dia". Devolve a mensagem de erro quando a chave pertence a um fornecedor
 // cadastrado, ou null quando pode gravar. Compara normalizado — a mesma chave vive
 // em formatos diferentes (com e sem pontuação) e foi assim que se misturou.
+// Só olha chave ATIVA do fornecedor: chave desligada é justamente a que foi movida
+// para uma conta (é o caso da chave da STOR ONE, onde a loja recebe de cliente).
 async function chaveDeFornecedor(
   supabase: Awaited<ReturnType<typeof createServiceClient>>,
   chave: string | null,
@@ -19,6 +21,7 @@ async function chaveDeFornecedor(
   const [{ data: chaves }, { data: pessoas }, { data: lojas }] = await Promise.all([
     supabase.from('pessoa_chaves_pix')
       .select('chave, pessoas(nome, tipo)')
+      .eq('ativo', true)
       .not('chave', 'is', null),
     supabase.from('pessoas')
       .select('nome, chave_pix')
