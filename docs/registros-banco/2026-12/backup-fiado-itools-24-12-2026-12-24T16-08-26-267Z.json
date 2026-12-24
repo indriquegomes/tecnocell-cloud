@@ -1,0 +1,94 @@
+{
+ "feitoEm": "2026-12-24T16:08:26.267Z",
+ "lancamentos_antes": [
+  {
+   "id": "94d63565-28f0-492a-ab77-41e61c5d3e29",
+   "codigo": null,
+   "descricao": "A Receber — Fiado #21158",
+   "valor": 87,
+   "data_competencia": "2026-12-24T00:00:00+00:00",
+   "data_vencimento": "2026-12-24T00:00:00+00:00",
+   "data_pagamento": "2026-12-24T12:26:45.893218+00:00",
+   "tipo": "receber",
+   "status": "pago",
+   "forma_pagamento": "Pagamento Cartão Crédito",
+   "pessoa_nome": "ITOOLS CENTRO",
+   "created_at": "2026-12-24T12:20:29.571409+00:00",
+   "updated_at": "2026-12-24T12:26:45.893218+00:00",
+   "venda_id": "db8c1f90-6fce-4a98-a746-58fa35a49929",
+   "valor_pago": 87,
+   "historico_pagamentos": [
+    {
+     "data": "2026-12-24T12:26:45.893218+00:00",
+     "forma": "Pagamento Cartão Crédito",
+     "valor": 87
+    }
+   ],
+   "conta_id": "bf56901a-9585-430f-a273-3a4918040128",
+   "categoria": "Combinado na entrega",
+   "pessoa_id": "6525a15ef7436ce726e21a20",
+   "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+   "comprovante_url": null,
+   "devolucao_id": null,
+   "subcategoria": null,
+   "criado_por": null
+  },
+  {
+   "id": "ead200ce-e242-491b-ac96-c4f472f1318a",
+   "codigo": null,
+   "descricao": "A Receber — Fiado #21161",
+   "valor": 71,
+   "data_competencia": "2026-12-24T00:00:00+00:00",
+   "data_vencimento": "2026-12-24T00:00:00+00:00",
+   "data_pagamento": "2026-12-24T12:26:45.893218+00:00",
+   "tipo": "receber",
+   "status": "pago",
+   "forma_pagamento": "Pagamento Cartão Crédito",
+   "pessoa_nome": "ITOOLS CENTRO",
+   "created_at": "2026-12-24T12:21:10.486461+00:00",
+   "updated_at": "2026-12-24T12:26:45.893218+00:00",
+   "venda_id": "fb78ba4b-e9be-4f43-884f-926e8e3c984b",
+   "valor_pago": 71,
+   "historico_pagamentos": [
+    {
+     "data": "2026-12-24T12:26:45.893218+00:00",
+     "forma": "Pagamento Cartão Crédito",
+     "valor": 71
+    }
+   ],
+   "conta_id": "bf56901a-9585-430f-a273-3a4918040128",
+   "categoria": "Combinado na entrega",
+   "pessoa_id": "6525a15ef7436ce726e21a20",
+   "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+   "comprovante_url": null,
+   "devolucao_id": null,
+   "subcategoria": null,
+   "criado_por": null
+  }
+ ],
+ "movimentos_antes": [
+  {
+   "id": "3c2faf43-2704-46c5-afb5-c46e1274fded",
+   "caixa_id": "55c64036-bf08-497e-81fc-8f3417115bb8",
+   "tipo": "recebimento",
+   "motivo": "Fiado recebido — 2 clientes",
+   "forma_pagamento": "Pagamento Cartão Crédito",
+   "valor": 71,
+   "created_at": "2026-12-24T12:26:45.893218+00:00",
+   "lancamento_id": "ead200ce-e242-491b-ac96-c4f472f1318a",
+   "origem": "pdv"
+  },
+  {
+   "id": "f6c57706-61aa-4ff4-9139-aae958158ad6",
+   "caixa_id": "55c64036-bf08-497e-81fc-8f3417115bb8",
+   "tipo": "recebimento",
+   "motivo": "Fiado recebido — 2 clientes",
+   "forma_pagamento": "Pagamento Cartão Crédito",
+   "valor": 87,
+   "created_at": "2026-12-24T12:26:45.893218+00:00",
+   "lancamento_id": "94d63565-28f0-492a-ab77-41e61c5d3e29",
+   "origem": "pdv"
+  }
+ ],
+ "DESFAZER": "update movimentos_caixa set forma_pagamento='Pagamento Cartão Crédito' where id in ('f6c57706-61aa-4ff4-9139-aae958158ad6','3c2faf43-2704-46c5-afb5-c46e1274fded'); update lancamentos set forma_pagamento='Pagamento Cartão Crédito', conta_id='bf56901a-9585-430f-a273-3a4918040128', historico_pagamentos='[{\"data\":\"2026-12-24T12:26:45.893218+00:00\",\"forma\":\"Pagamento Cartão Crédito\",\"valor\":87}]'::jsonb where id in ('94d63565-28f0-492a-ab77-41e61c5d3e29','ead200ce-e242-491b-ac96-c4f472f1318a')"
+}

@@ -22,6 +22,13 @@ precisa autorizar o abatimento. Além disso, o cadastro de contas ganhou porteir
 (`lib/chave-conta.ts`): chave de fornecedor **ativo** não entra em conta da loja; compara só
 letras e dígitos, porque a mesma chave vive em formatos diferentes (com e sem pontuação).
 
+**Histórico:** 24/12/2026 (tarde) — **quitação do ITOOLS CENTRO saiu de cartão para PIX**
+(caixa de Petrópolis `55c64036`, aberto 24/12 08:53): os fiados #21158 (R$ 87,00) e #21161
+(R$ 71,00) foram quitados às 09:26:45 como "Pagamento Cartão Crédito" e o cliente pagou em PIX
+(comprovante de R$ 158,00 às 09:27:23, pagador ITOOLS). Movimentos do caixa e lançamentos
+passaram para PIX, com a conta trocada de Cartão Petrópolis (Stone) para a Conta Principal
+Petrópolis (PagBank). Era por isso que não apareciam no F9 (estão pagos) nem no PIX do dia.
+
 **Histórico:** 24/12/2026 (manhã) — **os dois caixas de 23/12 fechados**:
 Teresópolis em 24/12 08:02 com R$ 1.756,00 e Petrópolis em 24/12 08:41 com R$ 2.576,63 (os dois
 com o esperado da gaveta, a loja não informou contagem diferente). Teresópolis: venda #21039
@@ -70,6 +77,29 @@ R$ 297,00) — dezembro fechou as invariantes sem falha nenhuma. qa-ligacoes: 34
 duplicadas vazias apagadas, "h20" juntado no
 H2O, dívida fantasma de R$ 615,90 cancelada, aluguel do Edson Canedo ligado à ficha, tipo da
 chave de nome do ARNALDO RIBEIRO TAVARES FILHO preenchido.
+
+## Rodada de 24/12/2026 (tarde) — ITOOLS CENTRO: quitação em PIX lançada como cartão
+
+Pedido do dono: "o sistema está dando um erro da venda do ITOOLS, quitamos, não tá no F9 mas não
+tá constando nos lançamentos no PIX". O ITOOLS CENTRO (`6525a15e`, cliente) tinha dois fiados
+abertos, #21158 R$ 87,00 e #21161 R$ 71,00 (total R$ 158,00, Petrópolis). Às **09:26:45 de
+24/12** os dois foram quitados com a forma **"Pagamento Cartão Crédito"**; o cliente pagou em PIX
+— comprovante de R$ 158,00 às **09:27:23** no grupo de Petrópolis, pagador ITOOLS (o reenvio das
+11:13:55 está `apagado`, mesmo ID de transação, então não soma duas vezes). Por isso os dois não
+apareciam no F9 (o F9 lista só pendente) nem no PIX do dia: foram para a linha de cartão, e o
+caixa somava R$ 158,00 de cartão que nunca passou na maquininha.
+
+`scripts/arquivo/consertar-fiado-itools-24-12.mjs --aplicar` (backup
+`docs/registros-banco/2026-12/backup-fiado-itools-24-12-2026-12-24T16-08-26-267Z.json`): os dois
+movimentos do caixa `55c64036` (`3c2faf43` R$ 71,00 e `f6c57706` R$ 87,00) passaram para **PIX**;
+os dois lançamentos (`94d63565` e `ead200ce`) ficaram com `forma_pagamento`/histórico em PIX e a
+`conta_id` saiu de Cartão Petrópolis (Stone) `bf56901a` para a Conta Principal Petrópolis
+(PagBank) `24bff81f`, como nas outras baixas em PIX. No caixa o PIX sobe R$ 158,00 e o cartão
+cai R$ 158,00; a gaveta não muda. Explicação na área de trabalho:
+`explicacao-fiado-itools-24-12-2026.txt`.
+
+**Ficou de olho:** às 13:08 a conferência do PIX do caixa `55c64036` estava com R$ 445,98 de PIX
+lançado sem comprovante (o dia está aberto) — não é o ITOOLS, que ficou certo depois do conserto.
 
 ### Continuação — 24/12 (08:43): Petrópolis ajustado e caixa fechado
 
