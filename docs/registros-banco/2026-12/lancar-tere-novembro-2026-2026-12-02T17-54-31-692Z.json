@@ -1,0 +1,20 @@
+{
+  "motivo": "Lançamentos de novembro em Tere: aluguel+luz+net 2.420 (dinheiro da loja, 30/11) e FGTS/INSS rescisório Leticia+Vitória 1.142,71 (30/11).",
+  "criadas": [
+    {
+      "descricao": "Aluguel + luz + net — Teresópolis — novembro/2026 (pago com dinheiro da loja em 30/11)",
+      "valor": "2420.00",
+      "status": "pago",
+      "pag": "2026-11-30",
+      "forma_pagamento": "Dinheiro"
+    },
+    {
+      "descricao": "FGTS/INSS rescisório — Leticia de Oliveira Amaro + Vitória Ranyelle de Paiva Silva (competência 11/2026; pago em 30/11 com recursos de novembro)",
+      "valor": "1142.71",
+      "status": "pago",
+      "pag": "2026-11-30",
+      "forma_pagamento": "PIX"
+    }
+  ],
+  "ts": "2026-12-02T17-54-31-692Z"
+}

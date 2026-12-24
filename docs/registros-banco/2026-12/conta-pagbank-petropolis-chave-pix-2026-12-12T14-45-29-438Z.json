@@ -1,0 +1,20 @@
+{
+  "antes": {
+    "id": "24bff81f-9728-4e10-9b1b-9aad26a2952d",
+    "nome": "PagBank Petrópolis",
+    "tipo": "banco",
+    "ativa": true,
+    "created_at": "2026-07-02T16:44:59.868406+00:00",
+    "saldo_inicial": 0,
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "chave_pix": "70.132.111/0001-37",
+    "titular": "FOUR GLASSES COMERCIO LTDA",
+    "banco": "290 - PagSeguro Internet Instituição de Pagamento S.A.",
+    "agencia": "0001",
+    "numero_conta": "74488464-4"
+  },
+  "desfazer": {
+    "chave_pix": "70.132.111/0001-37",
+    "titular": "FOUR GLASSES COMERCIO LTDA"
+  }
+}

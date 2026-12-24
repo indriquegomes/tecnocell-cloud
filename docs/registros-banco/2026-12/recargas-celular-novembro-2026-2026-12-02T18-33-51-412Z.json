@@ -1,0 +1,31 @@
+{
+  "motivo": "Créditos de celular de novembro: 1 recarga Tere (15) e 4 Pet (60), R$ 15,00 cada, pagos dia 30/11. Plano Vivo anual da adm (24) 99961-9782 pago mas sem data/valor — pendente de lançamento.",
+  "recargas": [
+    {
+      "num": "(21) 97714-0068",
+      "quem": "atendimento Teresópolis",
+      "loja": "81791d01-dc4a-485c-bbb8-f2b4cda6731c"
+    },
+    {
+      "num": "(24) 99826-6051",
+      "quem": "atendimento Petrópolis",
+      "loja": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946"
+    },
+    {
+      "num": "(24) 99978-1767",
+      "quem": "estoque",
+      "loja": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946"
+    },
+    {
+      "num": "(22) 99954-3141",
+      "quem": "Mercado Livre",
+      "loja": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946"
+    },
+    {
+      "num": "(24) 99885-3579",
+      "quem": "adm Duda",
+      "loja": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946"
+    }
+  ],
+  "ts": "2026-12-02T18-33-51-412Z"
+}

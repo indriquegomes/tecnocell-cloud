@@ -1,0 +1,32 @@
+{
+ "feitoEm": "2026-12-24T11:02:45.455Z",
+ "caixa_antes": {
+  "id": "2d453c60-ae46-40ec-b0aa-91ff0dc9b4d3",
+  "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+  "status": "aberto",
+  "valor_abertura": 200,
+  "aberto_em": "2026-12-23T11:30:38.294703+00:00",
+  "fechado_em": null
+ },
+ "valor_esperado": 1756,
+ "valor_fechamento": 1756,
+ "destinos_pix": [
+  {
+   "nome": "J V M FRANCA ELETRONICOS",
+   "total": 3204.5,
+   "comprovantes": 24,
+   "fornecedorId": null,
+   "fornecedorNome": null,
+   "propria": true
+  },
+  {
+   "nome": "STOR ONE LTDA",
+   "total": 751,
+   "comprovantes": 5,
+   "fornecedorId": null,
+   "fornecedorNome": null,
+   "propria": true
+  }
+ ],
+ "DESFAZER": "update caixas set status='aberto', valor_fechamento=null, obs_fechamento=null, fechado_em=null, pix_resolucao=null where id='2d453c60-ae46-40ec-b0aa-91ff0dc9b4d3'"
+}

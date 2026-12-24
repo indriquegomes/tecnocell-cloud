@@ -1,0 +1,60 @@
+{
+ "feitoEm": "2026-12-24T11:00:02.041Z",
+ "venda_antes": {
+  "id": "25f3cc75-cebd-400e-bef8-ff4361a134b3",
+  "data": "2026-12-23T17:38:55.660671+00:00",
+  "total": 98,
+  "desconto": 0,
+  "forma_pagamento_id": "FP003",
+  "pessoa_id": null,
+  "status": "concluida",
+  "observacoes": null,
+  "created_at": "2026-12-23T17:38:55.660671+00:00",
+  "numero": 21039,
+  "vendedor_id": "fa7ddd83-815c-46c3-924f-d5f02787482b",
+  "vendedor_nome": "Marcel Eduardo De Azevedo Zampini",
+  "deposito_id": "63e4dc8ede713ef765366d69",
+  "caixa_id": "2d453c60-ae46-40ec-b0aa-91ff0dc9b4d3",
+  "motivo_cancelamento": null,
+  "ml_order_id": null,
+  "ml_conexao_id": null,
+  "tipo_entrega": "entrega",
+  "endereco_entrega": null,
+  "rota_entrega": "Cidade",
+  "horario_entrega": null,
+  "entregue_em": null,
+  "entregue_por": null,
+  "uso_interno": false,
+  "origem": "app"
+ },
+ "itens": [
+  {
+   "produto_id": "63dec6be59a9c82738d5ce26",
+   "quantidade": 1,
+   "preco_unitario": 31
+  },
+  {
+   "produto_id": "63dec6bf59a9c82738d5d1e1",
+   "quantidade": 1,
+   "preco_unitario": 67
+  }
+ ],
+ "pagamentos": [
+  {
+   "valor": 98,
+   "forma_pagamento_id": "FP003",
+   "status": "pago"
+  }
+ ],
+ "lancamentos_antes": [
+  {
+   "id": "f61c0409-9d1a-4595-9c96-ba21c1983789",
+   "descricao": "Venda #21039",
+   "tipo": "receber",
+   "status": "pago",
+   "valor": 98,
+   "valor_pago": 98
+  }
+ ],
+ "DESFAZER": "restaurar \"venda_antes\" (status concluida e observacoes anteriores), reinserir \"lancamentos_antes\" e pagamentos, e baixar do estoque as peças devolvidas"
+}

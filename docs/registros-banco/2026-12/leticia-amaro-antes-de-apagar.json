@@ -1,0 +1,292 @@
+{
+ "gerado_em": "2026-12-07T10:37:57.078Z",
+ "perfil": {
+  "id": "4b7685d1-dc1b-4e78-ad7c-2f44a8bcdd80",
+  "nome": "Leticia de Oliveira Amaro",
+  "cargo": "vendedor",
+  "permissoes": [
+   "pdv",
+   "vendas",
+   "devolucoes",
+   "os",
+   "pedidos",
+   "clientes",
+   "produtos",
+   "estoque",
+   "compras",
+   "notas_entrada",
+   "financeiro",
+   "fiados",
+   "chat_ia",
+   "venda_desconto",
+   "produto_custo",
+   "venda_abaixo_minimo",
+   "crediario_receber",
+   "financeiro_lancar"
+  ],
+  "ativo": true,
+  "created_at": "2026-09-15T04:05:54.955245+00:00",
+  "updated_at": "2026-10-28T21:25:37.47132+00:00",
+  "is_master": false,
+  "cargo_id": "db283c66-a4d5-4215-91b7-9557cd789c2f",
+  "lojas_permitidas": [
+   "81791d01-dc4a-485c-bbb8-f2b4cda6731c"
+  ],
+  "pdv_loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+  "pdv_deposito_id": "63e4dc8ede713ef765366d69",
+  "caixa_numero": null,
+  "acesso_hora_inicio": null,
+  "acesso_hora_fim": null,
+  "acesso_bloqueia_sabado": false,
+  "acesso_bloqueia_domingo": false,
+  "acesso_bloqueia_feriado": false,
+  "meta_venda_mensal": 0,
+  "tabelas_permitidas": [],
+  "avatar_url": "https://rbjwbfekkhebaschiqda.supabase.co/storage/v1/object/public/produtos/avatars/4b7685d1-dc1b-4e78-ad7c-2f44a8bcdd80.webp?v=1791562580348",
+  "cor_escala": null,
+  "salario": 1621,
+  "chave_pix": null,
+  "username": "leticia",
+  "motoboy_valor_fixo": 0,
+  "motoboy_adicional_loja": 0,
+  "motoboy_adicional_extra": 0,
+  "motoboy_tipo": "variavel",
+  "vinculo": "clt",
+  "mei_valor_servico": 0,
+  "mei_dia_pagamento": null,
+  "mei_funcoes": null,
+  "clt_vale_transporte": 270,
+  "freelancer": false,
+  "freelancer_valor_hora": 0,
+  "login_bloqueado": false,
+  "data_admissao": "2026-10-19",
+  "data_demissao": "2026-11-30",
+  "data_contrato_inicio": "2026-10-01",
+  "data_contrato_fim": null,
+  "pin_ponto": "1234"
+ },
+ "caixas": [
+  {
+   "id": "5fc346b4-c691-48da-baa0-dc91769106fa",
+   "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+   "status": "fechado",
+   "aberto_em": "2026-10-21T10:57:31.133397+00:00",
+   "fechado_em": "2026-10-21T18:55:08.321+00:00",
+   "valor_abertura": 200,
+   "valor_fechamento": 1242,
+   "aberto_por": "4b7685d1-dc1b-4e78-ad7c-2f44a8bcdd80"
+  },
+  {
+   "id": "a2b39fbf-a8ba-4f71-a839-68925a49888e",
+   "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+   "status": "fechado",
+   "aberto_em": "2026-10-21T18:55:22.692688+00:00",
+   "fechado_em": "2026-10-21T22:01:20.564+00:00",
+   "valor_abertura": 200,
+   "valor_fechamento": 1101,
+   "aberto_por": "4b7685d1-dc1b-4e78-ad7c-2f44a8bcdd80"
+  },
+  {
+   "id": "70da4ff9-a3d4-41bd-a0dc-a21154d5b8b9",
+   "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+   "status": "fechado",
+   "aberto_em": "2026-10-22T10:55:05.964066+00:00",
+   "fechado_em": "2026-10-22T18:58:29.876+00:00",
+   "valor_abertura": 200,
+   "valor_fechamento": 1691,
+   "aberto_por": "4b7685d1-dc1b-4e78-ad7c-2f44a8bcdd80"
+  },
+  {
+   "id": "a917b59a-65f7-4f05-a296-7e1cf1e9280e",
+   "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+   "status": "fechado",
+   "aberto_em": "2026-10-22T18:58:46.863177+00:00",
+   "fechado_em": "2026-10-22T21:44:47.844+00:00",
+   "valor_abertura": 200,
+   "valor_fechamento": 241,
+   "aberto_por": "4b7685d1-dc1b-4e78-ad7c-2f44a8bcdd80"
+  },
+  {
+   "id": "d86cd76b-c243-4ed6-8610-47cd1247671b",
+   "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+   "status": "fechado",
+   "aberto_em": "2026-10-24T10:59:27.567833+00:00",
+   "fechado_em": "2026-10-24T20:30:36.578+00:00",
+   "valor_abertura": 200,
+   "valor_fechamento": 786,
+   "aberto_por": "4b7685d1-dc1b-4e78-ad7c-2f44a8bcdd80"
+  },
+  {
+   "id": "083d17f9-d1fd-4426-9d22-2097f883749f",
+   "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+   "status": "fechado",
+   "aberto_em": "2026-10-26T20:13:08.963915+00:00",
+   "fechado_em": "2026-10-26T22:00:15.012+00:00",
+   "valor_abertura": 200,
+   "valor_fechamento": 390.5,
+   "aberto_por": "4b7685d1-dc1b-4e78-ad7c-2f44a8bcdd80"
+  },
+  {
+   "id": "98bea175-d5e6-4e07-aac6-ab449a300999",
+   "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+   "status": "fechado",
+   "aberto_em": "2026-10-27T20:12:42.084739+00:00",
+   "fechado_em": "2026-10-27T21:57:38.905+00:00",
+   "valor_abertura": 200,
+   "valor_fechamento": 394,
+   "aberto_por": "4b7685d1-dc1b-4e78-ad7c-2f44a8bcdd80"
+  },
+  {
+   "id": "16c25c1d-43a3-4277-9beb-c8045e71f7e2",
+   "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+   "status": "fechado",
+   "aberto_em": "2026-10-28T10:56:08.935171+00:00",
+   "fechado_em": "2026-10-28T19:12:22.491+00:00",
+   "valor_abertura": 200,
+   "valor_fechamento": 644,
+   "aberto_por": "4b7685d1-dc1b-4e78-ad7c-2f44a8bcdd80"
+  },
+  {
+   "id": "a524a237-dccf-41f5-a72c-30beac48ceaf",
+   "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+   "status": "fechado",
+   "aberto_em": "2026-10-31T10:59:50.323135+00:00",
+   "fechado_em": "2026-10-31T20:08:54.052+00:00",
+   "valor_abertura": 200,
+   "valor_fechamento": 1537.5,
+   "aberto_por": "4b7685d1-dc1b-4e78-ad7c-2f44a8bcdd80"
+  },
+  {
+   "id": "16985357-2f9f-4431-9d8e-3d33810e7f01",
+   "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+   "status": "fechado",
+   "aberto_em": "2026-11-04T10:57:15.651754+00:00",
+   "fechado_em": "2026-11-04T18:08:17.595+00:00",
+   "valor_abertura": 200,
+   "valor_fechamento": 1796,
+   "aberto_por": "4b7685d1-dc1b-4e78-ad7c-2f44a8bcdd80"
+  },
+  {
+   "id": "2e6d0dea-fef7-4202-8b0e-5b82d6c564f9",
+   "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+   "status": "fechado",
+   "aberto_em": "2026-11-05T10:55:24.507661+00:00",
+   "fechado_em": "2026-11-05T20:21:43.757+00:00",
+   "valor_abertura": 200,
+   "valor_fechamento": 791.5,
+   "aberto_por": "4b7685d1-dc1b-4e78-ad7c-2f44a8bcdd80"
+  },
+  {
+   "id": "dce7fba5-f475-46d4-9120-527e16caa4b4",
+   "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+   "status": "fechado",
+   "aberto_em": "2026-11-07T10:57:40.64376+00:00",
+   "fechado_em": "2026-11-07T20:12:18.694+00:00",
+   "valor_abertura": 200,
+   "valor_fechamento": 3521,
+   "aberto_por": "4b7685d1-dc1b-4e78-ad7c-2f44a8bcdd80"
+  },
+  {
+   "id": "e577020d-866e-4c8c-9799-a4f14ce587ae",
+   "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+   "status": "fechado",
+   "aberto_em": "2026-11-10T10:58:45.675965+00:00",
+   "fechado_em": "2026-11-10T19:21:44.685+00:00",
+   "valor_abertura": 200,
+   "valor_fechamento": 1521,
+   "aberto_por": "4b7685d1-dc1b-4e78-ad7c-2f44a8bcdd80"
+  },
+  {
+   "id": "79a6dc43-2b60-422b-bf58-8ac99a66f803",
+   "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+   "status": "fechado",
+   "aberto_em": "2026-11-17T11:00:23.945879+00:00",
+   "fechado_em": "2026-11-18T11:21:07.154+00:00",
+   "valor_abertura": 200,
+   "valor_fechamento": 905,
+   "aberto_por": "4b7685d1-dc1b-4e78-ad7c-2f44a8bcdd80"
+  },
+  {
+   "id": "470f9dc4-97b6-4059-b929-59b6e1276f71",
+   "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+   "status": "fechado",
+   "aberto_em": "2026-11-18T11:21:22.173926+00:00",
+   "fechado_em": "2026-11-18T21:59:42.166+00:00",
+   "valor_abertura": 200,
+   "valor_fechamento": 1562,
+   "aberto_por": "4b7685d1-dc1b-4e78-ad7c-2f44a8bcdd80"
+  },
+  {
+   "id": "a5ce3272-88c8-4b68-ac62-43db8a486854",
+   "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+   "status": "fechado",
+   "aberto_em": "2026-11-21T10:59:32.113854+00:00",
+   "fechado_em": "2026-11-21T20:16:32.365+00:00",
+   "valor_abertura": 200,
+   "valor_fechamento": 2684,
+   "aberto_por": "4b7685d1-dc1b-4e78-ad7c-2f44a8bcdd80"
+  },
+  {
+   "id": "ee4068e8-32fd-4d7c-a97c-73fbce7c918f",
+   "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+   "status": "fechado",
+   "aberto_em": "2026-11-25T10:51:15.779496+00:00",
+   "fechado_em": "2026-11-25T22:00:55.674+00:00",
+   "valor_abertura": 200,
+   "valor_fechamento": 1659.55,
+   "aberto_por": "4b7685d1-dc1b-4e78-ad7c-2f44a8bcdd80"
+  },
+  {
+   "id": "fbd93c75-193d-4350-9b71-494bf1307a57",
+   "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+   "status": "fechado",
+   "aberto_em": "2026-11-26T10:48:41.626273+00:00",
+   "fechado_em": "2026-11-26T22:06:49.02+00:00",
+   "valor_abertura": 200,
+   "valor_fechamento": 1337,
+   "aberto_por": "4b7685d1-dc1b-4e78-ad7c-2f44a8bcdd80"
+  },
+  {
+   "id": "bf8f9e5f-a85f-4a3a-8005-bc8152ec638e",
+   "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+   "status": "fechado",
+   "aberto_em": "2026-11-28T10:41:41.171269+00:00",
+   "fechado_em": "2026-11-28T20:07:21.227+00:00",
+   "valor_abertura": 200,
+   "valor_fechamento": 942.6,
+   "aberto_por": "4b7685d1-dc1b-4e78-ad7c-2f44a8bcdd80"
+  }
+ ],
+ "pontos": {
+  "code": "42703",
+  "details": null,
+  "hint": null,
+  "message": "column pontos.data does not exist"
+ },
+ "banco_horas": [],
+ "lembretes_feitos": [],
+ "escalas": [
+  {
+   "id": "2222d19e-808a-4a9b-8d9d-9beb49eecf4a",
+   "perfil_id": "4b7685d1-dc1b-4e78-ad7c-2f44a8bcdd80"
+  },
+  {
+   "id": "e4dc1eb1-ba39-49b8-b6b2-bbdb738c39d8",
+   "perfil_id": "4b7685d1-dc1b-4e78-ad7c-2f44a8bcdd80"
+  },
+  {
+   "id": "5df66433-9411-447c-aea0-ddd7c5a3d8b6",
+   "perfil_id": "4b7685d1-dc1b-4e78-ad7c-2f44a8bcdd80"
+  },
+  {
+   "id": "cd2905c2-6c41-455b-a644-d6b6026ebb7f",
+   "perfil_id": "4b7685d1-dc1b-4e78-ad7c-2f44a8bcdd80"
+  },
+  {
+   "id": "6d74389e-2da9-469d-a733-6cfba2966cff",
+   "perfil_id": "4b7685d1-dc1b-4e78-ad7c-2f44a8bcdd80"
+  }
+ ],
+ "escala_excecoes": [],
+ "lembretes_criado_por": []
+}

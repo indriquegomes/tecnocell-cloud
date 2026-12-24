@@ -1,0 +1,85 @@
+{
+  "motivo": "Dono confirmou: só valem 13º 135,08 + metas/comissão 333,10 + rescisão 2.939,19. Meta Diamante 350 (04/11) e Comissão 363 (19/11) eram projeção não confirmada (saída em 30/11 manhã, não bateu o degrau).",
+  "antes": [
+    {
+      "id": "f3f6a185-73f8-40e2-9f07-e6785cf9cb02",
+      "codigo": null,
+      "descricao": "Meta Diamante — outubro/2026 — Leticia de Oliveira Amaro",
+      "valor": "350.00",
+      "data_competencia": "2026-10-31 00:00:00+00",
+      "data_vencimento": "2026-11-07 00:00:00+00",
+      "data_pagamento": "2026-11-04 15:00:00+00",
+      "tipo": "pagar",
+      "status": "pago",
+      "forma_pagamento": null,
+      "pessoa_nome": "Leticia de Oliveira Amaro",
+      "created_at": "2026-11-02 22:37:26.883136+00",
+      "updated_at": "2026-11-10 09:50:43.479231+00",
+      "venda_id": null,
+      "valor_pago": "350.00",
+      "historico_pagamentos": [],
+      "conta_id": "b389ba50-98ad-40e1-8348-a8f45aabc604",
+      "categoria": "Comissão",
+      "pessoa_id": null,
+      "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+      "comprovante_url": null,
+      "devolucao_id": null,
+      "subcategoria": null,
+      "criado_por": null
+    },
+    {
+      "id": "0a8dd180-394b-42f0-b45e-cf256a036cdf",
+      "codigo": null,
+      "descricao": "Comissão — Leticia de Oliveira Amaro — 19/11",
+      "valor": "363.00",
+      "data_competencia": null,
+      "data_vencimento": "2026-11-19 00:00:00+00",
+      "data_pagamento": "2026-11-19 15:00:00+00",
+      "tipo": "pagar",
+      "status": "pago",
+      "forma_pagamento": "PIX",
+      "pessoa_nome": "Leticia de Oliveira Amaro",
+      "created_at": "2026-11-22 11:14:58.744985+00",
+      "updated_at": "2026-11-22 11:14:55.768+00",
+      "venda_id": null,
+      "valor_pago": "363.00",
+      "historico_pagamentos": [],
+      "conta_id": "24bff81f-9728-4e10-9b1b-9aad26a2952d",
+      "categoria": "Comissão",
+      "pessoa_id": null,
+      "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+      "comprovante_url": null,
+      "devolucao_id": null,
+      "subcategoria": null,
+      "criado_por": null
+    }
+  ],
+  "ts": "2026-12-02T13-41-07-660Z"
+}
+// DEPOIS
+[
+  {
+    "descricao": "13º salário — 1ª parcela (metade) — Leticia de Oliveira Amaro",
+    "valor": "135.08",
+    "status": "pago",
+    "pag": "2026-11-15"
+  },
+  {
+    "descricao": "Perda com fiado — A Receber — Fiado #12370 (Não vou receber mais)",
+    "valor": "11.66",
+    "status": "pago",
+    "pag": "2026-11-30"
+  },
+  {
+    "descricao": "Rescisão — Leticia de Oliveira Amaro (desligada em 30/11/2026; TRCT pago em 30/11)",
+    "valor": "2939.19",
+    "status": "pago",
+    "pag": "2026-11-30"
+  },
+  {
+    "descricao": "Comissão 0,5% — outubro/2026 — Leticia de Oliveira Amaro (ajustado: metas e comissão pagos em 30/11/2026, saída em 30/11)",
+    "valor": "333.10",
+    "status": "pago",
+    "pag": "2026-11-30"
+  }
+]

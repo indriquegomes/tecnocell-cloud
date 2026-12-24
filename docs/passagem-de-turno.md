@@ -6,9 +6,16 @@
 >
 > Regras do projeto: `AGENTS.md`. Como o sistema funciona: `docs/mapa/`.
 
-**Última atualização:** 23/12/2026 — **bot de Teresópolis no ar e a queda de 50 em 50 min
+**Última atualização:** 24/12/2026 (manhã) — **caixa de Teresópolis de 23/12 fechado** em
+24/12 08:02 com R$ 1.756,00 (fechado com o esperado, a loja não informou contagem diferente).
+Antes de fechar: venda #21039 (R$ 98,00, PIX) cancelada por duplicidade — o MOHAMED já tinha as
+duas peças no fiado (#20980 R$ 67,00 e #21012 R$ 31,00); **PIX do dia consertado**: a chave da
+STOR ONE (67.262.680/0001-92) não estava em nenhuma conta e a ficha do H2O estava com esse CNPJ,
+então o fechamento ia abater R$ 751,00 da dívida do H2O com dinheiro nosso. Ver a rodada de
+24/12/2026 logo abaixo.
+
+**Histórico:** 23/12/2026 — **bot de Teresópolis no ar e a queda de 50 em 50 min
 resolvida** (causa: o Baileys 6.7.24 não confirmava o stanza `<status>`; subiu para 7.3.0).
-Ver a rodada de 23/12/2026 logo abaixo.
 
 **Histórico:** 21/12/2026 (manhã) — **PIX do caixa de Teresópolis 19/12 fechado**
 (caixa `4ff768a1`, ainda aberto desde 19/12 08:05). Aplicado com autorização do dono:
@@ -44,6 +51,54 @@ R$ 297,00) — dezembro fechou as invariantes sem falha nenhuma. qa-ligacoes: 34
 duplicadas vazias apagadas, "h20" juntado no
 H2O, dívida fantasma de R$ 615,90 cancelada, aluguel do Edson Canedo ligado à ficha, tipo da
 chave de nome do ARNALDO RIBEIRO TAVARES FILHO preenchido.
+
+## Rodada de 24/12/2026 (manhã) — caixa de Teresópolis de 23/12: venda duplicada, PIX da STOR ONE e fechamento
+
+Pedidos do dono (mensagens de 23/12 à noite): cancelar a nota **#21039** de R$ 98,00 (venda em
+duplicidade, PIX baixado indevidamente) e estornar no caixa; ver o **PIX de R$ 50,00** apagado
+do Telegram que ficou como duplicado; "conserte e fecha o cx e manda a explicação pra área".
+
+**Venda #21039 cancelada** (`scripts/arquivo/cancelar-venda-21039-23-12.mjs`, backup
+`docs/registros-banco/2026-12/backup-cancelar-venda-21039-23-12-2026-12-24T11-00-02-041Z.json`):
+o MOHAMED KHAYRAN já tinha as duas peças no fiado — #20980 frontal Xiaomi Note 7 R$ 67,00
+(12:51) e #21012 tampa Xiaomi Note 7 R$ 31,00 (13:48) — e às 14:38 a loja lançou as mesmas duas
+na #21039 em PIX (o comprovante de R$ 98,00 do MOHAMED é das 13:41:56, reenviado 14:39:26 como
+`duplicado`). `cancelar_venda`: 2 peças de volta ao estoque, recebível "Venda #21039" apagado e o
+PIX de R$ 98,00 sai do caixa (venda cancelada não conta). **Os dois fiados do MOHAMED continuam
+em aberto (R$ 98,00)** — se o PIX de R$ 98,00 era para quitá-los, falta a baixa; espera o dono.
+
+**PIX de R$ 50,00 (BIANCA JULIA DA SILVA FREITAS)**: é um PIX de 22/12 08:59 na STOR ONE, com
+três linhas em `comprovantes_pix` — 22/12 09:00 `extraido` (contado no fechamento de 22/12),
+23/12 09:48 `apagado` e 23/12 19:40 `duplicado`. O caixa de 23/12 conta o das 09:48 (apagado
+continua valendo pela régua), então **os R$ 50,00 já somavam no caixa de hoje**; o aviso de
+"duplicado" é o reenvio das 19:40. Fica registrado que o mesmo PIX também entrou no fechamento de
+22/12 (que teve R$ 55,00 de comprovante a mais).
+
+**PIX do dia consertado antes de fechar** (`scripts/arquivo/consertar-pix-stor-one-23-12.mjs`,
+backup `docs/registros-banco/2026-12/backup-pix-stor-one-23-12-2026-12-24T11-01-58-852Z.json`):
+com a mudança da rodada de 23/12 (contas com as chaves das lojas, 38.216.415/0001-70 e
+69.719.272/0001-42), a chave da **STOR ONE LTDA (67.262.680/0001-92)** — que é onde os clientes
+pagam — não estava em conta nenhuma e a **ficha do H2O estava com esse CNPJ e essa chave**
+(`pessoas.cpf_cnpj/chave_pix` + chave `64ee28c7` com favorecido STOR ONE LTDA). Resultado: o
+`resolverPixDoDia` classificava os comprovantes da STOR ONE como **fornecedor H2O** e o
+fechamento ia abater **R$ 751,00** da dívida do H2O com dinheiro nosso. Conserto: tirei
+CNPJ/chave do H2O (chave desligada) e cadastrei a chave da STOR ONE numa conta **desativada**
+(`STOR ONE LTDA — chave antiga (PIX de cliente)`), então `docsProprios` volta a reconhecê-la sem
+mexer na chave que o bot usa hoje. Conferido: PIX do dia todo em conta própria (J V M FRANCA
+ELETRONICOS R$ 3.204,50 / 24 comprovantes e STOR ONE R$ 751,00 / 5), nada abatido.
+
+**Caixa fechado** (`scripts/arquivo/fechar-caixa-tere-2026-12-23.mjs`, backup
+`docs/registros-banco/2026-12/backup-fechar-caixa-tere-23-12-2026-12-24T11-02-45-455Z.json`):
+caixa `2d453c60` (aberto 23/12 08:30) fechado em **24/12 08:02 com R$ 1.756,00** — esperado do
+RPC (troco 200,00 + vendas em dinheiro 247,00 + fiado recebido em dinheiro 1.309,00, sem
+retiradas), divergência zero, sem retirada sem destino. PIX do dia: R$ 3.953,50 lançado (1.345,00
+vendas + 2.608,50 fiado) contra R$ 3.955,50 de comprovantes (29) — **R$ 2,00 de comprovante a
+mais**; 2 reenvios repetidos (R$ 148,00) e 1 comprovante de outro dia (os R$ 50,00).
+Teresópolis ficou **sem caixa aberto**. Explicação na área de trabalho:
+`explicacao-caixa-teresopolis-23-12-2026.txt`.
+
+Fica de dever: dose dos R$ 17.851,41 abatidos em nome do H2O em dezembro (rodada de 23/12)
+e a decisão sobre a ficha do H2O (agora sem CNPJ/chave).
 
 ## Rodada de 23/12/2026 — bot de WhatsApp de Teresópolis: volta ao ar e a queda de 50 min resolvida
 

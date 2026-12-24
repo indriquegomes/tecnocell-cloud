@@ -1,0 +1,869 @@
+{
+  "gerado": "2026-12-03T13:29:53.368Z",
+  "comprovantes": [
+    {
+      "valor": "236.00",
+      "data_pix": "2026-12-01",
+      "pagador": "22.619.151 MONIQUE LUGON SOARES MONTEL .-",
+      "destinatario": "Stor One Ltda",
+      "cliente_sistema": null,
+      "status": "extraido",
+      "recebido_em": "2026-12-02 10:57:58+00"
+    },
+    {
+      "valor": "105.00",
+      "data_pix": "2026-12-01",
+      "pagador": "MARCUS VINICIUS SANTANA LEAL",
+      "destinatario": "STOR ONE LTDA",
+      "cliente_sistema": null,
+      "status": "extraido",
+      "recebido_em": "2026-12-02 11:16:41+00"
+    },
+    {
+      "valor": "32.00",
+      "data_pix": "2026-12-01",
+      "pagador": "Karina Rodrigues Laranja",
+      "destinatario": "Joao Vitor Maximiano Franca",
+      "cliente_sistema": "mortes",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 11:19:16+00"
+    },
+    {
+      "valor": "59.00",
+      "data_pix": "2026-12-02",
+      "pagador": "Rodrigo de Freitas Abrahao",
+      "destinatario": "Stor One Ltda",
+      "cliente_sistema": null,
+      "status": "extraido",
+      "recebido_em": "2026-12-02 11:21:59+00"
+    },
+    {
+      "valor": "280.00",
+      "data_pix": "2026-11-30",
+      "pagador": "Nathan Nunes Rocha",
+      "destinatario": "38.216.415 JOAO VITOR MAXIMIANO FRANCA",
+      "cliente_sistema": "NYCOLAS SIQUEIRA",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 11:22:04+00"
+    },
+    {
+      "valor": "385.50",
+      "data_pix": "2026-12-02",
+      "pagador": "Maria Julia Milagre de Souza",
+      "destinatario": "STOR ONE LTDA",
+      "cliente_sistema": null,
+      "status": "extraido",
+      "recebido_em": "2026-12-02 11:34:06+00"
+    },
+    {
+      "valor": "56.00",
+      "data_pix": "2026-12-02",
+      "pagador": "JONATAS P. D. N. 1.",
+      "destinatario": "STOR O. L.",
+      "cliente_sistema": "jonatas pires",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 12:11:04+00"
+    },
+    {
+      "valor": "15.00",
+      "data_pix": "2026-12-02",
+      "pagador": "Jonathan Carlos dos Reis Santos",
+      "destinatario": "STOR ONE LTDA",
+      "cliente_sistema": null,
+      "status": "extraido",
+      "recebido_em": "2026-12-02 12:11:19+00"
+    },
+    {
+      "valor": "159.00",
+      "data_pix": "2026-12-02",
+      "pagador": "Bruno Henrique dos Reis de Souza",
+      "destinatario": "Stor One Ltda",
+      "cliente_sistema": null,
+      "status": "extraido",
+      "recebido_em": "2026-12-02 12:27:39+00"
+    },
+    {
+      "valor": "52.00",
+      "data_pix": "2026-12-02",
+      "pagador": "ROMULO OLIVEIRA DE CASTRO",
+      "destinatario": "Stor One LTDA",
+      "cliente_sistema": "star manutenção",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 12:27:46+00"
+    },
+    {
+      "valor": "87.00",
+      "data_pix": "2026-12-02",
+      "pagador": "BIANCA JULIA DA SILVA FREITAS",
+      "destinatario": "Stor One Ltda",
+      "cliente_sistema": "vinicius de freitas",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 12:32:33+00"
+    },
+    {
+      "valor": "319.00",
+      "data_pix": "2026-12-02",
+      "pagador": "Vitor da Silva Costa",
+      "destinatario": "STOR ONE LTDA",
+      "cliente_sistema": null,
+      "status": "extraido",
+      "recebido_em": "2026-12-02 12:35:22+00"
+    },
+    {
+      "valor": "49.00",
+      "data_pix": "2026-12-01",
+      "pagador": "JOSE FELIPE PENA MATIAS",
+      "destinatario": "STOR ONE LTDA",
+      "cliente_sistema": "jf cell",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 12:47:55+00"
+    },
+    {
+      "valor": "49.00",
+      "data_pix": "2026-12-01",
+      "pagador": "JOSE FELIPE PENA MATIAS",
+      "destinatario": "STOR ONE LTDA",
+      "cliente_sistema": "jf cell",
+      "status": "apagado",
+      "recebido_em": "2026-12-02 12:53:19+00"
+    },
+    {
+      "valor": "250.00",
+      "data_pix": "2026-12-02",
+      "pagador": "Mateus Caetano de Abreu",
+      "destinatario": "STOR ONE LTDA",
+      "cliente_sistema": null,
+      "status": "extraido",
+      "recebido_em": "2026-12-02 12:55:42+00"
+    },
+    {
+      "valor": "214.40",
+      "data_pix": "2026-12-02",
+      "pagador": "ANTONIO GONCALVES DE SOUSA",
+      "destinatario": "STOR ONE LTDA",
+      "cliente_sistema": "informav",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 12:56:32+00"
+    },
+    {
+      "valor": "56.00",
+      "data_pix": "2026-12-02",
+      "pagador": "Walace Lima Baltar",
+      "destinatario": "STOR ONE LTDA",
+      "cliente_sistema": "walace lima",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 12:58:14+00"
+    },
+    {
+      "valor": "100.00",
+      "data_pix": "2026-12-02",
+      "pagador": "Rafael Medas Moreira",
+      "destinatario": "STOR ONE LTDA",
+      "cliente_sistema": "rafael medas",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 13:05:53+00"
+    },
+    {
+      "valor": "259.00",
+      "data_pix": "2026-12-02",
+      "pagador": "THIAGO D. C. B. 1.",
+      "destinatario": "38.216.415 J. V. M. F.",
+      "cliente_sistema": "smart ink",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 13:11:19+00"
+    },
+    {
+      "valor": "233.20",
+      "data_pix": "2026-12-02",
+      "pagador": "SIDNEY LEITE DE FREITAS 03015332708",
+      "destinatario": "STOR ONE LTDA",
+      "cliente_sistema": "ponto digital",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 13:33:59+00"
+    },
+    {
+      "valor": "63.00",
+      "data_pix": "2026-12-01",
+      "pagador": "Edson Flávio Raphael de Oliveira",
+      "destinatario": "STOR ONE LTDA",
+      "cliente_sistema": "edson vitor",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 13:53:00+00"
+    },
+    {
+      "valor": "59.00",
+      "data_pix": "2026-12-02",
+      "pagador": "Michael Douglas Alves Cardoso",
+      "destinatario": "38.216.415 Joao Vitor Maximiano Franca",
+      "cliente_sistema": null,
+      "status": "extraido",
+      "recebido_em": "2026-12-02 13:57:03+00"
+    },
+    {
+      "valor": "76.00",
+      "data_pix": "2026-12-02",
+      "pagador": "Luciane Aparecida Gomes",
+      "destinatario": "38.216.415 Joao Vitor Maximiano Franca",
+      "cliente_sistema": "luis felipe",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 13:58:14+00"
+    },
+    {
+      "valor": "200.00",
+      "data_pix": "2026-12-02",
+      "pagador": "36.075.115 H. V. M.",
+      "destinatario": "STOR O. L.",
+      "cliente_sistema": "alpha cell",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 14:18:17+00"
+    },
+    {
+      "valor": "10.00",
+      "data_pix": "2026-12-02",
+      "pagador": "Vitor Porto Figueira",
+      "destinatario": "Stor One Ltda",
+      "cliente_sistema": "supercell]",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 14:28:35+00"
+    },
+    {
+      "valor": "100.00",
+      "data_pix": "2026-12-02",
+      "pagador": null,
+      "destinatario": "38.216.415 Joao Vitor Maximiano Franca",
+      "cliente_sistema": "bruno luis",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 14:35:02+00"
+    },
+    {
+      "valor": "45.00",
+      "data_pix": "2026-12-02",
+      "pagador": "BIANCA JULIA DA SILVA FREITAS",
+      "destinatario": "Stor One Ltda",
+      "cliente_sistema": "vinicius freitas",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 14:36:01+00"
+    },
+    {
+      "valor": "90.00",
+      "data_pix": "2026-12-02",
+      "pagador": "Felipe Faria dos Santos",
+      "destinatario": "STOR ONE LTDA",
+      "cliente_sistema": "felipe faria",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 14:38:01+00"
+    },
+    {
+      "valor": "26.00",
+      "data_pix": "2026-12-02",
+      "pagador": "Michael Douglas Alves Cardoso",
+      "destinatario": "38.216.415 Joao Vitor Maximiano Franca",
+      "cliente_sistema": "michael",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 14:57:19+00"
+    },
+    {
+      "valor": "40.00",
+      "data_pix": "2026-12-02",
+      "pagador": "ALBERT BARBOSA DA SILVA",
+      "destinatario": "STOR ONE LTDA",
+      "cliente_sistema": "albert",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 15:07:03+00"
+    },
+    {
+      "valor": "26.00",
+      "data_pix": "2026-12-02",
+      "pagador": "Rodrigo de Freitas Abrahao",
+      "destinatario": "Stor One Ltda",
+      "cliente_sistema": "rodrigo",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 15:41:03+00"
+    },
+    {
+      "valor": "100.00",
+      "data_pix": "2026-12-02",
+      "pagador": "FELYPE MORGADO SILVA",
+      "destinatario": "Stor One LTDA",
+      "cliente_sistema": "felype morgado",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 15:43:33+00"
+    },
+    {
+      "valor": "281.00",
+      "data_pix": "2026-12-02",
+      "pagador": "Julio Cesar Rodrigues Garcia",
+      "destinatario": "STOR ONE LTDA",
+      "cliente_sistema": "julio cesar",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 15:52:43+00"
+    },
+    {
+      "valor": "15.00",
+      "data_pix": "2026-12-02",
+      "pagador": "ANDERSON MODESTO DA SILVA",
+      "destinatario": "STOR ONE LTDA",
+      "cliente_sistema": "anderson modesto",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 16:05:06+00"
+    },
+    {
+      "valor": "35.00",
+      "data_pix": "2026-12-02",
+      "pagador": "RENATO RAMALHO DA SILVA",
+      "destinatario": "STOR ONE LTDA",
+      "cliente_sistema": "renato",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 16:10:56+00"
+    },
+    {
+      "valor": "421.00",
+      "data_pix": "2026-12-02",
+      "pagador": "50.505.014 RAFAEL DA CUNHA SILVA",
+      "destinatario": "STOR ONE LTDA",
+      "cliente_sistema": null,
+      "status": "extraido",
+      "recebido_em": "2026-12-02 16:20:38+00"
+    },
+    {
+      "valor": "128.00",
+      "data_pix": "2026-12-02",
+      "pagador": "Matheus R Silva Rippel",
+      "destinatario": "Stor One Ltda",
+      "cliente_sistema": null,
+      "status": "extraido",
+      "recebido_em": "2026-12-02 16:27:11+00"
+    },
+    {
+      "valor": "31.00",
+      "data_pix": "2026-12-02",
+      "pagador": "58.777.603 ADRIANA MARIA MARCIAL",
+      "destinatario": "STOR ONE LTDA",
+      "cliente_sistema": "wm",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 16:27:35+00"
+    },
+    {
+      "valor": "70.50",
+      "data_pix": "2026-12-02",
+      "pagador": "Charles De Freitas Felicio",
+      "destinatario": "Stor One Ltda",
+      "cliente_sistema": "charles",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 16:33:31+00"
+    },
+    {
+      "valor": "4.00",
+      "data_pix": "2026-12-02",
+      "pagador": "Matheus R Silva Rippel",
+      "destinatario": "Stor One Ltda",
+      "cliente_sistema": null,
+      "status": "extraido",
+      "recebido_em": "2026-12-02 16:44:24+00"
+    },
+    {
+      "valor": "35.80",
+      "data_pix": "2026-12-02",
+      "pagador": "Dener P A Almeida",
+      "destinatario": "Stor One Ltda",
+      "cliente_sistema": null,
+      "status": "extraido",
+      "recebido_em": "2026-12-02 16:56:26+00"
+    },
+    {
+      "valor": "144.00",
+      "data_pix": "2026-12-02",
+      "pagador": "CAUE GUILHERME DA SILVA FELICIO",
+      "destinatario": "STOR ONE LTDA",
+      "cliente_sistema": "caue",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 16:57:26+00"
+    },
+    {
+      "valor": "58.00",
+      "data_pix": "2026-12-02",
+      "pagador": "Ronald Alves Monteiro",
+      "destinatario": "Stor One Ltda",
+      "cliente_sistema": "ronald",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 16:58:51+00"
+    },
+    {
+      "valor": "130.00",
+      "data_pix": "2026-12-02",
+      "pagador": "Caio Dos Santos Patrocinio",
+      "destinatario": "Stor One Ltda",
+      "cliente_sistema": null,
+      "status": "extraido",
+      "recebido_em": "2026-12-02 17:08:08+00"
+    },
+    {
+      "valor": "77.00",
+      "data_pix": "2026-12-02",
+      "pagador": "Bruno Delgado De Mattos",
+      "destinatario": "STOR ONE LTDA",
+      "cliente_sistema": "bruno",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 17:12:10+00"
+    },
+    {
+      "valor": "40.00",
+      "data_pix": "2026-12-02",
+      "pagador": "Igor Ferreira Pereira",
+      "destinatario": "STOR ONE LTDA",
+      "cliente_sistema": null,
+      "status": "extraido",
+      "recebido_em": "2026-12-02 17:17:08+00"
+    },
+    {
+      "valor": "10.00",
+      "data_pix": "2026-12-02",
+      "pagador": "PEDRO MATHIAS SOBREIRA KREISCHER",
+      "destinatario": "Stor One LTDA",
+      "cliente_sistema": null,
+      "status": "extraido",
+      "recebido_em": "2026-12-02 17:29:15+00"
+    },
+    {
+      "valor": "43.50",
+      "data_pix": "2026-12-02",
+      "pagador": "57.716.887 ERIKA JERONIMO DE ALMEIDA .-",
+      "destinatario": "Joao Vitor Maximiano Franca",
+      "cliente_sistema": null,
+      "status": "extraido",
+      "recebido_em": "2026-12-02 17:30:28+00"
+    },
+    {
+      "valor": "77.00",
+      "data_pix": "2026-12-02",
+      "pagador": "58.777.603 ADRIANA MARIA MARCIAL",
+      "destinatario": "STOR ONE LTDA",
+      "cliente_sistema": null,
+      "status": "extraido",
+      "recebido_em": "2026-12-02 17:32:09+00"
+    },
+    {
+      "valor": "77.00",
+      "data_pix": "2026-12-02",
+      "pagador": "68.424.021 BRENO EMANUEL DE OLIVEIRA SILVA",
+      "destinatario": "STOR ONE LTDA",
+      "cliente_sistema": "breno emanuel",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 17:42:49+00"
+    },
+    {
+      "valor": "15.00",
+      "data_pix": "2026-12-02",
+      "pagador": "68.424.021 BRENO EMANUEL DE OLIVEIRA SILVA",
+      "destinatario": "STOR ONE LTDA",
+      "cliente_sistema": "breno emanuel",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 17:44:42+00"
+    },
+    {
+      "valor": "62.00",
+      "data_pix": "2026-12-02",
+      "pagador": "Nei Domingos Ferreira",
+      "destinatario": "38.216.415 JOAO VITOR MAXIMIANO FRANCA",
+      "cliente_sistema": "nei",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 17:47:43+00"
+    },
+    {
+      "valor": "41.00",
+      "data_pix": "2026-12-02",
+      "pagador": "FABIANO OLIVEIRA DA ROCHA",
+      "destinatario": "STOR ONE LTDA",
+      "cliente_sistema": "rr celulares",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 17:47:54+00"
+    },
+    {
+      "valor": "70.00",
+      "data_pix": "2026-12-02",
+      "pagador": "Leomir Raposo Paulino Esteves",
+      "destinatario": "Stor One Ltda",
+      "cliente_sistema": "leomir",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 17:51:31+00"
+    },
+    {
+      "valor": "199.00",
+      "data_pix": "2026-12-02",
+      "pagador": null,
+      "destinatario": "STOR ONE LTDA",
+      "cliente_sistema": "fb cell",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 18:04:24+00"
+    },
+    {
+      "valor": "26.00",
+      "data_pix": "2026-12-01",
+      "pagador": "68.424.021 BRENO EMANUEL DE OLIVEIRA SILVA",
+      "destinatario": "STOR ONE LTDA",
+      "cliente_sistema": "Breno emanuel",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 18:05:19+00"
+    },
+    {
+      "valor": "120.00",
+      "data_pix": "2026-12-02",
+      "pagador": "Marcos Paulo De Miranda",
+      "destinatario": "Stor One Ltda",
+      "cliente_sistema": "nova lema",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 18:24:32+00"
+    },
+    {
+      "valor": "11.00",
+      "data_pix": "2026-12-02",
+      "pagador": "FELYPE MORGADO SILVA",
+      "destinatario": "Stor One LTDA",
+      "cliente_sistema": "felype morgado",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 18:30:57+00"
+    },
+    {
+      "valor": "31.00",
+      "data_pix": "2026-12-02",
+      "pagador": "58.777.603 ADRIANA MARIA MARCIAL",
+      "destinatario": "STOR ONE LTDA",
+      "cliente_sistema": null,
+      "status": "apagado",
+      "recebido_em": "2026-12-02 18:36:17+00"
+    },
+    {
+      "valor": "63.00",
+      "data_pix": "2026-12-02",
+      "pagador": "MARIANA RIZZO SIMONES",
+      "destinatario": "STOR ONE LTDA",
+      "cliente_sistema": null,
+      "status": "extraido",
+      "recebido_em": "2026-12-02 18:54:02+00"
+    },
+    {
+      "valor": "111.00",
+      "data_pix": "2026-12-02",
+      "pagador": "DAVI DE JESUS DA SILVA",
+      "destinatario": "STOR ONE LTDA",
+      "cliente_sistema": null,
+      "status": "extraido",
+      "recebido_em": "2026-12-02 18:58:27+00"
+    },
+    {
+      "valor": "156.00",
+      "data_pix": "2026-12-02",
+      "pagador": "ALVARO DAMASCENO GARCIA",
+      "destinatario": "STOR ONE LTDA",
+      "cliente_sistema": "alvaro",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 19:06:26+00"
+    },
+    {
+      "valor": "481.68",
+      "data_pix": "2026-12-02",
+      "pagador": "Carlos Heitor Cortes Lopes",
+      "destinatario": "Stor One Ltda",
+      "cliente_sistema": "carlos heitor",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 19:10:58+00"
+    },
+    {
+      "valor": "52.00",
+      "data_pix": "2026-12-02",
+      "pagador": "MARIA ALICE DO CANTO ANDRADE",
+      "destinatario": "STOR ONE LTDA",
+      "cliente_sistema": null,
+      "status": "extraido",
+      "recebido_em": "2026-12-02 19:13:45+00"
+    },
+    {
+      "valor": "7.00",
+      "data_pix": "2026-11-30",
+      "pagador": "EDSON V. L. D. O.",
+      "destinatario": "38.216.415 J. V. M. F.",
+      "cliente_sistema": null,
+      "status": "extraido",
+      "recebido_em": "2026-12-02 19:20:25+00"
+    },
+    {
+      "valor": "73.00",
+      "data_pix": "2026-12-02",
+      "pagador": "HCELL MANUTENCAO E ASSISTENCIA TECNICA ESPECIALIZADA LTDA .-",
+      "destinatario": "Stor One Ltda",
+      "cliente_sistema": "lucas bernardo",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 19:24:12+00"
+    },
+    {
+      "valor": "62.00",
+      "data_pix": "2026-12-02",
+      "pagador": "JOSE FELIPE PENA MATIAS",
+      "destinatario": "STOR ONE LTDA",
+      "cliente_sistema": "jf cell",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 19:33:44+00"
+    },
+    {
+      "valor": "233.00",
+      "data_pix": "2026-12-02",
+      "pagador": "GUILHERME GABRIEL FERREIRA JOVENCIO",
+      "destinatario": "Stor One LTDA",
+      "cliente_sistema": "guilherme gabriel",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 19:39:05+00"
+    },
+    {
+      "valor": "55.00",
+      "data_pix": "2026-12-02",
+      "pagador": "Michel Garcia de Siqueira",
+      "destinatario": "Stor One Ltda",
+      "cliente_sistema": "michel garcia",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 19:45:44+00"
+    },
+    {
+      "valor": "50.00",
+      "data_pix": "2026-12-02",
+      "pagador": "JOSE FELIPE PENA MATIAS",
+      "destinatario": "STOR ONE LTDA",
+      "cliente_sistema": "jf cell",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 19:50:27+00"
+    },
+    {
+      "valor": "6000.00",
+      "data_pix": "2026-12-02",
+      "pagador": "PERSONALITE CAPAS E ACESSORIOS DE CELULARES LTDA",
+      "destinatario": "STOR ONE LTDA",
+      "cliente_sistema": null,
+      "status": "extraido",
+      "recebido_em": "2026-12-02 19:51:22+00"
+    },
+    {
+      "valor": "103.50",
+      "data_pix": "2026-12-02",
+      "pagador": "Marcos Antônio Lima Dias Paes",
+      "destinatario": "STOR ONE LTDA",
+      "cliente_sistema": null,
+      "status": "extraido",
+      "recebido_em": "2026-12-02 19:52:29+00"
+    },
+    {
+      "valor": "7.00",
+      "data_pix": "2026-12-02",
+      "pagador": "Felipe Wagner De Oliveira E Silva",
+      "destinatario": "Stor One Ltda",
+      "cliente_sistema": "felipe wagner",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 19:58:52+00"
+    },
+    {
+      "valor": "50.00",
+      "data_pix": "2026-12-02",
+      "pagador": "Felipe Wagner De Oliveira E Silva",
+      "destinatario": "Stor One Ltda",
+      "cliente_sistema": "felipe wagner",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 19:59:06+00"
+    },
+    {
+      "valor": "147.00",
+      "data_pix": "2026-12-02",
+      "pagador": "Guilherme Fernandes Cristiano",
+      "destinatario": "STOR ONE LTDA",
+      "cliente_sistema": "eletrocell",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 19:59:20+00"
+    },
+    {
+      "valor": "842.40",
+      "data_pix": "2026-12-02",
+      "pagador": "49.011.284 DAIANE SANTOS DINIZ COELHO",
+      "destinatario": "Stor One Ltda",
+      "cliente_sistema": "andre diniz",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 20:00:36+00"
+    },
+    {
+      "valor": "15.00",
+      "data_pix": "2026-12-02",
+      "pagador": "FELYPE MORGADO SILVA",
+      "destinatario": "Stor One LTDA",
+      "cliente_sistema": "felype morgado",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 20:09:39+00"
+    },
+    {
+      "valor": "20.00",
+      "data_pix": "2026-12-02",
+      "pagador": "DAVI DE JESUS DA SILVA",
+      "destinatario": "STOR ONE LTDA",
+      "cliente_sistema": "davi",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 20:09:48+00"
+    },
+    {
+      "valor": "16.00",
+      "data_pix": "2026-12-02",
+      "pagador": "DAVI DE JESUS DA SILVA",
+      "destinatario": "STOR ONE LTDA",
+      "cliente_sistema": "davi",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 20:09:59+00"
+    },
+    {
+      "valor": "51.00",
+      "data_pix": "2026-12-02",
+      "pagador": "Y.G. COMERCIO E MANUTENCAO DE CELULAR LTDA",
+      "destinatario": "38.216.415 JOAO VITOR MAXIMIANO FRANCA",
+      "cliente_sistema": "fg",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 20:13:12+00"
+    },
+    {
+      "valor": "59.00",
+      "data_pix": "2026-12-02",
+      "pagador": "JOSE FELIPE PENA MATIAS",
+      "destinatario": "STOR ONE LTDA",
+      "cliente_sistema": "jf cell",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 20:17:27+00"
+    },
+    {
+      "valor": "108.00",
+      "data_pix": "2026-12-02",
+      "pagador": "Paulo Henrique Da Silva Machado",
+      "destinatario": "Stor One Ltda",
+      "cliente_sistema": "ph cell",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 20:18:15+00"
+    },
+    {
+      "valor": "116.00",
+      "data_pix": "2026-12-02",
+      "pagador": "SIDNEY LEITE DE FREITAS 03015332708",
+      "destinatario": "STOR ONE LTDA",
+      "cliente_sistema": "ponto digital",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 20:19:50+00"
+    },
+    {
+      "valor": "85.00",
+      "data_pix": "2026-12-02",
+      "pagador": "Eduardo Telles Thomaz de Oliveira Santos",
+      "destinatario": "STOR ONE LTDA",
+      "cliente_sistema": "eduardo",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 20:21:53+00"
+    },
+    {
+      "valor": "147.00",
+      "data_pix": "2026-12-02",
+      "pagador": "Guilherme Fernandes Cristiano",
+      "destinatario": "STOR ONE LTDA",
+      "cliente_sistema": null,
+      "status": "apagado",
+      "recebido_em": "2026-12-02 20:22:26+00"
+    },
+    {
+      "valor": "12.00",
+      "data_pix": "2026-11-28",
+      "pagador": "Bruno Leme de Almeida",
+      "destinatario": "38.216.415 JOAO VITOR MAXIMIANO FRANCA",
+      "cliente_sistema": null,
+      "status": "data_divergente",
+      "recebido_em": "2026-12-02 20:23:44+00"
+    },
+    {
+      "valor": "790.00",
+      "data_pix": "2026-12-02",
+      "pagador": "VANDERLEI DOS SANTOS SILVA",
+      "destinatario": "STOR ONE LTDA",
+      "cliente_sistema": null,
+      "status": "extraido",
+      "recebido_em": "2026-12-02 20:29:47+00"
+    },
+    {
+      "valor": "27.70",
+      "data_pix": "2026-12-02",
+      "pagador": "DAYANA CORREA DA FONSECA SANTOS",
+      "destinatario": "STOR ONE LTDA",
+      "cliente_sistema": "dayane fonseca",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 20:30:46+00"
+    },
+    {
+      "valor": "118.00",
+      "data_pix": "2026-12-02",
+      "pagador": "35.021.987 BRENDA DE MATTOS MARTINS",
+      "destinatario": "STOR ONE LTDA",
+      "cliente_sistema": "weverson mattos",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 20:36:16+00"
+    },
+    {
+      "valor": "80.00",
+      "data_pix": "2026-12-02",
+      "pagador": "Carlos Antonio Ribeiro",
+      "destinatario": "Stor One Ltda",
+      "cliente_sistema": "EXPRESS CELL",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 20:41:55+00"
+    },
+    {
+      "valor": "111.00",
+      "data_pix": "2026-12-02",
+      "pagador": "Luiz Diego dos Santos Silva",
+      "destinatario": "STOR ONE LTDA",
+      "cliente_sistema": "diego santos",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 20:45:34+00"
+    },
+    {
+      "valor": "97.00",
+      "data_pix": "2026-12-02",
+      "pagador": "Jordan de Souza Nunes",
+      "destinatario": "Stor One Ltda",
+      "cliente_sistema": null,
+      "status": "extraido",
+      "recebido_em": "2026-12-02 20:50:32+00"
+    },
+    {
+      "valor": "225.00",
+      "data_pix": "2026-12-02",
+      "pagador": "67.092.933 K. S. P.",
+      "destinatario": "STOR O. L.",
+      "cliente_sistema": null,
+      "status": "extraido",
+      "recebido_em": "2026-12-02 21:01:32+00"
+    },
+    {
+      "valor": "20.00",
+      "data_pix": "2026-12-02",
+      "pagador": "Bianca Luciano Passos Becker",
+      "destinatario": "38.216.415 Joao Vitor Maximiano Franca",
+      "cliente_sistema": null,
+      "status": "extraido",
+      "recebido_em": "2026-12-02 21:03:32+00"
+    },
+    {
+      "valor": "9.00",
+      "data_pix": "2026-12-02",
+      "pagador": "64 001 237 MARIA EDUADA KAPPLER DA",
+      "destinatario": "Stor One LTDA",
+      "cliente_sistema": "maria eduarda",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 21:07:33+00"
+    },
+    {
+      "valor": "57.00",
+      "data_pix": "2026-12-02",
+      "pagador": "JOSE FELIPE PENA MATIAS",
+      "destinatario": "STOR ONE LTDA",
+      "cliente_sistema": "jf cell",
+      "status": "extraido",
+      "recebido_em": "2026-12-02 21:28:15+00"
+    }
+  ]
+}

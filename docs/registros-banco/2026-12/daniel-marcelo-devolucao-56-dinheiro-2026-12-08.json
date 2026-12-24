@@ -1,0 +1,50 @@
+{
+ "gerado_em": "2026-12-09T02:01:41.445Z",
+ "caixa": {
+  "id": "9a94cb2e-09c8-4b5e-8f27-92017e406fca",
+  "status": "aberto",
+  "valor_abertura": 200,
+  "valor_fechamento": null,
+  "obs_abertura": "Rodrigo",
+  "obs_fechamento": null,
+  "usuario_id": null,
+  "aberto_em": "2026-12-08T15:23:18.02971+00:00",
+  "fechado_em": null,
+  "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+  "sige_caixa_id": null,
+  "aberto_por": "8c34ac90-26ac-4fa2-97e1-6f87dec3e446",
+  "pix_resolucao": null
+ },
+ "movimento": {
+  "id": "89e54772-8850-402a-8af9-c9934fa2304f",
+  "caixa_id": "9a94cb2e-09c8-4b5e-8f27-92017e406fca",
+  "tipo": "devolucao",
+  "motivo": "Devolução — DANIEL MARCELO",
+  "forma_pagamento": "Dinheiro",
+  "valor": 56,
+  "created_at": "2026-12-08T18:05:03.019555+00:00",
+  "lancamento_id": null,
+  "origem": null
+ },
+ "devolucao": {
+  "id": "4df9c8d2-1515-4b9a-99a5-a697fd770d41",
+  "venda_id": "c8437911-466b-404a-9132-5969960e8270",
+  "deposito_id": "63e4dc8ede713ef765366d69",
+  "pessoa_nome": "DANIEL MARCELO",
+  "vendedor_nome": "Mariana Vila Real Castelli",
+  "motivo": null,
+  "valor_total": 56,
+  "tipo_credito": "dinheiro",
+  "status": "concluida",
+  "created_at": "2026-12-08T18:05:02.443297+00:00",
+  "motivo_tipo": "peca_errada",
+  "caixa_id": "9a94cb2e-09c8-4b5e-8f27-92017e406fca",
+  "abate_fiado": 0,
+  "reembolsos": [
+   {
+    "tipo": "dinheiro",
+    "valor": 56
+   }
+  ]
+ }
+}

@@ -1,0 +1,137 @@
+{
+  "motivo": "Leticia desligada 30/11: salário embutido na rescisão; comissão 278,61 ajustada para 333,10 (metas+comissão pagos 30/11); rescisão 2.939,19 paga 30/11.",
+  "salario": [
+    {
+      "id": "407c3e1c-00a2-47aa-ad4b-3ed505afd8d3",
+      "codigo": null,
+      "descricao": "Salário — Leticia de Oliveira Amaro",
+      "valor": "1621.00",
+      "data_competencia": "2026-11-28 00:00:00+00",
+      "data_vencimento": "2026-11-28 00:00:00+00",
+      "data_pagamento": null,
+      "tipo": "pagar",
+      "status": "pendente",
+      "forma_pagamento": null,
+      "pessoa_nome": "Leticia de Oliveira Amaro",
+      "created_at": "2026-11-28 18:09:29.674115+00",
+      "updated_at": "2026-11-28 18:09:29.652+00",
+      "venda_id": null,
+      "valor_pago": "0.00",
+      "historico_pagamentos": [],
+      "conta_id": null,
+      "categoria": "Salários",
+      "pessoa_id": "e249285d-2652-4bdc-a9b9-11893a810f07",
+      "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+      "comprovante_url": null,
+      "devolucao_id": null,
+      "subcategoria": null,
+      "criado_por": null
+    }
+  ],
+  "comissao": [
+    {
+      "id": "79082ae7-7353-499c-8ecb-9eb7e7a7c70b",
+      "codigo": null,
+      "descricao": "Comissão 0,5% — outubro/2026 — Leticia de Oliveira Amaro (ajustar em 20/11)",
+      "valor": "278.61",
+      "data_competencia": "2026-10-31 00:00:00+00",
+      "data_vencimento": "2026-11-19 00:00:00+00",
+      "data_pagamento": null,
+      "tipo": "pagar",
+      "status": "pendente",
+      "forma_pagamento": null,
+      "pessoa_nome": "Leticia de Oliveira Amaro",
+      "created_at": "2026-11-02 22:37:26.933708+00",
+      "updated_at": "2026-11-05 21:52:11.427532+00",
+      "venda_id": null,
+      "valor_pago": "0.00",
+      "historico_pagamentos": [],
+      "conta_id": "b389ba50-98ad-40e1-8348-a8f45aabc604",
+      "categoria": "Comissão",
+      "pessoa_id": "e249285d-2652-4bdc-a9b9-11893a810f07",
+      "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+      "comprovante_url": null,
+      "devolucao_id": null,
+      "subcategoria": null,
+      "criado_por": null
+    }
+  ],
+  "perfil": [
+    {
+      "nome": "Leticia de Oliveira Amaro",
+      "salario": "1621.00",
+      "vinculo": "clt",
+      "data_demissao": null
+    }
+  ],
+  "pessoa": [
+    {
+      "id": "e249285d-2652-4bdc-a9b9-11893a810f07",
+      "nome": "Leticia de Oliveira Amaro"
+    }
+  ],
+  "ts": "2026-12-02T13-32-02-271Z"
+}
+// DEPOIS
+[
+  {
+    "categoria": "Comissão",
+    "subcategoria": null,
+    "descricao": "Meta Diamante — outubro/2026 — Leticia de Oliveira Amaro",
+    "valor": "350.00",
+    "valor_pago": "350.00",
+    "status": "pago",
+    "venc": "2026-11-07",
+    "pag": "2026-11-04"
+  },
+  {
+    "categoria": "Salários",
+    "subcategoria": null,
+    "descricao": "13º salário — 1ª parcela (metade) — Leticia de Oliveira Amaro",
+    "valor": "135.08",
+    "valor_pago": "135.08",
+    "status": "pago",
+    "venc": "2026-11-15",
+    "pag": "2026-11-15"
+  },
+  {
+    "categoria": "Comissão",
+    "subcategoria": null,
+    "descricao": "Comissão — Leticia de Oliveira Amaro — 19/11",
+    "valor": "363.00",
+    "valor_pago": "363.00",
+    "status": "pago",
+    "venc": "2026-11-19",
+    "pag": "2026-11-19"
+  },
+  {
+    "categoria": "Comissão",
+    "subcategoria": null,
+    "descricao": "Comissão 0,5% — outubro/2026 — Leticia de Oliveira Amaro (ajustado: metas e comissão pagos em 30/11/2026, saída em 30/11)",
+    "valor": "333.10",
+    "valor_pago": "333.10",
+    "status": "pago",
+    "venc": "2026-11-19",
+    "pag": "2026-11-30"
+  },
+  {
+    "categoria": "Perda com fiado",
+    "subcategoria": null,
+    "descricao": "Perda com fiado — A Receber — Fiado #12370 (Não vou receber mais)",
+    "valor": "11.66",
+    "valor_pago": "11.66",
+    "status": "pago",
+    "venc": "2026-11-30",
+    "pag": "2026-11-30"
+  },
+  {
+    "categoria": "Salários",
+    "subcategoria": "Rescisão",
+    "descricao": "Rescisão — Leticia de Oliveira Amaro (desligada em 30/11/2026; TRCT pago em 30/11)",
+    "valor": "2939.19",
+    "valor_pago": "2939.19",
+    "status": "pago",
+    "venc": "2026-11-30",
+    "pag": "2026-11-30"
+  }
+]
