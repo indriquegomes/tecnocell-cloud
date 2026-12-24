@@ -2,9 +2,43 @@
 
 import { createServiceClient, requirePermissao } from '@/lib/supabase/server'
 import { opcoesPixDoDia } from '@/lib/pix-do-dia-bot'
+import { erroChaveDeFornecedor, fornecedorDonoDaChave, type ChaveCadastrada } from '@/lib/chave-conta'
 import { hojeSP } from '@/lib/utils'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
+
+// Chave de fornecedor não vai na conta da loja: quem paga fornecedor é o "PIX do
+// dia". Devolve a mensagem de erro quando a chave pertence a um fornecedor
+// cadastrado, ou null quando pode gravar. Compara normalizado — a mesma chave vive
+// em formatos diferentes (com e sem pontuação) e foi assim que se misturou.
+async function chaveDeFornecedor(
+  supabase: Awaited<ReturnType<typeof createServiceClient>>,
+  chave: string | null,
+): Promise<string | null> {
+  if (!chave) return null
+  const [{ data: chaves }, { data: pessoas }, { data: lojas }] = await Promise.all([
+    supabase.from('pessoa_chaves_pix')
+      .select('chave, pessoas(nome, tipo)')
+      .not('chave', 'is', null),
+    supabase.from('pessoas')
+      .select('nome, chave_pix')
+      .not('chave_pix', 'is', null)
+      .in('tipo', ['fornecedor', 'ambos']),
+    supabase.from('lojas').select('cnpj'),
+  ])
+  const cadastradas: ChaveCadastrada[] = []
+  for (const k of (chaves ?? []) as { chave: string | null; pessoas: { nome: string; tipo: string } | { nome: string; tipo: string }[] | null }[]) {
+    const p = Array.isArray(k.pessoas) ? k.pessoas[0] : k.pessoas
+    if (!p) continue
+    if (p.tipo !== 'fornecedor' && p.tipo !== 'ambos') continue
+    cadastradas.push({ chave: k.chave, nome: p.nome })
+  }
+  for (const p of (pessoas ?? []) as { nome: string; chave_pix: string | null }[]) {
+    cadastradas.push({ chave: p.chave_pix, nome: p.nome })
+  }
+  const dono = fornecedorDonoDaChave(chave, cadastradas, (lojas ?? []).map((l) => (l as { cnpj: string | null }).cnpj))
+  return dono ? erroChaveDeFornecedor(chave, dono) : null
+}
 
 function campos(formData: FormData) {
   const saldoRaw = parseFloat((formData.get('saldo_inicial') as string) || '0')
@@ -31,7 +65,10 @@ function campos(formData: FormData) {
 export async function criarConta(formData: FormData) {
   await requirePermissao('financeiro')
   const supabase = await createServiceClient()
-  const { error } = await supabase.from('contas').insert({ ...campos(formData), ativa: true })
+  const dados = campos(formData)
+  const erroChave = await chaveDeFornecedor(supabase, dados.chave_pix)
+  if (erroChave) redirect(`/painel/contas?aba=contas&erro=${encodeURIComponent(erroChave)}`)
+  const { error } = await supabase.from('contas').insert({ ...dados, ativa: true })
   if (error) redirect(`/painel/contas?aba=contas&erro=${encodeURIComponent(error.message)}`)
   revalidatePath('/painel/contas')
   revalidatePath('/painel/formas-pagamento')
@@ -41,8 +78,11 @@ export async function criarConta(formData: FormData) {
 export async function editarConta(id: string, formData: FormData) {
   await requirePermissao('financeiro')
   const supabase = await createServiceClient()
+  const dados = campos(formData)
+  const erroChave = await chaveDeFornecedor(supabase, dados.chave_pix)
+  if (erroChave) redirect(`/painel/contas?editar=${id}&erro=${encodeURIComponent(erroChave)}`)
   const { error } = await supabase.from('contas')
-    .update({ ...campos(formData), ativa: formData.get('ativa') === 'true' })
+    .update({ ...dados, ativa: formData.get('ativa') === 'true' })
     .eq('id', id)
   if (error) redirect(`/painel/contas?editar=${id}&erro=${encodeURIComponent(error.message)}`)
   revalidatePath('/painel/contas')
