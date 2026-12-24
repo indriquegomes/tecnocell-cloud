@@ -1,0 +1,59 @@
+{
+ "feitoEm": "2026-12-24T11:19:51.023Z",
+ "comprovante_antes": {
+  "id": "01004d72-6100-453b-8c61-1f500a542be1",
+  "valor": 353,
+  "status": "extraido",
+  "transacao_id": "E181895472026122222290Ur9l5Wl71n",
+  "pagador": "67.092.933 K. S. P."
+ },
+ "id_correto": "E181895472026122222290Ur9l5WI71n",
+ "venda_21080": {
+  "id": "78d15ffc-2dd6-4ca5-96ea-44249b6e3955",
+  "numero": 21080,
+  "total": 254,
+  "desconto": 0,
+  "status": "concluida"
+ },
+ "item_21080": {
+  "id": "de0159e8-5213-44c0-9747-169d39eec258",
+  "produto_id": "682b31ee470d2fb1a626707a",
+  "quantidade": 1,
+  "preco_unitario": 254,
+  "total_item": 254
+ },
+ "pagamentos_21080": [
+  {
+   "id": "0d112729-4a66-4482-bb03-2d94b6b583a0",
+   "valor": 254,
+   "forma_pagamento_id": "FP003",
+   "status": "pago"
+  }
+ ],
+ "lancamento_21080": {
+  "id": "0e8feb65-3df9-4421-af4e-23dc4cf0f174",
+  "descricao": "Venda #21080",
+  "valor": 254,
+  "valor_pago": 254,
+  "status": "pago"
+ },
+ "pagamento_20982": {
+  "id": "6fe0eb11-ca69-47f4-ba6f-2034b14bb5eb",
+  "valor": 55,
+  "forma_pagamento_id": "FP_VALE",
+  "status": "vale"
+ },
+ "lancamento_vale_igor": {
+  "id": "c93dc362-19e0-435f-8943-7b3782837d7a",
+  "descricao": "Vale crédito usado — IGOR PAULINO ROCHA (crédito 807b5f9e)",
+  "valor": 55,
+  "status": "pago"
+ },
+ "credito_uso": {
+  "id": "807b5f9e-e829-4258-bfc7-4b517f441f5c",
+  "tipo": "uso",
+  "valor": 55,
+  "descricao": "Usado na venda #20982"
+ },
+ "DESFAZER": "update comprovantes_pix set transacao_id='E181895472026122222290Ur9l5Wl71n' where id='01004d72-6100-453b-8c61-1f500a542be1'; update vendas set total=254 where id='78d15ffc-2dd6-4ca5-96ea-44249b6e3955'; update itens_venda set preco_unitario=254, total_item=254 where id='de0159e8-5213-44c0-9747-169d39eec258'; update pagamentos_venda set valor=254 where venda_id='78d15ffc-2dd6-4ca5-96ea-44249b6e3955'; update lancamentos set valor=254, valor_pago=254 where id='0e8feb65-3df9-4421-af4e-23dc4cf0f174'; update pagamentos_venda set forma_pagamento_id='FP_VALE', status='vale' where id='6fe0eb11-ca69-47f4-ba6f-2034b14bb5eb'; reinserir lancamento_vale_igor e credito_uso do backup"
+}

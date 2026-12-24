@@ -52,6 +52,43 @@ duplicadas vazias apagadas, "h20" juntado no
 H2O, dívida fantasma de R$ 615,90 cancelada, aluguel do Edson Canedo ligado à ficha, tipo da
 chave de nome do ARNALDO RIBEIRO TAVARES FILHO preenchido.
 
+## Rodada de 24/12/2026 (manhã) — PIX do caixa de Petrópolis de 23/12: comprovante lido errado, #21080 e o crédito do IGOR
+
+A loja de Petrópolis mandou dois recados: (1) "PIX de 35,6 / 25,00 é da venda do JOHNNI LEVI
+SOUZA RODRIGUES DOS SANTOS — a venda foi quitada como 254,00 mas era para ser 229,00, número
+21080"; (2) "os outros 11 eu não consegui achar o erro, como resolver?". Caixa `b748c1d0`
+(aberto 23/12 07:56, **continua aberto**).
+
+Conferência achada: PIX lançado R$ 5.597,85 contra R$ 5.915,25 de comprovantes (56) — sobrava
+R$ 317,40. Três causas, todas corrigidas
+(`scripts/arquivo/consertar-pix-pet-23-12.mjs --aplicar`, backup
+`docs/registros-banco/2026-12/backup-pix-pet-23-12-2026-12-24T11-19-51-023Z.json`):
+
+1. **R$ 353,00 contado duas vezes** — o mesmo PIX do `67.092.933 K. S. P.` foi lido com dois
+   IDs: `...Ur9l5Wl71n` (L minúsculo, 08:03) e `...Ur9l5WI71n` (08:07 e 08:13). O dedup por ID
+   não pegou o primeiro. ID da linha das 08:03 corrigido para o certo.
+2. **Venda #21080 (JOHNNI)** — lançada 254,00 em PIX e o comprovante é de R$ 229,00 (16:43).
+   Total, item (`de0159e8`), pagamento e recebível passaram para 229,00 (25,00 fora do PIX).
+3. **Venda #20982 (IGOR PAULINO ROCHA, frontal Redmi 9T R$ 55,00)** — foi quitada em
+   **vale-crédito**, usando 55,00 do crédito de 66,00 que ele ganhou devolvendo a bateria
+   (#20978, R$ 66,00, devolução `22fa42ea` às 12:52), mas o cliente pagou os 55,00 por PIX às
+   12:53 (comprovante) e esse PIX não tinha lançamento. Pagamento passou para PIX, o uso do
+   crédito (`807b5f9e`) foi apagado e o lançamento "Vale crédito usado" (`c93dc362`) também —
+   saldo do IGOR de R$ 11,00 para **R$ 66,00**. **Os "outros 11" eram esse saldo** (66 − 55).
+
+Depois dos três consertos: PIX lançado **R$ 5.627,85** contra **R$ 5.562,25** (55 comprovantes)
+— **R$ 65,60 de comprovante a menos**, que é:
+- R$ 66,00 da **venda #20978** (bateria Motorola G73 XT2237-2, 12:50, PIX) **sem comprovante no
+  grupo** — a bateria foi devolvida às 12:52 e virou crédito; se o cliente pagou, falta pedir o
+  comprovante; se não pagou, a venda está com a forma errada;
+- +R$ 0,40 do comprovante de R$ 12,90 (VITOR HUGO DE JESUS BRITES, 18:09) contra a venda #21129
+  de R$ 12,50 (VITOR HUGO DE JESUS, 18:10) — confirmar o preço com a loja.
+
+Observação: na janela desse caixa entram 10 comprovantes de outro dia (R$ 1.718,50) — PIX de
+22/12 reenviados dia 23 cedo e PIX de 23/12 com comprovante chegando dia 24 cedo — e 10
+reenvios repetidos (R$ 1.738,00). Explicação na área de trabalho:
+`explicacao-pix-petropolis-23-12-2026.txt`.
+
 ## Rodada de 24/12/2026 (manhã) — caixa de Teresópolis de 23/12: venda duplicada, PIX da STOR ONE e fechamento
 
 Pedidos do dono (mensagens de 23/12 à noite): cancelar a nota **#21039** de R$ 98,00 (venda em
