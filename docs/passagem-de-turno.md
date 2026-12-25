@@ -6,7 +6,30 @@
 >
 > Regras do projeto: `AGENTS.md`. Como o sistema funciona: `docs/mapa/`.
 
-**Última atualização:** 24/12/2026 (tarde) — **a chave 67.262.680/0001-92 (STOR ONE LTDA) é da
+**Última atualização:** 25/12/2026 (manhã) — **caixa de 24/12 de Teresópolis fechado com
+R$ 2.069,50 e R$ 51,00 de sobra sem registro**. Pedido da loja: notas do TECHWAY #21063
+(R$ 66,00) e #20827 (R$ 15,00) quitadas em dinheiro às 12h53 por engano, trocar para PIX.
+Feito: os dois fiados, o movimento do caixa e o lançamento passaram de Dinheiro para PIX, com a
+conta indo da conta Caixa para a Conta Principal Teresópolis (`46f729d4`) — o PIX do cliente é um
+só, R$ 176,00 às 12:54:20 (pagador JAMILSON DE FRANCA SILVA), e os cinco pedaços agora somam
+exatamente isso. O caixa `eee5706c` fechou às 08:00 de 25/12 **com o contado (R$ 2.069,50)**,
+esperado R$ 2.018,50 → **R$ 51,00 de sobra**, fechado acima do limite de divergência de R$ 20,00
+por ordem do dono, com a diferença escrita no `obs_fechamento`. Os R$ 51,00 **não têm registro em
+lugar nenhum**: não há venda, pagamento, recebimento, devolução, crédito, encomenda nem OS de
+R$ 51,00 no dia 24/12 em Teresópolis, e a gaveta fecha por 200,00 de troco + 92,00 de venda em
+dinheiro (#21281, DN CELL) + 1.807,50 de 27 recebimentos de fiado (todos conferidos um a um).
+Hipótese mais provável: dinheiro que já sobrava do caixa de 23/12, fechado em 24/12 08:02 com o
+**esperado** porque a loja não informou contagem. **Fica de aberto:** (1) o PIX ainda dá R$ 9,00 de
+diferença naquele caixa — R$ 41,00 de comprovante apagado da LUANNA MAYARA NOGUEIRA DA SILVA
+(10:21) sem lançamento nenhum, menos R$ 32,00 da venda #21256 (GUILHERME PEREIRA DE LIMA, 13:00,
+R$ 129,00 = 97,00 fiado + 32,00 PIX) lançado em PIX **sem comprovante no grupo**; (2) o fechamento
+**abateu R$ 895,00 da dívida do H2O** (10 comprovantes da chave 67.262.680/0001-92, agora conta da
+H2O por ordem do dono; os outros R$ 1.102,00 em 8 comprovantes são da conta da loja) — desfazer se
+o dono não quiser o abatimento. Script:
+`scripts/arquivo/consertar-techway-e-fechar-tere-24-12.mjs`, backup em
+`docs/registros-banco/2026-12/backup-techway-fechar-tere-24-12-2026-12-25T11-00-37-347Z.json`.
+
+**Histórico:** 24/12/2026 (tarde) — **a chave 67.262.680/0001-92 (STOR ONE LTDA) é da
 H2O**. Ordem do dono: "a única verdade é que essa conta é da H2O, conserta qualquer coisa que
 não seja isso". Desfeito o conserto da manhã que tirava o CNPJ/chave da ficha do H2O: a ficha
 `698ca68b` voltou com `cpf_cnpj` e `chave_pix` = 67.262.680/0001-92, a chave `64ee28c7` voltou a
