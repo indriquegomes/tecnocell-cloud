@@ -24,9 +24,11 @@ desconto mora em `vendas.desconto`. Backup e DESFAZER em
 **Fica de dever:** (1) **o benefício da 2ª peça nunca registrou uso** — `beneficios_segunda_peca.
 produto_id` nasceu `uuid` e `produtos.id` é TEXT (id do SIGE): todo insert morria calado
 (o PDV chama com `void ... .catch(() => {})`), `beneficioJaUsado` nunca achava uso anterior e
-**qualquer cliente podia repetir os 40% sem senha do gerente**. Migration pronta (falta colar no
-SQL Editor): `supabase/migrations/2026-12-26-beneficio-segunda-peca-produto-id-texto.sql`;
-no ajuste das duas vendas o carimbo foi gravado com `produto_id` nulo; (2) se alguém clicar
+**qualquer cliente podia repetir os 40% sem senha do gerente**. **Consertado no mesmo dia**: o
+dono colou a migration `supabase/migrations/2026-12-26-beneficio-segunda-peca-produto-id-texto.
+sql` no SQL Editor (coluna agora é TEXT — conferido: filtrar por `produto_id` com o id do SIGE
+deixou de dar erro 400) e as duas linhas do benefício passaram a ter o `produto_id` certo
+(estavam nulas porque a coluna ainda era uuid); (2) se alguém clicar
 **"Desfazer"** no fiado #21282, tem que apagar à mão o movimento de R$ 121,20 e estornar o
 crédito de R$ 121,20 — o desfazer só cuida da baixa de 181,80; (3) o total vendido do Z
 Report do caixa de 24/12 (já fechado) passa a mostrar R$ 200,80 a menos, porque o Z recalcula
