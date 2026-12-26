@@ -79,6 +79,13 @@ direta: quem salvar por último manda, e todos veem a mesma escolha.
 
 Duas travas, as duas obrigatórias:
 
+- **Permissão própria `pix_do_dia`** (catálogo em `lib/permissoes.ts`, grupo Limites): não
+  vem junto com o módulo Financeiro. `salvarPixDoDia` e `mandarPixDoDiaParaTitulo` exigem
+  `requirePermissao('pix_do_dia')`, e sem ela o cartão da tela Contas e o botão "PIX do dia
+  para esta conta" nem aparecem. Master sempre pode; o cargo **Gerente** tem a permissão
+  (a tela Usuários liga/desliga por pessoa). Antes bastava ter `financeiro` — em 25/12/2026
+  isso eram oito pessoas, seis sem ser o dono.
+
 - **Trava de versão** (`conflitoPixDoDia`, `lib/pix-do-dia-bot.ts`): a tela manda junto o
   `atualizado_em` que estava vendo. Se outra pessoa trocou nesse meio-tempo, a gravação é
   **recusada** com o recado de quem trocou, quando e para qual chave — em vez de desfazer a

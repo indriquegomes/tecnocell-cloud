@@ -1071,7 +1071,7 @@ export async function mandarPixDoDiaParaTitulo(
   lancamentoId: string,
   versaoNaTela = '',
 ): Promise<{ ok: boolean; erro: string | null; rotulo?: string; antes?: string | null }> {
-  const usuario = await requirePermissao('financeiro')
+  const usuario = await requirePermissao('pix_do_dia')
   const supabase = await createServiceClient()
 
   const { data: l } = await supabase.from('lancamentos')

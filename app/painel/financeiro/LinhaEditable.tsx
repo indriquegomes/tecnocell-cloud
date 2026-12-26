@@ -20,6 +20,7 @@ export function LinhaEditable({
   formasOpc,
   filtroBase,
   pixVersao,
+  podeTrocarPix,
 }: {
   lanc: {
     id: string
@@ -48,6 +49,8 @@ export function LinhaEditable({
   // servidor recusa e manda recarregar: apontar o PIX para este título desfaria
   // uma troca feita por outra pessoa nesse meio-tempo.
   pixVersao?: string
+  // Só quem tem a permissão `pix_do_dia` (master e quem o dono liberar) vê o botão.
+  podeTrocarPix?: boolean
 }) {
   const [valor, setValor] = useState((lanc.valor ?? 0).toFixed(2))
   const [forma, setForma] = useState(lanc.forma_pagamento ?? '')
@@ -196,7 +199,7 @@ export function LinhaEditable({
           )}
           {/* Só em conta a pagar pendente com fornecedor: é o caminho de pagar a
               obrigação pelo título, em vez de escolher fornecedor numa lista. */}
-          {!pago && lanc.tipo === 'pagar' && lanc.pessoa_id && (
+          {!pago && lanc.tipo === 'pagar' && lanc.pessoa_id && podeTrocarPix && (
             <button
               type="button"
               onClick={mandarPixDia}

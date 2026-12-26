@@ -90,6 +90,11 @@ export const TODAS_PERMISSOES = [
   // Criar/editar/apagar lançamento solto no Financeiro (o único lugar onde dá para
   // inventar uma linha de dinheiro). Ver `lib/validacao-lancamento.ts`.
   { grupo: 'Limites',  key: 'financeiro_lancar', label: 'Criar lançamento no Financeiro', desc: 'Criar, editar e apagar lançamento manual (sem isso, só opera o que os fluxos geram)' },
+  // Trocar a chave que o bot do WhatsApp manda ao cliente (tela Contas e botão "PIX do
+  // dia para esta conta"). É a chave que decide para onde o dinheiro do cliente vai: um
+  // clique errado manda o PIX da loja para a conta de outra pessoa. Por isso não vem de
+  // graça com o módulo Financeiro — é permissão própria, só de quem o dono liberar.
+  { grupo: 'Limites',  key: 'pix_do_dia', label: 'Trocar o PIX do dia', desc: 'Escolher a chave PIX que o bot do WhatsApp manda ao cliente (tela Contas e Financeiro)' },
 ] as const
 
 export type PermissaoKey = typeof TODAS_PERMISSOES[number]['key']

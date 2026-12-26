@@ -6,7 +6,27 @@
 >
 > Regras do projeto: `AGENTS.md`. Como o sistema funciona: `docs/mapa/`.
 
-**Última atualização:** 25/12/2026 (manhã) — **o "PIX do dia" ganhou trava de versão**: a
+**Última atualização:** 26/12/2026 (manhã) — **trocar o PIX do dia virou permissão própria,
+só de master e Gerente**. Ordem do dono: "tira de todos e deixa somente pra gerente e master".
+Antes bastava ter o módulo `financeiro` — oito pessoas podiam apontar a chave que o bot do
+WhatsApp manda ao cliente. Agora existe a permissão **`pix_do_dia`** no catálogo
+(`lib/permissoes.ts`, grupo Limites, "Trocar o PIX do dia"); `salvarPixDoDia` (tela Contas) e
+`mandarPixDoDiaParaTitulo` (botão do Financeiro) exigem `requirePermissao('pix_do_dia')`, e
+sem ela o cartão e o botão **nem aparecem** na tela. No banco, a permissão foi concedida ao
+cargo **Gerente** (backup do antes em
+`docs/registros-banco/2026-12/backup-cargo-gerente-antes-pix-do-dia.json`); master passa
+sempre. Conferido perfil por perfil: hoje só **Indrique Gomes França** (dono, master) e
+**Mariana Vila Real Castelli** (master, cargo Gerente) conseguem trocar. **Quem perdeu o
+acesso:** João Vítor Maximiano França (coordenador), Rodrigo Carvalho de Rezende Junior,
+Isabella Beatriz Ferreira de Assumpcao, Maria Eduarda Kappler da Silva, Marcel Eduardo De
+Azevedo Zampini e Brunna Furtado Gonçalves — se algum deles precisar, é ligar a caixinha
+"Trocar o PIX do dia" na tela Usuários. Teste: `test/pix-do-dia-permissao.test.ts`.
+**Fica de dever:** o bot de WhatsApp de Petrópolis está **sem sessão desde 26/12 às 06:21**
+(horário de Brasília, antes do reinício desta sessão) — precisa escanear o QR em
+`bot-whatsapp/data/QR-bot-petropolis.html` com o celular da loja. O de Teresópolis está
+conectado.
+
+**Histórico:** 25/12/2026 (manhã) — **o "PIX do dia" ganhou trava de versão**: a
 tela manda a versão que estava vendo e, se outra pessoa trocou a chave nesse meio-tempo, o
 salvar é **recusado** em vez de desfazer a troca dela calado. Era o defeito da tela parada:
 o seletor da tela Contas mantinha a opção velha marcada e um "Salvar" sem trocar nada devolvia
@@ -15,13 +35,7 @@ lugares que gravam: seletor de Contas (`salvarPixDoDia`) e botão "PIX do dia pa
 do Financeiro (`mandarPixDoDiaParaTitulo`, que agora também devolve o que estava valendo
 antes). Função pura `conflitoPixDoDia` em `lib/pix-do-dia-bot.ts`, teste em
 `test/pix-do-dia-versao.test.ts`. O cache do bot do WhatsApp caiu de 60s para **10s**
-(`bot-whatsapp/lib/respostas.mjs`) — vale depois de `pm2 restart tecnocell-bot`. **Fica de
-dever:** (1) o PIX do dia é uma escolha por LOJA, não por login, e hoje **oito pessoas** podem
-trocá-la (Indrique Gomes França e Mariana Vila Real Castelli, masters, mais os seis com a
-permissão `financeiro`: Rodrigo Carvalho de Rezende Junior, Isabella Beatriz Ferreira de
-Assumpcao, Maria Eduarda Kappler da Silva, João Vítor Maximiano França, Marcel Eduardo De
-Azevedo Zampini e Brunna Furtado Gonçalves) — travar em master-only é decisão do dono;
-(2) reiniciar o bot para o cache novo valer.
+(`bot-whatsapp/lib/respostas.mjs`) — bots reiniciados nesta sessão (os dois online).
 
 **Histórico:** 25/12/2026 (manhã) — **caixa de 24/12 de Teresópolis fechado com
 R$ 2.069,50 e R$ 51,00 de sobra sem registro**. Pedido da loja: notas do TECHWAY #21063

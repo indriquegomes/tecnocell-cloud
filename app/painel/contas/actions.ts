@@ -131,7 +131,9 @@ export async function deletarConta(id: string) {
 // bot manda ao cliente. A escolha é revalidada aqui — o formulário pode mandar
 // qualquer id, então só vale se for uma das opções daquela loja.
 export async function salvarPixDoDia(formData: FormData) {
-  const usuario = await requirePermissao('financeiro')
+  // Permissão própria (não vem com o módulo Financeiro): a chave escolhida aqui é a que
+  // o cliente recebe para pagar.
+  const usuario = await requirePermissao('pix_do_dia')
   const lojaId = (formData.get('loja_id') as string) || ''
   const opcaoId = (formData.get('opcao_id') as string) || ''
   const destino = (erro: string): never => redirect(`/painel/contas?aba=saldos&erroPix=${encodeURIComponent(erro)}`)

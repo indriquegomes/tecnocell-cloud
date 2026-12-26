@@ -1,4 +1,5 @@
-import { createServiceClient } from '@/lib/supabase/server'
+import { createServiceClient, permissoesEfetivas, requireAuth } from '@/lib/supabase/server'
+import { temPermissao } from '@/lib/permissoes'
 import { calcularSaldosContas } from '@/lib/saldos-contas'
 import { FinanceiroTabs } from '../financeiro/FinanceiroTabs'
 import { SangriaButton } from '../financeiro/SangriaButton'
@@ -56,6 +57,10 @@ export default async function ContasPage({
     opcoesPixDoDia(supabase, idsLojas),
     lerPixDoDia(supabase, idsLojas),
   ])
+  // Quem pode trocar a chave que o bot manda ao cliente: permissão própria `pix_do_dia`
+  // (master sempre pode). Sem ela o cartão nem aparece — e a action também recusa.
+  const efetivas = await permissoesEfetivas((await requireAuth()).id).catch(() => ({ permissoes: [] as string[], isMaster: false }))
+  const podeTrocarPix = temPermissao(efetivas.permissoes ?? [], 'pix_do_dia', efetivas.isMaster)
   const nomeLoja = (id?: string | null) => (lojas ?? []).find((l) => l.id === id)?.nome ?? null
   const editando = editar ? contas.find((c) => c.id === editar) : undefined
   const arquivadasN = contas.filter((c) => !c.ativa).length
@@ -91,7 +96,9 @@ export default async function ContasPage({
         </div>
       </div>
 
-      {/* PIX do dia do bot do WhatsApp: uma escolha por loja. */}
+      {/* PIX do dia do bot do WhatsApp: uma escolha por loja. Só aparece para quem tem
+          a permissão `pix_do_dia` (master e quem o dono liberar). */}
+      {podeTrocarPix && (
       <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
         <div className="flex items-center gap-2">
           <h3 className="text-sm font-semibold text-gray-700">PIX do dia — é esta chave que o bot manda no WhatsApp</h3>
@@ -135,6 +142,7 @@ export default async function ContasPage({
           })}
         </div>
       </div>
+      )}
 
       {/* cards de saldo por conta */}
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

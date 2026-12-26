@@ -8,6 +8,7 @@ import { Paginacao } from '@/components/Paginacao'
 import { SETORES, categoriasDoSetor, SUBCATEGORIAS } from '@/lib/financeiro-setores'
 import { LinhaEditable } from './LinhaEditable'
 import { lerPixDoDia } from '@/lib/pix-do-dia-bot'
+import { temPermissao } from '@/lib/permissoes'
 import { gerarFolha } from './actions'
 import Link from 'next/link'
 import { Dica } from '@/components/Dica'
@@ -54,6 +55,9 @@ export default async function FinanceiroPage({
   // botoes somem e a action tambem recusa (lib/validacao-lancamento.ts).
   const efetivas = await permissoesEfetivas((await requireAuth()).id).catch(() => ({ permissoes: [] as string[], isMaster: false }))
   const podeLancar = isMaster || efetivas.isMaster || (efetivas.permissoes ?? []).includes('financeiro_lancar')
+  // Trocar a chave que o bot manda ao cliente exige a permissão própria `pix_do_dia`
+  // (não vem com o módulo Financeiro): sem ela o botão "PIX do dia para esta conta" some.
+  const podeTrocarPix = temPermissao(efetivas.permissoes ?? [], 'pix_do_dia', efetivas.isMaster)
   const visivel = (q: unknown) => (isMaster ? q : semODoDono(q, nomesDoDono))
   // Setor/categoria do dono não aparecem no filtro de quem não é master — oferecer um
   // filtro que devolve lista vazia é pior do que não oferecer.
@@ -477,6 +481,7 @@ export default async function FinanceiroPage({
                   formasOpc={formasOpc}
                   filtroBase={new URLSearchParams(baseParams).toString()}
                   pixVersao={pixVersaoDaLoja.get(l.loja_id ?? '') ?? ''}
+                  podeTrocarPix={podeTrocarPix}
                 />
               ))
             )}
