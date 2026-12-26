@@ -1,0 +1,26 @@
+{
+  "quando": "2026-12-26T11:53:43.518Z",
+  "motivo": "PIX do dia passa a ser permissao propria (pix_do_dia): concedida ao cargo Gerente",
+  "cargo": {
+    "id": "8be591ad-32d2-411d-9093-0ba2f1a5ce37",
+    "nome": "Gerente",
+    "permissoes": [
+      "pdv",
+      "vendas",
+      "devolucoes",
+      "os",
+      "pedidos",
+      "clientes",
+      "produtos",
+      "estoque",
+      "compras",
+      "financeiro",
+      "relatorios",
+      "venda_desconto",
+      "produto_custo",
+      "venda_abaixo_minimo",
+      "crediario_receber",
+      "credito_limite"
+    ]
+  }
+}
