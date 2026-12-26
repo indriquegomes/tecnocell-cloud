@@ -7,6 +7,7 @@ import { BuscaFinanceiro } from './BuscaFinanceiro'
 import { Paginacao } from '@/components/Paginacao'
 import { SETORES, categoriasDoSetor, SUBCATEGORIAS } from '@/lib/financeiro-setores'
 import { LinhaEditable } from './LinhaEditable'
+import { lerPixDoDia } from '@/lib/pix-do-dia-bot'
 import { gerarFolha } from './actions'
 import Link from 'next/link'
 import { Dica } from '@/components/Dica'
@@ -111,14 +112,14 @@ export default async function FinanceiroPage({
   const pagina = Math.max(1, Number(params.pagina) || 1)
   const listaQuery = supabase
     .from('lancamentos')
-    .select('id, codigo, descricao, valor, tipo, status, data_vencimento, data_pagamento, data_competencia, forma_pagamento, pessoa_nome, pessoa_id, categoria, subcategoria, comprovante_url', { count: 'exact' })
+    .select('id, codigo, descricao, valor, tipo, status, data_vencimento, data_pagamento, data_competencia, forma_pagamento, pessoa_nome, pessoa_id, categoria, subcategoria, comprovante_url, loja_id', { count: 'exact' })
     .order(camposDB[ordemAtual] ?? 'data_vencimento', { ascending: !ordemDir })
     .range((pagina - 1) * POR_PAGINA, pagina * POR_PAGINA - 1)
   const { data: lancamentos, count: totalLista } = await aplica(listaQuery)
   const totalRegistros = totalLista ?? 0
   const totalPaginas = Math.max(1, Math.ceil(totalRegistros / POR_PAGINA))
 
-  type LancRow = { id: string; codigo: string | null; descricao: string | null; valor: number | null; tipo: string; status: string | null; data_vencimento: string | null; data_pagamento: string | null; data_competencia: string | null; forma_pagamento: string | null; pessoa_nome: string | null; categoria: string | null; subcategoria: string | null; comprovante_url: string | null }
+  type LancRow = { id: string; codigo: string | null; descricao: string | null; valor: number | null; tipo: string; status: string | null; data_vencimento: string | null; data_pagamento: string | null; data_competencia: string | null; forma_pagamento: string | null; pessoa_nome: string | null; categoria: string | null; subcategoria: string | null; comprovante_url: string | null; loja_id: string | null }
   const todos = (lancamentos ?? []) as LancRow[]
 
   // Comprovantes ficam no bucket privado `pagamentos` — troca o caminho por URL
@@ -187,6 +188,13 @@ export default async function FinanceiroPage({
   // de listar linha por linha. É a separação que a lista não dá: quanto cada coisa
   // pesa no período. Usa o mesmo conjunto já carregado para os totais (sem consulta nova).
   const nomeDaLoja = new Map(operaveis.map((l) => [l.id, l.nome]))
+  // Versão do "PIX do dia" de cada loja: vai junto no botão "PIX do dia para esta
+  // conta". Se outra pessoa trocar a chave enquanto esta tela está aberta, o
+  // apontar é recusado em vez de desfazer a troca dela em silêncio.
+  const pixVersaoDaLoja = new Map(
+    Object.entries(await lerPixDoDia(supabase, operaveis.map((l) => l.id)))
+      .map(([id, p]) => [id, p?.atualizado_em ?? ''])
+  )
   const grupos = (() => {
     const modo = params.agrupar
     if (modo !== 'categoria' && modo !== 'loja' && modo !== 'pessoa') return null
@@ -468,6 +476,7 @@ export default async function FinanceiroPage({
                   desfazerInfo={desfazerInfo.get(l.id) ?? null}
                   formasOpc={formasOpc}
                   filtroBase={new URLSearchParams(baseParams).toString()}
+                  pixVersao={pixVersaoDaLoja.get(l.loja_id ?? '') ?? ''}
                 />
               ))
             )}

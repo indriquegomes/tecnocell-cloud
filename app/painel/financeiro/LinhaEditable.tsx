@@ -19,6 +19,7 @@ export function LinhaEditable({
   desfazerInfo,
   formasOpc,
   filtroBase,
+  pixVersao,
 }: {
   lanc: {
     id: string
@@ -43,6 +44,10 @@ export function LinhaEditable({
   // os outros filtros. (string, não função: Server Component não passa função
   // para Client Component.)
   filtroBase?: string
+  // Versão do "PIX do dia" da loja desta linha quando a tela abriu. Sem ela, o
+  // servidor recusa e manda recarregar: apontar o PIX para este título desfaria
+  // uma troca feita por outra pessoa nesse meio-tempo.
+  pixVersao?: string
 }) {
   const [valor, setValor] = useState((lanc.valor ?? 0).toFixed(2))
   const [forma, setForma] = useState(lanc.forma_pagamento ?? '')
@@ -56,8 +61,10 @@ export function LinhaEditable({
   // fornecedor desta conta e o dinheiro abate esta dívida.
   async function mandarPixDia() {
     setMsgPix('apontando...')
-    const r = await mandarPixDoDiaParaTitulo(lanc.id)
-    setMsgPix(r.ok ? 'PIX do dia apontado para esta conta' : (r.erro ?? 'não deu para apontar'))
+    const r = await mandarPixDoDiaParaTitulo(lanc.id, pixVersao ?? '')
+    setMsgPix(r.ok
+      ? `PIX do dia apontado para esta conta${r.antes ? ` (antes: ${r.antes})` : ''}`
+      : (r.erro ?? 'não deu para apontar'))
   }
 
   async function salvar() {

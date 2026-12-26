@@ -6,7 +6,24 @@
 >
 > Regras do projeto: `AGENTS.md`. Como o sistema funciona: `docs/mapa/`.
 
-**Última atualização:** 25/12/2026 (manhã) — **caixa de 24/12 de Teresópolis fechado com
+**Última atualização:** 25/12/2026 (manhã) — **o "PIX do dia" ganhou trava de versão**: a
+tela manda a versão que estava vendo e, se outra pessoa trocou a chave nesse meio-tempo, o
+salvar é **recusado** em vez de desfazer a troca dela calado. Era o defeito da tela parada:
+o seletor da tela Contas mantinha a opção velha marcada e um "Salvar" sem trocar nada devolvia
+a chave antiga — o cliente passava a receber o PIX da conta errada. A trava vale nos dois
+lugares que gravam: seletor de Contas (`salvarPixDoDia`) e botão "PIX do dia para esta conta"
+do Financeiro (`mandarPixDoDiaParaTitulo`, que agora também devolve o que estava valendo
+antes). Função pura `conflitoPixDoDia` em `lib/pix-do-dia-bot.ts`, teste em
+`test/pix-do-dia-versao.test.ts`. O cache do bot do WhatsApp caiu de 60s para **10s**
+(`bot-whatsapp/lib/respostas.mjs`) — vale depois de `pm2 restart tecnocell-bot`. **Fica de
+dever:** (1) o PIX do dia é uma escolha por LOJA, não por login, e hoje **oito pessoas** podem
+trocá-la (Indrique Gomes França e Mariana Vila Real Castelli, masters, mais os seis com a
+permissão `financeiro`: Rodrigo Carvalho de Rezende Junior, Isabella Beatriz Ferreira de
+Assumpcao, Maria Eduarda Kappler da Silva, João Vítor Maximiano França, Marcel Eduardo De
+Azevedo Zampini e Brunna Furtado Gonçalves) — travar em master-only é decisão do dono;
+(2) reiniciar o bot para o cache novo valer.
+
+**Histórico:** 25/12/2026 (manhã) — **caixa de 24/12 de Teresópolis fechado com
 R$ 2.069,50 e R$ 51,00 de sobra sem registro**. Pedido da loja: notas do TECHWAY #21063
 (R$ 66,00) e #20827 (R$ 15,00) quitadas em dinheiro às 12h53 por engano, trocar para PIX.
 Feito: os dois fiados, o movimento do caixa e o lançamento passaram de Dinheiro para PIX, com a

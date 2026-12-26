@@ -1,7 +1,7 @@
 'use server'
 
 import { createServiceClient, requirePermissao } from '@/lib/supabase/server'
-import { opcoesPixDoDia } from '@/lib/pix-do-dia-bot'
+import { opcoesPixDoDia, lerPixDoDia, conflitoPixDoDia } from '@/lib/pix-do-dia-bot'
 import { erroChaveDeFornecedor, fornecedorDonoDaChave, type ChaveCadastrada } from '@/lib/chave-conta'
 import { hojeSP } from '@/lib/utils'
 import { revalidatePath } from 'next/cache'
@@ -138,6 +138,14 @@ export async function salvarPixDoDia(formData: FormData) {
   if (!lojaId) destino('Loja não informada.')
 
   const supabase = await createServiceClient()
+
+  // A tela manda a versão que estava vendo: se outra pessoa trocou o PIX do dia da
+  // loja nesse meio-tempo, salvar desfaria a troca dela sem ninguém ver. Recusa e
+  // manda recarregar (ver `conflitoPixDoDia`).
+  const versaoNaTela = (formData.get('versao') as string) || ''
+  const escolhaAtual = (await lerPixDoDia(supabase, [lojaId]))[lojaId] ?? null
+  const conflito = conflitoPixDoDia(escolhaAtual, versaoNaTela)
+  if (conflito) return destino(conflito)
 
   // Sem escolha = volta ao padrão (a conta da loja). É o "cancelar" da tela.
   if (!opcaoId) {

@@ -34,10 +34,11 @@ export function normaliza(texto) {
 // A chave em si é lida do cadastro na hora (conta ou chave do fornecedor), não da
 // cópia gravada na configuração: corrigir a chave vale sem reescolher o destino.
 //
-// Cache curto de 60s de propósito: o dono troca mais de uma vez no dia e a próxima
-// pergunta de PIX já tem que receber a chave nova. 60s é o atraso máximo;
-// reiniciar o bot (pm2 restart) zera o cache na hora.
-const TTL_PIX_MS = 60 * 1000
+// Cache curto de 10s de propósito: o dono troca a chave mais de uma vez no dia e a
+// próxima pergunta de PIX já tem que receber a chave nova. 10s é o atraso máximo
+// (era 60s, e nesse minuto saía a chave antiga para o cliente); reiniciar o bot
+// (pm2 restart) zera o cache na hora.
+const TTL_PIX_MS = 10 * 1000
 const cachePix = new Map() // slug -> { chave, titular, em, origem }
 const avisoContaDuplicada = new Map()
 

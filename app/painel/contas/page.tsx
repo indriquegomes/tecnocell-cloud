@@ -95,7 +95,7 @@ export default async function ContasPage({
       <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
         <div className="flex items-center gap-2">
           <h3 className="text-sm font-semibold text-gray-700">PIX do dia — é esta chave que o bot manda no WhatsApp</h3>
-          <Dica texto="O bot de cada loja manda para o cliente a chave escolhida aqui. Troque quantas vezes precisar no dia (folha, fornecedor, conta da loja). Vale em até 1 minuto." />
+          <Dica texto="O bot de cada loja manda para o cliente a chave escolhida aqui. Troque quantas vezes precisar no dia (folha, fornecedor, conta da loja). Vale em até 10 segundos. É uma escolha só por loja: se outra pessoa trocar enquanto esta tela estiver aberta, o salvar é recusado e pede para recarregar." />
         </div>
         {okPix && <div className="mt-3 rounded-lg border border-green-200 bg-green-50 px-3 py-2 text-sm text-green-700">PIX do dia salvo.</div>}
         {erroPix && <div className="mt-3 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">{erroPix}</div>}
@@ -106,6 +106,9 @@ export default async function ContasPage({
             return (
               <form key={l.id} action={salvarPixDoDia} className="space-y-2 rounded-xl border border-gray-200 p-4">
                 <input type="hidden" name="loja_id" value={l.id} />
+                {/* Versão que esta tela está vendo: se outra pessoa trocar enquanto
+                    ela está aberta, o salvar é recusado em vez de desfazer a troca. */}
+                <input type="hidden" name="versao" value={atual?.atualizado_em ?? ''} />
                 <p className="text-sm font-bold text-gray-800">{l.nome}</p>
                 <p className="text-[11px] leading-snug text-gray-500">
                   {atual

@@ -9,6 +9,7 @@ import { contaDaForma } from '@/lib/conta-da-forma'
 import { ehCompensacao } from '@/lib/formas-pagamento'
 import { validarEntradaLancamento, ehCategoriaAceita, erroCategoriaSoReceita } from '@/lib/validacao-lancamento'
 import { abaterNaDivida } from '@/lib/abater-divida'
+import { lerPixDoDia, conflitoPixDoDia } from '@/lib/pix-do-dia-bot'
 import { planejarEstornoNota } from '@/lib/estorno-abatimento'
 import { pessoaIdPorNome } from '@/lib/pessoa-por-nome'
 import { inicioDoMes, fimDoMes, salarioJaCoberto } from '@/lib/folha'
@@ -1068,7 +1069,8 @@ export async function sugerirFinanceiro(
 // ---------------------------------------------------------------------------
 export async function mandarPixDoDiaParaTitulo(
   lancamentoId: string,
-): Promise<{ ok: boolean; erro: string | null; rotulo?: string }> {
+  versaoNaTela = '',
+): Promise<{ ok: boolean; erro: string | null; rotulo?: string; antes?: string | null }> {
   const usuario = await requirePermissao('financeiro')
   const supabase = await createServiceClient()
 
@@ -1080,6 +1082,15 @@ export async function mandarPixDoDiaParaTitulo(
   if (l.status !== 'pendente') return { ok: false, erro: 'Esta conta não está pendente.' }
   if (!l.loja_id) return { ok: false, erro: 'Conta sem loja: não sei de qual loja é o PIX do dia.' }
   if (!l.pessoa_id) return { ok: false, erro: 'A conta não tem fornecedor cadastrado. Cadastre o fornecedor antes.' }
+
+  // A tela manda a versão que estava vendo: se outra pessoa trocou o PIX do dia
+  // desta loja enquanto ela estava aberta, apontar para este título desfaria a
+  // troca dela sem ninguém ver (mesma trava da tela Contas).
+  const escolhaAtual = (await lerPixDoDia(supabase, [l.loja_id]))[l.loja_id] ?? null
+  const conflito = conflitoPixDoDia(escolhaAtual, versaoNaTela)
+  if (conflito) return { ok: false, erro: conflito }
+  // O que estava valendo antes, para a pessoa ver o que acabou de substituir.
+  const antes = escolhaAtual ? `${escolhaAtual.chave ?? '—'}${escolhaAtual.rotulo ? ` (${escolhaAtual.rotulo})` : ''}` : null
 
   const [{ data: pessoa }, { data: chaves }] = await Promise.all([
     supabase.from('pessoas').select('nome, chave_pix').eq('id', l.pessoa_id).maybeSingle(),
@@ -1124,5 +1135,5 @@ export async function mandarPixDoDiaParaTitulo(
   await logAtividade('pix_do_dia.mandar_para_titulo', { rotulo, chave, loja_id: l.loja_id, lancamento_id: l.id }, usuario)
   revalidatePath('/painel/contas')
   revalidatePath('/painel/financeiro')
-  return { ok: true, erro: null, rotulo }
+  return { ok: true, erro: null, rotulo, antes }
 }

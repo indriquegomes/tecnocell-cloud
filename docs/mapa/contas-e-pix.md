@@ -69,3 +69,27 @@ conferência (não erro): aquele dinheiro entrou no caixa do dia do Pix. Caso re
 
 Nada é escondido e nada é removido da soma: comprovante que não for explicado continua
 aparecendo como diferença para o dono conferir no Telegram.
+
+## A chave que o bot manda ao cliente ("PIX do dia")
+
+É **uma escolha por loja**, em `configuracoes` chave `pix_do_dia:<loja_id>` — não existe
+cópia por login, por turno ou por vendedor (telas: Financeiro → Contas → cartão "PIX do
+dia"; e o botão "PIX do dia para esta conta" na linha da conta a pagar). Consequência
+direta: quem salvar por último manda, e todos veem a mesma escolha.
+
+Duas travas, as duas obrigatórias:
+
+- **Trava de versão** (`conflitoPixDoDia`, `lib/pix-do-dia-bot.ts`): a tela manda junto o
+  `atualizado_em` que estava vendo. Se outra pessoa trocou nesse meio-tempo, a gravação é
+  **recusada** com o recado de quem trocou, quando e para qual chave — em vez de desfazer a
+  troca dela em silêncio (era o defeito da tela parada: o seletor velho + "Salvar" devolvia
+  a chave antiga, e o cliente passava a receber o PIX da conta errada). ponytail: conferir e
+  gravar são duas idas ao banco, então dois envios no mesmo instante ainda podem passar os
+  dois; o pior caso é recarregar e salvar de novo.
+- **Cache do bot**: 10 segundos por loja (`TTL_PIX_MS` em `bot-whatsapp/lib/respostas.mjs`)
+  — era 60s, e nesse minuto o cliente recebia a chave antiga. `pm2 restart tecnocell-bot`
+  zera o cache.
+
+O fechamento do caixa **não lê essa configuração**: ele classifica o comprovante por quem
+recebeu (`pix-destinos`), então trocar o PIX do dia não mexe em abatimento nem em rastro já
+gravado.

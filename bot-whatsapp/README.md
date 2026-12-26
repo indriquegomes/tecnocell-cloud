@@ -46,8 +46,13 @@ fornecedor cadastradas (ex.: H2O). Escolhe, salva, e o bot de **cada** loja pass
 mandar aquela chave. A tela mostra qual está valendo e quem trocou, quando.
 Escolher "conta da loja (padrão)" apaga a escolha e volta ao comportamento antigo.
 
-Vale em até **60 segundos** (cache do bot). Quer na hora? `pm2 restart tecnocell-bot`
+Vale em até **10 segundos** (cache do bot). Quer na hora? `pm2 restart tecnocell-bot`
 (ou `tecnocell-bot-teresopolis`).
+
+Só uma pessoa troca o PIX do dia, e quem for trocar recarrega a tela antes: é uma
+escolha só por loja, não uma por login. Quem salvar por último manda. A tela manda
+junto a versão que estava vendo — se outra pessoa trocou enquanto ela estava aberta,
+o salvar é **recusado** com o recado de quem trocou, quando e para qual chave.
 
 A escolha fica em `configuracoes`, chave `pix_do_dia:<loja_id>` — sem migration.
 A chave em si é lida do cadastro na hora de responder, então corrigir a chave da

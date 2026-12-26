@@ -119,6 +119,28 @@ export async function opcoesPixDoDia(
   return resultado
 }
 
+// Trava de versão do "PIX do dia": a tela manda a versão que estava vendo
+// (`atualizado_em` da escolha). Se outra pessoa trocou nesse meio-tempo, gravar
+// seria desfazer a troca dela sem ninguém perceber — então a gravação é recusada
+// com o recado de quem trocou, quando e para qual chave.
+//
+// ponytail: conferir e gravar são duas idas ao banco, então dois envios no mesmo
+// instante (milissegundo) ainda podem passar os dois. O teto é barato: no pior
+// caso a pessoa recarrega a tela e salva de novo. Upgrade: update condicional
+// (`... .eq('valor->>atualizado_em', versao)` e insert quando ainda não existe).
+export function conflitoPixDoDia(atual: PixDoDia | null, versaoNaTela: string): string | null {
+  if ((atual?.atualizado_em ?? '') === (versaoNaTela ?? '')) return null
+  const recado = 'O PIX do dia desta loja já foi trocado'
+  if (!atual?.atualizado_em) return `${recado}. Recarregue a tela (F5), confira e salve de novo.`
+  const d = new Date(atual.atualizado_em)
+  const quando = Number.isNaN(d.getTime())
+    ? ''
+    : ` em ${d.toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}`
+  const por = atual.atualizado_por ? ` por ${atual.atualizado_por}` : ''
+  const chave = atual.chave ? ` para a chave ${atual.chave}` : ''
+  return `${recado}${por}${quando}${chave}. Recarregue a tela (F5), confira e salve de novo.`
+}
+
 // Lê o que está escolhido hoje em cada loja (uma consulta para todas).
 export async function lerPixDoDia(supabase: SB, lojaIds: string[]): Promise<Record<string, PixDoDia | null>> {
   const resultado: Record<string, PixDoDia | null> = {}
