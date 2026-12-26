@@ -6,7 +6,38 @@
 >
 > Regras do projeto: `AGENTS.md`. Como o sistema funciona: `docs/mapa/`.
 
-**Última atualização:** 26/12/2026 (manhã) — **trocar o PIX do dia virou permissão própria,
+**Última atualização:** 26/12/2026 (tarde) — **as duas vendas que saíram sem os 40% da peça
+quebrada foram ajustadas** (Teresópolis). As duas foram fechadas por quem não é master (Marcel
+Eduardo De Azevedo Zampini na #21193 e João Vítor Maximiano França na #21282) e a trava de
+custo de `finalizarVenda` recusa peça pelo custo ou abaixo dele para não-master — com 40% o
+preço fica abaixo do custo nas duas. Feito: **#21282** (SHAKURCELL, FRONTAL IPHONE 14 PRO MAX
+PREMIUM OLED DD/AMG, custo 240,00) saiu de R$ 303,00 para **R$ 181,80** (desconto 121,20); o
+fiado já estava quitado em PIX hoje (303,00, 12:57, caixa `b5171201`), então o fiado virou
+181,80 e a sobra de **R$ 121,20 virou CRÉDITO do cliente** em Teresópolis (movimento de caixa
+de 121,20 em PIX no lugar, para o PIX do dia continuar somando os R$ 303,00 que o cliente
+mandou). **#21193** (LOJA CAMPISTA (William Fernandes de Moraes ), FRONTAL IPHONE 14 PRO MAX
+PREMIUM INCELL JK, custo 145,51) saiu de R$ 199,00 para **R$ 119,40** (desconto 79,60); o
+fiado estava pendente, ninguém pagou, então só desceu — sem crédito. `itens_venda` NÃO mudou
+(preço cheio, `desconto_item` 0, `total_item` = preço), porque a RPC grava sempre assim e o
+desconto mora em `vendas.desconto`. Backup e DESFAZER em
+`docs/registros-banco/2026-12/backup-desconto-40-vendas-21282-21193-2026-12-26T17-47-22-157Z.json`.
+**Fica de dever:** (1) **o benefício da 2ª peça nunca registrou uso** — `beneficios_segunda_peca.
+produto_id` nasceu `uuid` e `produtos.id` é TEXT (id do SIGE): todo insert morria calado
+(o PDV chama com `void ... .catch(() => {})`), `beneficioJaUsado` nunca achava uso anterior e
+**qualquer cliente podia repetir os 40% sem senha do gerente**. Migration pronta (falta colar no
+SQL Editor): `supabase/migrations/2026-12-26-beneficio-segunda-peca-produto-id-texto.sql`;
+no ajuste das duas vendas o carimbo foi gravado com `produto_id` nulo; (2) se alguém clicar
+**"Desfazer"** no fiado #21282, tem que apagar à mão o movimento de R$ 121,20 e estornar o
+crédito de R$ 121,20 — o desfazer só cuida da baixa de 181,80; (3) o total vendido do Z
+Report do caixa de 24/12 (já fechado) passa a mostrar R$ 200,80 a menos, porque o Z recalcula
+de `vendas.total` (a gaveta não muda: as duas vendas são fiado). Invariantes de banco
+conferidas (`npm run verificar:banco`): nenhuma falha nova. As que aparecem são antigas e não
+tocam este ajuste — chave Pix repetida em titular diferente, compra de mercadoria sobrando em
+"Vendas", valor pago acima do valor (linha de 20/10 da INOVA), pagamento de venda órfão e
+comprovante na chave da IG FRANCA (todos em `comprovantes_pix`/`pagamentos_venda`, tabelas que
+este ajuste não escreveu).
+
+**Histórico:** 26/12/2026 (manhã) — **trocar o PIX do dia virou permissão própria,
 só de master e Gerente**. Ordem do dono: "tira de todos e deixa somente pra gerente e master".
 Antes bastava ter o módulo `financeiro` — oito pessoas podiam apontar a chave que o bot do
 WhatsApp manda ao cliente. Agora existe a permissão **`pix_do_dia`** no catálogo

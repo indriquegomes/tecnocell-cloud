@@ -1,0 +1,194 @@
+{
+ "feitoEm": "2026-12-26T17:47:22.157Z",
+ "pedido": "Desconto de 40% (peça quebrada) nas vendas #21282 (SHAKURCELL) e #21193 (LOJA CAMPISTA) — Teresópolis",
+ "antes": {
+  "vendas": [
+   {
+    "id": "d4196d1f-22f6-48f5-8d41-067d63fd15ce",
+    "data": "2026-12-24T19:34:06.367055+00:00",
+    "total": 303,
+    "desconto": 0,
+    "forma_pagamento_id": "63de417be94e938cc171c865",
+    "pessoa_id": "640b32e6866ec3e2ceb2396a",
+    "status": "concluida",
+    "observacoes": null,
+    "created_at": "2026-12-24T19:34:06.367055+00:00",
+    "numero": 21282,
+    "vendedor_id": "4156cc59-40bc-423f-9cfb-8cba467825f3",
+    "vendedor_nome": "João Vítor Maximiano França",
+    "deposito_id": "63e4dc8ede713ef765366d69",
+    "caixa_id": "eee5706c-e45c-4489-9d76-d036d74a28c3",
+    "motivo_cancelamento": null,
+    "ml_order_id": null,
+    "ml_conexao_id": null,
+    "tipo_entrega": "retirada",
+    "endereco_entrega": null,
+    "rota_entrega": null,
+    "horario_entrega": null,
+    "entregue_em": null,
+    "entregue_por": null,
+    "uso_interno": false,
+    "origem": "app"
+   },
+   {
+    "id": "53b37689-75ac-447a-b637-0e54d182133e",
+    "data": "2026-12-24T13:43:10.425528+00:00",
+    "total": 199,
+    "desconto": 0,
+    "forma_pagamento_id": "63de417be94e938cc171c865",
+    "pessoa_id": "63fdeca9547cd7b7871132f6",
+    "status": "concluida",
+    "observacoes": null,
+    "created_at": "2026-12-24T13:43:10.425528+00:00",
+    "numero": 21193,
+    "vendedor_id": "fa7ddd83-815c-46c3-924f-d5f02787482b",
+    "vendedor_nome": "Marcel Eduardo De Azevedo Zampini",
+    "deposito_id": "63e4dc8ede713ef765366d69",
+    "caixa_id": "eee5706c-e45c-4489-9d76-d036d74a28c3",
+    "motivo_cancelamento": null,
+    "ml_order_id": null,
+    "ml_conexao_id": null,
+    "tipo_entrega": "retirada",
+    "endereco_entrega": null,
+    "rota_entrega": null,
+    "horario_entrega": null,
+    "entregue_em": null,
+    "entregue_por": null,
+    "uso_interno": false,
+    "origem": "app"
+   }
+  ],
+  "pagamentos": [
+   {
+    "id": "940e2574-c1c0-495d-b356-c95a5eacdcb9",
+    "venda_id": "d4196d1f-22f6-48f5-8d41-067d63fd15ce",
+    "forma_pagamento_id": "63de417be94e938cc171c865",
+    "valor": 303,
+    "taxa": 0,
+    "maquina": null,
+    "parcelas": 1,
+    "status": "pendente",
+    "created_at": "2026-12-24T19:34:06.367055+00:00"
+   },
+   {
+    "id": "fa205e55-225d-46fa-8855-4366bd549a3e",
+    "venda_id": "53b37689-75ac-447a-b637-0e54d182133e",
+    "forma_pagamento_id": "63de417be94e938cc171c865",
+    "valor": 199,
+    "taxa": 0,
+    "maquina": null,
+    "parcelas": 1,
+    "status": "pendente",
+    "created_at": "2026-12-24T13:43:10.425528+00:00"
+   }
+  ],
+  "lancamentos": [
+   {
+    "id": "476b4634-76f6-40ee-b21b-20918ced049c",
+    "codigo": null,
+    "descricao": "A Receber — Fiado #21282",
+    "valor": 303,
+    "data_competencia": "2026-12-24T00:00:00+00:00",
+    "data_vencimento": "2026-12-24T00:00:00+00:00",
+    "data_pagamento": "2026-12-26T15:57:04.552258+00:00",
+    "tipo": "receber",
+    "status": "pago",
+    "forma_pagamento": "PIX",
+    "pessoa_nome": "SHAKURCELL",
+    "created_at": "2026-12-24T19:34:06.367055+00:00",
+    "updated_at": "2026-12-26T15:57:04.552258+00:00",
+    "venda_id": "d4196d1f-22f6-48f5-8d41-067d63fd15ce",
+    "valor_pago": 303,
+    "historico_pagamentos": [
+     {
+      "data": "2026-12-26T15:57:04.552258+00:00",
+      "forma": "PIX",
+      "valor": 303
+     }
+    ],
+    "conta_id": "46f729d4-7456-431f-823b-60283533d67b",
+    "categoria": "Combinado na entrega",
+    "pessoa_id": "640b32e6866ec3e2ceb2396a",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "comprovante_url": null,
+    "devolucao_id": null,
+    "subcategoria": null,
+    "criado_por": null
+   },
+   {
+    "id": "8e962d00-8757-480c-8491-a6e04e4a8ffc",
+    "codigo": null,
+    "descricao": "A Receber — Fiado #21193",
+    "valor": 199,
+    "data_competencia": "2026-12-24T00:00:00+00:00",
+    "data_vencimento": "2026-12-24T00:00:00+00:00",
+    "data_pagamento": null,
+    "tipo": "receber",
+    "status": "pendente",
+    "forma_pagamento": null,
+    "pessoa_nome": "LOJA CAMPISTA (William Fernandes de Moraes )",
+    "created_at": "2026-12-24T13:43:10.425528+00:00",
+    "updated_at": "2026-12-24T13:43:10.425528+00:00",
+    "venda_id": "53b37689-75ac-447a-b637-0e54d182133e",
+    "valor_pago": 0,
+    "historico_pagamentos": [],
+    "conta_id": null,
+    "categoria": "Fiado (a receber)",
+    "pessoa_id": "63fdeca9547cd7b7871132f6",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "comprovante_url": null,
+    "devolucao_id": null,
+    "subcategoria": null,
+    "criado_por": null
+   }
+  ],
+  "movimentos": [
+   {
+    "id": "f39fca17-300d-442b-b1e9-cfcd87cab834",
+    "caixa_id": "b5171201-f5e4-4308-9205-f9dde7744169",
+    "tipo": "recebimento",
+    "motivo": "Fiado recebido — SHAKURCELL",
+    "forma_pagamento": "PIX",
+    "valor": 303,
+    "created_at": "2026-12-26T15:57:04.552258+00:00",
+    "lancamento_id": "476b4634-76f6-40ee-b21b-20918ced049c",
+    "origem": "pdv"
+   }
+  ],
+  "itens": [
+   {
+    "id": "df1d13e3-5f2e-4ef5-910c-744bacb33fdf",
+    "venda_id": "d4196d1f-22f6-48f5-8d41-067d63fd15ce",
+    "produto_id": "67816b81b8641a6133a20031",
+    "quantidade": 1,
+    "preco_unitario": 303,
+    "desconto_item": 0,
+    "total_item": 303,
+    "nome": null,
+    "custo_unitario": 240,
+    "brinde": false
+   },
+   {
+    "id": "086c97cf-22b4-4858-8a7a-f98e1bf7f1f1",
+    "venda_id": "53b37689-75ac-447a-b637-0e54d182133e",
+    "produto_id": "689514805751f67fe354e1e7",
+    "quantidade": 1,
+    "preco_unitario": 199,
+    "desconto_item": 0,
+    "total_item": 199,
+    "nome": null,
+    "custo_unitario": 145.51,
+    "brinde": false
+   }
+  ]
+ },
+ "criados": {
+  "movimento_sobra_21282": "232ff629-474c-4cdf-8ce6-5175aa1e0074",
+  "credito_21282": "28558a40-0125-482a-a242-b08ff436cbad",
+  "beneficios": [
+   "d27def8e-a41f-415b-84de-ab46a70b7c32",
+   "99cfdd61-63ae-442e-9125-1739f11bec36"
+  ]
+ },
+ "DESFAZER": "delete from movimentos_caixa where id = '232ff629-474c-4cdf-8ce6-5175aa1e0074';\ndelete from creditos_clientes where id = '28558a40-0125-482a-a242-b08ff436cbad';\ndelete from beneficios_segunda_peca where id in ('d27def8e-a41f-415b-84de-ab46a70b7c32','99cfdd61-63ae-442e-9125-1739f11bec36');\nupdate vendas set total = 303, desconto = 0, observacoes = null where id = 'd4196d1f-22f6-48f5-8d41-067d63fd15ce';\nupdate vendas set total = 199, desconto = 0, observacoes = null where id = '53b37689-75ac-447a-b637-0e54d182133e';\nupdate pagamentos_venda set valor = 303 where id = '940e2574-c1c0-495d-b356-c95a5eacdcb9';\nupdate pagamentos_venda set valor = 199 where id = 'fa205e55-225d-46fa-8855-4366bd549a3e';\nupdate lancamentos set valor = 303, valor_pago = 303, historico_pagamentos = '[{\"data\":\"2026-12-26T15:57:04.552258+00:00\",\"forma\":\"PIX\",\"valor\":303}]'::jsonb where id = '476b4634-76f6-40ee-b21b-20918ced049c';\nupdate lancamentos set valor = 199, valor_pago = 0, historico_pagamentos = '[]'::jsonb where id = '8e962d00-8757-480c-8491-a6e04e4a8ffc';\nupdate movimentos_caixa set valor = 303 where id = 'f39fca17-300d-442b-b1e9-cfcd87cab834';"
+}
