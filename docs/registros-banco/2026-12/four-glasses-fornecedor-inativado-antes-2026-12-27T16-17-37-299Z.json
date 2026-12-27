@@ -1,0 +1,12 @@
+{
+  "quando": "2026-12-27T16:17:37.300Z",
+  "pessoa": {
+    "id": "8e6021fd-9d14-455e-8242-ff046ec3aa33",
+    "nome": "FOUR GLASSES COMERCIO LTDA",
+    "ativo": true,
+    "tipo": "fornecedor",
+    "cpf_cnpj": "70.132.111/0001-37",
+    "chave_pix": "70.132.111/0001-37",
+    "observacoes": null
+  }
+}
