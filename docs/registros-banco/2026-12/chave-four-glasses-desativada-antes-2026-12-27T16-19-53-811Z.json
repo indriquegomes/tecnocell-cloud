@@ -1,0 +1,13 @@
+{
+  "quando": "2026-12-27T16:19:54.327Z",
+  "chave": {
+    "id": "b95d43f7-ea0c-4326-9f9a-ed97f916e300",
+    "pessoa_id": "8e6021fd-9d14-455e-8242-ff046ec3aa33",
+    "chave": "70.132.111/0001-37",
+    "tipo": "CNPJ",
+    "favorecido": "FOUR GLASSES COMERCIO LTDA",
+    "banco": null,
+    "ativo": true,
+    "created_at": "2026-12-12T14:54:58.703898+00:00"
+  }
+}
