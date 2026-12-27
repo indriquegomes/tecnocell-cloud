@@ -122,7 +122,9 @@ export default async function ComissaoPage({ searchParams }: { searchParams: Pro
     supabase.from('lancamentos').select('pessoa_nome, loja_id, valor, data_vencimento, categoria')
       .eq('tipo', 'pagar').eq('categoria', 'Comissão').gte('data_vencimento', `${mesSeguinte}-01`).lt('data_vencimento', fimDoSeguinte).range(from, to))
 
-  const linhas = lojasList.map((loja) => {
+  // Só entra na tela a loja que tem escada cadastrada no mês (`metas_comissao:<mês>`).
+  // Loja fora da escada não tem meta nem comissão — mostrar a linha zerada só confunde.
+  const linhas = lojasList.filter((l) => metas.lojas[l.id]).map((loja) => {
     const escada = metas.lojas[loja.id]
     const faixas: [string, number][] = escada
       ? [['Granada', Number(escada.granada)], ['Esmeralda', Number(escada.esmeralda)], ['Diamante', Number(escada.diamante)], ['Joalheria', Number(escada.joalheria)]]

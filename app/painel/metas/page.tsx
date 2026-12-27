@@ -13,15 +13,21 @@ export default async function MetasPage({ searchParams }: { searchParams: Promis
   const params = await searchParams
   const supabase = await createServiceClient()
 
-  const [{ data: lojas }, { data: metas }, { data: faixas }] = await Promise.all([
+  const [{ data: lojas }, { data: metas }, { data: faixas }, { data: cfgTime }] = await Promise.all([
     supabase.from('lojas').select('id, nome').order('nome'),
     supabase.from('metas').select('id, loja_id, rotulo, data_inicio, data_fim, dias_uteis, ativo, pessoas').order('data_inicio', { ascending: false }),
     supabase.from('metas_faixas').select('meta_id, nome, valor, premio, ordem').order('ordem'),
+    supabase.from('configuracoes').select('valor').eq('chave', 'time_comissao').maybeSingle(),
   ])
-  const nomeLoja = Object.fromEntries((lojas ?? []).map((l) => [l.id, l.nome]))
+  // Meta é da loja e é dividida pelo time dela: loja sem time em `time_comissao` não
+  // tem meta nem comissão, então não aparece nem na lista nem no formulário.
+  const time = ((cfgTime?.valor ?? {}) as Record<string, string[]>)
+  const lojasComTime = (lojas ?? []).filter((l) => (time[l.id] ?? []).filter(Boolean).length > 0)
+  const metasVisiveis = (metas ?? []).filter((m) => lojasComTime.some((l) => l.id === m.loja_id))
+  const nomeLoja = Object.fromEntries(lojasComTime.map((l) => [l.id, l.nome]))
   const faixasDe = (id: string) => (faixas ?? []).filter((f) => f.meta_id === id)
 
-  const editando = params.editar ? (metas ?? []).find((m) => m.id === params.editar) : undefined
+  const editando = params.editar ? (metasVisiveis).find((m) => m.id === params.editar) : undefined
   const editandoFull = editando
     ? { ...editando, faixas: faixasDe(editando.id).map((f) => ({ nome: f.nome, valor: Number(f.valor), premio: Number(f.premio) })) }
     : undefined
@@ -36,10 +42,10 @@ export default async function MetasPage({ searchParams }: { searchParams: Promis
 
       {/* Lista */}
       <div className="space-y-3">
-        {(metas ?? []).length === 0 ? (
+        {metasVisiveis.length === 0 ? (
           <EmptyState icon={<IconTarget className="h-6 w-6" />} title="Nenhuma meta ainda"
             description="Crie a primeira meta abaixo pra aparecer no dashboard das meninas." />
-        ) : (metas ?? []).map((m) => (
+        ) : metasVisiveis.map((m) => (
           <div key={m.id} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
             <div className="min-w-0">
               <div className="flex items-center gap-2">
@@ -65,7 +71,7 @@ export default async function MetasPage({ searchParams }: { searchParams: Promis
       </div>
 
       {/* Form */}
-      <MetasForm lojas={lojas ?? []} editando={editandoFull} />
+      <MetasForm lojas={lojasComTime} editando={editandoFull} />
     </div>
   )
 }

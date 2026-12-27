@@ -28,12 +28,14 @@ const inicio = `${MES}-01`
 const fim = mm === 12 ? `${ano + 1}-01-01` : `${ano}-${String(mm + 1).padStart(2, '0')}-01`
 const proxMes = fim.slice(0, 7)
 
-// Quem divide em cada loja (edite aqui quando o time mudar)
 const PET = 'e41aa9ea-820d-44d2-a04a-2e4efc8b0946'
 const TERE = '81791d01-dc4a-485c-bbb8-f2b4cda6731c'
-const TIME = {
-  [PET]: ['Brunna Furtado Gonçalves', 'Maria Eduarda Kappler da Silva', 'Mariana Vila Real Castelli'],
-  [TERE]: ['Leticia de Oliveira Amaro', 'Rodrigo Carvalho de Rezende Junior', 'Vitória Ranyelle de Paiva Silva'],
+// O time de cada loja sai de configuracoes (time_comissao:<mês>, senão time_comissao),
+// a mesma fonte da tela Financeiro → Comissão — lista fixa aqui divergia da tela.
+async function timeDoMes() {
+  const { data: doMes } = await sb.from('configuracoes').select('valor').eq('chave', `time_comissao:${MES}`).maybeSingle()
+  const { data: base } = await sb.from('configuracoes').select('valor').eq('chave', 'time_comissao').maybeSingle()
+  return (doMes?.valor ?? base?.valor ?? {})
 }
 
 async function tudo(q) {
@@ -74,6 +76,7 @@ for (const d of devolucoes) {
 
 console.log(`\n=== ${MES} — conferência de meta e comissão\n`)
 const esperado = {}
+const times = await timeDoMes()
 for (const loja of [PET, TERE]) {
   const escada = metas.lojas[loja]
   // Loja fora da escada do mês não tem meta nem comissão (Teresópolis saiu em dez/2026).
@@ -84,8 +87,9 @@ for (const loja of [PET, TERE]) {
   const proxima = faixas.find(([, alvo]) => bruto[loja] < Number(alvo))
   const valorMeta = batida ? Number(batida[1]) * pct[batida[0]] : 0
   const valorComissao = Math.round((bruto[loja] - dev[loja]) * metas.comissao * 100) / 100
-  const time = TIME[loja]
+  const time = times[loja] ?? []
   const nomeLoja = loja === PET ? 'Petrópolis' : 'Teresópolis'
+  if (!time.length) { console.log(`${nomeLoja}: sem time cadastrado neste mês — fora do cálculo.\n`); continue }
 
   console.log(`${nomeLoja}  (${time.length} vendedoras)`)
   console.log(`  venda bruta .......... ${money(bruto[loja])}`)

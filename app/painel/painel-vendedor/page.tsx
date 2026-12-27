@@ -72,7 +72,7 @@ export default async function PainelVendedorPage({
       time,
       porPessoa: time > 0 ? Math.round((comissao / time) * 100) / 100 : 0,
     }
-  }).sort((a, b) => b.comissao - a.comissao)
+  }).filter((c) => c.time > 0).sort((a, b) => b.comissao - a.comissao)
   // Metas pessoais não entram aqui: a meta é da loja. O painel por vendedor mostra
   // só o que cada pessoa atendeu (histórico), não meta nem comissão individual.
   const todasVendas = vendas ?? []

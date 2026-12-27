@@ -809,7 +809,7 @@ export default async function RelatoriosPage({
         time: pessoas,
         porPessoa: pessoas > 0 ? Math.round((comissao / pessoas) * 100) / 100 : 0,
       }
-    }).sort((a, b) => b.comissao - a.comissao)
+    }).filter((c) => c.time > 0).sort((a, b) => b.comissao - a.comissao)
     totalComissao = comissoesLoja.reduce((s, c) => s + c.comissao, 0)
     totalTime = comissoesLoja.reduce((s, c) => s + c.time, 0)
   }

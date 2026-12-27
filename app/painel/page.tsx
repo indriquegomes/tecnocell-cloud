@@ -241,13 +241,13 @@ export default async function DashboardPage({
 
   const minhaLojaId = (meuPerfil as { pdv_loja_id?: string | null } | null)?.pdv_loja_id
   const minhaMetaNome = minhaLojaId ? nomeLoja[minhaLojaId] : null
-  // só mostra "a meta dela" quando sabemos a loja (pdv_loja_id). Senão, mostra
-  // todas (não chuta Petrópolis pra quem pode ser de Teresópolis).
+  // só mostra "a meta dela" quando sabemos a loja (pdv_loja_id). Loja conhecida sem meta
+  // no mês não cai na meta da outra loja; quem não tem loja definida vê a primeira.
   const minhaMeta = (minhaMetaNome && metasWidgets.find((m) => m.loja === minhaMetaNome)) || null
 
   // Card de meta do gerente (visão não-master): barra de progresso amigável.
   // Alvo = maior faixa da meta (topo); % = faturado ÷ topo. Próxima faixa = o que falta bater.
-  const metaTopo = minhaMeta ?? metasWidgets[0] ?? null
+  const metaTopo = minhaLojaId ? minhaMeta : (metasWidgets[0] ?? null)
   const metaTopoFaixas = metaTopo ? [...metaTopo.faixas].sort((a, b) => a.valor - b.valor) : []
   const metaTopoValor = metaTopoFaixas[metaTopoFaixas.length - 1]?.valor ?? 0
   const metaTopoFat = metaTopo?.faturamento ?? 0
