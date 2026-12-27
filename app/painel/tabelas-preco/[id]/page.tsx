@@ -37,6 +37,21 @@ export default async function TabelaPrecoDetalhe({
         Tabelas de Preço
       </Link>
 
+      {/* PDF que vai para o cliente: escolhe as categorias, imprime ou salva.
+          Tabela de custo não vira papel de cliente. */}
+      {!tabela.usa_preco_custo && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-gray-200 bg-white px-4 py-3 shadow-sm">
+          <div>
+            <div className="text-sm font-semibold text-gray-800">Tabela em PDF para o cliente</div>
+            <div className="text-xs text-gray-500">Só preço de venda ({tabela.nome.trim()}), agrupado por categoria. Sem custo e sem margem.</div>
+          </div>
+          <Link href={`/painel/tabelas-preco/${id}/pdf`} target="_blank"
+            className="rounded-lg bg-[#1B6CA8] px-4 py-1.5 text-sm font-semibold text-white hover:bg-[#155a8a] transition">
+            ⬇️ Gerar PDF
+          </Link>
+        </div>
+      )}
+
       {/* Vigência */}
       {tabela.usa_preco_custo ? <div className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-800">🔒 Custos sincronizados automaticamente pelo cadastro dos produtos.</div> : <form action={atualizarVigencia.bind(null, id)} className="flex flex-wrap items-end gap-3 rounded-xl border border-gray-200 bg-white px-4 py-3 shadow-sm">
         <span className="text-xs font-semibold uppercase tracking-wide text-gray-400 self-center">Vigência</span>

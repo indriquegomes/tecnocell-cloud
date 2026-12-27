@@ -25,6 +25,20 @@ const CLIENTS = [
   { id: '6418ce84556dfab2e1cfe1c9', nome: 'TRICELL MR - MR CELL' },
 ]
 
+// periodo opcional (inclusive), fuso de Sao Paulo:
+//   node scripts/export-tricell-pecas.mjs 2026-11-01 2026-11-30
+const diaSeguinte = (d) => {
+  const dt = new Date(d + 'T12:00:00-03:00')
+  dt.setDate(dt.getDate() + 1)
+  const y = dt.getFullYear()
+  const m = String(dt.getMonth() + 1).padStart(2, '0')
+  const day = String(dt.getDate()).padStart(2, '0')
+  return `${y}-${m}-${day}`
+}
+const [, , argInicio, argFim] = process.argv
+const inicio = argInicio ? `${argInicio}T00:00:00-03:00` : null
+const fimExcl = argFim ? `${diaSeguinte(argFim)}T00:00:00-03:00` : null
+
 const diaSP = (iso) => {
   if (!iso) return ''
   const d = new Date(iso)
@@ -48,9 +62,13 @@ async function fetchAll(fn) {
 }
 
 async function clienteDados(cliente) {
-  // vendas concluídas do cliente
-  const vendas = await fetchAll((from, to) =>
-    sb.from('vendas').select('id, numero, data').eq('pessoa_id', cliente.id).eq('status', 'concluida').order('data', { ascending: true }).range(from, to))
+  // vendas concluídas do cliente (janela de data se informada)
+  const vendas = await fetchAll((from, to) => {
+    let q = sb.from('vendas').select('id, numero, data').eq('pessoa_id', cliente.id).eq('status', 'concluida')
+    if (inicio) q = q.gte('data', inicio)
+    if (fimExcl) q = q.lt('data', fimExcl)
+    return q.order('data', { ascending: true }).range(from, to)
+  })
   const vendaIds = vendas.map(v => v.id)
 
   const itens = []
