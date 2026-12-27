@@ -1,0 +1,15 @@
+{
+  "quando": "2026-12-27T14:35:03.397Z",
+  "linhas": [
+    {
+      "id": "02309fac-2de2-4deb-bd28-aba075fcbb30",
+      "valor": 278.61,
+      "status": "pendente",
+      "categoria": "Comissão",
+      "pessoa_nome": "Rodrigo Carvalho de Rezende Junior",
+      "descricao": "Comissão 0,5% — outubro/2026 — Rodrigo Carvalho de Rezende Junior (em aberto: será reprecificada após as devoluções; pagamento em 20/12)",
+      "data_vencimento": "2026-12-20T00:00:00+00:00",
+      "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c"
+    }
+  ]
+}
