@@ -1,6 +1,6 @@
 {
   "mes": "2026-12",
-  "gerado_em": "2026-12-27T14:27:34.882Z",
+  "gerado_em": "2026-12-27T18:40:30.982Z",
   "janela": {
     "de": "2026-12-01",
     "ate": "2027-01-01"
@@ -11,8 +11,8 @@
       "dinheiroEntrou": 41853.98,
       "fiadoCobrado": 133872.68,
       "compras": 147158.4,
-      "despesas": 172802.52,
-      "despesasDinheiro": 0.03,
+      "despesas": 191201.62,
+      "despesasDinheiro": 11799.13,
       "porForma": {
         "PIX": 47662.05,
         "Dinheiro": 7369.51,
@@ -21,16 +21,16 @@
         "Débito PagBank": 632.3,
         "Crédito PagBank": 224
       },
-      "resultado": -128533.88,
-      "dinheiroEmMaos": 41853.95
+      "resultado": -146932.98,
+      "dinheiroEmMaos": 30054.85
     },
     "Teresópolis": {
       "entradas": 29360.32,
       "dinheiroEntrou": 30419.12,
       "fiadoCobrado": 119691.34,
       "compras": 132818.88,
-      "despesas": 118293.67,
-      "despesasDinheiro": 358,
+      "despesas": 129491.67,
+      "despesasDinheiro": 9556,
       "porForma": {
         "Dinheiro": 4436.2,
         "PIX": 23055.32,
@@ -39,8 +39,8 @@
         "Pagamento Cartão Crédito": 550,
         "Débito PagBank": 460.8
       },
-      "resultado": -102060.89,
-      "dinheiroEmMaos": 30061.12
+      "resultado": -113258.89,
+      "dinheiroEmMaos": 20863.12
     }
   },
   "caixas": [
@@ -536,13 +536,15 @@
     }
   },
   "despesas_por_categoria": {
-    "Mercadoria": 191164.46,
+    "Mercadoria": 212161.56,
     "Vale crédito usado": 39325.68,
     "Salários": 22411.08,
     "Retirada do sócio": 16300,
+    "Pró-labore": 6000,
     "despesas loja": 4880.43,
     "Perda": 3665.91,
     "Impostos": 2728.87,
+    "Aluguel": 2600,
     "motoboy": 2361,
     "Gastos em São Paulo": 2139.57,
     "Desconto concedido": 2021.76,
@@ -560,8 +562,8 @@
     "Sangria / Retirada": 60.06
   },
   "contas_a_pagar_aberto": {
-    "total": 227424.87,
-    "notas": 127
+    "total": 291738.75,
+    "notas": 106
   },
   "fiado_aberto": {
     "total": 39083.81,

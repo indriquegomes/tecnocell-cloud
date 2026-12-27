@@ -1,26 +1,17 @@
-import { createServiceClient, fetchAll } from '@/lib/supabase/server'
 import { formatBRL } from '@/lib/utils'
+import { calcularComissaoDoMes } from '@/lib/comissao-mes'
 import { FinanceiroTabs } from '../FinanceiroTabs'
 import { BotaoLancarComissao } from './BotaoLancarComissao'
 
 // COMISSÃO DO MÊS — a conta inteira numa tela.
 //
-// Regra do dono (02-03/11/2026), em duas partes:
-//   META     = % da faixa batida, conferida na VENDA BRUTA da loja. Paga no 5º dia útil.
-//   COMISSÃO = 0,5% da venda bruta MENOS as devoluções do mês. Paga no dia 20.
-// Cada loja divide com as vendedoras dela, em partes iguais.
-// As escadas ficam em `configuracoes`, chave `metas_comissao:<AAAA-MM>`.
-// O time de cada loja fica em `configuracoes`, chave `time_comissao`.
-//
-// O PERCENTUAL DA COMISSÃO é UM SÓ, e mora em Configurações (`pdv.comissao_percentual`,
-// digitado como 0,5 = meio por cento). Ele já era usado pelo Painel do vendedor e pelo
-// relatório de comissão; aqui ele passou a valer também. Antes esta tela lia um
-// `comissao` próprio dentro do JSON de metas (0.005), então mudar em Configurações não
-// mudava a comissão — dois lugares com o mesmo número. O JSON fica só como reserva,
-// para mês antigo gravado antes desta unificação.
-
-type Escada = { granada: number; esmeralda: number; diamante: number; joalheria: number }
-type Metas = { percentuais: Record<string, number>; comissao: number; lojas: Record<string, Escada> }
+// O CÁLCULO mora em lib/comissao-mes.ts: um lugar só, usado por esta tela e pelo aviso
+// de pagamento da meta. Regra do dono:
+//   META     = % da faixa batida, conferida na VENDA BRUTA da loja. Paga no último dia do mês.
+//   COMISSÃO = % de Configurações (pdv.comissao_percentual, 0,5) sobre a venda bruta
+//              MENOS as devoluções do mês. Paga no dia 20 do mês seguinte, depois das trocas.
+// Cada loja divide com as vendedoras dela, em partes iguais. Loja fora da escada do mês
+// (ou sem time cadastrado) não aparece — Teresópolis está fora desde 12/2026.
 
 function nomeMes(mes: string) {
   const [ano, m] = mes.split('-').map(Number)
@@ -28,62 +19,13 @@ function nomeMes(mes: string) {
   return `${nomes[m - 1]}/${ano}`
 }
 
-// 5º dia útil do mês seguinte (conta sábado, porque a loja abre sábado) e o dia 20.
-// Se o dia 20 cair em domingo ou feriado, paga no dia útil anterior — em 2026 o
-// dia 20/11 é feriado (Consciência Negra) e o Pix não sai.
-function datasDePagamento(mes: string) {
-  const [ano, m] = mes.split('-').map(Number)
-  const proxAno = m === 12 ? ano + 1 : ano
-  const proxMes = m === 12 ? 1 : m + 1
-  const feriados = new Set([`${proxAno}-11-02`, `${proxAno}-11-15`, `${proxAno}-11-20`, `${proxAno}-12-25`, `${proxAno}-01-01`])
-  const ehUtil = (iso: string, domingoFora = true) => {
-    const d = new Date(`${iso}T12:00:00Z`)
-    const semana = d.getUTCDay()
-    if (domingoFora && semana === 0) return false
-    return !feriados.has(iso)
-  }
-  const uteis: string[] = []
-  for (let dia = 1; dia <= 20 && uteis.length < 5; dia++) {
-    const iso = `${proxAno}-${String(proxMes).padStart(2, '0')}-${String(dia).padStart(2, '0')}`
-    if (ehUtil(iso)) uteis.push(iso)
-  }
-  let dia20 = `${proxAno}-${String(proxMes).padStart(2, '0')}-20`
-  for (let dia = 20; dia >= 15; dia--) {
-    const iso = `${proxAno}-${String(proxMes).padStart(2, '0')}-${String(dia).padStart(2, '0')}`
-    if (ehUtil(iso)) { dia20 = iso; break }
-  }
-  return { meta: uteis[4] ?? `${proxAno}-${String(proxMes).padStart(2, '0')}-07`, dia20 }
-}
-
 export default async function ComissaoPage({ searchParams }: { searchParams: Promise<{ mes?: string }> }) {
   const { mes: mesPedido } = await searchParams
   const hoje = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' })
   const mes = /^\d{4}-\d{2}$/.test(mesPedido ?? '') ? mesPedido! : hoje.slice(0, 7)
-  const [ano, mm] = mes.split('-').map(Number)
-  const inicio = `${mes}-01`
-  const proxMes = mm === 12 ? `${ano + 1}-01-01` : `${ano}-${String(mm + 1).padStart(2, '0')}-01`
-  const mesSeguinte = proxMes.slice(0, 7)
-  const datas = datasDePagamento(mes)
+  const dados = await calcularComissaoDoMes(mes)
 
-  const supabase = await createServiceClient()
-  const [{ data: lojas }, { data: cfgMetas }, { data: cfgTimeMes }, { data: cfgTime }, { data: cfgPdv }] = await Promise.all([
-    supabase.from('lojas').select('id, nome').eq('ativa', true).order('nome'),
-    supabase.from('configuracoes').select('valor').eq('chave', `metas_comissao:${mes}`).maybeSingle(),
-    // Time do MÊS (quem entrou ou saiu no meio do ano não pode mudar mês já fechado)
-    supabase.from('configuracoes').select('valor').eq('chave', `time_comissao:${mes}`).maybeSingle(),
-    supabase.from('configuracoes').select('valor').eq('chave', 'time_comissao').maybeSingle(),
-    // % única da comissão (tela Configurações). 0,5 digitado = meio por cento.
-    supabase.from('configuracoes').select('valor').eq('chave', 'pdv').maybeSingle(),
-  ])
-  const metas = (cfgMetas?.valor ?? null) as Metas | null
-  // Time do mês quando existir; senão o time geral (vale para mês sem lista própria).
-  const time = ((cfgTimeMes?.valor ?? cfgTime?.valor ?? {}) as Record<string, string[]>)
-  const pctConfig = Number((cfgPdv?.valor as { comissao_percentual?: number } | null)?.comissao_percentual ?? 0)
-  // Fração usada na conta: a de Configurações quando existir; senão a do JSON de metas.
-  const comissaoFracao = pctConfig > 0 ? pctConfig / 100 : Number(metas?.comissao ?? 0)
-  const lojasList = (lojas ?? []) as { id: string; nome: string }[]
-
-  if (!metas) {
+  if (!dados) {
     return (
       <div className="space-y-4">
         <h2 className="text-2xl font-bold text-gray-900">Comissão do mês</h2>
@@ -96,50 +38,7 @@ export default async function ComissaoPage({ searchParams }: { searchParams: Pro
     )
   }
 
-  const { data: deps } = await supabase.from('depositos').select('id, loja_id')
-  const lojaDoDep = new Map((deps ?? []).map((d) => [d.id, d.loja_id as string | null]))
-  const vendas = await fetchAll<{ id: string; total: number | null; deposito_id: string }>((from, to) =>
-    supabase.from('vendas').select('id, total, deposito_id').gte('data', inicio).lt('data', proxMes).eq('status', 'concluida').range(from, to))
-  const bruto: Record<string, number> = {}
-  const lojaDaVenda = new Map<string, string | null>()
-  for (const v of vendas) {
-    const loja = lojaDoDep.get(v.deposito_id) ?? null
-    lojaDaVenda.set(v.id, loja)
-    if (!loja) continue
-    bruto[loja] = (bruto[loja] ?? 0) + Number(v.total ?? 0)
-  }
-  const devolucoes = await fetchAll<{ venda_id: string; valor_total: number | null }>((from, to) =>
-    supabase.from('devolucoes').select('venda_id, valor_total').range(from, to))
-  const devolvido: Record<string, number> = {}
-  for (const d of devolucoes) {
-    const loja = lojaDaVenda.get(d.venda_id)
-    if (!loja) continue
-    devolvido[loja] = (devolvido[loja] ?? 0) + Number(d.valor_total ?? 0)
-  }
-  const [anoSeg, mesSeg] = mesSeguinte.split('-').map(Number)
-  const fimDoSeguinte = mesSeg === 12 ? `${anoSeg + 1}-01-01` : `${anoSeg}-${String(mesSeg + 1).padStart(2, '0')}-01`
-  const lancados = await fetchAll<{ pessoa_nome: string | null; loja_id: string | null; valor: number | null; data_vencimento: string | null; categoria: string | null }>((from, to) =>
-    supabase.from('lancamentos').select('pessoa_nome, loja_id, valor, data_vencimento, categoria')
-      .eq('tipo', 'pagar').eq('categoria', 'Comissão').gte('data_vencimento', `${mesSeguinte}-01`).lt('data_vencimento', fimDoSeguinte).range(from, to))
-
-  // Só entra na tela a loja que tem escada cadastrada no mês (`metas_comissao:<mês>`).
-  // Loja fora da escada não tem meta nem comissão — mostrar a linha zerada só confunde.
-  const linhas = lojasList.filter((l) => metas.lojas[l.id]).map((loja) => {
-    const escada = metas.lojas[loja.id]
-    const faixas: [string, number][] = escada
-      ? [['Granada', Number(escada.granada)], ['Esmeralda', Number(escada.esmeralda)], ['Diamante', Number(escada.diamante)], ['Joalheria', Number(escada.joalheria)]]
-      : []
-    const vendaBruta = bruto[loja.id] ?? 0
-    const batida = faixas.filter(([, alvo]) => vendaBruta >= alvo).pop()
-    const proxima = faixas.find(([, alvo]) => vendaBruta < alvo)
-    const valorMeta = batida ? Math.round(batida[1] * (metas.percentuais[batida[0].toLowerCase()] ?? 0) * 100) / 100 : 0
-    const valorComissao = Math.round((vendaBruta - (devolvido[loja.id] ?? 0)) * comissaoFracao * 100) / 100
-    const vendedoras = (time[loja.id] ?? []).filter(Boolean)
-    const metaCada = vendedoras.length ? Math.round((valorMeta / vendedoras.length) * 100) / 100 : 0
-    const comissaoCada = vendedoras.length ? Math.round((valorComissao / vendedoras.length) * 100) / 100 : 0
-    const jaLancado = lancados.filter((l) => l.loja_id === loja.id)
-    return { loja, vendaBruta, devolvido: devolvido[loja.id] ?? 0, batida, proxima, valorMeta, valorComissao, vendedoras, metaCada, comissaoCada, jaLancado }
-  })
+  const { metas, comissaoFracao, datas, linhas, lancados, mesSeguinte } = dados
 
   const fmt = (v: number) => formatBRL(v)
   const totalMeta = linhas.reduce((s, l) => s + l.valorMeta, 0)
@@ -251,7 +150,7 @@ export default async function ComissaoPage({ searchParams }: { searchParams: Pro
                 Meta vence {datas.meta.split('-').reverse().join('/')} · comissão vence {datas.dia20.split('-').reverse().join('/')}.
                 A comissão é provisória até o dia 20 — devolução de venda do mês reduz o valor.
               </p>
-              <BotaoLancarComissao lojaId={l.loja.id} mes={mes} vendedoras={l.vendedoras} metaCada={l.metaCada} comissaoCada={l.comissaoCada} jaLancado={l.jaLancado.length > 0} rotuloMeta={l.batida?.[0] ?? null} />
+              <BotaoLancarComissao lojaId={l.loja.id} mes={mes} vendedoras={l.vendedoras} metaCada={l.metaCada} comissaoCada={l.comissaoCada} jaLancado={l.jaLancado.length > 0} rotuloMeta={l.batida?.[0] ?? null} vencMeta={datas.meta} vencComissao={datas.dia20} />
             </div>
           </div>
         </div>

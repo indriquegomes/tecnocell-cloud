@@ -1,0 +1,2 @@
+-- Devolve o campo "comissao" dentro de metas_comissao:2026-12 (o percentual oficial e o de Configuracoes).
+update configuracoes set valor = '{"lojas":{"e41aa9ea-820d-44d2-a04a-2e4efc8b0946":{"granada":250000,"diamante":295000,"esmeralda":270000,"joalheria":320000}},"comissao":0.005,"percentuais":{"granada":0.001,"diamante":0.005,"esmeralda":0.003,"joalheria":0.01},"atualizado_em":"2026-12-27T18:30:53.251Z"}'::jsonb where chave = 'metas_comissao:2026-12';

@@ -17,7 +17,10 @@ export async function lancarComissaoDoMes(formData: FormData): Promise<void> {
 
   const [ano, mm] = mes.split('-').map(Number)
   const proxMes = mm === 12 ? `${ano + 1}-01` : `${ano}-${String(mm + 1).padStart(2, '0')}`
-  const vencMeta = String(formData.get('venc_meta') ?? `${proxMes}-07`)
+  // Sem data no formulário: meta no último dia do próprio mês (regra do dono) e
+  // comissão no dia 20 do mês seguinte, que é depois das trocas.
+  const ultimoDiaDoMes = new Date(ano, mm, 0).getDate()
+  const vencMeta = String(formData.get('venc_meta') ?? `${mes}-${String(ultimoDiaDoMes).padStart(2, '0')}`)
   const vencComissao = String(formData.get('venc_comissao') ?? `${proxMes}-20`)
 
   const nomes = String(formData.get('vendedoras') ?? '').split('|').map((n) => n.trim()).filter(Boolean)

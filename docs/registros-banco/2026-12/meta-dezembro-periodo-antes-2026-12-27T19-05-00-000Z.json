@@ -1,0 +1,24 @@
+{
+ "antes": {
+  "id": "0d6cb0ae-4b5a-4860-98c8-6f3824412948",
+  "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+  "rotulo": "Metas de Dezembro",
+  "data_inicio": "2026-12-01",
+  "data_fim": "2027-01-02",
+  "dias_uteis": 26,
+  "ativo": true,
+  "created_at": "2026-12-14T12:42:50.387209+00:00",
+  "pessoas": 4
+ },
+ "depois": {
+  "id": "0d6cb0ae-4b5a-4860-98c8-6f3824412948",
+  "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+  "rotulo": "Metas de Dezembro",
+  "data_inicio": "2026-12-01",
+  "data_fim": "2026-12-31",
+  "dias_uteis": 26,
+  "ativo": true,
+  "created_at": "2026-12-14T12:42:50.387209+00:00",
+  "pessoas": 4
+ }
+}

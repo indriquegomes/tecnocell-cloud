@@ -9,6 +9,7 @@ import { createServiceClient, permissoesEfetivas, configAcesso } from '@/lib/sup
 import { permissaoPorRota, temPermissao, temAlgumaPermissao } from '@/lib/permissoes'
 import { acessoBloqueado } from '@/lib/acesso'
 import { lojasDoUsuario } from '@/lib/lojas-usuario'
+import { formatBRL } from '@/lib/utils'
 import { lembretesDeCaixa, HORARIOS_PADRAO, type HorariosCaixa, type Lembrete as AvisoCaixa } from '@/lib/lembrete-caixa'
 import { pendentesDeHoje, hojeSP, diasAtras, type Lembrete, type LembretePendente } from '@/lib/lembretes'
 
@@ -97,7 +98,7 @@ export default async function PainelLayout({ children }: { children: React.React
         podePdv ? supabase.from('caixas').select('id, aberto_em, loja_id').eq('status', 'aberto') : Promise.resolve({ data: [] }),
         podePdv ? supabase.from('configuracoes').select('valor').eq('chave', 'pdv').maybeSingle() : Promise.resolve({ data: null }),
         podePdv ? supabase.from('lojas').select('id, nome') : Promise.resolve({ data: [] }),
-        supabase.from('lembretes').select('id, titulo, descricao, perfil_id, cargo_id, hora, dias, ativo, tipo, valor, chave_pix').eq('ativo', true),
+        supabase.from('lembretes').select('id, titulo, descricao, perfil_id, cargo_id, hora, dias, ativo, tipo, valor, chave_pix, dia_mes, valor_auto').eq('ativo', true),
         // 7 dias: o lembrete de PAGAMENTO fica pendente até ser marcado, então o
         // "feito" pode ser de ontem (salário de sexta marcado no sábado).
         supabase.from('lembretes_feitos').select('lembrete_id, perfil_id, feito_em, data').gte('data', diasAtras(hoje, 7)),
@@ -130,6 +131,32 @@ export default async function PainelLayout({ children }: { children: React.React
         new Date(),
         isMaster,
       )
+
+      // Aviso de pagamento com VALOR CALCULADO (valor_auto = 'meta_do_mes'): o número sai
+      // da mesma conta da tela Financeiro → Comissão. É só para mostrar — o `valor` gravado
+      // no lembrete continua nulo, então marcar como pago não lança nada por conta própria
+      // (o lançamento é o da tela). Só roda quando o aviso está pendente de fato.
+      const auto = new Map(
+        ((lembretesRes.data ?? []) as unknown as { id: string; valor_auto: string | null }[])
+          .filter((l) => l.valor_auto === 'meta_do_mes').map((l) => [l.id, l.valor_auto]),
+      )
+      if (auto.size && rotinas.some((r) => auto.has(r.id))) {
+        try {
+          const { calcularComissaoDoMes } = await import('@/lib/comissao-mes')
+          const doMes = await calcularComissaoDoMes(hoje.slice(0, 7))
+          const linhas = doMes?.linhas ?? []
+          const total = linhas.reduce((s, l) => s + l.valorMeta, 0)
+          const detalhe = linhas
+            .filter((l) => l.valorMeta > 0)
+            .map((l) => `${l.loja.nome}: ${formatBRL(l.valorMeta)} (${formatBRL(l.metaCada)} × ${l.vendedoras.length})`)
+            .join(' · ')
+          for (const r of rotinas) {
+            if (!auto.has(r.id)) continue
+            r.valor = total > 0 ? total : null
+            if (detalhe) r.descricao = `${r.descricao ? r.descricao + ' ' : ''}Meta do mês: ${detalhe}.`
+          }
+        } catch {}
+      }
 
       if (perguntasRes.count) {
         badges['/painel/integracoes/mercado-livre/perguntas'] = perguntasRes.count

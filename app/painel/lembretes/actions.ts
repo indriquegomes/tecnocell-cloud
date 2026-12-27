@@ -23,10 +23,13 @@ export async function salvarLembrete(_prev: ActionState, fd: FormData): Promise<
     const titulo = (fd.get('titulo') as string ?? '').trim()
     const hora = (fd.get('hora') as string ?? '').trim()
     const dias = diasDoForm(fd)
+    // Dia do mês (mensal): 31 = último dia do mês. Vazio = segue por dia da semana.
+    const diaMesRaw = ((fd.get('dia_mes') as string) ?? '').trim()
+    const dia_mes = diaMesRaw ? Math.min(31, Math.max(1, Number(diaMesRaw) || 0)) || null : null
 
     if (!titulo) return { ok: false, message: 'Escreva o que precisa ser feito.' }
     if (!hora) return { ok: false, message: 'Informe o horário.' }
-    if (dias.length === 0) return { ok: false, message: 'Escolha pelo menos um dia da semana.' }
+    if (dias.length === 0 && !dia_mes) return { ok: false, message: 'Escolha pelo menos um dia da semana, ou um dia do mês.' }
 
     // "para" vem como "perfil:<id>" | "cargo:<id>" | "todos"
     const para = (fd.get('para') as string) ?? 'todos'
@@ -46,6 +49,7 @@ export async function salvarLembrete(_prev: ActionState, fd: FormData): Promise<
       cargo_id,
       hora,
       dias,
+      dia_mes,
       tipo,
       valor,
       chave_pix,

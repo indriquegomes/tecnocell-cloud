@@ -26,6 +26,8 @@ interface Lembrete {
   tipo: string
   valor: number | null
   chave_pix: string | null
+  dia_mes?: number | null
+  valor_auto?: string | null
 }
 interface Pessoa { id: string; nome: string }
 interface Feito { lembrete_id: string; perfil_id: string | null; feito_em: string; comprovante_url?: string | null }
@@ -265,7 +267,7 @@ function Formulario({
             <p className="mt-1 text-xs text-gray-400">O aviso aparece a partir deste horário.</p>
           </div>
           <div>
-            <label className="mb-1.5 block text-sm font-medium text-gray-700">Dias da semana <span className="text-red-500">*</span></label>
+            <label className="mb-1.5 block text-sm font-medium text-gray-700">Dias da semana</label>
             <div className="flex gap-1">
               {DIAS_LABEL.map((d, i) => (
                 <button key={i} type="button" onClick={() => toggleDia(i)}
@@ -278,6 +280,15 @@ function Formulario({
             </div>
             {dias.map((d) => <input key={d} type="hidden" name="dias" value={d} />)}
           </div>
+        </div>
+
+        <div>
+          <label className="mb-1.5 block text-sm font-medium text-gray-700">Dia do mês (opcional)</label>
+          <input name="dia_mes" type="number" min={1} max={31} defaultValue={lembrete?.dia_mes ?? ''}
+            placeholder="31" className="field sm:max-w-[160px]" />
+          <p className="mt-1 text-xs text-gray-400">
+            Pra aviso mensal. Escreva 31 pra cair sempre no último dia do mês. Preenchendo aqui, os dias da semana não valem.
+          </p>
         </div>
 
         <label className="flex items-center gap-2 text-sm text-gray-700">

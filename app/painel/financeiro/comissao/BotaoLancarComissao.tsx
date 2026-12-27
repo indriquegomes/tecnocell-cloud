@@ -13,6 +13,8 @@ export function BotaoLancarComissao({
   comissaoCada,
   jaLancado,
   rotuloMeta,
+  vencMeta,
+  vencComissao,
 }: {
   lojaId: string
   mes: string
@@ -21,6 +23,8 @@ export function BotaoLancarComissao({
   comissaoCada: number
   jaLancado: boolean
   rotuloMeta: string | null
+  vencMeta: string
+  vencComissao: string
 }) {
   const [enviando, setEnviando] = useState(false)
   const [erro, setErro] = useState('')
@@ -50,6 +54,8 @@ export function BotaoLancarComissao({
       fd.set('meta_cada', String(metaCada))
       fd.set('comissao_cada', String(comissaoCada))
       if (rotuloMeta) fd.set('rotulo_meta', rotuloMeta)
+      fd.set('venc_meta', vencMeta)
+      fd.set('venc_comissao', vencComissao)
       const { lancarComissaoDoMes } = await import('./actions')
       await lancarComissaoDoMes(fd)
       window.location.reload()

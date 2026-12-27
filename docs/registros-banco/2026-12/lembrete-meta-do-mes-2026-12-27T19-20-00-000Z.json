@@ -1,0 +1,20 @@
+{
+ "criado": {
+  "id": "09a5ea73-cde0-4a36-ad4f-55aebda61cb5",
+  "titulo": "Pagamento: Meta do mês",
+  "descricao": "Ultimo dia do mes. Depois de fechar o caixa do dia: abrir Financeiro > Comissao, ver a faixa batida, clicar em Lancar (a meta vence no ultimo dia do proprio mes) e marcar como pago no mesmo dia. A comissao de 0,5% so e paga no dia 20 do mes seguinte, depois das trocas.",
+  "perfil_id": "53431729-852e-4a55-8168-e1241b756407",
+  "cargo_id": null,
+  "hora": "19:00:00",
+  "dias": [
+   4
+  ],
+  "ativo": true,
+  "criado_por": "53431729-852e-4a55-8168-e1241b756407",
+  "created_at": "2026-12-27T19:33:33.687141+00:00",
+  "updated_at": "2026-12-27T19:33:33.687141+00:00",
+  "tipo": "pagamento",
+  "valor": null,
+  "chave_pix": null
+ }
+}

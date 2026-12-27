@@ -56,6 +56,13 @@ if (erroCfg || !cfg) {
 }
 const metas = cfg.valor
 
+// O percentual oficial é o de Configurações (pdv.comissao_percentual) — a mesma fonte
+// da tela. O campo `comissao` dentro do JSON de metas é só reserva para mês sem ele.
+const { data: cfgPdv } = await sb.from('configuracoes').select('valor').eq('chave', 'pdv').maybeSingle()
+const pctConfig = Number(cfgPdv?.valor?.comissao_percentual ?? 0)
+const fracaoComissao = pctConfig > 0 ? pctConfig / 100 : Number(metas.comissao ?? 0)
+if (!(fracaoComissao > 0)) { console.error('Sem percentual de comissão: defina em Configurações → Comissão das vendedoras (%).'); process.exit(1) }
+
 const { data: deps } = await sb.from('depositos').select('id, loja_id')
 const lojaDoDep = new Map((deps ?? []).map((d) => [d.id, d.loja_id]))
 
@@ -86,7 +93,7 @@ for (const loja of [PET, TERE]) {
   const batida = faixas.filter(([, alvo]) => bruto[loja] >= Number(alvo)).pop()
   const proxima = faixas.find(([, alvo]) => bruto[loja] < Number(alvo))
   const valorMeta = batida ? Number(batida[1]) * pct[batida[0]] : 0
-  const valorComissao = Math.round((bruto[loja] - dev[loja]) * metas.comissao * 100) / 100
+  const valorComissao = Math.round((bruto[loja] - dev[loja]) * fracaoComissao * 100) / 100
   const time = times[loja] ?? []
   const nomeLoja = loja === PET ? 'Petrópolis' : 'Teresópolis'
   if (!time.length) { console.log(`${nomeLoja}: sem time cadastrado neste mês — fora do cálculo.\n`); continue }
