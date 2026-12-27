@@ -137,10 +137,12 @@ export default async function UsuariosPage() {
 
   // Funcionário pertence às lojas em lojas_permitidas (vazio = master/dono).
   // Quem tem as DUAS (gerente geral) aparece nas duas — pdv_loja_id é só o padrão.
+  // Desligado (ativo = false) não aparece na lista: ex-funcionário não é usuário do app.
   const lojasDe = (u: (typeof usuarios)[number]) => u.lojasPermitidas
-  const usuariosFiltrados = (todas || !ativa?.id)
+  const usuariosFiltrados = ((todas || !ativa?.id)
     ? usuarios
     : usuarios.filter((u) => u.isMaster || lojasDe(u).length === 0 || lojasDe(u).includes(ativa.id))
+  ).filter((u) => u.ativo || u.isMaster)
 
   return <UsuariosClient usuarios={usuariosFiltrados} cargos={cargos} lojas={lojas} depositos={depositos} tabelas={tabelas} />
 }

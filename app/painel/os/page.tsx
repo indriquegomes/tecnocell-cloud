@@ -16,7 +16,8 @@ export default async function OSPage({
       .select('id, numero, pessoa_nome, pessoa_id, aparelho:equipamento, modelo, imei:serial_imei, problema:defeito_relatado, observacoes, status, total, custo, tecnico_nome, previsao_entrega, recebido_em, forma_recebimento, created_at')
       .order('created_at', { ascending: false })
       .limit(200),
-    supabase.from('perfis').select('id, nome').not('nome', 'is', null).order('nome'),
+    // Técnico só entre quem está ativo: desligado não aparece na lista.
+    supabase.from('perfis').select('id, nome').eq('ativo', true).not('nome', 'is', null).order('nome'),
     supabase.from('checklists_modelo').select('id, nome').eq('ativo', true).order('nome'),
     supabase.from('lojas').select('id, nome').order('nome'),
     // marketplace (Mercado Livre) fica de fora: é dinheiro que o marketplace já
