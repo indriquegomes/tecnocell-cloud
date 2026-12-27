@@ -1,0 +1,155 @@
+{
+  "quando": "2026-12-27T15:59:59.766Z",
+  "linhas": [
+    {
+      "id": "6c5306ff-0583-481f-b421-9706510ad1e1",
+      "valor": 4845,
+      "valor_pago": 0,
+      "status": "pendente",
+      "descricao": "COMPRA MERCADORIA - NOTA 146",
+      "data_vencimento": "2026-12-09T00:00:00+00:00",
+      "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+      "pessoa_nome": "ACESSORIOS FABIO"
+    },
+    {
+      "id": "22b9e0b4-8211-4986-9074-a140915b165c",
+      "valor": 3145,
+      "valor_pago": 0,
+      "status": "pendente",
+      "descricao": "COMPRA MERCADORIA - NOTA 145",
+      "data_vencimento": "2026-12-09T00:00:00+00:00",
+      "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+      "pessoa_nome": "ACESSORIOS FABIO"
+    },
+    {
+      "id": "5036ae9c-4d2f-4c53-a77a-a92a009b6ed9",
+      "valor": 3482.5,
+      "valor_pago": 0,
+      "status": "pendente",
+      "descricao": "COMPRA MERCADORIA - NOTA 161",
+      "data_vencimento": "2026-12-21T00:00:00+00:00",
+      "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+      "pessoa_nome": "ACESSORIOS FABIO"
+    },
+    {
+      "id": "be79960e-1743-4382-8ea8-f1fe3e475163",
+      "valor": 2345.5,
+      "valor_pago": 0,
+      "status": "pendente",
+      "descricao": "COMPRA MERCADORIA - NOTA 168",
+      "data_vencimento": "2026-12-21T00:00:00+00:00",
+      "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+      "pessoa_nome": "ACESSORIOS FABIO"
+    },
+    {
+      "id": "d9d7b6f3-97c2-4461-bb86-91f692f59750",
+      "valor": 1308,
+      "valor_pago": 0,
+      "status": "pendente",
+      "descricao": "COMPRA MERCADORIA - NOTA 157",
+      "data_vencimento": "2026-12-10T00:00:00+00:00",
+      "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+      "pessoa_nome": "ESPECIAIS SAO PAULO"
+    },
+    {
+      "id": "bda830d4-a695-4e87-8798-3fcbc306630e",
+      "valor": 1308,
+      "valor_pago": 0,
+      "status": "pendente",
+      "descricao": "COMPRA MERCADORIA - NOTA 174",
+      "data_vencimento": "2026-12-21T00:00:00+00:00",
+      "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+      "pessoa_nome": "ESPECIAIS SAO PAULO"
+    },
+    {
+      "id": "e3932939-43c3-413d-9af8-41ec34e696df",
+      "valor": 468,
+      "valor_pago": 0,
+      "status": "pendente",
+      "descricao": "COMPRA MERCADORIA - NOTA 173",
+      "data_vencimento": "2026-12-21T00:00:00+00:00",
+      "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+      "pessoa_nome": "ESPECIAIS SAO PAULO"
+    },
+    {
+      "id": "a48d69b4-77ff-45b7-ac58-853db38b26e1",
+      "valor": 145,
+      "valor_pago": 0,
+      "status": "pendente",
+      "descricao": "COMPRA MERCADORIA - NOTA 182",
+      "data_vencimento": "2026-12-23T00:00:00+00:00",
+      "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+      "pessoa_nome": "ESPECIAIS SAO PAULO"
+    },
+    {
+      "id": "6af5352a-f1b5-4b76-9bb4-7c05e06f9a45",
+      "valor": 30,
+      "valor_pago": 0,
+      "status": "pendente",
+      "descricao": "COMPRA MERCADORIA - NOTA 184",
+      "data_vencimento": "2026-12-23T00:00:00+00:00",
+      "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+      "pessoa_nome": "ESPECIAIS SAO PAULO"
+    },
+    {
+      "id": "104d373b-9883-45d8-a63d-7315bbd6c8c1",
+      "valor": 258,
+      "valor_pago": 0,
+      "status": "pendente",
+      "descricao": "COMPRA MERCADORIA - NOTA 141",
+      "data_vencimento": "2026-12-09T00:00:00+00:00",
+      "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+      "pessoa_nome": "GHR FERRAMENTAS"
+    },
+    {
+      "id": "75cdd050-c84e-486c-ab9d-18b2e7e67ce0",
+      "valor": 553,
+      "valor_pago": 0,
+      "status": "pendente",
+      "descricao": "COMPRA MERCADORIA - NOTA 142",
+      "data_vencimento": "2026-12-09T00:00:00+00:00",
+      "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+      "pessoa_nome": "GHR FERRAMENTAS"
+    },
+    {
+      "id": "af01285f-3b88-47ef-a27f-02ac3f2af289",
+      "valor": 578,
+      "valor_pago": 0,
+      "status": "pendente",
+      "descricao": "COMPRA MERCADORIA - NOTA 163",
+      "data_vencimento": "2026-12-21T00:00:00+00:00",
+      "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+      "pessoa_nome": "GHR FERRAMENTAS"
+    },
+    {
+      "id": "c6f21177-8234-4c03-a6a8-e5292f12a782",
+      "valor": 699,
+      "valor_pago": 0,
+      "status": "pendente",
+      "descricao": "COMPRA MERCADORIA - NOTA 162",
+      "data_vencimento": "2026-12-21T00:00:00+00:00",
+      "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+      "pessoa_nome": "GHR FERRAMENTAS"
+    },
+    {
+      "id": "02961693-8ef7-4dff-8329-2c2298c9ba51",
+      "valor": 703.5,
+      "valor_pago": 0,
+      "status": "pendente",
+      "descricao": "COMPRA MERCADORIA - NOTA 144",
+      "data_vencimento": "2026-12-09T00:00:00+00:00",
+      "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+      "pessoa_nome": "AMIN PELÍCULAS"
+    },
+    {
+      "id": "01b8c8ec-8fbd-40c0-b1f6-06f17ceaae0e",
+      "valor": 1128.6,
+      "valor_pago": 0,
+      "status": "pendente",
+      "descricao": "COMPRA MERCADORIA - NOTA 143",
+      "data_vencimento": "2026-12-09T00:00:00+00:00",
+      "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+      "pessoa_nome": "AMIN PELÍCULAS"
+    }
+  ]
+}

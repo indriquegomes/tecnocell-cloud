@@ -1,0 +1,27 @@
+{
+  "quando": "2026-12-27T16:00:05.961Z",
+  "linha": {
+    "id": "f3ea9560-06d2-4bce-b9d3-b94417f5bb80",
+    "descricao": "Ajuste de divida com fornecedor — conferencia com a planilha CAIXA DEZ 2026 — INOVA (planilha: R$ 18.547,64)",
+    "valor": 826.79,
+    "tipo": "pagar",
+    "categoria": "Mercadoria",
+    "subcategoria": null,
+    "data_competencia": null,
+    "data_vencimento": "2026-12-27",
+    "forma_pagamento": null,
+    "pessoa_nome": "INOVA",
+    "pessoa_id": "63fcac1fb418e8b1b3a3471e",
+    "conta_id": null,
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "status": "pendente",
+    "data_pagamento": null,
+    "valor_pago": 0,
+    "updated_at": "2026-12-27T16:00:05.959Z"
+  },
+  "inova": {
+    "id": "63fcac1fb418e8b1b3a3471e",
+    "nome": "INOVA",
+    "tipo": "fornecedor"
+  }
+}
