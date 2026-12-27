@@ -1,0 +1,23 @@
+{
+  "motivo": "Fechamento de novembro/2026 fora da tela (equivalente ao botao Fechar mes).",
+  "valor": {
+    "fechado_em": "2026-12-26T21:16:34.057Z",
+    "fechado_por": "Indrique Gomes França",
+    "observacao": "Fechado fora da tela (a pedido do dono) em 26/12/2026. Caixa final = ultimo caixa fechado de novembro (Pet 2.947,30 em 30/11; Tere 508,00 em 01/12 manha). Estoque final = estoque a custo do MOMENTO do fechamento.",
+    "caixa_final": {
+      "e41aa9ea-820d-44d2-a04a-2e4efc8b0946": 2947.3,
+      "81791d01-dc4a-485c-bbb8-f2b4cda6731c": 508
+    },
+    "estoque_final": {
+      "e41aa9ea-820d-44d2-a04a-2e4efc8b0946": {
+        "vitrine": 223776.24,
+        "fundo": 49061.15
+      },
+      "81791d01-dc4a-485c-bbb8-f2b4cda6731c": {
+        "vitrine": 168038.16,
+        "fundo": 18836.97
+      }
+    }
+  },
+  "ts": "2026-12-26T21-16-34-059Z"
+}

@@ -1,0 +1,67 @@
+{
+ "gerado_em": "2026-12-26T19:55:21.583Z",
+ "caixa": {
+  "id": "b5171201-f5e4-4308-9205-f9dde7744169",
+  "status": "aberto",
+  "valor_abertura": 200,
+  "valor_fechamento": null,
+  "obs_abertura": null,
+  "obs_fechamento": null,
+  "usuario_id": null,
+  "aberto_em": "2026-12-26T10:52:42.08406+00:00",
+  "fechado_em": null,
+  "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+  "sige_caixa_id": null,
+  "aberto_por": "4156cc59-40bc-423f-9cfb-8cba467825f3",
+  "pix_resolucao": null
+ },
+ "esperado_antes": "868.20",
+ "pag_21400": [
+  {
+   "id": "24e1741e-315e-42a5-9da5-0dfaff5f6e9a",
+   "venda_id": "e89b7496-6093-4b69-afce-583fcbd41df7",
+   "forma_pagamento_id": "FP003",
+   "valor": 259,
+   "taxa": 0,
+   "maquina": null,
+   "parcelas": 1,
+   "status": "pago",
+   "created_at": "2026-12-26T16:52:33.829773+00:00"
+  },
+  {
+   "id": "08cc53b7-dbdf-4315-aed9-a53bd9cd5403",
+   "venda_id": "e89b7496-6093-4b69-afce-583fcbd41df7",
+   "forma_pagamento_id": "FP001",
+   "valor": 0,
+   "taxa": 0,
+   "maquina": null,
+   "parcelas": 1,
+   "status": "pago",
+   "created_at": "2026-12-26T16:52:33.829773+00:00"
+  }
+ ],
+ "pag_21361": [
+  {
+   "id": "471fa355-9742-4ce7-b458-081bec737601",
+   "venda_id": "d7a41a0a-4413-46cf-b348-e9c29e436d54",
+   "forma_pagamento_id": "FP003",
+   "valor": 94.2,
+   "taxa": 0,
+   "maquina": null,
+   "parcelas": 1,
+   "status": "pago",
+   "created_at": "2026-12-26T15:23:01.335642+00:00"
+  },
+  {
+   "id": "cea07637-9a40-4da4-9352-84aca01e8828",
+   "venda_id": "d7a41a0a-4413-46cf-b348-e9c29e436d54",
+   "forma_pagamento_id": "FP003",
+   "valor": 123.8,
+   "taxa": 0,
+   "maquina": null,
+   "parcelas": 1,
+   "status": "pago",
+   "created_at": "2026-12-26T15:23:01.335642+00:00"
+  }
+ ]
+}

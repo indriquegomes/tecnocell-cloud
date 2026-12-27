@@ -1,0 +1,160 @@
+{
+ "gerado_em": "2026-12-26T21:36:27.994Z",
+ "lancamentos": [
+  {
+   "id": "236aa7cf-e8f2-42a7-b937-8932be81be4e",
+   "codigo": null,
+   "descricao": "PAGANENTO DE MERCADORIA",
+   "valor": 32,
+   "data_competencia": "2026-12-26T00:00:00+00:00",
+   "data_vencimento": "2026-12-26T00:00:00+00:00",
+   "data_pagamento": "2026-12-26T20:25:57.111+00:00",
+   "tipo": "pagar",
+   "status": "pago",
+   "forma_pagamento": "PIX",
+   "pessoa_nome": "INOVA",
+   "created_at": "2026-12-26T20:25:57.14847+00:00",
+   "updated_at": "2026-12-26T20:25:57.111+00:00",
+   "venda_id": null,
+   "valor_pago": 32,
+   "historico_pagamentos": [],
+   "conta_id": "46f729d4-7456-431f-823b-60283533d67b",
+   "categoria": "Mercadoria",
+   "pessoa_id": "63fcac1fb418e8b1b3a3471e",
+   "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+   "comprovante_url": null,
+   "devolucao_id": null,
+   "subcategoria": null,
+   "criado_por": "4b6fe389-0c65-4af9-9dbd-b4f788e2b6c0"
+  },
+  {
+   "id": "0ef2cc84-2b13-42a7-829b-2cb2b8e4b200",
+   "codigo": null,
+   "descricao": "PAGANENTO DE MERCADORIA",
+   "valor": 854,
+   "data_competencia": "2026-12-26T00:00:00+00:00",
+   "data_vencimento": "2026-12-26T00:00:00+00:00",
+   "data_pagamento": "2026-12-26T20:28:19.886+00:00",
+   "tipo": "pagar",
+   "status": "pago",
+   "forma_pagamento": "PIX",
+   "pessoa_nome": "H2O",
+   "created_at": "2026-12-26T20:28:19.912331+00:00",
+   "updated_at": "2026-12-26T20:28:19.886+00:00",
+   "venda_id": null,
+   "valor_pago": 854,
+   "historico_pagamentos": [],
+   "conta_id": "46f729d4-7456-431f-823b-60283533d67b",
+   "categoria": "Mercadoria",
+   "pessoa_id": "698ca68bab433fc39fef7b75",
+   "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+   "comprovante_url": null,
+   "devolucao_id": null,
+   "subcategoria": null,
+   "criado_por": "4b6fe389-0c65-4af9-9dbd-b4f788e2b6c0"
+  }
+ ],
+ "notas": [
+  {
+   "dup": "236aa7cf-e8f2-42a7-b937-8932be81be4e",
+   "nome": "INOVA",
+   "nota": {
+    "id": "inova-rateio-ter-8509ca27-4138-43b5-b21c-a76125a50b4c",
+    "descricao": "INOVA — saldo devedor em 30/10/2026 (dívida total R$ 276.298,88 − pago R$ 240.803,58) (rateio por estoque ACESSÓRIOS: Teresópolis 42,63%) (abateu 2665,00 de pagamento) (abateu 1494,00 de PIX do cliente ao fornecedor) (abateu 3872,70 de PIX do cliente ao fornecedor) (abateu 3872,70 de pagamento) (abateu 20,00 de PIX do cliente ao fornecedor) (abateu 20,00 de pagamento) (abateu 32,00 de pagamento) (abateu 32,00 de pagamento)",
+    "valor": 3123.96,
+    "status": "pendente",
+    "tipo": "pagar",
+    "pessoa_nome": "INOVA",
+    "historico_pagamentos": [
+     {
+      "data": "2026-11-18T12:20:20.209Z",
+      "forma": "pagamento",
+      "valor": 2665,
+      "lancamento_id": "d03d0175-c8da-4b85-bd78-e832ebdae222"
+     },
+     {
+      "data": "2026-12-17T23:47:28.903Z",
+      "forma": "PIX do cliente ao fornecedor",
+      "valor": 1494,
+      "lancamento_id": null
+     },
+     {
+      "data": "2026-12-19T11:04:24.199Z",
+      "forma": "PIX do cliente ao fornecedor",
+      "valor": 3872.7,
+      "lancamento_id": null
+     },
+     {
+      "data": "2026-12-19T11:31:28.444Z",
+      "forma": "pagamento",
+      "valor": 3872.7,
+      "lancamento_id": "e384da31-ab39-4d83-b368-f770ac429972"
+     },
+     {
+      "data": "2026-12-21T21:48:40.788Z",
+      "forma": "PIX do cliente ao fornecedor",
+      "valor": 20,
+      "lancamento_id": null
+     },
+     {
+      "data": "2026-12-21T21:57:48.436Z",
+      "forma": "pagamento",
+      "valor": 20,
+      "lancamento_id": "8eda6482-c9c7-4a97-93fb-2be9a7eabc75"
+     },
+     {
+      "data": "2026-12-26T20:18:13.150Z",
+      "forma": "pagamento",
+      "valor": 32,
+      "caixa_id": null,
+      "lancamento_id": "241c4617-b5f2-4d73-922b-9065dbae34eb"
+     },
+     {
+      "data": "2026-12-26T20:25:57.290Z",
+      "forma": "pagamento",
+      "valor": 32,
+      "caixa_id": null,
+      "lancamento_id": "236aa7cf-e8f2-42a7-b937-8932be81be4e"
+     }
+    ],
+    "data_vencimento": "2026-11-30T00:00:00+00:00"
+   }
+  },
+  {
+   "dup": "0ef2cc84-2b13-42a7-829b-2cb2b8e4b200",
+   "nome": "H2O",
+   "nota": {
+    "id": "ceefb755-2b3f-4aab-81f3-62e71669cc3a",
+    "descricao": "COMPRA MERCADORIA - NOTA 178 (abateu 854,00 de pagamento) (abateu 1094,50 de pagamento) (abateu 5835,80 de PIX do cliente ao fornecedor)",
+    "valor": 36864.7,
+    "status": "pendente",
+    "tipo": "pagar",
+    "pessoa_nome": "H2O",
+    "historico_pagamentos": [
+     {
+      "data": "2026-12-26T20:28:20.080Z",
+      "forma": "pagamento",
+      "valor": 854,
+      "caixa_id": null,
+      "lancamento_id": "0ef2cc84-2b13-42a7-829b-2cb2b8e4b200"
+     },
+     {
+      "data": "2026-12-26T20:32:58.658Z",
+      "forma": "pagamento",
+      "valor": 1094.5,
+      "caixa_id": null,
+      "lancamento_id": "9cce13a0-c5c6-4afe-9246-4c12b64222fa"
+     },
+     {
+      "data": "2026-12-26T20:34:04.285Z",
+      "forma": "PIX do cliente ao fornecedor",
+      "valor": 5835.8,
+      "caixa_id": "b5171201-f5e4-4308-9205-f9dde7744169",
+      "lancamento_id": null
+     }
+    ],
+    "data_vencimento": "2026-12-22T00:00:00+00:00"
+   }
+  }
+ ]
+}

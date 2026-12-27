@@ -1,0 +1,14 @@
+{
+  "id": "64ee28c7-6419-44d8-8a3e-db6e0e4a4cb1",
+  "antes": {
+    "id": "64ee28c7-6419-44d8-8a3e-db6e0e4a4cb1",
+    "pessoa_id": "698ca68bab433fc39fef7b75",
+    "chave": "67.262.680/0001-92",
+    "tipo": "CNPJ",
+    "favorecido": "STOR ONE LTDA",
+    "banco": "Itaú",
+    "ativo": false,
+    "created_at": "2026-11-10T20:29:55.726656+00:00"
+  },
+  "motivo": "chave do fornecedor H2O estava inativa: por isso o H2O nao aparecia no PIX do dia de nenhuma loja"
+}

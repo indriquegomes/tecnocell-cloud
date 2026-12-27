@@ -1,0 +1,22 @@
+{
+  "descricao": "Desfazer devolução fantasma de R$ 10 da atendente (PEDRO MATHIAS SOBREIRA KREISCHER, película). O pix de 10 era pagamento do motoboy, não devolução. Remove devolução/lançamento/item, volta o estoque (5->4) e cria a despesa correta do motoboy.",
+  "data": "2026-12-02T19:06:51.683Z",
+  "remove": {
+    "devolucao": "5aaa50ac-d005-432f-84bc-80739211d353",
+    "lancamento": "6210e393-0dea-4da1-b175-70073e570c24",
+    "item_devolucao": "be033210-1ea0-42c6-9f33-384c8783597d"
+  },
+  "estoque": {
+    "produto": "670fd2448d634535ff787704",
+    "deposito": "63d9054d59a9c829747233d4",
+    "de": 5,
+    "para": 4
+  },
+  "cria": {
+    "descricao": "Motoboy — PEDRO MATHIAS SOBREIRA KREISCHER",
+    "valor": 10,
+    "forma": "pix",
+    "conta": "24bff81f-9728-4e10-9b1b-9aad26a2952d",
+    "loja": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "descricao": "Correção da devolução da venda #16360 (DOUGLAS FRANCISCO DE LIMA, R$ 74): registrada como Vale Crédito, mas o reembolso foi PIX. Troca credito_conta -> pix, apaga o crédito de 74 e cria a conta a pagar de 74.",
+  "data": "2026-12-02T09:28:34.199Z",
+  "apaga_credito": {
+    "id": "ac5a191e-8765-4510-a62b-3b9c6f3e6155",
+    "valor": 74,
+    "pessoa": "DOUGLAS FRANCISCO DE LIMA"
+  },
+  "devolucao": {
+    "id": "724486bd-7e82-408a-baae-a3f5323ce7f2",
+    "antes": "credito_conta",
+    "depois": "pix"
+  },
+  "cria_lancamento": {
+    "descricao": "Devolução — DOUGLAS FRANCISCO DE LIMA",
+    "valor": 74,
+    "forma": "pix",
+    "conta": "24bff81f-9728-4e10-9b1b-9aad26a2952d",
+    "loja": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "devolucao_id": "724486bd-7e82-408a-baae-a3f5323ce7f2"
+  }
+}

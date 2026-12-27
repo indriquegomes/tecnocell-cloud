@@ -1,0 +1,31 @@
+{
+  "quando": "2026-12-04T18:47:53.267Z",
+  "o_que": "bloqueado_venda = true nos clientes abaixo (o PDV recusa a venda; senha de liberação libera)",
+  "desfazer": "update pessoas set bloqueado_venda=false, nao_vender_motivo=null where id='63d91dab59a9c82974728abf';\nupdate pessoas set bloqueado_venda=false, nao_vender_motivo=null where id='68b057593f77b8f3b7a3b0a0';\nupdate pessoas set bloqueado_venda=false, nao_vender_motivo='DEVOLVEU 27,3% DO QUE COMPROU E DEVE R$ 80,00 HÁ 74 DIAS — NÃO VENDER POR ENQUANTO' where id='63d91daa59a9c82974728a5cidpessoa';",
+  "antes": [
+    {
+      "id": "63d91dab59a9c82974728abf",
+      "nome": "ICONE CELULARES",
+      "ativo": true,
+      "nao_vender": false,
+      "nao_vender_motivo": null,
+      "bloqueado_venda": false
+    },
+    {
+      "id": "68b057593f77b8f3b7a3b0a0",
+      "nome": "VIDEO SAT S/C LTDA",
+      "ativo": true,
+      "nao_vender": false,
+      "nao_vender_motivo": null,
+      "bloqueado_venda": false
+    },
+    {
+      "id": "63d91daa59a9c82974728a5cidpessoa",
+      "nome": "DR.CELL",
+      "ativo": true,
+      "nao_vender": true,
+      "nao_vender_motivo": "DEVOLVEU 27,3% DO QUE COMPROU E DEVE R$ 80,00 HÁ 74 DIAS — NÃO VENDER POR ENQUANTO",
+      "bloqueado_venda": false
+    }
+  ]
+}
