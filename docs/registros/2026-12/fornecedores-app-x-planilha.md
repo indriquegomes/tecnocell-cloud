@@ -44,6 +44,31 @@ R$ 85.904,60 no total:
 - ADL Teresópolis: R$ 113,00 e R$ 56,00.
 - ZL Teresópolis: R$ 502,00.
 
+## Cruzamento: PIX de cliente × abatimento no app (dezembro/2026)
+
+PIX de cliente que chegou na loja em dezembro (comprovantes válidos, sem apagado,
+duplicado ou furo): **R$ 261.856,27** em 1.828 comprovantes. Destinos:
+
+- H2O / STOR ONE / STOR O.L.: R$ 148.794,36 (1.063 comprovantes)
+- FOUR GLASSES: R$ 42.545,84 (310)
+- INOVA / ATRATIVA: R$ 11.656,06 (97)
+- contas da loja (J V M FRANCA, 38.216.415, João Vitor): R$ 51.867,42 (332)
+- outros (Fernandes da Silva, Four G C L): R$ 6.992,59 (26)
+
+O que o app deu baixa na dívida em dezembro (abatimento no histórico das notas):
+
+| fornecedor | entrou por PIX do cliente | app abateu | diferença |
+|---|---|---|---|
+| H2O | R$ 148.794,36 | R$ 175.019,68 | app abateu **R$ 26.225,32 a mais** |
+| FOUR GLASSES | R$ 42.545,84 | R$ 11.041,37 | app abateu **R$ 31.504,47 a menos** |
+| INOVA | R$ 11.656,06 | R$ 11.810,85 | R$ 154,79 a mais |
+| ADL | R$ 0,00 | R$ 43.122,64 | **abatimento sem PIX nenhum** |
+| ZL | R$ 0,00 | R$ 11.765,78 | **abatimento sem PIX nenhum** |
+
+Em nenhuma das três contas (PagBank, Teresópolis e Stone) saiu PIX para fornecedor em
+dezembro. Ou seja: o dinheiro de cliente que cobre mercadoria só pode ser o que os
+comprovantes mostram, e é nele que o abatimento tem que caber.
+
 ## O que falta decidir
 
 Os pagamentos que só estão no app dão baixa na dívida sem dinheiro ter saído das contas
