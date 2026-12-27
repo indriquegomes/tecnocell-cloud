@@ -1,0 +1,1 @@
+UPDATE lancamentos SET status='pendente' WHERE id IN ('0c1df8b9-2ffc-441f-864e-49fe3a22682e','e756526b-fce9-4372-a626-030583b3c2c2','1d1a390e-b044-44ec-ae68-2904cf916ee0','681c55c0-65a4-4194-b9b2-993fbf7cf0b4','1503b6e4-5724-4877-b1dc-da7715bc2d64','03959c72-d383-4c07-a524-6a196331c5f2','4de579d8-54e9-44a3-9dfb-80953981befe');

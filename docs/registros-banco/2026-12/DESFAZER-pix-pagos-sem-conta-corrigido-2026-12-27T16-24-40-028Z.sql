@@ -1,0 +1,1 @@
+UPDATE lancamentos SET conta_id = NULL WHERE id IN ('salario-nikollas-2026-11-14','salario-brunna-2026-11-14','salario-isaac-2026-11-14','salario-mariana-2026-11-14','salario-erick-2026-11-14','salario-mariaeduarda-2026-11-14','pagamento-4400f6f8-0f16-4535-bfee-af5b21b94a56-2026-12-19','pagamento-4400f6f8-0f16-4535-bfee-af5b21b94a56-2026-12-26');
