@@ -1,0 +1,125 @@
+{
+  "quando": "2026-12-27T14:27:20.897Z",
+  "casadas": [
+    {
+      "lancto": "a6d47cd8-99b3-429e-a71d-8b9caf71773e",
+      "pessoa": "Brunna Furtado Gonçalves",
+      "valor": 260,
+      "pix": {
+        "dia": "2026-11-04",
+        "desc": "63.999.373 Brunna Furtado Goncalves",
+        "valor": 260
+      }
+    },
+    {
+      "lancto": "9b7d0d97-3796-4e2b-b789-9707b9aae585",
+      "pessoa": "Mariana Vila Real Castelli",
+      "valor": 260,
+      "pix": {
+        "dia": "2026-11-04",
+        "desc": "63.886.068 Mariana Vila Real Castelli",
+        "valor": 260
+      }
+    },
+    {
+      "lancto": "69952ac6-a0be-4a54-830f-ca1d088ed635",
+      "pessoa": "Rodrigo Carvalho de Rezende Junior",
+      "valor": 210,
+      "pix": {
+        "dia": "2026-12-01",
+        "desc": "Rodrigo Carvalho De Rezende Junior",
+        "valor": 210
+      }
+    },
+    {
+      "lancto": "22f1b01b-c7cc-4e27-82cd-f5b2d099c81e",
+      "pessoa": "Maria Eduarda Kappler da Silva",
+      "valor": 260,
+      "pix": {
+        "dia": "2026-11-04",
+        "desc": "64 001 237 Maria Eduada Kappler Da Silva",
+        "valor": 260
+      }
+    },
+    {
+      "lancto": "8df8b93f-9fd6-4652-9a8d-ec0937105980",
+      "pessoa": "Brunna Furtado Gonçalves",
+      "valor": 260,
+      "pix": {
+        "dia": "2026-11-05",
+        "desc": "63.999.373 Brunna Furtado Goncalves",
+        "valor": 260
+      }
+    },
+    {
+      "lancto": "salario-nikollas-2026-11-14",
+      "pessoa": "Nikollas Bernardo Leocadio",
+      "valor": 720,
+      "pix": {
+        "dia": "2026-11-07",
+        "desc": "Nikollas Bernardo Leocadio",
+        "valor": 720
+      }
+    },
+    {
+      "lancto": "salario-brunna-2026-11-14",
+      "pessoa": "Brunna Furtado Gonçalves",
+      "valor": 656,
+      "pix": {
+        "dia": "2026-11-07",
+        "desc": "63.999.373 Brunna Furtado Goncalves",
+        "valor": 656
+      }
+    },
+    {
+      "lancto": "salario-erick-2026-11-14",
+      "pessoa": "Erick Alves de Mattos",
+      "valor": 950,
+      "pix": {
+        "dia": "2026-11-07",
+        "desc": "Erick Alves De Mattos",
+        "valor": 950
+      }
+    },
+    {
+      "lancto": "salario-isaac-2026-11-14",
+      "pessoa": "Isaac Bento Morelli",
+      "valor": 600,
+      "pix": {
+        "dia": "2026-11-07",
+        "desc": "Isaac Bento Morelli",
+        "valor": 600
+      }
+    },
+    {
+      "lancto": "salario-mariaeduarda-2026-11-14",
+      "pessoa": "Maria Eduarda Kappler da Silva",
+      "valor": 623.08,
+      "pix": {
+        "dia": "2026-11-07",
+        "desc": "64 001 237 Maria Eduada Kappler Da Silva",
+        "valor": 623.08
+      }
+    },
+    {
+      "lancto": "salario-mariana-2026-11-14",
+      "pessoa": "Mariana Vila Real Castelli",
+      "valor": 611.54,
+      "pix": {
+        "dia": "2026-11-07",
+        "desc": "63.886.068 Mariana Vila Real Castelli",
+        "valor": 611.54
+      }
+    }
+  ],
+  "sem_par": [
+    "f0d72f85-3b94-485f-b233-0ce9ff404180",
+    "815346b2-cb8d-43a2-960b-e0abcd41b69d",
+    "1f09ceea-c6aa-4633-97b1-88b2f143df3e",
+    "65982594-c492-4788-9423-2beae2e309ac",
+    "bd26a449-9373-47d7-bded-80a2a558712f",
+    "7c1a12e3-f5da-4a94-881d-112222c5ab99",
+    "c7f45621-e52b-42e1-859f-4634da986754",
+    "661c31cf-5295-4b27-b489-ccb3ddc4fbb7"
+  ]
+}

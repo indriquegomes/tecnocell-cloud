@@ -1,6 +1,6 @@
 {
   "mes": "2026-12",
-  "gerado_em": "2026-12-26T20:35:48.153Z",
+  "gerado_em": "2026-12-27T14:27:34.882Z",
   "janela": {
     "de": "2026-12-01",
     "ate": "2027-01-01"
@@ -11,7 +11,7 @@
       "dinheiroEntrou": 41853.98,
       "fiadoCobrado": 133872.68,
       "compras": 147158.4,
-      "despesas": 142518.72,
+      "despesas": 172802.52,
       "despesasDinheiro": 0.03,
       "porForma": {
         "PIX": 47662.05,
@@ -21,7 +21,7 @@
         "Débito PagBank": 632.3,
         "Crédito PagBank": 224
       },
-      "resultado": -98250.08,
+      "resultado": -128533.88,
       "dinheiroEmMaos": 41853.95
     },
     "Teresópolis": {
@@ -29,8 +29,8 @@
       "dinheiroEntrou": 30419.12,
       "fiadoCobrado": 119691.34,
       "compras": 132818.88,
-      "despesas": 117272.11,
-      "despesasDinheiro": 60,
+      "despesas": 118293.67,
+      "despesasDinheiro": 358,
       "porForma": {
         "Dinheiro": 4436.2,
         "PIX": 23055.32,
@@ -39,8 +39,8 @@
         "Pagamento Cartão Crédito": 550,
         "Débito PagBank": 460.8
       },
-      "resultado": -101039.33,
-      "dinheiroEmMaos": 30359.12
+      "resultado": -102060.89,
+      "dinheiroEmMaos": 30061.12
     }
   },
   "caixas": [
@@ -536,21 +536,31 @@
     }
   },
   "despesas_por_categoria": {
-    "Mercadoria": 192050.46,
+    "Mercadoria": 191164.46,
     "Vale crédito usado": 39325.68,
-    "Salários": 21160.48,
+    "Salários": 22411.08,
+    "Retirada do sócio": 16300,
+    "despesas loja": 4880.43,
     "Perda": 3665.91,
+    "Impostos": 2728.87,
+    "motoboy": 2361,
+    "Gastos em São Paulo": 2139.57,
     "Desconto concedido": 2021.76,
     "(sem categoria)": 1494,
     "Perda com fiado": 1313,
+    "Comissão": 915.69,
+    "Combustível": 680.73,
+    "Devolução ao cliente": 529.9,
     "Freelancer": 367,
-    "Devolução ao cliente": 299,
+    "Transporte": 364.56,
+    "Energia/Luz": 217.1,
     "Estorno de crédito": 133,
+    "Limpeza": 121.91,
     "Uso interno": 78.66,
     "Sangria / Retirada": 60.06
   },
   "contas_a_pagar_aberto": {
-    "total": 226538.87,
+    "total": 227424.87,
     "notas": 127
   },
   "fiado_aberto": {
