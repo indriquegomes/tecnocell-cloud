@@ -1,0 +1,1 @@
+UPDATE lancamentos SET status = 'pendente', valor_pago = 0, data_pagamento = NULL, conta_id = NULL, forma_pagamento = NULL WHERE id IN ('d753312d-6807-4b71-b88f-abf95ffb2644','96838d41-39bc-4c0d-a004-1ceb4622525e');

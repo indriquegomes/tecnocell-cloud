@@ -1,0 +1,19 @@
+{
+  "quando": "2026-12-27T14:44:46.037Z",
+  "linhas": [
+    {
+      "id": "d753312d-6807-4b71-b88f-abf95ffb2644",
+      "valor": 4000,
+      "status": "pendente",
+      "descricao": "Pró-labore dezembro/2026 — parte Petrópolis",
+      "data_vencimento": "2026-12-30T00:00:00+00:00"
+    },
+    {
+      "id": "96838d41-39bc-4c0d-a004-1ceb4622525e",
+      "valor": 2000,
+      "status": "pendente",
+      "descricao": "Pró-labore dezembro/2026 — parte Teresópolis",
+      "data_vencimento": "2026-12-30T00:00:00+00:00"
+    }
+  ]
+}
