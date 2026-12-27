@@ -1,0 +1,53 @@
+{
+  "quando": "2026-12-27T18:30:53.251Z",
+  "metas_nov": {
+    "lojas": {
+      "81791d01-dc4a-485c-bbb8-f2b4cda6731c": {
+        "granada": 195000,
+        "diamante": 225000,
+        "esmeralda": 210000,
+        "joalheria": 245000
+      },
+      "e41aa9ea-820d-44d2-a04a-2e4efc8b0946": {
+        "granada": 250000,
+        "diamante": 295000,
+        "esmeralda": 270000,
+        "joalheria": 320000
+      }
+    },
+    "comissao": 0.005,
+    "percentuais": {
+      "granada": 0.001,
+      "diamante": 0.005,
+      "esmeralda": 0.003,
+      "joalheria": 0.01
+    },
+    "atualizado_em": "2026-11-03T01:24:21.787Z"
+  },
+  "time_nov": {
+    "81791d01-dc4a-485c-bbb8-f2b4cda6731c": [
+      "Leticia de Oliveira Amaro",
+      "Rodrigo Carvalho de Rezende Junior",
+      "Vitória Ranyelle de Paiva Silva"
+    ],
+    "e41aa9ea-820d-44d2-a04a-2e4efc8b0946": [
+      "Brunna Furtado Gonçalves",
+      "Maria Eduarda Kappler da Silva",
+      "Mariana Vila Real Castelli",
+      "Isabella Beatriz Ferreira de Assumpcao"
+    ]
+  },
+  "time_base_antes": {
+    "81791d01-dc4a-485c-bbb8-f2b4cda6731c": [
+      "Leticia de Oliveira Amaro",
+      "Rodrigo Carvalho de Rezende Junior",
+      "Vitória Ranyelle de Paiva Silva"
+    ],
+    "e41aa9ea-820d-44d2-a04a-2e4efc8b0946": [
+      "Brunna Furtado Gonçalves",
+      "Maria Eduarda Kappler da Silva",
+      "Mariana Vila Real Castelli",
+      "Isabella Beatriz Ferreira de Assumpcao"
+    ]
+  }
+}

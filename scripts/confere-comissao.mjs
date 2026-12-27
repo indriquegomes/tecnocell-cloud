@@ -76,6 +76,8 @@ console.log(`\n=== ${MES} — conferência de meta e comissão\n`)
 const esperado = {}
 for (const loja of [PET, TERE]) {
   const escada = metas.lojas[loja]
+  // Loja fora da escada do mês não tem meta nem comissão (Teresópolis saiu em dez/2026).
+  if (!escada) { console.log(`${loja === PET ? 'Petrópolis' : 'Teresópolis'}: sem metas cadastradas neste mês — fora do cálculo.\n`); continue }
   const faixas = [['granada', escada.granada], ['esmeralda', escada.esmeralda], ['diamante', escada.diamante], ['joalheria', escada.joalheria]]
   const pct = metas.percentuais
   const batida = faixas.filter(([, alvo]) => bruto[loja] >= Number(alvo)).pop()
