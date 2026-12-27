@@ -1,0 +1,12 @@
+[
+  {
+    "dia": "2026-12-24",
+    "descricao": "Compra para a loja — Casa Soraya — 24/12/2026 — R$ 169,90",
+    "valor": 169.9,
+    "categoria": "despesas loja",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "pago": true,
+    "pessoa_nome": "Casa Soraya"
+  }
+]

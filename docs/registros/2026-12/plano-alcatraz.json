@@ -1,0 +1,12 @@
+[
+  {
+    "dia": "2026-12-14",
+    "descricao": "Compra para a loja — Alcatraz Centro de Serviços — 14/12/2026 — R$ 193,93",
+    "valor": 193.93,
+    "categoria": "despesas loja",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "pago": true,
+    "pessoa_nome": "Alcatraz Centro De Servicos Ltda"
+  }
+]

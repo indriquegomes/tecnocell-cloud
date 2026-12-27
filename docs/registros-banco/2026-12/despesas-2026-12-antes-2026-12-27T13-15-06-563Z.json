@@ -1,0 +1,43 @@
+{
+  "quando": "2026-12-27T13:15:06.565Z",
+  "linhas": [
+    {
+      "id": "9f290944-4a5a-4fa1-bf32-6a9fa350ac1c",
+      "descricao": "Translado Teresópolis × Petrópolis — passagem de ônibus (Quero Passagem) — R$ 39,20",
+      "valor": 39.2,
+      "tipo": "pagar",
+      "categoria": "Transporte",
+      "subcategoria": null,
+      "data_competencia": null,
+      "data_vencimento": "2026-12-01",
+      "forma_pagamento": "PIX",
+      "pessoa_nome": "Quero Passagem Viagens E Turismo Ltda",
+      "pessoa_id": null,
+      "conta_id": "24bff81f-9728-4e10-9b1b-9aad26a2952d",
+      "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+      "status": "pago",
+      "data_pagamento": "2026-12-01T12:00:00-03:00",
+      "valor_pago": 39.2,
+      "updated_at": "2026-12-27T13:15:06.565Z"
+    },
+    {
+      "id": "369a97f9-7282-4f9b-9e2f-395ca74f5abf",
+      "descricao": "Translado Teresópolis × Petrópolis — passagem de ônibus (Quero Passagem) — R$ 40,36",
+      "valor": 40.36,
+      "tipo": "pagar",
+      "categoria": "Transporte",
+      "subcategoria": null,
+      "data_competencia": null,
+      "data_vencimento": "2026-12-01",
+      "forma_pagamento": "PIX",
+      "pessoa_nome": "Quero Passagem Viagens E Turismo Ltda",
+      "pessoa_id": null,
+      "conta_id": "24bff81f-9728-4e10-9b1b-9aad26a2952d",
+      "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+      "status": "pago",
+      "data_pagamento": "2026-12-01T12:00:00-03:00",
+      "valor_pago": 40.36,
+      "updated_at": "2026-12-27T13:15:06.565Z"
+    }
+  ]
+}

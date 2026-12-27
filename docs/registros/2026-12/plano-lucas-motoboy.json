@@ -1,0 +1,24 @@
+[
+  {
+    "dia": "2026-12-11",
+    "descricao": "Motoboy — Lucas da Silva Mello — semana de 11/12",
+    "valor": 394,
+    "categoria": "motoboy",
+    "loja": "Teresópolis",
+    "forma": "PIX",
+    "conta": "Conta Principal Petrópolis (PagBank)",
+    "pago": true,
+    "pessoa_nome": "Lucas da Silva Mello"
+  },
+  {
+    "dia": "2026-12-24",
+    "descricao": "Motoboy — Lucas da Silva Mello — semana de 24/12",
+    "valor": 399,
+    "categoria": "motoboy",
+    "loja": "Teresópolis",
+    "forma": "PIX",
+    "conta": "Conta Principal Petrópolis (PagBank)",
+    "pago": true,
+    "pessoa_nome": "Lucas da Silva Mello"
+  }
+]

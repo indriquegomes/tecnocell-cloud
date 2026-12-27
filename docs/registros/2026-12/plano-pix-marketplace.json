@@ -1,0 +1,52 @@
+[
+  {
+    "dia": "2026-12-03",
+    "descricao": "Compra para a loja — Pix Marketplace — 03/12/2026 — R$ 68,89",
+    "valor": 68.89,
+    "categoria": "despesas loja",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "pago": true,
+    "pessoa_nome": "Pix Marketplace"
+  },
+  {
+    "dia": "2026-12-04",
+    "descricao": "Compra para a loja — Pix Marketplace — 04/12/2026 — R$ 242,59",
+    "valor": 242.59,
+    "categoria": "despesas loja",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "pago": true,
+    "pessoa_nome": "Pix Marketplace"
+  },
+  {
+    "dia": "2026-12-16",
+    "descricao": "Compra para a loja — Pix Marketplace — 16/12/2026 — R$ 133,00",
+    "valor": 133,
+    "categoria": "despesas loja",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "pago": true,
+    "pessoa_nome": "Pix Marketplace"
+  },
+  {
+    "dia": "2026-12-21",
+    "descricao": "Compra para a loja — Pix Marketplace — 21/12/2026 — R$ 379,16",
+    "valor": 379.16,
+    "categoria": "despesas loja",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "pago": true,
+    "pessoa_nome": "Pix Marketplace"
+  },
+  {
+    "dia": "2026-12-26",
+    "descricao": "Compra para a loja — Pix Marketplace — 26/12/2026 — R$ 67,79",
+    "valor": 67.79,
+    "categoria": "despesas loja",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "pago": true,
+    "pessoa_nome": "Pix Marketplace"
+  }
+]

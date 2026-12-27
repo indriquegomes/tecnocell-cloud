@@ -1,0 +1,43 @@
+{
+  "quando": "2026-12-27T13:26:09.456Z",
+  "linhas": [
+    {
+      "id": "31f08826-cc4f-4b9b-b5a7-e238d4f2d91d",
+      "descricao": "Motoboy — Lucas da Silva Mello — semana de 11/12",
+      "valor": 394,
+      "tipo": "pagar",
+      "categoria": "motoboy",
+      "subcategoria": null,
+      "data_competencia": null,
+      "data_vencimento": "2026-12-11",
+      "forma_pagamento": "PIX",
+      "pessoa_nome": "Lucas da Silva Mello",
+      "pessoa_id": null,
+      "conta_id": "24bff81f-9728-4e10-9b1b-9aad26a2952d",
+      "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+      "status": "pago",
+      "data_pagamento": "2026-12-11T12:00:00-03:00",
+      "valor_pago": 394,
+      "updated_at": "2026-12-27T13:26:09.456Z"
+    },
+    {
+      "id": "f4d3a357-e458-489e-a26e-10b600126747",
+      "descricao": "Motoboy — Lucas da Silva Mello — semana de 24/12",
+      "valor": 399,
+      "tipo": "pagar",
+      "categoria": "motoboy",
+      "subcategoria": null,
+      "data_competencia": null,
+      "data_vencimento": "2026-12-24",
+      "forma_pagamento": "PIX",
+      "pessoa_nome": "Lucas da Silva Mello",
+      "pessoa_id": null,
+      "conta_id": "24bff81f-9728-4e10-9b1b-9aad26a2952d",
+      "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+      "status": "pago",
+      "data_pagamento": "2026-12-24T12:00:00-03:00",
+      "valor_pago": 399,
+      "updated_at": "2026-12-27T13:26:09.456Z"
+    }
+  ]
+}

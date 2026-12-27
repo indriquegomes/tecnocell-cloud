@@ -1,0 +1,2 @@
+DELETE FROM movimentos_caixa WHERE lancamento_id IN ('dd818645-e7ac-4e51-b542-e0fb710e96a4','97e88c7a-e157-404e-8f5e-15211c8176ab','0e890c07-6605-4293-b070-5f470a017704','62dacd4f-b2a6-495c-b71f-ea659137384e','0e5713f9-3f85-47ab-90e3-92adebb1048c') AND origem = 'financeiro';
+DELETE FROM lancamentos WHERE id IN ('dd818645-e7ac-4e51-b542-e0fb710e96a4','97e88c7a-e157-404e-8f5e-15211c8176ab','0e890c07-6605-4293-b070-5f470a017704','62dacd4f-b2a6-495c-b71f-ea659137384e','0e5713f9-3f85-47ab-90e3-92adebb1048c');

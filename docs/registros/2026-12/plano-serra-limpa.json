@@ -1,0 +1,12 @@
+[
+  {
+    "dia": "2026-12-23",
+    "descricao": "Limpeza — Serra Limpa — 23/12/2026 — R$ 121,91",
+    "valor": 121.91,
+    "categoria": "Limpeza",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "pago": true,
+    "pessoa_nome": "Serra Limpa"
+  }
+]

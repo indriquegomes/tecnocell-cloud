@@ -1,0 +1,24 @@
+{
+  "quando": "2026-12-27T13:51:59.323Z",
+  "linhas": [
+    {
+      "id": "4724bbd3-4efc-4056-9b2f-d8c52db02972",
+      "descricao": "Devolução — RAFAEL WENDELING — reembolso em PIX (R$ 36,90)",
+      "valor": 36.9,
+      "tipo": "pagar",
+      "categoria": "Devolução ao cliente",
+      "subcategoria": null,
+      "data_competencia": null,
+      "data_vencimento": "2026-12-11",
+      "forma_pagamento": "PIX",
+      "pessoa_nome": "RAFAEL WENDELING",
+      "pessoa_id": null,
+      "conta_id": "24bff81f-9728-4e10-9b1b-9aad26a2952d",
+      "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+      "status": "pago",
+      "data_pagamento": "2026-12-11T12:00:00-03:00",
+      "valor_pago": 36.9,
+      "updated_at": "2026-12-27T13:51:59.323Z"
+    }
+  ]
+}

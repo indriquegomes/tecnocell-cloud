@@ -1,0 +1,14 @@
+[
+  {
+    "dia": "2026-12-26",
+    "descricao": "Motoboy — Rafael Thomaz de Souza — R$ 298,00 em dinheiro (sábado 26/12, pago com dinheiro de contas recebidas na rua)",
+    "valor": 298,
+    "categoria": "motoboy",
+    "loja": "Teresópolis",
+    "forma": "Dinheiro",
+    "conta": null,
+    "semMovimento": true,
+    "pago": true,
+    "pessoa_nome": "Rafael Thomaz De Souza"
+  }
+]

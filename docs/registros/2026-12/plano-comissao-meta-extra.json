@@ -1,0 +1,46 @@
+[
+  {
+    "dia": "2026-12-19",
+    "descricao": "Comissão, meta e adicional — trabalho extra em Teresópolis — Brunna Furtado Gonçalves — R$ 239,00",
+    "valor": 239,
+    "categoria": "Comissão",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "conta": "Conta Principal Petrópolis (PagBank)",
+    "pago": true,
+    "pessoa_nome": "Brunna Furtado Gonçalves"
+  },
+  {
+    "dia": "2026-12-19",
+    "descricao": "Comissão, meta e adicional — trabalho extra em Teresópolis — Mariana Vila Real Castelli — R$ 239,00",
+    "valor": 239,
+    "categoria": "Comissão",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "conta": "Conta Principal Petrópolis (PagBank)",
+    "pago": true,
+    "pessoa_nome": "Mariana Vila Real Castelli"
+  },
+  {
+    "dia": "2026-12-19",
+    "descricao": "Comissão, meta e adicional — trabalho extra em Teresópolis — Maria Eduarda Kappler da Silva — R$ 239,00",
+    "valor": 239,
+    "categoria": "Comissão",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "conta": "Conta Principal Petrópolis (PagBank)",
+    "pago": true,
+    "pessoa_nome": "Maria Eduarda Kappler da Silva"
+  },
+  {
+    "dia": "2026-12-19",
+    "descricao": "Comissão, meta e adicional — trabalho extra em Teresópolis — Isabella Beatriz Ferreira de Assumpcao — R$ 198,69",
+    "valor": 198.69,
+    "categoria": "Comissão",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "conta": "Conta Principal Petrópolis (PagBank)",
+    "pago": true,
+    "pessoa_nome": "Isabella Beatriz Ferreira de Assumpcao"
+  }
+]

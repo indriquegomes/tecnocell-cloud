@@ -1,0 +1,24 @@
+{
+  "quando": "2026-12-27T13:39:49.287Z",
+  "linhas": [
+    {
+      "id": "9935d099-c61e-4b08-a00c-6bb2d89b8253",
+      "descricao": "Motoboy — Rafael Thomaz de Souza — R$ 298,00 em dinheiro (sábado 26/12, pago com dinheiro de contas recebidas na rua)",
+      "valor": 298,
+      "tipo": "pagar",
+      "categoria": "motoboy",
+      "subcategoria": null,
+      "data_competencia": null,
+      "data_vencimento": "2026-12-26",
+      "forma_pagamento": "Dinheiro",
+      "pessoa_nome": "Rafael Thomaz De Souza",
+      "pessoa_id": null,
+      "conta_id": null,
+      "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+      "status": "pago",
+      "data_pagamento": "2026-12-26T12:00:00-03:00",
+      "valor_pago": 298,
+      "updated_at": "2026-12-27T13:39:49.287Z"
+    }
+  ]
+}

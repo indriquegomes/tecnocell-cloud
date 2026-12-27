@@ -1,0 +1,28 @@
+{
+  "quando": "2026-12-27T13:49:24.870Z",
+  "devolucao": {
+    "id": "3bcf149c-9953-4251-b61f-935e39079b03",
+    "venda_id": "6d7b7615-aac0-4d12-b1f5-270107ba6e6d",
+    "deposito_id": "63d9054d59a9c829747233d4",
+    "pessoa_nome": "JOHNATAN GONÇALVES LOPES",
+    "vendedor_nome": "Maria Eduarda Kappler da Silva",
+    "motivo": null,
+    "valor_total": 194,
+    "tipo_credito": "credito_conta",
+    "status": "concluida",
+    "created_at": "2026-12-12T19:40:56.897618+00:00",
+    "motivo_tipo": "teste",
+    "caixa_id": "8c2992a0-e877-49a9-aed9-786f8ed756a2",
+    "abate_fiado": 0,
+    "reembolsos": [
+      {
+        "tipo": "credito_conta",
+        "valor": 194
+      }
+    ]
+  },
+  "conta_pix": {
+    "id": "24bff81f-9728-4e10-9b1b-9aad26a2952d",
+    "nome": "Conta Principal Petrópolis (PagBank)"
+  }
+}

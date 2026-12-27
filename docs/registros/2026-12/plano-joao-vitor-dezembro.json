@@ -1,0 +1,68 @@
+[
+  {
+    "dia": "2026-12-02",
+    "descricao": "Gastos em São Paulo — dinheiro da viagem de compra — João Vítor Maximiano França — R$ 500,00",
+    "valor": 500,
+    "categoria": "Gastos em São Paulo",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "conta": "Conta Principal Petrópolis (PagBank)",
+    "pago": true,
+    "pessoa_nome": "João Vítor Maximiano França"
+  },
+  {
+    "dia": "2026-12-04",
+    "descricao": "Retirada do sócio — PIX para João Vítor Maximiano França a pedido do dono (PagBank) — R$ 3.000,00",
+    "valor": 3000,
+    "categoria": "Retirada do sócio",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "conta": "Conta Principal Petrópolis (PagBank)",
+    "pago": true,
+    "pessoa_nome": "João Vítor Maximiano França"
+  },
+  {
+    "dia": "2026-12-04",
+    "descricao": "Retirada do sócio — PIX para João Vítor Maximiano França a pedido do dono (Stone) — R$ 1.000,00",
+    "valor": 1000,
+    "categoria": "Retirada do sócio",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "conta": "Cartão Petrópolis (Stone)",
+    "pago": true,
+    "pessoa_nome": "João Vítor Maximiano França"
+  },
+  {
+    "dia": "2026-12-12",
+    "descricao": "Gastos em São Paulo — dinheiro da viagem de compra — João Vítor Maximiano França — R$ 783,50",
+    "valor": 783.5,
+    "categoria": "Gastos em São Paulo",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "conta": "Conta Principal Petrópolis (PagBank)",
+    "pago": true,
+    "pessoa_nome": "João Vítor Maximiano França"
+  },
+  {
+    "dia": "2026-12-21",
+    "descricao": "Gastos em São Paulo — dinheiro da viagem de compra — João Vítor Maximiano França — R$ 264,50",
+    "valor": 264.5,
+    "categoria": "Gastos em São Paulo",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "conta": "Conta Principal Teresópolis (PagBank)",
+    "pago": true,
+    "pessoa_nome": "João Vítor Maximiano França"
+  },
+  {
+    "dia": "2026-12-26",
+    "descricao": "Salário — João Vítor Maximiano França — dezembro/2026",
+    "valor": 1644.04,
+    "categoria": "Salários",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "conta": "Conta Principal Teresópolis (PagBank)",
+    "pago": true,
+    "pessoa_nome": "João Vítor Maximiano França"
+  }
+]

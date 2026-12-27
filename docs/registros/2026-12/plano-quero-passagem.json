@@ -1,0 +1,22 @@
+[
+  {
+    "dia": "2026-12-01",
+    "descricao": "Translado Teresópolis × Petrópolis — passagem de ônibus (Quero Passagem) — R$ 39,20",
+    "valor": 39.2,
+    "categoria": "Transporte",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "pago": true,
+    "pessoa_nome": "Quero Passagem Viagens E Turismo Ltda"
+  },
+  {
+    "dia": "2026-12-01",
+    "descricao": "Translado Teresópolis × Petrópolis — passagem de ônibus (Quero Passagem) — R$ 40,36",
+    "valor": 40.36,
+    "categoria": "Transporte",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "pago": true,
+    "pessoa_nome": "Quero Passagem Viagens E Turismo Ltda"
+  }
+]

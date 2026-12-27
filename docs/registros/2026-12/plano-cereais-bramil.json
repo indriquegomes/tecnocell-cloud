@@ -1,0 +1,12 @@
+[
+  {
+    "dia": "2026-12-16",
+    "descricao": "Mercado da loja — Cereais Bramil — 16/12/2026 — R$ 330,50",
+    "valor": 330.5,
+    "categoria": "despesas loja",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "pago": true,
+    "pessoa_nome": "Cereais Bramil Ltda"
+  }
+]

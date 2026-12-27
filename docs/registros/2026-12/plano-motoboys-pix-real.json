@@ -1,0 +1,35 @@
+[
+  {
+    "dia": "2026-12-19",
+    "descricao": "Motoboy — Lucas da Silva Mello — PIX de 19/12 (conta Teresópolis)",
+    "valor": 428,
+    "categoria": "motoboy",
+    "loja": "Teresópolis",
+    "forma": "PIX",
+    "conta": "Conta Principal Teresópolis (PagBank)",
+    "pago": true,
+    "pessoa_nome": "Lucas da Silva Mello"
+  },
+  {
+    "dia": "2026-12-12",
+    "descricao": "Motoboy — Rafael Thomaz de Souza — PIX de 12/12",
+    "valor": 392,
+    "categoria": "motoboy",
+    "loja": "Teresópolis",
+    "forma": "PIX",
+    "conta": "Conta Principal Petrópolis (PagBank)",
+    "pago": true,
+    "pessoa_nome": "Rafael Thomaz De Souza"
+  },
+  {
+    "dia": "2026-12-19",
+    "descricao": "Motoboy — Rafael Thomaz de Souza — PIX de 19/12 (conta Teresópolis)",
+    "valor": 450,
+    "categoria": "motoboy",
+    "loja": "Teresópolis",
+    "forma": "PIX",
+    "conta": "Conta Principal Teresópolis (PagBank)",
+    "pago": true,
+    "pessoa_nome": "Rafael Thomaz De Souza"
+  }
+]

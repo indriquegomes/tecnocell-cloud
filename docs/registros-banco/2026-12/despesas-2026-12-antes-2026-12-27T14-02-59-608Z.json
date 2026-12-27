@@ -1,0 +1,43 @@
+{
+  "quando": "2026-12-27T14:02:59.610Z",
+  "linhas": [
+    {
+      "id": "84457e63-4560-41c2-8e53-29e3cf250916",
+      "descricao": "Retirada do sócio — PIX para Endrieli Da Silva Franca a pedido do dono — R$ 300,00",
+      "valor": 300,
+      "tipo": "pagar",
+      "categoria": "Retirada do sócio",
+      "subcategoria": null,
+      "data_competencia": null,
+      "data_vencimento": "2026-12-02",
+      "forma_pagamento": "PIX",
+      "pessoa_nome": "Endrieli Da Silva Franca",
+      "pessoa_id": null,
+      "conta_id": "24bff81f-9728-4e10-9b1b-9aad26a2952d",
+      "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+      "status": "pago",
+      "data_pagamento": "2026-12-02T12:00:00-03:00",
+      "valor_pago": 300,
+      "updated_at": "2026-12-27T14:02:59.610Z"
+    },
+    {
+      "id": "662f611b-70e4-46ec-b736-704b8d0e5b04",
+      "descricao": "Retirada do sócio — PIX para Endrieli Da Silva Franca a pedido do dono — R$ 12.000,00",
+      "valor": 12000,
+      "tipo": "pagar",
+      "categoria": "Retirada do sócio",
+      "subcategoria": null,
+      "data_competencia": null,
+      "data_vencimento": "2026-12-03",
+      "forma_pagamento": "PIX",
+      "pessoa_nome": "Endrieli Da Silva Franca",
+      "pessoa_id": null,
+      "conta_id": "24bff81f-9728-4e10-9b1b-9aad26a2952d",
+      "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+      "status": "pago",
+      "data_pagamento": "2026-12-03T12:00:00-03:00",
+      "valor_pago": 12000,
+      "updated_at": "2026-12-27T14:02:59.610Z"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "dia": "2026-12-05",
+    "descricao": "Mercado da loja — Armazém do Grão — 05/12/2026 — R$ 225,80",
+    "valor": 225.8,
+    "categoria": "despesas loja",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "pago": true,
+    "pessoa_nome": "Armazém do Grão"
+  },
+  {
+    "dia": "2026-12-18",
+    "descricao": "Mercado da loja — Armazém do Grão — 18/12/2026 — R$ 64,20",
+    "valor": 64.2,
+    "categoria": "despesas loja",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "pago": true,
+    "pessoa_nome": "Armazém do Grão"
+  },
+  {
+    "dia": "2026-12-24",
+    "descricao": "Mercado da loja — Armazém do Grão — 24/12/2026 — R$ 596,44",
+    "valor": 596.44,
+    "categoria": "despesas loja",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "pago": true,
+    "pessoa_nome": "Armazém do Grão"
+  }
+]

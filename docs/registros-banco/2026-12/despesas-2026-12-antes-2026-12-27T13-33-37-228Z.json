@@ -1,0 +1,62 @@
+{
+  "quando": "2026-12-27T13:33:37.230Z",
+  "linhas": [
+    {
+      "id": "93cf4c5d-0d59-4d34-9968-e095a0fdacf2",
+      "descricao": "Motoboy — Lucas da Silva Mello — PIX de 19/12 (conta Teresópolis)",
+      "valor": 428,
+      "tipo": "pagar",
+      "categoria": "motoboy",
+      "subcategoria": null,
+      "data_competencia": null,
+      "data_vencimento": "2026-12-19",
+      "forma_pagamento": "PIX",
+      "pessoa_nome": "Lucas da Silva Mello",
+      "pessoa_id": null,
+      "conta_id": "46f729d4-7456-431f-823b-60283533d67b",
+      "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+      "status": "pago",
+      "data_pagamento": "2026-12-19T12:00:00-03:00",
+      "valor_pago": 428,
+      "updated_at": "2026-12-27T13:33:37.230Z"
+    },
+    {
+      "id": "ade264f4-4ef1-4b63-8ff4-bc53ba9317a5",
+      "descricao": "Motoboy — Rafael Thomaz de Souza — PIX de 12/12",
+      "valor": 392,
+      "tipo": "pagar",
+      "categoria": "motoboy",
+      "subcategoria": null,
+      "data_competencia": null,
+      "data_vencimento": "2026-12-12",
+      "forma_pagamento": "PIX",
+      "pessoa_nome": "Rafael Thomaz De Souza",
+      "pessoa_id": null,
+      "conta_id": "24bff81f-9728-4e10-9b1b-9aad26a2952d",
+      "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+      "status": "pago",
+      "data_pagamento": "2026-12-12T12:00:00-03:00",
+      "valor_pago": 392,
+      "updated_at": "2026-12-27T13:33:37.230Z"
+    },
+    {
+      "id": "ca18a537-da8c-4db0-add7-79ae9b5cce8b",
+      "descricao": "Motoboy — Rafael Thomaz de Souza — PIX de 19/12 (conta Teresópolis)",
+      "valor": 450,
+      "tipo": "pagar",
+      "categoria": "motoboy",
+      "subcategoria": null,
+      "data_competencia": null,
+      "data_vencimento": "2026-12-19",
+      "forma_pagamento": "PIX",
+      "pessoa_nome": "Rafael Thomaz De Souza",
+      "pessoa_id": null,
+      "conta_id": "46f729d4-7456-431f-823b-60283533d67b",
+      "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+      "status": "pago",
+      "data_pagamento": "2026-12-19T12:00:00-03:00",
+      "valor_pago": 450,
+      "updated_at": "2026-12-27T13:33:37.230Z"
+    }
+  ]
+}

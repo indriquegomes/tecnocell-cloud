@@ -1,0 +1,12 @@
+[
+  {
+    "dia": "2026-12-24",
+    "descricao": "Compra para a loja — Mooz Soluções Financeiras — 24/12/2026 — R$ 197,46",
+    "valor": 197.46,
+    "categoria": "despesas loja",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "pago": true,
+    "pessoa_nome": "Mooz Soluções Financeiras Ltda"
+  }
+]

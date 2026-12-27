@@ -1,0 +1,22 @@
+[
+  {
+    "dia": "2026-12-10",
+    "descricao": "Impostos — Receita Federal — 10/12/2026 — R$ 354,79",
+    "valor": 354.79,
+    "categoria": "Impostos",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "pago": true,
+    "pessoa_nome": "Receita Federal"
+  },
+  {
+    "dia": "2026-12-10",
+    "descricao": "Impostos — Receita Federal — 10/12/2026 — R$ 131,70",
+    "valor": 131.7,
+    "categoria": "Impostos",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "pago": true,
+    "pessoa_nome": "Receita Federal"
+  }
+]

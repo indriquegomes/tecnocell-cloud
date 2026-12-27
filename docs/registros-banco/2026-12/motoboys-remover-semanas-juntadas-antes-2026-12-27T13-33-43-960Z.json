@@ -1,0 +1,44 @@
+{
+  "quando": "2026-12-27T13:33:43.962Z",
+  "linhas": [
+    {
+      "id": "pagamento-1ed67ba1-c579-4c7c-a661-fc32f31bf104-2026-12-10",
+      "valor": 900,
+      "valor_pago": 900,
+      "categoria": "motoboy",
+      "pessoa_nome": "Lucas da Silva Mello",
+      "descricao": "Salário — Lucas da Silva Mello — semana de 10/12",
+      "data_vencimento": "2026-12-10T00:00:00+00:00",
+      "data_pagamento": "2026-12-10T00:00:00+00:00",
+      "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+      "forma_pagamento": "PIX",
+      "conta_id": null
+    },
+    {
+      "id": "pagamento-1ed67ba1-c579-4c7c-a661-fc32f31bf104-2026-12-13",
+      "valor": 786,
+      "valor_pago": 786,
+      "categoria": "motoboy",
+      "pessoa_nome": "Lucas da Silva Mello",
+      "descricao": "Salário — Lucas da Silva Mello — semana de 13/12",
+      "data_vencimento": "2026-12-13T00:00:00+00:00",
+      "data_pagamento": "2026-12-13T00:00:00+00:00",
+      "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+      "forma_pagamento": "PIX",
+      "conta_id": null
+    },
+    {
+      "id": "pagamento-1ed67ba1-c579-4c7c-a661-fc32f31bf104-2026-12-26",
+      "valor": 700,
+      "valor_pago": 700,
+      "categoria": "motoboy",
+      "pessoa_nome": "Lucas da Silva Mello",
+      "descricao": "Salário — Lucas da Silva Mello — semana de 26/12",
+      "data_vencimento": "2026-12-26T00:00:00+00:00",
+      "data_pagamento": "2026-12-26T00:00:00+00:00",
+      "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+      "forma_pagamento": "PIX",
+      "conta_id": null
+    }
+  ]
+}

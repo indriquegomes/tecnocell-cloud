@@ -1,0 +1,112 @@
+[
+  {
+    "dia": "2026-12-18",
+    "descricao": "Compra para a loja — AliExpress (AIBR Instituição de Pagamento) — 18/12/2026 — R$ 66,88",
+    "valor": 66.88,
+    "categoria": "despesas loja",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "conta": "Cartão Petrópolis (Stone)",
+    "pago": true,
+    "pessoa_nome": "AIBR Instituição de Pagamento Ltda"
+  },
+  {
+    "dia": "2026-12-18",
+    "descricao": "Compra para a loja — AliExpress (AIBR Instituição de Pagamento) — 18/12/2026 — R$ 48,51",
+    "valor": 48.51,
+    "categoria": "despesas loja",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "conta": "Cartão Petrópolis (Stone)",
+    "pago": true,
+    "pessoa_nome": "AIBR Instituição de Pagamento Ltda"
+  },
+  {
+    "dia": "2026-12-18",
+    "descricao": "Compra para a loja — AliExpress (AIBR Instituição de Pagamento) — 18/12/2026 — R$ 77,35",
+    "valor": 77.35,
+    "categoria": "despesas loja",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "conta": "Cartão Petrópolis (Stone)",
+    "pago": true,
+    "pessoa_nome": "AIBR Instituição de Pagamento Ltda"
+  },
+  {
+    "dia": "2026-12-18",
+    "descricao": "Compra para a loja — AliExpress (AIBR Instituição de Pagamento) — 18/12/2026 — R$ 158,75",
+    "valor": 158.75,
+    "categoria": "despesas loja",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "conta": "Cartão Petrópolis (Stone)",
+    "pago": true,
+    "pessoa_nome": "AIBR Instituição de Pagamento Ltda"
+  },
+  {
+    "dia": "2026-12-18",
+    "descricao": "Compra para a loja — AliExpress (AIBR Instituição de Pagamento) — 18/12/2026 — R$ 198,29",
+    "valor": 198.29,
+    "categoria": "despesas loja",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "conta": "Cartão Petrópolis (Stone)",
+    "pago": true,
+    "pessoa_nome": "AIBR Instituição de Pagamento Ltda"
+  },
+  {
+    "dia": "2026-12-18",
+    "descricao": "Compra para a loja — AliExpress (AIBR Instituição de Pagamento) — 18/12/2026 — R$ 313,16",
+    "valor": 313.16,
+    "categoria": "despesas loja",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "conta": "Cartão Petrópolis (Stone)",
+    "pago": true,
+    "pessoa_nome": "AIBR Instituição de Pagamento Ltda"
+  },
+  {
+    "dia": "2026-12-20",
+    "descricao": "Compra para a loja — AliExpress (AIBR Instituição de Pagamento) — 20/12/2026 — R$ 298,50",
+    "valor": 298.5,
+    "categoria": "despesas loja",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "conta": "Cartão Petrópolis (Stone)",
+    "pago": true,
+    "pessoa_nome": "AIBR Instituição de Pagamento Ltda"
+  },
+  {
+    "dia": "2026-12-21",
+    "descricao": "Compra para a loja — AliExpress (AIBR Instituição de Pagamento) — 21/12/2026 — R$ 229,06 (1)",
+    "valor": 229.06,
+    "categoria": "despesas loja",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "conta": "Cartão Petrópolis (Stone)",
+    "pago": true,
+    "pessoa_nome": "AIBR Instituição de Pagamento Ltda"
+  },
+  {
+    "dia": "2026-12-21",
+    "descricao": "Compra para a loja — AliExpress (AIBR Instituição de Pagamento) — 21/12/2026 — R$ 229,06 (2)",
+    "valor": 229.06,
+    "categoria": "despesas loja",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "conta": "Cartão Petrópolis (Stone)",
+    "pago": true,
+    "pessoa_nome": "AIBR Instituição de Pagamento Ltda"
+  },
+  {
+    "dia": "2026-12-18",
+    "descricao": "Compra para a loja — Pix Marketplace — 18/12/2026 — R$ 128,41 (conta Stone)",
+    "valor": 128.41,
+    "categoria": "despesas loja",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "conta": "Cartão Petrópolis (Stone)",
+    "pago": true,
+    "pessoa_nome": "Pix Marketplace"
+  }
+]

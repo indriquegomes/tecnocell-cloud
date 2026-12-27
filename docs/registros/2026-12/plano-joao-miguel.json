@@ -1,0 +1,13 @@
+[
+  {
+    "dia": "2026-12-04",
+    "descricao": "Motoboy freelance (sem cadastro) — João Miguel Correa de Melo — 04/12/2026 — R$ 285,00",
+    "valor": 285,
+    "categoria": "Transporte",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "conta": "Conta Principal Petrópolis (PagBank)",
+    "pago": true,
+    "pessoa_nome": "João Miguel Correa de Melo"
+  }
+]

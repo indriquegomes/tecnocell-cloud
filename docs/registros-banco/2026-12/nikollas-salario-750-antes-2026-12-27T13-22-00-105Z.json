@@ -1,0 +1,28 @@
+{
+  "quando": "2026-12-27T13:22:00.106Z",
+  "lancamentos": [
+    {
+      "id": "pagamento-4400f6f8-0f16-4535-bfee-af5b21b94a56-2026-12-26",
+      "valor": 720,
+      "valor_pago": 720,
+      "status": "pago",
+      "data_vencimento": "2026-12-26T00:00:00+00:00",
+      "descricao": "Salário — Nikollas Bernardo Leocadio — semana de 26/12",
+      "categoria": "Salários"
+    },
+    {
+      "id": "pagamento-4400f6f8-0f16-4535-bfee-af5b21b94a56-2026-12-19",
+      "valor": 720,
+      "valor_pago": 720,
+      "status": "pago",
+      "data_vencimento": "2026-12-19T00:00:00+00:00",
+      "descricao": "Salário — Nikollas Bernardo Leocadio — semana de 19/12",
+      "categoria": "Salários"
+    }
+  ],
+  "lembrete": {
+    "id": "4400f6f8-0f16-4535-bfee-af5b21b94a56",
+    "titulo": "Pagamento: Nikollas Bernardo Leocadio",
+    "valor": 720
+  }
+}

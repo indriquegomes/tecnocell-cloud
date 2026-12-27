@@ -1,0 +1,12 @@
+[
+  {
+    "dia": "2026-12-19",
+    "descricao": "Energia/Luz — Enel Distribuição Rio — 19/12/2026 — R$ 217,10",
+    "valor": 217.1,
+    "categoria": "Energia/Luz",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "pago": true,
+    "pessoa_nome": "Enel Distribuição Rio"
+  }
+]

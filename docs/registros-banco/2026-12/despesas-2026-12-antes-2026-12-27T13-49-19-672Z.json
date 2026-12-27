@@ -1,0 +1,24 @@
+{
+  "quando": "2026-12-27T13:49:19.674Z",
+  "linhas": [
+    {
+      "id": "28dd5abf-8327-4785-a55a-b32abe09c365",
+      "descricao": "Devolução — JOHNATAN GONÇALVES LOPES — devolução de 12/12 reembolsada em PIX (R$ 194,00)",
+      "valor": 194,
+      "tipo": "pagar",
+      "categoria": "Devolução ao cliente",
+      "subcategoria": null,
+      "data_competencia": null,
+      "data_vencimento": "2026-12-13",
+      "forma_pagamento": "PIX",
+      "pessoa_nome": "JOHNATAN GONÇALVES LOPES",
+      "pessoa_id": null,
+      "conta_id": "24bff81f-9728-4e10-9b1b-9aad26a2952d",
+      "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+      "status": "pago",
+      "data_pagamento": "2026-12-13T12:00:00-03:00",
+      "valor_pago": 194,
+      "updated_at": "2026-12-27T13:49:19.674Z"
+    }
+  ]
+}

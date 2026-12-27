@@ -1,0 +1,12 @@
+[
+  {
+    "dia": "2026-12-04",
+    "descricao": "Lanche da loja — 99 Food — 04/12/2026 — R$ 34,28",
+    "valor": 34.28,
+    "categoria": "despesas loja",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "pago": true,
+    "pessoa_nome": "99 Food Ltda"
+  }
+]

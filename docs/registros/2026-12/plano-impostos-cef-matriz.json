@@ -1,0 +1,52 @@
+[
+  {
+    "dia": "2026-12-02",
+    "descricao": "Impostos — Cef Matriz (governo) — 02/12/2026 — R$ 622,74",
+    "valor": 622.74,
+    "categoria": "Impostos",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "pago": true,
+    "pessoa_nome": "Cef Matriz"
+  },
+  {
+    "dia": "2026-12-02",
+    "descricao": "Impostos — Cef Matriz (governo) — 02/12/2026 — R$ 313,35",
+    "valor": 313.35,
+    "categoria": "Impostos",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "pago": true,
+    "pessoa_nome": "Cef Matriz"
+  },
+  {
+    "dia": "2026-12-02",
+    "descricao": "Impostos — Cef Matriz (governo) — 02/12/2026 — R$ 206,62",
+    "valor": 206.62,
+    "categoria": "Impostos",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "pago": true,
+    "pessoa_nome": "Cef Matriz"
+  },
+  {
+    "dia": "2026-12-04",
+    "descricao": "Impostos — Cef Matriz (governo) — 04/12/2026 — R$ 950,07",
+    "valor": 950.07,
+    "categoria": "Impostos",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "pago": true,
+    "pessoa_nome": "Cef Matriz"
+  },
+  {
+    "dia": "2026-12-10",
+    "descricao": "Impostos — Cef Matriz (governo) — 10/12/2026 — R$ 149,60",
+    "valor": 149.6,
+    "categoria": "Impostos",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "pago": true,
+    "pessoa_nome": "Cef Matriz"
+  }
+]

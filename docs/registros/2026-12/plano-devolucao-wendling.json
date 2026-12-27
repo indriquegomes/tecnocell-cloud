@@ -1,0 +1,13 @@
+[
+  {
+    "dia": "2026-12-11",
+    "descricao": "Devolução — RAFAEL WENDELING — reembolso em PIX (R$ 36,90)",
+    "valor": 36.9,
+    "categoria": "Devolução ao cliente",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "conta": "Conta Principal Petrópolis (PagBank)",
+    "pago": true,
+    "pessoa_nome": "RAFAEL WENDELING"
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "dia": "2026-12-21",
+    "descricao": "Compra para a loja — Tuna — 21/12/2026 — R$ 67,51",
+    "valor": 67.51,
+    "categoria": "despesas loja",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "pago": true,
+    "pessoa_nome": "Tuna"
+  }
+]

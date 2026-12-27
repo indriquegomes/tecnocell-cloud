@@ -1,0 +1,24 @@
+{
+  "quando": "2026-12-27T13:38:16.958Z",
+  "linhas": [
+    {
+      "id": "0631d7db-8620-4bac-bd2e-3f6ceb0f47c9",
+      "descricao": "Motoboy freelance (sem cadastro) — João Miguel Correa de Melo — 04/12/2026 — R$ 285,00",
+      "valor": 285,
+      "tipo": "pagar",
+      "categoria": "Transporte",
+      "subcategoria": null,
+      "data_competencia": null,
+      "data_vencimento": "2026-12-04",
+      "forma_pagamento": "PIX",
+      "pessoa_nome": "João Miguel Correa de Melo",
+      "pessoa_id": null,
+      "conta_id": "24bff81f-9728-4e10-9b1b-9aad26a2952d",
+      "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+      "status": "pago",
+      "data_pagamento": "2026-12-04T12:00:00-03:00",
+      "valor_pago": 285,
+      "updated_at": "2026-12-27T13:38:16.958Z"
+    }
+  ]
+}

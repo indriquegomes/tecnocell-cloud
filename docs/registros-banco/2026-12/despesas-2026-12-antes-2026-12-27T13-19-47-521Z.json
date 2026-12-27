@@ -1,0 +1,24 @@
+{
+  "quando": "2026-12-27T13:19:47.523Z",
+  "linhas": [
+    {
+      "id": "84d4aa96-3274-461e-b3c1-82d6044fcd16",
+      "descricao": "Compra para a loja — Tuna — 21/12/2026 — R$ 67,51",
+      "valor": 67.51,
+      "tipo": "pagar",
+      "categoria": "despesas loja",
+      "subcategoria": null,
+      "data_competencia": null,
+      "data_vencimento": "2026-12-21",
+      "forma_pagamento": "PIX",
+      "pessoa_nome": "Tuna",
+      "pessoa_id": null,
+      "conta_id": "24bff81f-9728-4e10-9b1b-9aad26a2952d",
+      "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+      "status": "pago",
+      "data_pagamento": "2026-12-21T12:00:00-03:00",
+      "valor_pago": 67.51,
+      "updated_at": "2026-12-27T13:19:47.523Z"
+    }
+  ]
+}

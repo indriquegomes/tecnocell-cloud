@@ -1,0 +1,24 @@
+{
+  "quando": "2026-12-27T13:19:10.322Z",
+  "linhas": [
+    {
+      "id": "ba888a85-b498-4af8-b28c-09e2da4c4b5b",
+      "descricao": "Limpeza — Serra Limpa — 23/12/2026 — R$ 121,91",
+      "valor": 121.91,
+      "tipo": "pagar",
+      "categoria": "Limpeza",
+      "subcategoria": null,
+      "data_competencia": null,
+      "data_vencimento": "2026-12-23",
+      "forma_pagamento": "PIX",
+      "pessoa_nome": "Serra Limpa",
+      "pessoa_id": null,
+      "conta_id": "24bff81f-9728-4e10-9b1b-9aad26a2952d",
+      "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+      "status": "pago",
+      "data_pagamento": "2026-12-23T12:00:00-03:00",
+      "valor_pago": 121.91,
+      "updated_at": "2026-12-27T13:19:10.322Z"
+    }
+  ]
+}

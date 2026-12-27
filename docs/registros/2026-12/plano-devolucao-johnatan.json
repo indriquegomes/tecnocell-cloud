@@ -1,0 +1,13 @@
+[
+  {
+    "dia": "2026-12-13",
+    "descricao": "Devolução — JOHNATAN GONÇALVES LOPES — devolução de 12/12 reembolsada em PIX (R$ 194,00)",
+    "valor": 194,
+    "categoria": "Devolução ao cliente",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "conta": "Conta Principal Petrópolis (PagBank)",
+    "pago": true,
+    "pessoa_nome": "JOHNATAN GONÇALVES LOPES"
+  }
+]

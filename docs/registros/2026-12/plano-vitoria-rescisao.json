@@ -1,0 +1,14 @@
+[
+  {
+    "dia": "2026-12-01",
+    "descricao": "Rescisão — Vitória Ranyelle de Paiva Silva — parte paga em 01/12/2026 (R$ 522,56)",
+    "valor": 522.56,
+    "categoria": "Salários",
+    "subcategoria": "Rescisão",
+    "loja": "Teresópolis",
+    "forma": "PIX",
+    "conta": "Conta Principal Petrópolis (PagBank)",
+    "pago": true,
+    "pessoa_nome": "Vitória Ranyelle de Paiva Silva"
+  }
+]

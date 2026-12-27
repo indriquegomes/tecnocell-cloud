@@ -1,0 +1,52 @@
+[
+  {
+    "dia": "2026-12-05",
+    "descricao": "Combustível — Posto Barra — 05/12/2026 — R$ 91,72",
+    "valor": 91.72,
+    "categoria": "Combustível",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "pago": true,
+    "pessoa_nome": "Posto Barra"
+  },
+  {
+    "dia": "2026-12-08",
+    "descricao": "Combustível — Posto Barra — 08/12/2026 — R$ 128,29",
+    "valor": 128.29,
+    "categoria": "Combustível",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "pago": true,
+    "pessoa_nome": "Posto Barra"
+  },
+  {
+    "dia": "2026-12-16",
+    "descricao": "Combustível — Posto Barra — 16/12/2026 — R$ 130,69",
+    "valor": 130.69,
+    "categoria": "Combustível",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "pago": true,
+    "pessoa_nome": "Posto Barra"
+  },
+  {
+    "dia": "2026-12-21",
+    "descricao": "Combustível — Posto Barra — 21/12/2026 — R$ 167,41",
+    "valor": 167.41,
+    "categoria": "Combustível",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "pago": true,
+    "pessoa_nome": "Posto Barra"
+  },
+  {
+    "dia": "2026-12-24",
+    "descricao": "Combustível — Posto Barra — 24/12/2026 — R$ 162,62",
+    "valor": 162.62,
+    "categoria": "Combustível",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "pago": true,
+    "pessoa_nome": "Posto Barra"
+  }
+]

@@ -1,0 +1,41 @@
+{
+  "chave": "fechamento_mes:2026-11",
+  "antes": {
+    "fechado_em": "2026-12-26T21:16:34.057Z",
+    "observacao": "Fechado fora da tela (a pedido do dono) em 26/12/2026. Caixa final = ultimo caixa fechado de novembro (Pet 2.947,30 em 30/11; Tere 508,00 em 01/12 manha). Estoque final = estoque a custo do MOMENTO do fechamento.",
+    "caixa_final": {
+      "81791d01-dc4a-485c-bbb8-f2b4cda6731c": 508,
+      "e41aa9ea-820d-44d2-a04a-2e4efc8b0946": 2947.3
+    },
+    "fechado_por": "Indrique Gomes França",
+    "estoque_final": {
+      "81791d01-dc4a-485c-bbb8-f2b4cda6731c": {
+        "fundo": 18836.97,
+        "vitrine": 168038.16
+      },
+      "e41aa9ea-820d-44d2-a04a-2e4efc8b0946": {
+        "fundo": 49061.15,
+        "vitrine": 223776.24
+      }
+    }
+  },
+  "depois": {
+    "fechado_em": "2026-12-26T21:16:34.057Z",
+    "observacao": "Fechado fora da tela (a pedido do dono) em 26/12/2026. Caixa final = ultimo caixa fechado de novembro (Pet 2.947,30 em 30/11; Tere 508,00 em 01/12 manha). Estoque final = estoque a custo do MOMENTO do fechamento. | estoque_final corrigido em 26/12/2026, 18:24:35: era o estoque do momento do clique, virou o estoque reconstruído do fim de 2026-11 (scripts/estoque-no-fim-do-mes.mjs)",
+    "caixa_final": {
+      "81791d01-dc4a-485c-bbb8-f2b4cda6731c": 508,
+      "e41aa9ea-820d-44d2-a04a-2e4efc8b0946": 2947.3
+    },
+    "fechado_por": "Indrique Gomes França",
+    "estoque_final": {
+      "e41aa9ea-820d-44d2-a04a-2e4efc8b0946": {
+        "vitrine": 221848.69,
+        "fundo": 36325.72
+      },
+      "81791d01-dc4a-485c-bbb8-f2b4cda6731c": {
+        "vitrine": 157586.93,
+        "fundo": 12055.93
+      }
+    }
+  }
+}

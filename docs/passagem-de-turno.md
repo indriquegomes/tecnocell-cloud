@@ -39,6 +39,23 @@ tocam este ajuste — chave Pix repetida em titular diferente, compra de mercado
 comprovante na chave da IG FRANCA (todos em `comprovantes_pix`/`pagamentos_venda`, tabelas que
 este ajuste não escreveu).
 
+**Histórico:** 26/12/2026 (noite) — **o mês 11 foi fechado no app** (por Indrique Gomes
+França: caixa final 2.947,30 em Petrópolis e 508,00 em Teresópolis; a observação diz que o
+caixa final é o último caixa fechado de novembro). O fechamento congelou o estoque do
+MOMENTO do clique (26/12), então o consumido de novembro saiu R$ 329,71 em Petrópolis e
+**−R$ 448,00** em Teresópolis, e o de dezembro ficaria zero. **Consertado:** o
+`estoque_final` de `fechamento_mes:2026-11` virou o estoque reconstruído do fim de 30/11 —
+Petrópolis R$ 258.174,41 (27.848 peças) e Teresópolis R$ 169.642,86 (12.345 peças) — pelo
+script novo `scripts/estoque-no-fim-do-mes.mjs` (só lê; com `--gravar` grava e faz backup),
+que anda de trás para a frente a partir do estoque de hoje desfazendo movimento, nota,
+devolução e venda (venda é `itens_venda`, porque a anterior a 29/11 não tem linha de
+histórico). Aferido contra o fechamento oficial de outubro: reconstrói R$ 273.182,20 e
+R$ 185.685,06 contra R$ 273.167,10 e R$ 186.427,13 — 0,006% e 0,4%. Consumido de novembro
+agora: R$ 14.992,69 (Petrópolis) e R$ 16.784,27 (Teresópolis). Backup do antes em
+`docs/registros-banco/2026-11/backup-fechamento_mes-2026-11-antes-estoque-corrigido-2026-12-26T21-24-35-844Z.json`.
+**Fica de dever:** o caixa final de novembro digitado (2.947,30 e 508,00) contra R$ 32.163,00
+e R$ 27.000,00 de outubro — confirmar com o dono, porque vira a abertura de dezembro.
+
 **Histórico:** 26/12/2026 (manhã) — **trocar o PIX do dia virou permissão própria,
 só de master e Gerente**. Ordem do dono: "tira de todos e deixa somente pra gerente e master".
 Antes bastava ter o módulo `financeiro` — oito pessoas podiam apontar a chave que o bot do

@@ -1,0 +1,12 @@
+[
+  {
+    "dia": "2026-12-24",
+    "descricao": "Compra para a loja — Super Salsa Restaurante e Mercearia — 24/12/2026 — R$ 39,90",
+    "valor": 39.9,
+    "categoria": "despesas loja",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "pago": true,
+    "pessoa_nome": "Super Salsa Restaurante E Mercearia Ltda"
+  }
+]

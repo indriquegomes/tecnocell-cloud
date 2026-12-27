@@ -1,0 +1,43 @@
+{
+  "quando": "2026-12-27T13:15:42.101Z",
+  "linhas": [
+    {
+      "id": "74925b39-71de-4a0b-907e-c0551d02eb1b",
+      "descricao": "Impostos — Receita Federal — 10/12/2026 — R$ 354,79",
+      "valor": 354.79,
+      "tipo": "pagar",
+      "categoria": "Impostos",
+      "subcategoria": null,
+      "data_competencia": null,
+      "data_vencimento": "2026-12-10",
+      "forma_pagamento": "PIX",
+      "pessoa_nome": "Receita Federal",
+      "pessoa_id": null,
+      "conta_id": "24bff81f-9728-4e10-9b1b-9aad26a2952d",
+      "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+      "status": "pago",
+      "data_pagamento": "2026-12-10T12:00:00-03:00",
+      "valor_pago": 354.79,
+      "updated_at": "2026-12-27T13:15:42.101Z"
+    },
+    {
+      "id": "c8e80771-b749-43e0-884f-bcef2c06ed05",
+      "descricao": "Impostos — Receita Federal — 10/12/2026 — R$ 131,70",
+      "valor": 131.7,
+      "tipo": "pagar",
+      "categoria": "Impostos",
+      "subcategoria": null,
+      "data_competencia": null,
+      "data_vencimento": "2026-12-10",
+      "forma_pagamento": "PIX",
+      "pessoa_nome": "Receita Federal",
+      "pessoa_id": null,
+      "conta_id": "24bff81f-9728-4e10-9b1b-9aad26a2952d",
+      "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+      "status": "pago",
+      "data_pagamento": "2026-12-10T12:00:00-03:00",
+      "valor_pago": 131.7,
+      "updated_at": "2026-12-27T13:15:42.101Z"
+    }
+  ]
+}

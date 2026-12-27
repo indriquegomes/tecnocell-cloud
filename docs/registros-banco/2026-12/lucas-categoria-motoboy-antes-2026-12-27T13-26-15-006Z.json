@@ -1,0 +1,45 @@
+{
+  "quando": "2026-12-27T13:26:15.007Z",
+  "linhas": [
+    {
+      "id": "pagamento-1ed67ba1-c579-4c7c-a661-fc32f31bf104-2026-11-22",
+      "valor": 670,
+      "categoria": "Salários",
+      "subcategoria": null,
+      "descricao": "Salário — Lucas da Silva Mello — semana de 22/11",
+      "data_vencimento": "2026-11-22T00:00:00+00:00"
+    },
+    {
+      "id": "pagamento-1ed67ba1-c579-4c7c-a661-fc32f31bf104-2026-11-28",
+      "valor": 816,
+      "categoria": "Salários",
+      "subcategoria": null,
+      "descricao": "Salário — Lucas da Silva Mello — semana de 28/11",
+      "data_vencimento": "2026-11-28T00:00:00+00:00"
+    },
+    {
+      "id": "pagamento-1ed67ba1-c579-4c7c-a661-fc32f31bf104-2026-12-10",
+      "valor": 900,
+      "categoria": "Salários",
+      "subcategoria": null,
+      "descricao": "Salário — Lucas da Silva Mello — semana de 10/12",
+      "data_vencimento": "2026-12-10T00:00:00+00:00"
+    },
+    {
+      "id": "pagamento-1ed67ba1-c579-4c7c-a661-fc32f31bf104-2026-12-13",
+      "valor": 786,
+      "categoria": "Salários",
+      "subcategoria": null,
+      "descricao": "Salário — Lucas da Silva Mello — semana de 13/12",
+      "data_vencimento": "2026-12-13T00:00:00+00:00"
+    },
+    {
+      "id": "pagamento-1ed67ba1-c579-4c7c-a661-fc32f31bf104-2026-12-26",
+      "valor": 700,
+      "categoria": "Salários",
+      "subcategoria": null,
+      "descricao": "Salário — Lucas da Silva Mello — semana de 26/12",
+      "data_vencimento": "2026-12-26T00:00:00+00:00"
+    }
+  ]
+}

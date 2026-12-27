@@ -1,0 +1,13 @@
+[
+  {
+    "dia": "2026-12-08",
+    "descricao": "Gastos em São Paulo — passagem de ônibus",
+    "valor": 591.57,
+    "categoria": "Gastos em São Paulo",
+    "subcategoria": "Passagem",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "pago": true,
+    "pessoa_nome": "Aguia Branca Transportes S A"
+  }
+]

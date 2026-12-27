@@ -1,0 +1,24 @@
+[
+  {
+    "dia": "2026-12-02",
+    "descricao": "Retirada do sócio — PIX para Endrieli Da Silva Franca a pedido do dono — R$ 300,00",
+    "valor": 300,
+    "categoria": "Retirada do sócio",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "conta": "Conta Principal Petrópolis (PagBank)",
+    "pago": true,
+    "pessoa_nome": "Endrieli Da Silva Franca"
+  },
+  {
+    "dia": "2026-12-03",
+    "descricao": "Retirada do sócio — PIX para Endrieli Da Silva Franca a pedido do dono — R$ 12.000,00",
+    "valor": 12000,
+    "categoria": "Retirada do sócio",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "conta": "Conta Principal Petrópolis (PagBank)",
+    "pago": true,
+    "pessoa_nome": "Endrieli Da Silva Franca"
+  }
+]

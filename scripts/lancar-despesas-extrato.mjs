@@ -1,7 +1,8 @@
-// LANÇA as despesas de novembro/2026 (item 1 = fixas, item 3 = retiradas, item 4 = variável).
+// LANÇA despesas aprovadas pelo dono, a partir do plano (`PLANO` ou `PLANO_JSON`).
+// O mês sai das datas do próprio plano — um plano, um mês.
 //
 // DRY por padrão: sem `--gravar` só mostra o de/para e o efeito. Com `--gravar`:
-// backup JSON + arquivo DESFAZER.sql em docs/registros-banco/2026-11/.
+// backup JSON + arquivo DESFAZER.sql em docs/registros-banco/<AAAA-MM>/.
 //
 // A régua é a do próprio app (`app/painel/financeiro/actions.ts` → criarLancamento):
 //   1. valor > 0.
@@ -12,7 +13,7 @@
 //      "saíram R$ X do caixa sem destino".
 //   4. não grava mais de uma vez: pula descrição + vencimento que já existem.
 //
-// Uso: node scripts/lancar-despesas-novembro.mjs [--gravar]
+// Uso: node scripts/lancar-despesas-extrato.mjs [--gravar]      (ou PLANO_JSON=<arquivo> ...)
 import fs from 'node:fs'
 import { createClient } from '@supabase/supabase-js'
 
@@ -69,7 +70,7 @@ function contaDaForma(formaTexto, lojaId) {
 }
 
 if (!PLANO.length) {
-  console.log('PLANO VAZIO — preencha `PLANO` em scripts/lancar-despesas-novembro.mjs com o que o dono aprovou.')
+  console.log('PLANO VAZIO — preencha `PLANO` em scripts/lancar-despesas-extrato.mjs (ou use PLANO_JSON) com o que o dono aprovou.')
   process.exit(0)
 }
 
@@ -81,10 +82,11 @@ for (const [i, d] of PLANO.entries()) {
   if (!lojaId) { problemas.push(`#${n} "${d.descricao}": loja "${d.loja}" não encontrada`); continue }
   const valor = Math.round((Number(d.valor) || 0) * 100) / 100
   if (!(valor > 0)) { problemas.push(`#${n} "${d.descricao}": valor inválido`); continue }
-  // Data fora de novembro/2026 não entra: outubro está fechado (a trava do app recusaria
-  // e o resultado de mês auditado não pode mudar por um lançamento deste script).
-  if (!/^2026-11-\d{2}$/.test(String(d.dia ?? ''))) {
-    problemas.push(`#${n} "${d.descricao}": data "${d.dia}" fora de novembro/2026 — não lança`)
+  // A data tem que ser dia e cair num mês JÁ FERIADO no script: o plano é de um mês
+  // só (o mês das despesas aprovadas). Data solta ou mês misturado dentro do mesmo
+  // plano é erro de digitação e não entra.
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(d.dia ?? ''))) {
+    problemas.push(`#${n} "${d.descricao}": data "${d.dia}" inválida — não lança`)
     continue
   }
   // conta: `conta: null` força "sem conta" (dinheiro de cartão/cofre) · `conta: 'Nome'`
@@ -143,7 +145,13 @@ if (!GRAVAR) { console.log('\n(DRY-RUN — nada gravado. Use --gravar depois do 
 const novas = preparadas.filter((p) => !p.jaTem)
 if (!novas.length) { console.log('\nnada a gravar'); process.exit(0) }
 
-const dir = 'docs/registros-banco/2026-11'
+const meses = [...new Set(preparadas.map((p) => String(p.dia).slice(0, 7)))]
+if (meses.length !== 1) {
+  console.error(`plano com meses misturados (${meses.join(', ')}) — um plano, um mês.`)
+  process.exit(1)
+}
+const mes = meses[0]
+const dir = `docs/registros-banco/${mes}`
 fs.mkdirSync(dir, { recursive: true })
 const carimbo = new Date().toISOString().replace(/[:.]/g, '-')
 
@@ -167,7 +175,7 @@ const linhas = novas.map((p) => ({
   updated_at: new Date().toISOString(),
 }))
 
-fs.writeFileSync(`${dir}/despesas-novembro-antes-${carimbo}.json`, JSON.stringify({ quando: new Date().toISOString(), linhas }, null, 2), 'utf8')
+fs.writeFileSync(`${dir}/despesas-${mes}-antes-${carimbo}.json`, JSON.stringify({ quando: new Date().toISOString(), linhas }, null, 2), 'utf8')
 const { data: criadas, error } = await s.from('lancamentos').insert(linhas).select('id, valor, descricao')
 if (error) { console.error('erro ao gravar:', error.message); process.exit(1) }
 
@@ -192,11 +200,11 @@ if (movimentos.length) {
   if (erroMov) console.error('erro ao gravar movimento de caixa:', erroMov.message)
 }
 
-fs.writeFileSync(`${dir}/DESFAZER-despesas-novembro-${carimbo}.sql`,
+fs.writeFileSync(`${dir}/DESFAZER-despesas-${mes}-${carimbo}.sql`,
   `DELETE FROM movimentos_caixa WHERE lancamento_id IN (${criadas.map((l) => `'${l.id}'`).join(',')}) AND origem = 'financeiro';\nDELETE FROM lancamentos WHERE id IN (${criadas.map((l) => `'${l.id}'`).join(',')});\n`, 'utf8')
 
 console.log(`\ngravados ${criadas.length} lançamento(s) · ${brl(criadas.reduce((t, l) => t + Number(l.valor), 0))}`)
 console.log(`movimentos de caixa: ${movimentos.length}`)
 for (const l of criadas) console.log(`  ✔ ${l.id}  ${brl(l.valor).padStart(11)}  ${l.descricao}`)
-console.log(`\nbackup: ${dir}/despesas-novembro-antes-${carimbo}.json`)
-console.log(`desfazer: ${dir}/DESFAZER-despesas-novembro-${carimbo}.sql`)
+console.log(`\nbackup: ${dir}/despesas-${mes}-antes-${carimbo}.json`)
+console.log(`desfazer: ${dir}/DESFAZER-despesas-${mes}-${carimbo}.sql`)

@@ -1,0 +1,1 @@
+UPDATE lancamentos SET categoria = 'Salários', subcategoria = NULL WHERE id IN ('pagamento-1ed67ba1-c579-4c7c-a661-fc32f31bf104-2026-11-22','pagamento-1ed67ba1-c579-4c7c-a661-fc32f31bf104-2026-11-28','pagamento-1ed67ba1-c579-4c7c-a661-fc32f31bf104-2026-12-10','pagamento-1ed67ba1-c579-4c7c-a661-fc32f31bf104-2026-12-13','pagamento-1ed67ba1-c579-4c7c-a661-fc32f31bf104-2026-12-26');

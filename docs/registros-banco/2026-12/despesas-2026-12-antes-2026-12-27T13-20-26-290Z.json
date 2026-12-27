@@ -1,0 +1,24 @@
+{
+  "quando": "2026-12-27T13:20:26.292Z",
+  "linhas": [
+    {
+      "id": "7660ea46-1d4b-4cd6-959f-196c4f888df3",
+      "descricao": "Lanche da loja — 99 Food — 04/12/2026 — R$ 34,28",
+      "valor": 34.28,
+      "tipo": "pagar",
+      "categoria": "despesas loja",
+      "subcategoria": null,
+      "data_competencia": null,
+      "data_vencimento": "2026-12-04",
+      "forma_pagamento": "PIX",
+      "pessoa_nome": "99 Food Ltda",
+      "pessoa_id": null,
+      "conta_id": "24bff81f-9728-4e10-9b1b-9aad26a2952d",
+      "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+      "status": "pago",
+      "data_pagamento": "2026-12-04T12:00:00-03:00",
+      "valor_pago": 34.28,
+      "updated_at": "2026-12-27T13:20:26.292Z"
+    }
+  ]
+}

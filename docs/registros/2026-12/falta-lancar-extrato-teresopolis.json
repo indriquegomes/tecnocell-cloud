@@ -1,0 +1,31 @@
+{
+  "extrato": "Downloads/2026-10-01_2026-12-27.csv",
+  "casadas": 8,
+  "total_saidas": 12,
+  "itens": [
+    {
+      "dia": "2026-12-26",
+      "valor": 1644.04,
+      "nome": "João Vitor Maximiano França",
+      "tipo": "Pix enviado"
+    },
+    {
+      "dia": "2026-12-16",
+      "valor": 578.14,
+      "nome": "Débito em função de cancelamento total da venda",
+      "tipo": "Cancelamento de venda"
+    },
+    {
+      "dia": "2026-12-19",
+      "valor": 428,
+      "nome": "Lucas Da Silva Mello",
+      "tipo": "Pix enviado"
+    },
+    {
+      "dia": "2026-12-21",
+      "valor": 264.5,
+      "nome": "Joao Vitor Maximiano Franca",
+      "tipo": "Pix enviado"
+    }
+  ]
+}

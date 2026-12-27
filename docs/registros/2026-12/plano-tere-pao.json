@@ -1,0 +1,42 @@
+[
+  {
+    "dia": "2026-12-09",
+    "descricao": "Padaria da loja — Tere Pão — 09/12/2026 — R$ 65,46",
+    "valor": 65.46,
+    "categoria": "despesas loja",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "pago": true,
+    "pessoa_nome": "Tere Pão"
+  },
+  {
+    "dia": "2026-12-14",
+    "descricao": "Padaria da loja — Tere Pão — 14/12/2026 — R$ 112,07",
+    "valor": 112.07,
+    "categoria": "despesas loja",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "pago": true,
+    "pessoa_nome": "Tere Pão"
+  },
+  {
+    "dia": "2026-12-15",
+    "descricao": "Padaria da loja — Tere Pão — 15/12/2026 — R$ 45,44",
+    "valor": 45.44,
+    "categoria": "despesas loja",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "pago": true,
+    "pessoa_nome": "Tere Pão"
+  },
+  {
+    "dia": "2026-12-23",
+    "descricao": "Padaria da loja — Tere Pão — 23/12/2026 — R$ 98,14",
+    "valor": 98.14,
+    "categoria": "despesas loja",
+    "loja": "Petrópolis",
+    "forma": "PIX",
+    "pago": true,
+    "pessoa_nome": "Tere Pão"
+  }
+]
