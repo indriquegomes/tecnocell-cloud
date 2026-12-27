@@ -1,0 +1,409 @@
+[
+  {
+    "nome": "CENTRAL TECH / UP CELL / PAC TEC",
+    "lojas": [
+      [
+        "Petrópolis",
+        59813.98999999999
+      ]
+    ],
+    "compras": 740,
+    "comprou": 59813.98999999999,
+    "lucro": 17691.84000000002,
+    "devolvido": 2000,
+    "devolvidoPct": 3.3436993586283084,
+    "dividaAberta": 1097,
+    "atrasoDias": 67,
+    "dividaAtrasada": 1056,
+    "motivo": "deve há 67 dias (R$ 1.056,00)",
+    "pior": 1056
+  },
+  {
+    "nome": "JOSÉ MIGUEL MAGALHAES",
+    "lojas": [
+      [
+        "Teresópolis",
+        2300.5
+      ]
+    ],
+    "compras": 24,
+    "comprou": 2300.5,
+    "lucro": 897.3399999999998,
+    "devolvido": 136,
+    "devolvidoPct": 5.911758313410128,
+    "dividaAberta": 279,
+    "atrasoDias": 64,
+    "dividaAtrasada": 279,
+    "motivo": "deve há 64 dias (R$ 279,00)",
+    "pior": 279
+  },
+  {
+    "nome": "Maria Eduarda Kappler da Silva",
+    "lojas": [
+      [
+        "Petrópolis",
+        10118.739999999998
+      ],
+      [
+        "Teresópolis",
+        9
+      ]
+    ],
+    "compras": 140,
+    "comprou": 10127.739999999998,
+    "lucro": 2354.3499999999945,
+    "devolvido": 4,
+    "devolvidoPct": 0.03949548467871412,
+    "dividaAberta": 273.46000000000004,
+    "atrasoDias": 94,
+    "dividaAtrasada": 273.46000000000004,
+    "motivo": "deve há 94 dias (R$ 273,46)",
+    "pior": 273.46000000000004
+  },
+  {
+    "nome": "Erick Alves de Mattos",
+    "lojas": [
+      [
+        "Petrópolis",
+        458.20000000000005
+      ]
+    ],
+    "compras": 11,
+    "comprou": 458.20000000000005,
+    "lucro": 0.6900000000000546,
+    "devolvido": 0,
+    "devolvidoPct": 0,
+    "dividaAberta": 166.70000000000002,
+    "atrasoDias": 44,
+    "dividaAtrasada": 166.70000000000002,
+    "motivo": "deve há 44 dias (R$ 166,70)",
+    "pior": 166.70000000000002
+  },
+  {
+    "nome": "MIGUEL ARAÚJO CAETANO DA SILVA",
+    "lojas": [
+      [
+        "Teresópolis",
+        228
+      ]
+    ],
+    "compras": 3,
+    "comprou": 228,
+    "lucro": -149.74,
+    "devolvido": 189,
+    "devolvidoPct": 82.89473684210526,
+    "dividaAberta": 0,
+    "atrasoDias": 0,
+    "dividaAtrasada": 0,
+    "motivo": "prejuízo · devolveu 82,9%",
+    "pior": 149.74
+  },
+  {
+    "nome": "ICONE CELULARES",
+    "lojas": [
+      [
+        "Petrópolis",
+        22659.109999999997
+      ],
+      [
+        "Teresópolis",
+        97
+      ]
+    ],
+    "compras": 205,
+    "comprou": 22756.109999999997,
+    "lucro": 6692.919999999989,
+    "devolvido": 340,
+    "devolvidoPct": 1.4941042208004798,
+    "dividaAberta": 144.5,
+    "atrasoDias": 83,
+    "dividaAtrasada": 144.5,
+    "motivo": "deve há 83 dias (R$ 144,50)",
+    "pior": 144.5
+  },
+  {
+    "nome": "JOSÉ ROBERTO TEIXEIRA",
+    "lojas": [
+      [
+        "Petrópolis",
+        1231
+      ]
+    ],
+    "compras": 3,
+    "comprou": 1231,
+    "lucro": -143.86,
+    "devolvido": 351,
+    "devolvidoPct": 28.513403736799347,
+    "dividaAberta": 0,
+    "atrasoDias": 0,
+    "dividaAtrasada": 0,
+    "motivo": "prejuízo · devolveu 28,5%",
+    "pior": 143.86
+  },
+  {
+    "nome": "LIVRE CELL",
+    "lojas": [
+      [
+        "Teresópolis",
+        596
+      ]
+    ],
+    "compras": 5,
+    "comprou": 596,
+    "lucro": -113.35000000000002,
+    "devolvido": 331,
+    "devolvidoPct": 55.536912751677846,
+    "dividaAberta": 0,
+    "atrasoDias": 0,
+    "dividaAtrasada": 0,
+    "motivo": "prejuízo · devolveu 55,5%",
+    "pior": 113.35000000000002
+  },
+  {
+    "nome": "FILIPE HADJU",
+    "lojas": [
+      [
+        "Teresópolis",
+        1235
+      ]
+    ],
+    "compras": 14,
+    "comprou": 1235,
+    "lucro": -111.39999999999993,
+    "devolvido": 589,
+    "devolvidoPct": 47.69230769230769,
+    "dividaAberta": 0,
+    "atrasoDias": 0,
+    "dividaAtrasada": 0,
+    "motivo": "prejuízo · devolveu 47,7%",
+    "pior": 111.39999999999993
+  },
+  {
+    "nome": "JVM - SOLUÇOES EM TI",
+    "lojas": [
+      [
+        "Teresópolis",
+        474
+      ]
+    ],
+    "compras": 3,
+    "comprou": 474,
+    "lucro": -105,
+    "devolvido": 199,
+    "devolvidoPct": 41.983122362869196,
+    "dividaAberta": 0,
+    "atrasoDias": 0,
+    "dividaAtrasada": 0,
+    "motivo": "prejuízo · devolveu 42%",
+    "pior": 105
+  },
+  {
+    "nome": "VIDEO SAT S/C LTDA",
+    "lojas": [
+      [
+        "Petrópolis",
+        29882.51
+      ]
+    ],
+    "compras": 58,
+    "comprou": 29882.51,
+    "lucro": 2414.8200000000033,
+    "devolvido": 51,
+    "devolvidoPct": 0.17066839432162828,
+    "dividaAberta": 103.5,
+    "atrasoDias": 71,
+    "dividaAtrasada": 103.5,
+    "motivo": "deve há 71 dias (R$ 103,50)",
+    "pior": 103.5
+  },
+  {
+    "nome": "DEIVERSON VÉRAS MARQUES",
+    "lojas": [
+      [
+        "Petrópolis",
+        103
+      ]
+    ],
+    "compras": 2,
+    "comprou": 103,
+    "lucro": -97.9,
+    "devolvido": 0,
+    "devolvidoPct": 0,
+    "dividaAberta": 0,
+    "atrasoDias": 0,
+    "dividaAtrasada": 0,
+    "motivo": "prejuízo",
+    "pior": 97.9
+  },
+  {
+    "nome": "DR.CELL",
+    "lojas": [
+      [
+        "Petrópolis",
+        1633
+      ]
+    ],
+    "compras": 19,
+    "comprou": 1633,
+    "lucro": 501.66,
+    "devolvido": 73,
+    "devolvidoPct": 4.470300061236987,
+    "dividaAberta": 80,
+    "atrasoDias": 74,
+    "dividaAtrasada": 80,
+    "motivo": "deve há 74 dias (R$ 80,00)",
+    "pior": 80
+  },
+  {
+    "nome": "NEW WORLD PEÇAS",
+    "lojas": [
+      [
+        "Teresópolis",
+        186
+      ]
+    ],
+    "compras": 3,
+    "comprou": 186,
+    "lucro": -64.94999999999999,
+    "devolvido": 105,
+    "devolvidoPct": 56.451612903225815,
+    "dividaAberta": 0,
+    "atrasoDias": 0,
+    "dividaAtrasada": 0,
+    "motivo": "prejuízo · devolveu 56,5%",
+    "pior": 64.94999999999999
+  },
+  {
+    "nome": "FABIANO DAS CHAGAS CHAVES",
+    "lojas": [
+      [
+        "Petrópolis",
+        1527.5
+      ]
+    ],
+    "compras": 10,
+    "comprou": 1527.5,
+    "lucro": -49.01000000000022,
+    "devolvido": 350,
+    "devolvidoPct": 22.913256955810148,
+    "dividaAberta": 0,
+    "atrasoDias": 0,
+    "dividaAtrasada": 0,
+    "motivo": "prejuízo · devolveu 22,9%",
+    "pior": 49.01000000000022
+  },
+  {
+    "nome": "DOUGLAS",
+    "lojas": [
+      [
+        "Teresópolis",
+        114.5
+      ]
+    ],
+    "compras": 1,
+    "comprou": 114.5,
+    "lucro": -44.02000000000001,
+    "devolvido": 0,
+    "devolvidoPct": 0,
+    "dividaAberta": 0,
+    "atrasoDias": 0,
+    "dividaAtrasada": 0,
+    "motivo": "prejuízo",
+    "pior": 44.02000000000001
+  },
+  {
+    "nome": "LUCAS MOTOBOY",
+    "lojas": [
+      [
+        "Teresópolis",
+        61
+      ]
+    ],
+    "compras": 2,
+    "comprou": 61,
+    "lucro": -16.19999999999999,
+    "devolvido": 0,
+    "devolvidoPct": 0,
+    "dividaAberta": 0,
+    "atrasoDias": 0,
+    "dividaAtrasada": 0,
+    "motivo": "prejuízo",
+    "pior": 16.19999999999999
+  },
+  {
+    "nome": "IVAN Ferreira DA SILVA",
+    "lojas": [
+      [
+        "Teresópolis",
+        482
+      ]
+    ],
+    "compras": 3,
+    "comprou": 482,
+    "lucro": -12.949999999999989,
+    "devolvido": 0,
+    "devolvidoPct": 0,
+    "dividaAberta": 0,
+    "atrasoDias": 0,
+    "dividaAtrasada": 0,
+    "motivo": "prejuízo",
+    "pior": 12.949999999999989
+  },
+  {
+    "nome": "CAROLINE PORTUGAL",
+    "lojas": [
+      [
+        "Petrópolis",
+        75
+      ]
+    ],
+    "compras": 1,
+    "comprou": 75,
+    "lucro": -9,
+    "devolvido": 0,
+    "devolvidoPct": 0,
+    "dividaAberta": 0,
+    "atrasoDias": 0,
+    "dividaAtrasada": 0,
+    "motivo": "prejuízo",
+    "pior": 9
+  },
+  {
+    "nome": "ALEXANDRE GOMES ARAUJO DA COSTA",
+    "lojas": [
+      [
+        "Petrópolis",
+        11.01
+      ]
+    ],
+    "compras": 2,
+    "comprou": 11.01,
+    "lucro": -8.13,
+    "devolvido": 0,
+    "devolvidoPct": 0,
+    "dividaAberta": 0,
+    "atrasoDias": 0,
+    "dividaAtrasada": 0,
+    "motivo": "prejuízo",
+    "pior": 8.13
+  },
+  {
+    "nome": "PRIME CELL",
+    "lojas": [
+      [
+        "Petrópolis",
+        23.4
+      ]
+    ],
+    "compras": 1,
+    "comprou": 23.4,
+    "lucro": -5.500000000000002,
+    "devolvido": 23.4,
+    "devolvidoPct": 100,
+    "dividaAberta": 0,
+    "atrasoDias": 0,
+    "dividaAtrasada": 0,
+    "motivo": "prejuízo · devolveu 100%",
+    "pior": 5.500000000000002
+  }
+]

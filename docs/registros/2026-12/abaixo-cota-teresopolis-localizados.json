@@ -1,0 +1,154 @@
+{
+ "periodo": "set-out-nov/2026",
+ "loja": "Teresópolis",
+ "cotaMes": 104.31185840707964,
+ "cotaTri": 312.93557522123893,
+ "clientes": 31,
+ "totalLucro": 10493.509999999997,
+ "abaixo": [
+  {
+   "nome": "FELYPE MORGADO SILVA",
+   "vendas": 35,
+   "fat": 2720.9,
+   "lucro": 294.82
+  },
+  {
+   "nome": "THAYNA TORRES SOARES PACHECO",
+   "vendas": 23,
+   "fat": 1796,
+   "lucro": 212.58
+  },
+  {
+   "nome": "BANCA DO ALEX",
+   "vendas": 24,
+   "fat": 1594.6,
+   "lucro": 137.8
+  },
+  {
+   "nome": "BRUNO DELGADO DE MATTOS",
+   "vendas": 14,
+   "fat": 1534,
+   "lucro": 221.78
+  },
+  {
+   "nome": "AMAURI JUNIOR",
+   "vendas": 30,
+   "fat": 1345,
+   "lucro": 229.11
+  },
+  {
+   "nome": "ROMÁRIO CONCEIÇÃO DE ASSIS PEREIRA",
+   "vendas": 10,
+   "fat": 1004.4,
+   "lucro": 289.63
+  },
+  {
+   "nome": "Marcos Vinicius Ferreira da Conceição",
+   "vendas": 8,
+   "fat": 910,
+   "lucro": 312.01
+  },
+  {
+   "nome": "LEONARDO DE CARVALHO",
+   "vendas": 3,
+   "fat": 859,
+   "lucro": 159.25
+  },
+  {
+   "nome": "MARIA ALICE DO CANTO ANDRADE",
+   "vendas": 13,
+   "fat": 853,
+   "lucro": 177.05
+  },
+  {
+   "nome": "MATHEUS FELICIANO",
+   "vendas": 14,
+   "fat": 817,
+   "lucro": 257.28
+  },
+  {
+   "nome": "Thiago Luiz Alves feitoza",
+   "vendas": 10,
+   "fat": 627,
+   "lucro": 161.89
+  },
+  {
+   "nome": "GUILHERME DA CUNHA RAMOS",
+   "vendas": 4,
+   "fat": 576.9,
+   "lucro": -48.12
+  },
+  {
+   "nome": "JOAO PEDRO SANTOS",
+   "vendas": 7,
+   "fat": 516.25,
+   "lucro": 244.82
+  },
+  {
+   "nome": "ANTONIO MARCOS DA CUNHA OLIVEIRA / STAR CELULARES",
+   "vendas": 9,
+   "fat": 432.5,
+   "lucro": 188.41
+  },
+  {
+   "nome": "ALAN SOARES RODRIGUES",
+   "vendas": 7,
+   "fat": 431.8,
+   "lucro": 172.2
+  },
+  {
+   "nome": "kevin fonseca da silva",
+   "vendas": 4,
+   "fat": 414.28,
+   "lucro": 178.95
+  },
+  {
+   "nome": "Marcelo Augusto fonseca",
+   "vendas": 6,
+   "fat": 365,
+   "lucro": 38.65
+  },
+  {
+   "nome": "Sthefanie Braga baptista",
+   "vendas": 3,
+   "fat": 172,
+   "lucro": 77.7
+  },
+  {
+   "nome": "CAUA PIRES DE SOUZA",
+   "vendas": 3,
+   "fat": 142,
+   "lucro": 86.02
+  },
+  {
+   "nome": "ACILON GOMES DE SOUZA",
+   "vendas": 3,
+   "fat": 95.8,
+   "lucro": 38.87
+  },
+  {
+   "nome": "GEOVANI PINTO REGO",
+   "vendas": 2,
+   "fat": 89,
+   "lucro": 13.11
+  },
+  {
+   "nome": "tiago silvestre",
+   "vendas": 1,
+   "fat": 80,
+   "lucro": 33.09
+  },
+  {
+   "nome": "Rodrigo Carvalho de Rezende Junior",
+   "vendas": 2,
+   "fat": 62,
+   "lucro": 13.36
+  },
+  {
+   "nome": "EMANUEL DE OLIVEIRA PEREIRA",
+   "vendas": 1,
+   "fat": 15,
+   "lucro": 7.94
+  }
+ ]
+}

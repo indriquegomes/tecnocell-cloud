@@ -1,0 +1,1340 @@
+{
+ "periodo": "set-out-nov/2026",
+ "cotaTri": 312.9355309734514,
+ "operacional": 70723.43000000002,
+ "clientes": 311,
+ "abaixo": [
+  {
+   "nome": "VT CELL",
+   "vendas": 6,
+   "fat": 469,
+   "lucro": 48.26
+  },
+  {
+   "nome": "THAYNA TORRES SOARES PACHECO",
+   "vendas": 23,
+   "fat": 1796,
+   "lucro": 212.58
+  },
+  {
+   "nome": "ASTEIN INFORMATICA",
+   "vendas": 24,
+   "fat": 1114.7,
+   "lucro": 204.4
+  },
+  {
+   "nome": "CARLOS ALEXANDRE JOSÉ DE SIQUEIRA",
+   "vendas": 1,
+   "fat": 56,
+   "lucro": 26
+  },
+  {
+   "nome": "OZIEL MONTE",
+   "vendas": 62,
+   "fat": 7093.5,
+   "lucro": 150.71
+  },
+  {
+   "nome": "IGOR CUNHA NICOLAY SANTOS",
+   "vendas": 2,
+   "fat": 430,
+   "lucro": 111.61
+  },
+  {
+   "nome": "BANCA DO ALEX",
+   "vendas": 24,
+   "fat": 1594.6,
+   "lucro": 137.8
+  },
+  {
+   "nome": "ERIQUE NEVES PAULINO DA SILVA",
+   "vendas": 16,
+   "fat": 890.2,
+   "lucro": 267.53
+  },
+  {
+   "nome": "FELYPE MORGADO SILVA",
+   "vendas": 35,
+   "fat": 2720.9,
+   "lucro": 294.82
+  },
+  {
+   "nome": "SMART TECH",
+   "vendas": 3,
+   "fat": 118,
+   "lucro": 39.72
+  },
+  {
+   "nome": "PEDRO HENRIQUE SILVA PAULA",
+   "vendas": 11,
+   "fat": 890,
+   "lucro": 270.48
+  },
+  {
+   "nome": "LUIZ CARLOS SANTANA",
+   "vendas": 11,
+   "fat": 531.5,
+   "lucro": 83.81
+  },
+  {
+   "nome": "DIGITAL TEC/DIGITAL MACHINES",
+   "vendas": 32,
+   "fat": 2099.9,
+   "lucro": 211.67
+  },
+  {
+   "nome": "JEFFERSON HYAGO DE SOUZA FERREIRA",
+   "vendas": 2,
+   "fat": 58.5,
+   "lucro": 15
+  },
+  {
+   "nome": "MARCUS VINICIUS SANTANA LEAL BF CELL",
+   "vendas": 45,
+   "fat": 3118,
+   "lucro": 308.39
+  },
+  {
+   "nome": "ALAN SOARES RODRIGUES",
+   "vendas": 7,
+   "fat": 431.8,
+   "lucro": 172.2
+  },
+  {
+   "nome": "GUILHERME DA CUNHA RAMOS",
+   "vendas": 4,
+   "fat": 576.9,
+   "lucro": -48.12
+  },
+  {
+   "nome": "MATHEUS FELICIANO",
+   "vendas": 14,
+   "fat": 817,
+   "lucro": 257.28
+  },
+  {
+   "nome": "DOUGLAS EDUARDO CANDIDO DA SILVA",
+   "vendas": 5,
+   "fat": 303.11,
+   "lucro": 22.06
+  },
+  {
+   "nome": "ALBERT BARBOSA DA SILVA",
+   "vendas": 21,
+   "fat": 999.7,
+   "lucro": 232.99
+  },
+  {
+   "nome": "MATHEUS MACHADO DA SILVA",
+   "vendas": 2,
+   "fat": 14,
+   "lucro": 1.56
+  },
+  {
+   "nome": "EMERSON VAZ MACHADO",
+   "vendas": 3,
+   "fat": 126,
+   "lucro": 36.56
+  },
+  {
+   "nome": "CAUE GUILHERME DA SILVA FELICIO",
+   "vendas": 48,
+   "fat": 4256.4,
+   "lucro": 263.61
+  },
+  {
+   "nome": "CLAUSSIO DOMINGOS DE SOUZA",
+   "vendas": 5,
+   "fat": 387.2,
+   "lucro": 128.7
+  },
+  {
+   "nome": "LUAN VINICIUS",
+   "vendas": 1,
+   "fat": 20,
+   "lucro": 6.82
+  },
+  {
+   "nome": "WILLIAM DALIS / ALFA DESBLOQUEIO",
+   "vendas": 7,
+   "fat": 1119,
+   "lucro": 267.37
+  },
+  {
+   "nome": "Lucas Gabriel Dias Santana Carneiro",
+   "vendas": 18,
+   "fat": 1818.5,
+   "lucro": 268.96
+  },
+  {
+   "nome": "ABDALLAH COUTINHO HASSAN BIDI CELL",
+   "vendas": 10,
+   "fat": 1842,
+   "lucro": 77.43
+  },
+  {
+   "nome": "CAUA PIRES DE SOUZA",
+   "vendas": 3,
+   "fat": 142,
+   "lucro": 86.02
+  },
+  {
+   "nome": "RICARDO NOBRE DO NASCIMENTO",
+   "vendas": 1,
+   "fat": 67,
+   "lucro": 12
+  },
+  {
+   "nome": "GIOVANE MACIEL/ GITECH",
+   "vendas": 3,
+   "fat": 302,
+   "lucro": 84.43
+  },
+  {
+   "nome": "JEAN CARLOS DA SILVA SANTOS",
+   "vendas": 4,
+   "fat": 114.46,
+   "lucro": 46.86
+  },
+  {
+   "nome": "LEON DENIS DOCZY",
+   "vendas": 6,
+   "fat": 544.38,
+   "lucro": 82.03
+  },
+  {
+   "nome": "DIEGO SANTOS",
+   "vendas": 7,
+   "fat": 484.9,
+   "lucro": 112.86
+  },
+  {
+   "nome": "ANDERSON DA SILVA GALLO",
+   "vendas": 1,
+   "fat": 72,
+   "lucro": 18.77
+  },
+  {
+   "nome": "ANDRE MAIA",
+   "vendas": 1,
+   "fat": 14.7,
+   "lucro": 5.73
+  },
+  {
+   "nome": "luiz henrique ricardo",
+   "vendas": 3,
+   "fat": 234.5,
+   "lucro": 100.5
+  },
+  {
+   "nome": "AMAURI JUNIOR",
+   "vendas": 30,
+   "fat": 1345,
+   "lucro": 229.11
+  },
+  {
+   "nome": "MURILO DA CONCEIÇÃO ROSA",
+   "vendas": 18,
+   "fat": 931.2,
+   "lucro": 208.17
+  },
+  {
+   "nome": "LEONARDO DE CARVALHO",
+   "vendas": 3,
+   "fat": 859,
+   "lucro": 159.25
+  },
+  {
+   "nome": "MOHAMED",
+   "vendas": 55,
+   "fat": 2801.2,
+   "lucro": 304.56
+  },
+  {
+   "nome": "ANA CLARA DA MOTTA BECKMANN",
+   "vendas": 1,
+   "fat": 113,
+   "lucro": 38
+  },
+  {
+   "nome": "IVAN BARCELOS",
+   "vendas": 1,
+   "fat": 77,
+   "lucro": 17
+  },
+  {
+   "nome": "Elton de Melo Santos",
+   "vendas": 10,
+   "fat": 1396.9,
+   "lucro": 217.73
+  },
+  {
+   "nome": "KAIO DE SOUZA VIEIRA",
+   "vendas": 9,
+   "fat": 544,
+   "lucro": 165.23
+  },
+  {
+   "nome": "HUGO CELL",
+   "vendas": 12,
+   "fat": 615,
+   "lucro": 202.67
+  },
+  {
+   "nome": "IVAN Ferreira DA SILVA",
+   "vendas": 3,
+   "fat": 482,
+   "lucro": -12.95
+  },
+  {
+   "nome": "LUIZ FERNANDO MOURA RODRIGUES COSTA",
+   "vendas": 4,
+   "fat": 84.3,
+   "lucro": 5.6
+  },
+  {
+   "nome": "AMILTON  TEREMAQCELL",
+   "vendas": 20,
+   "fat": 1235.5,
+   "lucro": 235.61
+  },
+  {
+   "nome": "JD TERESÓPOLIS",
+   "vendas": 9,
+   "fat": 555.9,
+   "lucro": 227.84
+  },
+  {
+   "nome": "JOAO PEDRO SANTOS",
+   "vendas": 7,
+   "fat": 516.25,
+   "lucro": 244.82
+  },
+  {
+   "nome": "FILIPE HADJU",
+   "vendas": 14,
+   "fat": 1235,
+   "lucro": -111.4
+  },
+  {
+   "nome": "VINICIUS DE JESUS ARAUJO",
+   "vendas": 2,
+   "fat": 631,
+   "lucro": 0
+  },
+  {
+   "nome": "ARNALDO MOTOBOY",
+   "vendas": 1,
+   "fat": 7,
+   "lucro": 0.78
+  },
+  {
+   "nome": "Rodrigo Carvalho",
+   "vendas": 7,
+   "fat": 464,
+   "lucro": 116.75
+  },
+  {
+   "nome": "ELEN DA SILVA",
+   "vendas": 11,
+   "fat": 416.83,
+   "lucro": 89.53
+  },
+  {
+   "nome": "Fernando dos Santos Silva",
+   "vendas": 8,
+   "fat": 771,
+   "lucro": 257.8
+  },
+  {
+   "nome": "NEW WORLD ACESSÓRIOS",
+   "vendas": 9,
+   "fat": 1687,
+   "lucro": -20.06
+  },
+  {
+   "nome": "Isaac Bento Morelli",
+   "vendas": 4,
+   "fat": 44,
+   "lucro": 18.86
+  },
+  {
+   "nome": "Rodrigo Carvalho de Rezende Junior",
+   "vendas": 2,
+   "fat": 62,
+   "lucro": 13.36
+  },
+  {
+   "nome": "GABRIEL ANDRADE FERREIRA DA SILVA",
+   "vendas": 7,
+   "fat": 657,
+   "lucro": 169.36
+  },
+  {
+   "nome": "UELINGTON BARRETO MARTINS",
+   "vendas": 26,
+   "fat": 1375.5,
+   "lucro": -73.51
+  },
+  {
+   "nome": "JADER DA COSTA RODRIGUES",
+   "vendas": 1,
+   "fat": 72,
+   "lucro": 22.01
+  },
+  {
+   "nome": "PEDRO HENRIQUE DOS SANTOS",
+   "vendas": 9,
+   "fat": 513.5,
+   "lucro": 173.27
+  },
+  {
+   "nome": "MATHEUS COSTA DA SILVA",
+   "vendas": 10,
+   "fat": 509.5,
+   "lucro": 67.14
+  },
+  {
+   "nome": "NEW WORLD PEÇAS",
+   "vendas": 2,
+   "fat": 150,
+   "lucro": -68
+  },
+  {
+   "nome": "IMPERA SMART",
+   "vendas": 25,
+   "fat": 2461.54,
+   "lucro": 100.01
+  },
+  {
+   "nome": "MATHEUS PECELL",
+   "vendas": 3,
+   "fat": 322,
+   "lucro": 79.88
+  },
+  {
+   "nome": "BRUNO EDUARDO DE ALMEIDA MOTTA",
+   "vendas": 8,
+   "fat": 373,
+   "lucro": 98.22
+  },
+  {
+   "nome": "kevin fonseca da silva",
+   "vendas": 4,
+   "fat": 414.28,
+   "lucro": 178.95
+  },
+  {
+   "nome": "FLAVIO  MIRANDA DE CARVALHO",
+   "vendas": 10,
+   "fat": 995,
+   "lucro": 212.01
+  },
+  {
+   "nome": "GABRIEL SAMPAIO/TECH FLOW",
+   "vendas": 8,
+   "fat": 1342,
+   "lucro": 288.76
+  },
+  {
+   "nome": "LUCIANO PEREIRA DA COSTA BARBOSA",
+   "vendas": 8,
+   "fat": 353,
+   "lucro": -23.8
+  },
+  {
+   "nome": "EAGLE TECH",
+   "vendas": 3,
+   "fat": 168,
+   "lucro": 62.29
+  },
+  {
+   "nome": "CARLOS ANTONIO PEREIRA",
+   "vendas": 4,
+   "fat": 382,
+   "lucro": 67.52
+  },
+  {
+   "nome": "PAULO ROBERTO DOS SANTOS PEREIRA",
+   "vendas": 14,
+   "fat": 777,
+   "lucro": 229.68
+  },
+  {
+   "nome": "SMART TECH - MATEUS CASSIO",
+   "vendas": 9,
+   "fat": 618,
+   "lucro": 151.77
+  },
+  {
+   "nome": "MICHAEL DO CANTO TEODORO",
+   "vendas": 9,
+   "fat": 648,
+   "lucro": 171.65
+  },
+  {
+   "nome": "TIAGO LOPES DE AZEVEDO SILVA",
+   "vendas": 6,
+   "fat": 323.5,
+   "lucro": 112.86
+  },
+  {
+   "nome": "Renato de Oliveira Cruz / Entregas On",
+   "vendas": 7,
+   "fat": 351.9,
+   "lucro": 115.48
+  },
+  {
+   "nome": "Raquel Correa Gonçalves",
+   "vendas": 5,
+   "fat": 312.1,
+   "lucro": 78.23
+  },
+  {
+   "nome": "ISEC",
+   "vendas": 19,
+   "fat": 2106,
+   "lucro": 181.01
+  },
+  {
+   "nome": "PEDRO LUCAS MARQUES",
+   "vendas": 1,
+   "fat": 20,
+   "lucro": 12.42
+  },
+  {
+   "nome": "ACILON GOMES DE SOUZA",
+   "vendas": 3,
+   "fat": 95.8,
+   "lucro": 38.87
+  },
+  {
+   "nome": "Leticia de Oliveira Amaro",
+   "vendas": 4,
+   "fat": 47,
+   "lucro": 11.55
+  },
+  {
+   "nome": "BRENO ROBERTO AZEVEDO DE OLIVEIRA FITA",
+   "vendas": 3,
+   "fat": 235,
+   "lucro": 41.89
+  },
+  {
+   "nome": "WELLINGTON DE SOUZA FERREIRA",
+   "vendas": 1,
+   "fat": 50,
+   "lucro": 11.8
+  },
+  {
+   "nome": "João marcos da silva cardoso",
+   "vendas": 2,
+   "fat": 50,
+   "lucro": 39.43
+  },
+  {
+   "nome": "Marcos Vinicius Ferreira da Conceição",
+   "vendas": 8,
+   "fat": 910,
+   "lucro": 312.01
+  },
+  {
+   "nome": "YURI DOS SANTOS GUIMARAES",
+   "vendas": 9,
+   "fat": 434,
+   "lucro": 101.46
+  },
+  {
+   "nome": "VALDENIR DE ALMEIDA",
+   "vendas": 2,
+   "fat": 155,
+   "lucro": 30.48
+  },
+  {
+   "nome": "WILLIAN CORDEIRO",
+   "vendas": 8,
+   "fat": 584.8,
+   "lucro": 83.78
+  },
+  {
+   "nome": "TECNOCELL TERESOPOLIS",
+   "vendas": 5,
+   "fat": 115.5,
+   "lucro": 52.4
+  },
+  {
+   "nome": "PECELL",
+   "vendas": 1,
+   "fat": 60,
+   "lucro": 20.98
+  },
+  {
+   "nome": "ROMÁRIO CONCEIÇÃO DE ASSIS PEREIRA",
+   "vendas": 10,
+   "fat": 1004.4,
+   "lucro": 289.63
+  },
+  {
+   "nome": "MILTON LOPES LUZIO",
+   "vendas": 6,
+   "fat": 348,
+   "lucro": 126.64
+  },
+  {
+   "nome": "FERNANDO CARDOSO DA SILVA",
+   "vendas": 2,
+   "fat": 149,
+   "lucro": 55.99
+  },
+  {
+   "nome": "RYAN COSTA DA SILVA",
+   "vendas": 3,
+   "fat": 288,
+   "lucro": 125.4
+  },
+  {
+   "nome": "LIVRE CELL",
+   "vendas": 4,
+   "fat": 436,
+   "lucro": -145.35
+  },
+  {
+   "nome": "MARIA JULIA MILAGRE DE SOUZA",
+   "vendas": 6,
+   "fat": 141.9,
+   "lucro": 18.79
+  },
+  {
+   "nome": "ANGELO RAVEL MARTINS DE FREITAS",
+   "vendas": 17,
+   "fat": 1426,
+   "lucro": 240.23
+  },
+  {
+   "nome": "ADRIANO SILVA DE SIQUEIRA",
+   "vendas": 4,
+   "fat": 275.9,
+   "lucro": 106.23
+  },
+  {
+   "nome": "JULIO CESAR PROCOPIO DO NASCIMENTO",
+   "vendas": 18,
+   "fat": 544.9,
+   "lucro": 252.4
+  },
+  {
+   "nome": "UENDELL DE ABREU LOPES",
+   "vendas": 3,
+   "fat": 340,
+   "lucro": -1.01
+  },
+  {
+   "nome": "ISABELLA QUEIROZ",
+   "vendas": 8,
+   "fat": 411.9,
+   "lucro": 94.07
+  },
+  {
+   "nome": "TECNOCELL PETROPOLIS",
+   "vendas": 8,
+   "fat": 448.81,
+   "lucro": 13.21
+  },
+  {
+   "nome": "Tati cell",
+   "vendas": 16,
+   "fat": 1550,
+   "lucro": 65.13
+  },
+  {
+   "nome": "LAYANE BENTO",
+   "vendas": 14,
+   "fat": 989,
+   "lucro": 253.81
+  },
+  {
+   "nome": "DERCILIO DA SILVA BARRETO",
+   "vendas": 4,
+   "fat": 436.5,
+   "lucro": 158.86
+  },
+  {
+   "nome": "WILLIAN DE JESUS",
+   "vendas": 9,
+   "fat": 823.9,
+   "lucro": 132.21
+  },
+  {
+   "nome": "JAQUELINE DA SILVA MORAES",
+   "vendas": 6,
+   "fat": 551,
+   "lucro": 148.34
+  },
+  {
+   "nome": "DAYANE PORTUGAL",
+   "vendas": 2,
+   "fat": 109,
+   "lucro": 8
+  },
+  {
+   "nome": "VITORIA ELENA ACCIOLY",
+   "vendas": 3,
+   "fat": 83.4,
+   "lucro": 34.74
+  },
+  {
+   "nome": "Josué Guerra Mariano",
+   "vendas": 1,
+   "fat": 80,
+   "lucro": 0
+  },
+  {
+   "nome": "LUCAS DIAS DA SILVA",
+   "vendas": 12,
+   "fat": 1151.5,
+   "lucro": 281.25
+  },
+  {
+   "nome": "GABRIEL BRANCO DA SILVA ANDRADE",
+   "vendas": 7,
+   "fat": 779,
+   "lucro": 198.05
+  },
+  {
+   "nome": "SAMUEL CARVALHO MUNIZ",
+   "vendas": 2,
+   "fat": 161.5,
+   "lucro": 77.36
+  },
+  {
+   "nome": "BRUNO DELGADO DE MATTOS",
+   "vendas": 14,
+   "fat": 1534,
+   "lucro": 221.78
+  },
+  {
+   "nome": "CARLOS ALEXANDRE PAIM",
+   "vendas": 5,
+   "fat": 296,
+   "lucro": -17.86
+  },
+  {
+   "nome": "GIOVANI MOTOBOY",
+   "vendas": 3,
+   "fat": 193,
+   "lucro": 15.44
+  },
+  {
+   "nome": "RALLEY SOUZA LOPES",
+   "vendas": 3,
+   "fat": 107.5,
+   "lucro": 16.8
+  },
+  {
+   "nome": "Thiago Luiz Alves feitoza",
+   "vendas": 10,
+   "fat": 627,
+   "lucro": 161.89
+  },
+  {
+   "nome": "MARIA ALICE DO CANTO ANDRADE",
+   "vendas": 13,
+   "fat": 853,
+   "lucro": 177.05
+  },
+  {
+   "nome": "ALEXANDRE DA SILVA DE OLIVEIRA",
+   "vendas": 1,
+   "fat": 37,
+   "lucro": 0
+  },
+  {
+   "nome": "JONATHAN DE BARROS OLIVEIRA",
+   "vendas": 2,
+   "fat": 458,
+   "lucro": 204.02
+  },
+  {
+   "nome": "GABRIEL DUARTE",
+   "vendas": 4,
+   "fat": 218,
+   "lucro": 60.31
+  },
+  {
+   "nome": "WILLIANS BARBOSA PIMENTEL",
+   "vendas": 4,
+   "fat": 349,
+   "lucro": 73.32
+  },
+  {
+   "nome": "ADALBERTO OLIVEIRA DA SILVA",
+   "vendas": 2,
+   "fat": 40,
+   "lucro": 19.1
+  },
+  {
+   "nome": "Marcelo Augusto fonseca",
+   "vendas": 6,
+   "fat": 365,
+   "lucro": 38.65
+  },
+  {
+   "nome": "ANTONIO RAFAEL SILVA CUNHA",
+   "vendas": 3,
+   "fat": 257,
+   "lucro": 14.03
+  },
+  {
+   "nome": "DIFERENCIAL CELL",
+   "vendas": 4,
+   "fat": 279,
+   "lucro": 77.23
+  },
+  {
+   "nome": "JUAN CARLOS GARCIA DA SILVA",
+   "vendas": 6,
+   "fat": 238,
+   "lucro": 72.1
+  },
+  {
+   "nome": "VINI TECH",
+   "vendas": 11,
+   "fat": 1039.3,
+   "lucro": 285.74
+  },
+  {
+   "nome": "PAULO RENATO SANTOS LIMA",
+   "vendas": 4,
+   "fat": 814.5,
+   "lucro": 91.8
+  },
+  {
+   "nome": "FEO TECH",
+   "vendas": 3,
+   "fat": 342,
+   "lucro": 93.1
+  },
+  {
+   "nome": "WILLIAN MOREIRA BRAGA",
+   "vendas": 1,
+   "fat": 280,
+   "lucro": 50
+  },
+  {
+   "nome": "ALEX FREITAS",
+   "vendas": 4,
+   "fat": 191,
+   "lucro": 71.07
+  },
+  {
+   "nome": "Natalia Barnardes",
+   "vendas": 2,
+   "fat": 1498,
+   "lucro": 312.64
+  },
+  {
+   "nome": "JVM - SOLUÇOES EM TI",
+   "vendas": 3,
+   "fat": 474,
+   "lucro": -105
+  },
+  {
+   "nome": "NATANAEL SOUZA",
+   "vendas": 4,
+   "fat": 175,
+   "lucro": 46.58
+  },
+  {
+   "nome": "PAULO CESAR DA SILVA",
+   "vendas": 5,
+   "fat": 287,
+   "lucro": 41.87
+  },
+  {
+   "nome": "ALPHA CELL",
+   "vendas": 6,
+   "fat": 685.8,
+   "lucro": 92.15
+  },
+  {
+   "nome": "Nathan Oliveira",
+   "vendas": 10,
+   "fat": 517.5,
+   "lucro": 108.41
+  },
+  {
+   "nome": "FRICELL",
+   "vendas": 1,
+   "fat": 45,
+   "lucro": 8.64
+  },
+  {
+   "nome": "João Vítor Maximiano França",
+   "vendas": 2,
+   "fat": 156,
+   "lucro": 10.5
+  },
+  {
+   "nome": "WILLIAM MOREIRA FERREIRA",
+   "vendas": 3,
+   "fat": 256,
+   "lucro": 39.1
+  },
+  {
+   "nome": "tiago silvestre",
+   "vendas": 1,
+   "fat": 80,
+   "lucro": 33.09
+  },
+  {
+   "nome": "DANIEL ESTEVES",
+   "vendas": 7,
+   "fat": 475,
+   "lucro": 148.03
+  },
+  {
+   "nome": "LUIS MARIANO TUCHE",
+   "vendas": 3,
+   "fat": 68.6,
+   "lucro": 19.33
+  },
+  {
+   "nome": "ARTHUR RODRIGUES VAILLANT",
+   "vendas": 1,
+   "fat": 65,
+   "lucro": 18.09
+  },
+  {
+   "nome": "GEOVANI PINTO REGO",
+   "vendas": 2,
+   "fat": 89,
+   "lucro": 13.11
+  },
+  {
+   "nome": "ANDERSON SILVA DOS SANTOS",
+   "vendas": 2,
+   "fat": 854,
+   "lucro": 164
+  },
+  {
+   "nome": "FELIPE LOPES MARIANO",
+   "vendas": 1,
+   "fat": 12,
+   "lucro": 3
+  },
+  {
+   "nome": "LUCAS MOTOBOY",
+   "vendas": 1,
+   "fat": 22.5,
+   "lucro": -16.8
+  },
+  {
+   "nome": "Ricardo da Silva Ferreira",
+   "vendas": 9,
+   "fat": 292,
+   "lucro": 139.06
+  },
+  {
+   "nome": "romulo ferreira motta",
+   "vendas": 1,
+   "fat": 71,
+   "lucro": 48
+  },
+  {
+   "nome": "VIRTUALL INTERNET ESTAÇÃO",
+   "vendas": 1,
+   "fat": 91,
+   "lucro": 0
+  },
+  {
+   "nome": "LUIZ FELIPE PEREIRA VIEIRA",
+   "vendas": 2,
+   "fat": 298,
+   "lucro": 100.94
+  },
+  {
+   "nome": "EDSON FERREIRA",
+   "vendas": 1,
+   "fat": 2.5,
+   "lucro": 0
+  },
+  {
+   "nome": "CARLOS ALBERTO LACK DA SILVA",
+   "vendas": 1,
+   "fat": 45,
+   "lucro": 6.84
+  },
+  {
+   "nome": "Iago da Silva Oliveira",
+   "vendas": 4,
+   "fat": 142.5,
+   "lucro": 29.7
+  },
+  {
+   "nome": "GABRIEL ANUNCIAÇÃO SOUZA",
+   "vendas": 2,
+   "fat": 126,
+   "lucro": 46
+  },
+  {
+   "nome": "CAIO ANDRE MATHEUS",
+   "vendas": 2,
+   "fat": 141.9,
+   "lucro": 66.89
+  },
+  {
+   "nome": "EBCELL",
+   "vendas": 1,
+   "fat": 35,
+   "lucro": 26.66
+  },
+  {
+   "nome": "FABIO NOGUEIRA RAMOS",
+   "vendas": 1,
+   "fat": 96,
+   "lucro": 29.65
+  },
+  {
+   "nome": "ANTONIO MARCOS DA CUNHA OLIVEIRA / STAR CELULARES",
+   "vendas": 9,
+   "fat": 432.5,
+   "lucro": 188.41
+  },
+  {
+   "nome": "NEYROCE FERREIRA DE SOUZA",
+   "vendas": 3,
+   "fat": 88.24,
+   "lucro": 29.97
+  },
+  {
+   "nome": "Isabella Pereira Bulhões",
+   "vendas": 4,
+   "fat": 120,
+   "lucro": 37.9
+  },
+  {
+   "nome": "ELIAS PIMENTA TORRES",
+   "vendas": 5,
+   "fat": 279,
+   "lucro": 70.66
+  },
+  {
+   "nome": "DIEGO FERREIRA DA SILVA",
+   "vendas": 2,
+   "fat": 207.5,
+   "lucro": 69.71
+  },
+  {
+   "nome": "JONATHAN DIAS BALTAR",
+   "vendas": 1,
+   "fat": 52,
+   "lucro": 0
+  },
+  {
+   "nome": "NYCOLAS SIQUEIRA FERREIRA",
+   "vendas": 4,
+   "fat": 691,
+   "lucro": 262.88
+  },
+  {
+   "nome": "MIGUEL ARAÚJO CAETANO DA SILVA",
+   "vendas": 1,
+   "fat": 189,
+   "lucro": -159
+  },
+  {
+   "nome": "ALESSANDRO SANTANA ROCHA",
+   "vendas": 4,
+   "fat": 605,
+   "lucro": 229.34
+  },
+  {
+   "nome": "ELECTRORAPID",
+   "vendas": 2,
+   "fat": 210,
+   "lucro": 44
+  },
+  {
+   "nome": "SERGIO LUIZ RIBEIRO TITARA",
+   "vendas": 2,
+   "fat": 196,
+   "lucro": 30
+  },
+  {
+   "nome": "Raphael Beanchine",
+   "vendas": 1,
+   "fat": 280,
+   "lucro": 50
+  },
+  {
+   "nome": "PEDRO HENRIQUE LOPES NOVAES",
+   "vendas": 3,
+   "fat": 169,
+   "lucro": 65.51
+  },
+  {
+   "nome": "EDUARDO DE ARAÚJO CARVALHO",
+   "vendas": 6,
+   "fat": 417,
+   "lucro": 68.98
+  },
+  {
+   "nome": "CRISTIANO GONÇALVES",
+   "vendas": 2,
+   "fat": 48,
+   "lucro": 16.98
+  },
+  {
+   "nome": "ADALTO ARAUJO DE SOUZA",
+   "vendas": 3,
+   "fat": 177,
+   "lucro": 69.98
+  },
+  {
+   "nome": "GUSTAVO DOS SANTOS GARCIA",
+   "vendas": 3,
+   "fat": 79.7,
+   "lucro": 24.72
+  },
+  {
+   "nome": "MARCO AURELIO VIGILIO NOGUEIRA",
+   "vendas": 1,
+   "fat": 71,
+   "lucro": 31.7
+  },
+  {
+   "nome": "LUCAS DA COSTA SILVA",
+   "vendas": 1,
+   "fat": 176,
+   "lucro": 69.3
+  },
+  {
+   "nome": "TRICELL 16 DE MARÇO",
+   "vendas": 1,
+   "fat": 70,
+   "lucro": 0
+  },
+  {
+   "nome": "claudio macario",
+   "vendas": 1,
+   "fat": 372,
+   "lucro": 0
+  },
+  {
+   "nome": "MATHEUS MEDEIROS DE SOUZA",
+   "vendas": 2,
+   "fat": 291,
+   "lucro": 95.99
+  },
+  {
+   "nome": "BANCA ITACELL",
+   "vendas": 1,
+   "fat": 61,
+   "lucro": -41
+  },
+  {
+   "nome": "MATHEUS FARIA",
+   "vendas": 1,
+   "fat": 224,
+   "lucro": 106.14
+  },
+  {
+   "nome": "EXCLUSIVA CELULARES",
+   "vendas": 1,
+   "fat": 76,
+   "lucro": 0
+  },
+  {
+   "nome": "JONATHAN QUINTANILHA",
+   "vendas": 3,
+   "fat": 583,
+   "lucro": 194.76
+  },
+  {
+   "nome": "Alycon",
+   "vendas": 1,
+   "fat": 101.4,
+   "lucro": 37.36
+  },
+  {
+   "nome": "Giovane Rego da Silva",
+   "vendas": 1,
+   "fat": 22,
+   "lucro": 7.04
+  },
+  {
+   "nome": "CARLOS EDUARDO DOS SANTOS PINHEIRO",
+   "vendas": 1,
+   "fat": 71.6,
+   "lucro": 21.14
+  },
+  {
+   "nome": "LETÍCIA AMARO",
+   "vendas": 3,
+   "fat": 45.5,
+   "lucro": 17.13
+  },
+  {
+   "nome": "ARTHUR PEDROSA",
+   "vendas": 1,
+   "fat": 35,
+   "lucro": 22.48
+  },
+  {
+   "nome": "ANDRÉ LUIZ DA SILVA",
+   "vendas": 3,
+   "fat": 92,
+   "lucro": 31.9
+  },
+  {
+   "nome": "RAFAEL FERREIRA DE OLIVEIRA",
+   "vendas": 1,
+   "fat": 152,
+   "lucro": 38.76
+  },
+  {
+   "nome": "MARCOS VINICIUS CARVALHO RAMOS DIAS",
+   "vendas": 1,
+   "fat": 8,
+   "lucro": 2.18
+  },
+  {
+   "nome": "NORBERTO  ROBLIS DE SIQUEIRA",
+   "vendas": 1,
+   "fat": 15,
+   "lucro": 11
+  },
+  {
+   "nome": "Sthefanie Braga baptista",
+   "vendas": 3,
+   "fat": 172,
+   "lucro": 77.7
+  },
+  {
+   "nome": "CRISTINA PELICULAS",
+   "vendas": 1,
+   "fat": 4,
+   "lucro": 2.81
+  },
+  {
+   "nome": "ALEXANDRE DOS SANTOS FERREIRA",
+   "vendas": 1,
+   "fat": 76,
+   "lucro": 21
+  },
+  {
+   "nome": "SOUSATEC ASSISTENCIA",
+   "vendas": 3,
+   "fat": 129,
+   "lucro": 83.7
+  },
+  {
+   "nome": "JOSE RENATO DIAS DE FARIA",
+   "vendas": 2,
+   "fat": 840,
+   "lucro": 150
+  },
+  {
+   "nome": "Lucas Miranda da paixão",
+   "vendas": 1,
+   "fat": 95.8,
+   "lucro": 15.86
+  },
+  {
+   "nome": "WENDEL SOARES RODRIGUES",
+   "vendas": 2,
+   "fat": 50,
+   "lucro": 13.72
+  },
+  {
+   "nome": "ALAN DA SILVA GASPAR",
+   "vendas": 1,
+   "fat": 65,
+   "lucro": 28.06
+  },
+  {
+   "nome": "RAFAEL TERE-CELL",
+   "vendas": 1,
+   "fat": 76,
+   "lucro": 35
+  },
+  {
+   "nome": "EDUARDO INACIO DE OLIVEIRA",
+   "vendas": 1,
+   "fat": 91,
+   "lucro": 36
+  },
+  {
+   "nome": "TAYNAN ARAUJO",
+   "vendas": 1,
+   "fat": 66,
+   "lucro": 0
+  },
+  {
+   "nome": "ENZO DE CASTRO",
+   "vendas": 1,
+   "fat": 7.9,
+   "lucro": 2.1
+  },
+  {
+   "nome": "THIAGO AZEVEDO DA SILVA",
+   "vendas": 2,
+   "fat": 24,
+   "lucro": 7.84
+  },
+  {
+   "nome": "BRENO CAETANO SOARES",
+   "vendas": 1,
+   "fat": 15,
+   "lucro": 8.09
+  },
+  {
+   "nome": "CELL CENTER",
+   "vendas": 3,
+   "fat": 198,
+   "lucro": 49
+  },
+  {
+   "nome": "EMANUEL DE OLIVEIRA PEREIRA",
+   "vendas": 1,
+   "fat": 15,
+   "lucro": 7.94
+  },
+  {
+   "nome": "RPSINFO",
+   "vendas": 1,
+   "fat": 77,
+   "lucro": 17
+  },
+  {
+   "nome": "ARTUR CELL",
+   "vendas": 1,
+   "fat": 92,
+   "lucro": 37
+  },
+  {
+   "nome": "MATHEUS MENDONÇA DE FARIA",
+   "vendas": 1,
+   "fat": 131.9,
+   "lucro": 5.49
+  },
+  {
+   "nome": "JOÃO LUCAS FERREIRA",
+   "vendas": 1,
+   "fat": 102,
+   "lucro": 35.9
+  },
+  {
+   "nome": "FABIO DE SOUZA COUTINHO",
+   "vendas": 1,
+   "fat": 11,
+   "lucro": 8.85
+  },
+  {
+   "nome": "GABRIEL GUEDES DA SILVA",
+   "vendas": 1,
+   "fat": 152,
+   "lucro": 64.54
+  }
+ ]
+}
