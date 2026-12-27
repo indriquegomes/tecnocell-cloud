@@ -1,0 +1,61 @@
+{
+  "quando": "2026-12-27T16:24:40.028Z",
+  "feitos": [
+    {
+      "id": "salario-nikollas-2026-11-14",
+      "descricao": "Salário — Nikollas Bernardo Leocadio — semana de 14/11",
+      "valor": 720,
+      "conta": "24bff81f-9728-4e10-9b1b-9aad26a2952d",
+      "pix": "2026-11-07"
+    },
+    {
+      "id": "salario-brunna-2026-11-14",
+      "descricao": "Salário — Brunna Furtado Gonçalves — semana de 14/11",
+      "valor": 656,
+      "conta": "24bff81f-9728-4e10-9b1b-9aad26a2952d",
+      "pix": "2026-11-07"
+    },
+    {
+      "id": "salario-isaac-2026-11-14",
+      "descricao": "Salário — Isaac Bento Morelli — semana de 14/11",
+      "valor": 600,
+      "conta": "24bff81f-9728-4e10-9b1b-9aad26a2952d",
+      "pix": "2026-11-07"
+    },
+    {
+      "id": "salario-mariana-2026-11-14",
+      "descricao": "Salário — Mariana Vila Real Castelli — semana de 14/11",
+      "valor": 611.54,
+      "conta": "24bff81f-9728-4e10-9b1b-9aad26a2952d",
+      "pix": "2026-11-07"
+    },
+    {
+      "id": "salario-erick-2026-11-14",
+      "descricao": "Salário — Erick Alves de Mattos — semana de 14/11",
+      "valor": 950,
+      "conta": "24bff81f-9728-4e10-9b1b-9aad26a2952d",
+      "pix": "2026-11-07"
+    },
+    {
+      "id": "salario-mariaeduarda-2026-11-14",
+      "descricao": "Salário — Maria Eduarda Kappler da Silva — semana de 14/11",
+      "valor": 623.08,
+      "conta": "24bff81f-9728-4e10-9b1b-9aad26a2952d",
+      "pix": "2026-11-07"
+    },
+    {
+      "id": "pagamento-4400f6f8-0f16-4535-bfee-af5b21b94a56-2026-12-19",
+      "descricao": "Salário — Nikollas Bernardo Leocadio — semana de 19/12",
+      "valor": 750,
+      "conta": "24bff81f-9728-4e10-9b1b-9aad26a2952d",
+      "pix": "2026-12-19"
+    },
+    {
+      "id": "pagamento-4400f6f8-0f16-4535-bfee-af5b21b94a56-2026-12-26",
+      "descricao": "Salário — Nikollas Bernardo Leocadio — semana de 26/12",
+      "valor": 750,
+      "conta": "24bff81f-9728-4e10-9b1b-9aad26a2952d",
+      "pix": "2026-12-19"
+    }
+  ]
+}
