@@ -1,0 +1,18 @@
+{
+ "feitoEm": "2026-12-28T22:06:37.122Z",
+ "pedido": "O CENTER CEL pagou R$ 160,00 num fiado de R$ 157,00 (cobrança na rua em 26/12); lançar a sobra de R$ 3,00 no caixa de hoje de Teresópolis",
+ "antes": {
+  "fiado": {
+   "id": "358e2e6a-4b61-4cbd-8bad-e604b6f40bc1",
+   "valor": 157,
+   "valor_pago": 157,
+   "status": "pago",
+   "forma_pagamento": "Dinheiro"
+  },
+  "esperadoAntes": 2147
+ },
+ "criados": {
+  "movimento": "cc09bb5b-1599-44c0-8ad7-7bb2524b1fcf"
+ },
+ "DESFAZER": "delete from movimentos_caixa where id = 'cc09bb5b-1599-44c0-8ad7-7bb2524b1fcf';"
+}

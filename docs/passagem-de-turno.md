@@ -20,12 +20,18 @@ fechado com a contagem dele) e **um recebimento em dinheiro de R$ 159,00** no ca
 Teresópolis (`341f7521`, aberto 28/12 08:01) como "Acerto do motoboy Rafael Thomaz De Souza —
 sobra das cobranças recebidas na rua em 26/12". O pagamento de **R$ 298,00** ao Rafael já estava
 lançado desde 27/12 (categoria `motoboy`, Dinheiro, pago, **sem** movimento de caixa — nada
-mexido). **Fica de dever:** (1) **os números do dono não fecham com os do app**: o fiado do
-CENTER CEL é R$ 157,00 (ele falou 160,00), então o que sobra é 457,00 − 298,00 = **R$ 159,00**
-(com 160 daria R$ 162,00); os **R$ 192,00** que ele citou não fecham com nenhuma das duas
-contas — **R$ 30,00 sem registro** (ou ele tirou R$ 268,00, ou entrou dinheiro que não está na
-lista). Se ele confirmar que entregou R$ 192,00 na loja, lançar o resto. (2) valor esperado do
-caixa de hoje de Teresópolis depois do acerto: R$ 1.950,00 (`calcular_valor_esperado`).
+mexido). **Fechado no mesmo dia:** o dono confirmou que o atendente está com **R$ 162,00** — e
+a conta fecha exatamente com o que ele havia passado (224,00 + **160,00** + 76,00 = 460,00 −
+298,00 = 162,00). A diferença de R$ 3,00 é que o CENTER CEL **pagou R$ 160,00 num fiado de
+R$ 157,00**; os R$ 192,00 que ele citou antes eram erro de soma (não falta dinheiro nenhum).
+Lançado (`sobra-center-cel-3-reais-28-12.mjs`, backup
+`docs/registros-banco/2026-12/backup-sobra-center-cel-3-2026-12-28T22-06-37-122Z.json`) um
+recebimento em dinheiro de **R$ 3,00** no caixa aberto de Teresópolis, motivo "Sobra do CENTER
+CEL — pagou R$ 160,00 num fiado de R$ 157,00". **Os R$ 162,00 que estão com o atendente agora
+são exatamente R$ 159,00 + R$ 3,00**, os dois já dentro do caixa de hoje: valor esperado
+R$ 2.150,00 (`calcular_valor_esperado`). Ele guarda na gaveta e entra na contagem do
+fechamento; nada de sangria nem PIX. **Fica de dever:** decidir o que fazer com os R$ 3,00 do
+CENTER CEL — fica como sobra na loja ou vira crédito/devolução para o cliente.
 
 **Histórico:** 26/12/2026 (tarde) — **as duas vendas que saíram sem os 40% da peça
 quebrada foram ajustadas** (Teresópolis). As duas foram fechadas por quem não é master (Marcel
