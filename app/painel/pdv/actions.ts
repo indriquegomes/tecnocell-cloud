@@ -18,6 +18,7 @@ import { lojaAtivaDoCookie } from '@/lib/lojas-usuario'
 import { ehCompensacao } from '@/lib/formas-pagamento'
 import { contaDaForma as contaDaFormaComum } from '@/lib/conta-da-forma'
 import { carregarPedidoAppPDV, finalizarPedidoAppPDV } from '../pedidos-app/actions'
+import { marcarEntreguePelaVenda } from '@/lib/encomendas'
 
 // Itens de UMA tabela de preço, sob demanda (o PDV não embute mais os 45k itens
 // de todas as tabelas — carrega só a escolhida). Ordena por id p/ paginação estável.
@@ -1027,6 +1028,17 @@ export async function finalizarVenda(
   // deles tiver anúncio linkado (fire-and-forget, nunca falha a venda).
   for (const item of itens) {
     if (item.produto_id) void sincronizarEstoqueML(item.produto_id)
+  }
+
+  // A venda pode ser a entrega de uma ENCOMENDA que já chegou: sai do aviso do vendedor.
+  // Encomenda entregue sem isso ficava "chegou" para sempre e o aviso nunca fechava.
+  try {
+    await marcarEntreguePelaVenda(supabase, {
+      pessoa_id,
+      produto_ids: itens.map((i) => i.produto_id).filter(Boolean) as string[],
+    })
+  } catch (e) {
+    console.error('finalizarVenda: falha ao marcar encomenda entregue:', e instanceof Error ? e.message : e)
   }
 
   // Vendedor (rastreabilidade), fiado vinculado e baixa de IMEI já nascem

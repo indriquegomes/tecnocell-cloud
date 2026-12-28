@@ -2,7 +2,8 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { aprovarEncomenda, rejeitarEncomenda, marcarComprada } from './actions'
+import { aprovarEncomenda, marcarComprada } from './actions'
+import { BotaoCancelar } from './BotaoCancelar'
 import { formatBRL } from '@/lib/utils'
 
 type Encomenda = {
@@ -41,13 +42,9 @@ export function EncomendasEspeciais({ encomendas }: { encomendas: Encomenda[] })
     router.refresh()
   }
 
-  const rejeitar = async (e: Encomenda) => {
-    if (!confirm(`Rejeitar a encomenda de ${e.pessoa_nome}?`)) return
-    setSalvando(e.id)
-    await rejeitarEncomenda(e.id)
-    setSalvando(null)
-    router.refresh()
-  }
+  const rejeitar = (e: Encomenda) => (
+    <BotaoCancelar id={e.id} cliente={e.pessoa_nome} item={e.item_nome} sinal={e.sinal} />
+  )
 
   return (
     <div className="space-y-4">
@@ -70,8 +67,7 @@ export function EncomendasEspeciais({ encomendas }: { encomendas: Encomenda[] })
                 </div>
                 <button type="button" onClick={() => comprar(e)} disabled={salvando === e.id}
                   className="rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-700 disabled:opacity-60">✓ Comprou</button>
-                <button type="button" onClick={() => rejeitar(e)} disabled={salvando === e.id}
-                  className="rounded-lg border border-gray-200 px-3 py-1.5 text-xs font-medium text-gray-500 hover:bg-gray-50">✕ Rejeitar</button>
+                {rejeitar(e)}
               </div>
             ))}
           </div>
@@ -99,8 +95,7 @@ export function EncomendasEspeciais({ encomendas }: { encomendas: Encomenda[] })
                   onChange={(ev) => setCustos((c) => ({ ...c, [e.id]: ev.target.value }))} className="field w-28" />
                 <button type="button" onClick={() => aprovar(e)} disabled={salvando === e.id}
                   className="rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700 disabled:opacity-60">✓ Chegou</button>
-                <button type="button" onClick={() => rejeitar(e)} disabled={salvando === e.id}
-                  className="rounded-lg border border-gray-200 px-3 py-1.5 text-xs font-medium text-gray-500 hover:bg-gray-50">✕ Rejeitar</button>
+                {rejeitar(e)}
               </div>
             ))}
           </div>

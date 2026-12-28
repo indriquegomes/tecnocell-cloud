@@ -1,7 +1,7 @@
 import { headers } from 'next/headers'
 import { createServiceClient, fetchAll, requirePermissao, permissoesEfetivas } from '@/lib/supabase/server'
 import { lojaAtivaDoCookie } from '@/lib/lojas-usuario'
-import { hojeSP } from '@/lib/utils'
+import { hojeSP, formatDate } from '@/lib/utils'
 import { PDVClient } from './PDVClient'
 import { NovaEncomenda } from '../encomendas/NovaEncomenda'
 
@@ -220,6 +220,21 @@ export default async function PDVPage({ searchParams }: { searchParams?: Promise
     return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib) || a.nome.localeCompare(b.nome)
   })
 
+  // ENCOMENDAS QUE CHEGARAM — aviso para quem vende, na cara. Só sai daqui quando a
+  // encomenda é marcada como entregue (mão do vendedor ou pela venda do mesmo cliente
+  // com o mesmo produto) ou cancelada. Sem isso a peça chegava e ninguém avisava o cliente.
+  let chegadas: { id: string; pessoa_nome: string; item_nome: string; quantidade: number; chegou_em: string | null }[] = []
+  try {
+    let q = supabase.from('encomendas')
+      .select('id, pessoa_nome, item_nome, quantidade, chegou_em')
+      .eq('status', 'aprovada')
+      .order('chegou_em', { ascending: true })
+      .limit(50)
+    if (cfg?.pdvLojaId) q = q.eq('loja_id', cfg.pdvLojaId)
+    const { data } = await q
+    chegadas = (data ?? []) as typeof chegadas
+  } catch { /* aviso é extra: falhar aqui não pode derrubar o PDV */ }
+
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
@@ -229,6 +244,27 @@ export default async function PDVPage({ searchParams }: { searchParams?: Promise
         </div>
         <NovaEncomenda lojaId={cfg?.pdvLojaId ?? null} lojas={lojasVisiveis.map((l) => ({ id: l.id, nome: l.nome }))} />
       </div>
+
+      {chegadas.length > 0 && (
+        <div className="rounded-2xl border-2 border-emerald-300 bg-emerald-50 p-4">
+          <p className="text-sm font-bold text-emerald-900">
+            🔔 ENCOMENDAS QUE CHEGARAM — avisar o cliente ({chegadas.length})
+          </p>
+          <ul className="mt-2 space-y-1">
+            {chegadas.map((e) => (
+              <li key={e.id} className="flex flex-wrap items-center gap-2 text-sm text-emerald-900">
+                <span className="font-semibold">{e.pessoa_nome}</span>
+                <span className="text-emerald-700">· {e.item_nome} ({e.quantidade} un)</span>
+                {e.chegou_em && <span className="text-xs text-emerald-600">chegou {formatDate(e.chegou_em)}</span>}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-2 text-xs text-emerald-700">
+            O aviso só sai quando a encomenda for marcada como entregue no Estoque → Encomendas, ou quando a venda do mesmo
+            cliente com o mesmo produto sair aqui no PDV.
+          </p>
+        </div>
+      )}
 
       <PDVClient
         pedidoEntrada={pedidoEntrada}

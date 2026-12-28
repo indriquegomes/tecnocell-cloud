@@ -9,6 +9,7 @@ import { IMEI_ATIVO } from '@/lib/imei'
 import { aplicaBusca, palavrasBusca } from '@/lib/busca-produtos'
 import { produtoNaClasse } from '@/lib/nota-classes'
 import { lerItensDasFotos, casarProdutos, type FotoNota, type ItemCasado, type ItemLido } from '@/lib/nota-leitura'
+import { marcarChegadasDaNota } from '@/lib/encomendas'
 
 export async function criarNotaEntrada(formData: FormData) {
   await requirePermissaoAny(['compras', 'notas_entrada'])
@@ -90,6 +91,10 @@ export async function receberNota(id: string) {
   // fornecedor: sem isso o estoque sobe e a dívida não nasce, e o Financeiro passa a
   // mostrar só o que alguém lembrou de digitar à mão.
   await lancarDividaDaNota(supabase, notaEntrada, lojaRecebida)
+
+  // A peça que o cliente encomendou entrou pela nota: a encomenda daquele produto passa
+  // a "chegou" e aparece no aviso da tela dos vendedores.
+  await marcarChegadasDaNota(supabase, id).catch(() => 0)
 
   revalidatePath('/painel/compras')
   revalidatePath(`/painel/compras/${id}`)
