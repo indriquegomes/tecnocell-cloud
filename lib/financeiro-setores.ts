@@ -42,7 +42,9 @@ export const SETORES: Setor[] = [
     chave: 'estrutura',
     label: 'Estrutura da loja',
     emoji: '🏠',
-    categorias: ['Aluguel', 'Energia/Luz', 'Contabilidade', 'Impostos', 'Jurídico', 'Tarifas bancárias'],
+    // Contas fixas da loja: vencem todo mês e não são dívida parcelada. 'Internet/Telefone'
+    // entrou em 28/12/2026 — antes internet caía em 'Outras despesas' e sumia do total.
+    categorias: ['Aluguel', 'Energia/Luz', 'Internet/Telefone', 'Contabilidade', 'Impostos', 'Jurídico', 'Tarifas bancárias'],
   },
   {
     chave: 'operacao',
@@ -156,6 +158,7 @@ export const SUBCATEGORIAS: Record<string, string[]> = {
   // estrutura
   'Aluguel': ['Loja', 'Depósito'],
   'Energia/Luz': ['Loja', 'Depósito'],
+  'Internet/Telefone': ['Loja', 'Depósito', 'Celular'],
   // operação
   // Viagem a São Paulo ganhou subcategoria porque o dono vai lançar mais gastos
   // dessa viagem (passagem, hotel, comida, transporte lá) e quer separar por tipo.

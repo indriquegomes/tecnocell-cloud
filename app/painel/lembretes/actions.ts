@@ -97,6 +97,29 @@ export async function excluirLembrete(_prev: ActionState, fd: FormData): Promise
 //  - mês fechado não recebe lançamento retroativo (mesma trava do resto do app);
 //  - sem valor no lembrete, não lança nada;
 //  - a pessoa sai do título ("Pagamento: NOME") e a loja do cadastro dela.
+// ── CONTA FIXA x SALÁRIO ───────────────────────────────────────────────────
+// O pagamento recorrente nasceu só para salário (semana de dd/mm, categoria
+// 'Salários'). A partir de 28/12/2026 a mesma aba guarda as contas fixas da loja
+// (aluguel, luz, internet, contabilidade, impostos, tarifa, pró-labore), que vencem
+// TODO MÊS — aluguel não é dívida parcelada, é gasto fixo.
+//
+// A categoria sai do próprio título do lembrete ("Aluguel — loja Petrópolis",
+// "Energia/Luz — Enel"). Sem palavra conhecida no título, é salário: é o que sempre
+// foi, e o comportamento antigo não muda.
+function contaFixaDoTitulo(titulo: string): { categoria: string; fixa: boolean } {
+  const t = (titulo ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+  if (/aluguel/.test(t)) return { categoria: 'Aluguel', fixa: true }
+  if (/energia|\bluz\b/.test(t)) return { categoria: 'Energia/Luz', fixa: true }
+  if (/internet|telefone|celular|wifi/.test(t)) return { categoria: 'Internet/Telefone', fixa: true }
+  if (/contabil|contador/.test(t)) return { categoria: 'Contabilidade', fixa: true }
+  if (/imposto|\bdas\b|simples|receita/.test(t)) return { categoria: 'Impostos', fixa: true }
+  if (/tarifa/.test(t)) return { categoria: 'Tarifas bancárias', fixa: true }
+  if (/pro.?labore/.test(t)) return { categoria: 'Pró-labore', fixa: true }
+  return { categoria: 'Salários', fixa: false }
+}
+
+const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro']
+
 async function lancarPagamentoRecorrente(
   supabase: Awaited<ReturnType<typeof createServiceClient>>,
   lembreteId: string,
@@ -105,10 +128,10 @@ async function lancarPagamentoRecorrente(
 ): Promise<void> {
   const { data: lembrete } = await supabase
     .from('lembretes')
-    .select('titulo, valor, tipo')
+    .select('titulo, valor, tipo, dia_mes')
     .eq('id', lembreteId)
     .maybeSingle()
-  const l = lembrete as { titulo?: string; valor?: number | null; tipo?: string | null } | null
+  const l = lembrete as { titulo?: string; valor?: number | null; tipo?: string | null; dia_mes?: number | null } | null
   if (!l || (l.tipo ?? 'rotina') !== 'pagamento') return
   // Valor FIXO quando o lembrete tem valor; quando não tem (salário que varia por
   // semana), vale o valor digitado na hora de marcar pago. Sem os dois, não lança —
@@ -119,6 +142,7 @@ async function lancarPagamentoRecorrente(
 
   const nome = (l.titulo ?? '').replace(/^pagamento:\s*/i, '').trim()
   if (!nome) return
+  const conta = contaFixaDoTitulo(nome)
   const { data: perfil } = await supabase
     .from('perfis')
     .select('nome, pdv_loja_id, data_demissao')
@@ -130,19 +154,27 @@ async function lancarPagamentoRecorrente(
   if (vinculoEncerrado(p?.data_demissao, new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' }))) return
   const ddmm = data.slice(8, 10) + '/' + data.slice(5, 7)
   const pessoa = p?.nome ?? nome
+  // Conta fixa é do MÊS (vence todo mês, não é parcela). Salário continua "semana de
+  // dd/mm", que é como a folha sempre foi lançada.
+  const mes = MESES[Number(data.slice(5, 7)) - 1] ?? data.slice(5, 7)
+  const competencia = conta.fixa ? `${mes}/${data.slice(0, 4)}` : 'semana de ' + ddmm
+  const descricao = conta.fixa
+    ? `${conta.categoria} — ${pessoa} — ${competencia}`
+    : 'Salário — ' + nome + ' — ' + competencia
 
   // TRAVA DE DUPLICATA: esta rotina já gerou duas linhas para a MESMA semana (uma pela
   // geração em lote, outra por este lembrete), e o mês fechou com o salário pago duas
   // vezes. Antes de inserir, procura a linha da mesma pessoa na mesma semana: se
-  // existir, ela é a verdade — completa em vez de criar a segunda.
-  const { data: jaTem } = await supabase
+  // existir, ela é a verdade — completa em vez de criar a segunda. Na conta fixa o par
+  // é categoria + competência (mês): marcar duas vezes não lança o mês duas vezes.
+  let qExistente = supabase
     .from('lancamentos')
     .select('id, status, valor')
     .eq('tipo', 'pagar')
-    .eq('categoria', 'Salários')
-    .eq('pessoa_nome', pessoa)
-    .ilike('descricao', '%semana de ' + ddmm + '%')
-    .maybeSingle()
+    .eq('categoria', conta.categoria)
+    .ilike('descricao', '%' + competencia + '%')
+  if (!conta.fixa) qExistente = qExistente.eq('pessoa_nome', pessoa)
+  const { data: jaTem } = await qExistente.maybeSingle()
   const existente = jaTem as { id: string; status: string | null; valor: number | null } | null
   if (existente) {
     if (existente.status === 'pago') return   // já lançado: nada a fazer
@@ -159,10 +191,10 @@ async function lancarPagamentoRecorrente(
 
   const { error } = await supabase.from('lancamentos').insert({
     id: 'pagamento-' + lembreteId + '-' + data,
-    descricao: 'Salário — ' + nome + ' — semana de ' + ddmm,
+    descricao,
     valor,
     tipo: 'pagar',
-    categoria: 'Salários',
+    categoria: conta.categoria,
     pessoa_nome: pessoa,
     // vínculo com a ficha: sem ele o salário fica sem dono na tela da pessoa
     pessoa_id: await pessoaIdPorNome(supabase, pessoa),
