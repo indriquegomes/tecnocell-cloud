@@ -1,0 +1,23 @@
+{
+ "95fbdc58-9340-4ae2-99f6-d7587aee15e0": {
+  "id": "95fbdc58-9340-4ae2-99f6-d7587aee15e0",
+  "nome": "Maria Vitoria Alves da Cruz",
+  "vinculo": null,
+  "pdv_loja_id": null,
+  "data_demissao": null
+ },
+ "fa7ddd83-815c-46c3-924f-d5f02787482b": {
+  "id": "fa7ddd83-815c-46c3-924f-d5f02787482b",
+  "nome": "Marcel Eduardo De Azevedo Zampini",
+  "vinculo": null,
+  "pdv_loja_id": null,
+  "data_demissao": null
+ },
+ "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9": {
+  "id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+  "nome": "Maria Julia de Souza Ferreira Carvalho",
+  "vinculo": "estagio",
+  "pdv_loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+  "data_demissao": "2026-12-10"
+ }
+}
