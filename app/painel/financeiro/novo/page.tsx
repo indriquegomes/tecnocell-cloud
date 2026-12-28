@@ -145,6 +145,14 @@ export default async function NovoLancamentoPage({
         </div>
         <p className="text-[11px] text-gray-400">Marcando <b>Já está pago/recebido</b>, o valor entra no saldo da conta na hora. Conta a pagar ou fiado que ainda vai acontecer: deixe desmarcado.</p>
 
+        {/* Confirmação de duplicidade: o servidor recusa pagamento igual (mesmo
+            fornecedor, mesmo valor, mesmo dia) e pede esta caixinha. Sem ela, o mesmo
+            lote lançado duas vezes em 26/12/2026 (H2O 854 e INOVA 32) entrou em dobro. */}
+        <label className="flex items-start gap-2 text-sm text-gray-600">
+          <input type="checkbox" name="confirmo_duplicado" value="1" className="mt-0.5 h-4 w-4 rounded" />
+          <span>São dois pagamentos iguais de verdade, confirmo (se o app avisar que já existe um igual hoje)</span>
+        </label>
+
         <div className="rounded-xl border border-gray-200 bg-gray-50 p-4">
           <p className="mb-2 text-sm font-semibold text-gray-700">Repetição</p>
           <div className="flex flex-wrap items-center gap-4">

@@ -18,6 +18,7 @@ import { travarSeMesFechado } from '@/lib/fechamento'
 import { formatBRL, hojeSP } from '@/lib/utils'
 import { SETORES } from '@/lib/financeiro-setores'
 import { ehCompraDeMercadoria } from '@/lib/financeiro-setores'
+import { acharPagamentoDuplicado, textoDuplicidade } from '@/lib/pagamento-duplicado'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 
@@ -126,6 +127,30 @@ export async function criarLancamento(formData: FormData) {
     redirect(`/painel/financeiro/novo?tipo=pagar&erro=${encodeURIComponent(
       `Fornecedor "${nomePessoa}" não tem cadastro. Cadastre primeiro: sem a ficha o pagamento não abate a nota e o valor vira crédito solto.`
     )}`)
+  }
+
+  // PAGAMENTO DUPLICADO: em 26/12/2026 dois operadores lançaram o mesmo lote de
+  // comprovantes (H2O R$ 854,00 e INOVA R$ 32,00, R$ 886,00 a mais no dia) e cada
+  // linha abateu a nota de novo. Antes de gravar pagamento que já nasce quitado, o
+  // porteiro procura a linha gêmea do mesmo dia (mesmo fornecedor, valor e categoria).
+  // Achou e a pessoa não confirmou → volta para a tela; confirmou, passa.
+  if (quitado && tipo === 'pagar' && !formData.getAll('confirmo_duplicado').includes('1')) {
+    const diaSP = (d: string | null | undefined) =>
+      d ? new Date(d).toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' }) : null
+    const { data: doDia } = await supabase
+      .from('lancamentos')
+      .select('id, valor, status, categoria, pessoa_nome, pessoa_id, data_pagamento, created_at')
+      .eq('tipo', 'pagar').eq('status', 'pago')
+      .gte('data_pagamento', new Date(Date.now() - 36 * 60 * 60 * 1000).toISOString())
+      .order('id')
+    const existentes = ((doDia ?? []) as { id: string; valor: number | null; status: string | null; categoria: string | null; pessoa_nome: string | null; pessoa_id?: string | null; data_pagamento?: string | null; created_at?: string | null }[])
+      .map((e) => ({ ...e, data_pagamento: diaSP(e.data_pagamento) ?? diaSP(e.created_at) }))
+    const duplicado = acharPagamentoDuplicado({
+      valor: valorTotal, categoria: categoriaInformada, pessoaNome: nomePessoa, pessoaId, dia: hoje, existentes,
+    })
+    if (duplicado) {
+      redirect(`/painel/financeiro/novo?tipo=pagar&erro=${encodeURIComponent(textoDuplicidade(duplicado, valorTotal))}`)
+    }
   }
 
   const linhas = Array.from({ length: vezes }, (_, i) => ({
