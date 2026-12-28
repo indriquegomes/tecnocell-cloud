@@ -24,6 +24,7 @@ import { ModalConfirmarVenda } from './pdv-modal-confirmar-venda'
 import { ModalNovoCliente } from './pdv-modal-novo-cliente'
 import { ModalDetalheVenda } from './pdv-modal-detalhe-venda'
 import { ModalCrediario } from './pdv-modal-crediario'
+import { ModalPedidoSemEstoque } from './pdv-modal-pedido-sem-estoque'
 import { DESCONTO_ID, AVISO_CUSTO, VALE_RECEB_ID, precoFaixa, descontoDaPromo, comboVigente, labelPromo, iconeForma } from './pdv-helpers'
 import { authToken, getJSON, supabaseBrowser } from './pdv-api'
 import type { Produto, FormaPagamento, Maquina, Pessoa, Deposito, Loja, TabelaPreco, ItemCarrinho, PagamentoItem, VinculoPedidoApp, PedidoParaPDV, Props } from './pdv-tipos'
@@ -64,6 +65,9 @@ export function PDVClient({ produtos: produtosIniciais, formas, pessoas: pessoas
   const [busca, setBusca] = useState('')
   const [buscaSel, setBuscaSel] = useState(0)  // linha destacada no dropdown (teclado ↑↓)
   const [mostrarZerados, setMostrarZerados] = useState(false)
+  // "não temos" — cliente pediu um item que a loja não tem (nem cadastrado, nem
+  // em estoque). Abre o modal que anota em Estoque → Pedidos que não temos.
+  const [pedirSemEstoque, setPedirSemEstoque] = useState<{ nome: string; produtoId: string | null } | null>(null)
   const [copiado, setCopiado] = useState(false)
   const [selCopia, setSelCopia] = useState<Set<string>>(new Set())  // peças marcadas pra copiar preço
   const [carrinho, setCarrinho] = useState<ItemCarrinho[]>([])
@@ -2808,6 +2812,16 @@ export function PDVClient({ produtos: produtosIniciais, formas, pessoas: pessoas
                     >
                       ℹ
                     </button>
+                    {disp <= 0 && (
+                      <button
+                        type="button"
+                        onClick={(e) => { e.stopPropagation(); setPedirSemEstoque({ nome: p.nome, produtoId: p.id }) }}
+                        title="Cliente pediu esta peça e está sem estoque — anotar em Pedidos que não temos"
+                        className="shrink-0 px-2 py-3 text-[11px] font-semibold text-amber-600 hover:text-amber-700 transition"
+                      >
+                        não temos
+                      </button>
+                    )}
                   </div>
                   )
                 }
@@ -2837,7 +2851,18 @@ export function PDVClient({ produtos: produtosIniciais, formas, pessoas: pessoas
           )}
           {busca.trim().length >= 1 && produtosFiltrados.length === 0 && (
             <div className="animate-pop-in absolute top-full left-0 right-0 z-10 mt-1 rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-400 shadow-lg">
-              {buscandoProdutos ? 'Buscando…' : 'Nenhum produto encontrado.'}
+              {buscandoProdutos ? 'Buscando…' : (
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span>Nenhum produto encontrado.</span>
+                  <button
+                    type="button"
+                    onClick={() => setPedirSemEstoque({ nome: busca.trim(), produtoId: null })}
+                    className="rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-bold text-white hover:bg-amber-600 transition"
+                  >
+                    Cliente pediu — não temos
+                  </button>
+                </div>
+              )}
             </div>
           )}
         </div>
@@ -4051,6 +4076,17 @@ export function PDVClient({ produtos: produtosIniciais, formas, pessoas: pessoas
           conferindo={beneficioConferindo}
           aplicar={() => { void aplicarBeneficio() }}
           onFechar={() => setBeneficioItem(null)}
+        />
+      )}
+
+      {/* Modal — cliente pediu item que não temos: anota em Estoque → Pedidos que não temos */}
+      {pedirSemEstoque && (
+        <ModalPedidoSemEstoque
+          nomeInicial={pedirSemEstoque.nome}
+          produtoId={pedirSemEstoque.produtoId}
+          cliente={clienteSelecionado ? { id: clienteSelecionado.id, nome: clienteSelecionado.nome, telefone: clienteSelecionado.telefone ?? null } : null}
+          lojaId={lojaId}
+          onFechar={() => setPedirSemEstoque(null)}
         />
       )}
 

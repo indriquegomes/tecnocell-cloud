@@ -10,6 +10,7 @@ export const ROTAS_PERMISSAO: Record<string, string | string[]> = {
   '/painel/trocas':        'estoque',   // a tela mostra custo de peça: mesma permissão das ações dela
   '/painel/estoque/transferencias': 'estoque',
   '/painel/estoque/encomendas': 'estoque',
+  '/painel/estoque/pedidos-sem-estoque': 'estoque',
   '/painel/depositos':     'estoque',
   '/painel/clientes':      'clientes',
   '/painel/clientes-app':  'clientes',

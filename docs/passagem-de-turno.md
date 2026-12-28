@@ -39,6 +39,26 @@ tocam este ajuste — chave Pix repetida em titular diferente, compra de mercado
 comprovante na chave da IG FRANCA (todos em `comprovantes_pix`/`pagamentos_venda`, tabelas que
 este ajuste não escreveu).
 
+**Histórico:** 28/12/2026 (tarde) — **"Pedidos que não temos" (demanda do balcão).** Pedido do
+dono: na busca do PDV, quando o item não é achado, um botão para anotar "cliente pediu e não
+temos"; a anotação vai para uma tela de itens pedidos e não disponíveis. Feito: botão "Cliente
+pediu — não temos" na caixa de "Nenhum produto encontrado" e botão "não temos" em cada peça
+zerada ("sem estoque"); os dois abrem o modal `app/painel/pdv/pdv-modal-pedido-sem-estoque.tsx`
+(nome pré-preenchido, quantidade, observação, cliente do PDV quando houver) que grava em
+`pedidos_sem_estoque` via `registrarPedidoSemEstoque` (permissão `pdv`). Tela nova **Estoque →
+Pedidos que não temos** (`/painel/estoque/pedidos-sem-estoque`, permissão `estoque`): lista com
+filtro de situação (Aguardando/Comprado/Chegou/Descartado) e busca, ações Comprado no
+fornecedor / Chegou / Descartar / Reabrir / Excluir. Mesmo item normalizado (`normNome`) +
+mesma loja + situação `novo` **não duplica**: soma em `vezes` e `quantidade` e guarda a última
+vez e o último cliente que pediu. Migration **`supabase/migrations/2026-12-28-pedidos-sem-estoque.sql`**
+(criar tabela, índices, RLS ligada sem policy como trocas/encomendas) — **PRECISA SER COLADA
+pelo dono no SQL Editor do Supabase antes de usar a tela** (sem a tabela a tela mostra o aviso
+"rode a migration" e o modal devolve erro amigável). Arquivos: `app/painel/estoque/pedidos-sem-estoque/`
+(`page.tsx`, `PedidosSemEstoqueClient.tsx`, `actions.ts`), `app/painel/pdv/pdv-modal-pedido-sem-estoque.tsx`,
+`PDVClient.tsx` (botão + estado + modal), `components/Sidebar.tsx` (item no grupo Estoque),
+`lib/permissoes.ts` (rota → `estoque`). `tsc` 0. Fica de dever: colar a migration e subir o
+deploy.
+
 **Histórico:** 28/12/2026 — **aba Trocas destravada (e mais 5 telas com o mesmo defeito).**
 Queixa do dono: "todo botão que aperto a tela buga, tenho que atualizar". Reproduzido em produção
 com Playwright: o clique em Enviei gravava no banco (trocas.status = enviada, data_envio) mas a
