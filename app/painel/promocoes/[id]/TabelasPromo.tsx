@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useTransition } from 'react'
+import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { Spinner } from '@/components/Spinner'
 import { salvarTabelasPromo } from '../actions'
@@ -18,7 +18,14 @@ export function TabelasPromo({
 }) {
   const [sel, setSel] = useState<Set<string>>(new Set(selecionadas))
   const [msg, setMsg] = useState<string | null>(null)
-  const [pendente, startTransition] = useTransition()
+  // "pendente" por estado simples, não por useTransition: no Next 16 o
+  // router.refresh() chamado dentro do callback do useTransition depois da server
+  // action deixa o re-render parado — a tela não atualiza até clicar em algo
+  // (é o mesmo defeito que travava a aba Trocas).
+  const [pendente, setPendente] = useState(false)
+  const startTransition = (fn: () => Promise<void>) => {
+    void (async () => { setPendente(true); try { await fn() } finally { setPendente(false) } })()
+  }
   const router = useRouter()
 
   const toggle = (id: string) => {

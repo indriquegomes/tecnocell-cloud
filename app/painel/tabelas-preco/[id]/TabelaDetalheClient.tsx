@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useTransition, useMemo, useEffect, useRef } from 'react'
+import { useState, useMemo, useEffect, useRef } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import { Spinner } from '@/components/Spinner'
@@ -41,7 +41,13 @@ export function TabelaDetalheClient({
   itens: Item[]
 }) {
   const router = useRouter()
-  const [isPending, startTransition] = useTransition()
+  // "isPending" por estado simples, não por useTransition: router.refresh()
+  // chamado dentro do callback do useTransition depois da server action deixa o
+  // re-render parado no Next 16 (mesmo defeito que travava a aba Trocas).
+  const [isPending, setIsPending] = useState(false)
+  const startTransition = (fn: () => Promise<void>) => {
+    void (async () => { setIsPending(true); try { await fn() } finally { setIsPending(false) } })()
+  }
 
   // Estado local de itens para UX imediata
   const [itens, setItens] = useState(itensIniciais)

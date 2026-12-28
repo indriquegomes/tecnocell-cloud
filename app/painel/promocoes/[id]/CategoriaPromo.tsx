@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useTransition } from 'react'
+import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { Spinner } from '@/components/Spinner'
 import { adicionarCategoriaPromocao } from '../actions'
@@ -27,7 +27,12 @@ export function CategoriaPromo({
 }) {
   const [escolhida, setEscolhida] = useState(categoriaAtual ?? '')
   const [msg, setMsg] = useState<string | null>(null)
-  const [pendente, startTransition] = useTransition()
+  const [pendente, setPendente] = useState(false)
+  // Estado simples no lugar do useTransition: router.refresh() dentro do
+  // useTransition depois da server action trava o re-render no Next 16.
+  const startTransition = (fn: () => Promise<void>) => {
+    void (async () => { setPendente(true); try { await fn() } finally { setPendente(false) } })()
+  }
   const router = useRouter()
 
   const cat = categorias.find((c) => c.hierarquia === escolhida)

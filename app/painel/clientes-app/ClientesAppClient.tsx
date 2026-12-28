@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useTransition } from 'react'
+import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/client'
@@ -43,7 +43,13 @@ export function ClientesAppClient({ cadastros, contaInicial, gerenciamentoHabili
 
 function Analise({ cadastro: c, voltar, gerenciamentoHabilitado }: { cadastro: CadastroApp; voltar: () => void; gerenciamentoHabilitado: boolean }) {
   const router = useRouter()
-  const [pending, start] = useTransition()
+  // Estado simples no lugar do useTransition: router.refresh() dentro do callback
+  // do useTransition depois da server action deixa o re-render parado no Next 16
+  // (mesmo defeito que travava a aba Trocas).
+  const [pending, setPending] = useState(false)
+  const start = (fn: () => Promise<void>) => {
+    void (async () => { setPending(true); try { await fn() } finally { setPending(false) } })()
+  }
   const [busca, setBusca] = useState('')
   const [pessoa, setPessoa] = useState<{ id: string; nome: string } | null>(c.pessoa_id ? { id: c.pessoa_id, nome: c.pessoa_nome || 'Pessoa vinculada' } : null)
   const [opcoes, setOpcoes] = useState<{ id: string; nome: string; cpf_cnpj: string | null }[]>([])

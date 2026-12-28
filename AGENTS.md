@@ -395,6 +395,15 @@ bater com o total, senão a venda inteira é recusada.
   Ao investigar o bot: `npx vercel logs --since 15m --json`; planilha quebrada não perde dado
   (o comprovante fica em `comprovantes_pix` — a planilha é espelho). Registro em
   `docs/registros/2026-11/bot-pix-projeto-google-apagado.md`.
+- **`router.refresh()` dentro do `useTransition` depois de server action trava a tela.** No Next
+  16, chamar `router.refresh()` dentro do callback do `useTransition`
+  (`startTransition(async () => { await acao(); router.refresh() })`) deixa a transição pendente
+  e o re-render parado esperando interação: a ação grava no banco mas a tela não muda, e todo
+  botão com `disabled={pendente}` fica desligado até o F5. Foi o "buga a cada clique" da aba
+  Trocas (reproduzido em 28/12/2026: POST da action 200 + GET RSC abortado duas vezes; a linha
+  continuou "Aberta"). O padrão certo é o de Fiados/Vendas: `useState` de pendente + `await
+  acao()` + `router.refresh()` FORA de transição. Corrigido em Trocas, Promoções (Tabelas e
+  Categoria), Tabelas de Preço, Pedido e Clientes-App. Ver vercel/next.js issues #86055 e #88767.
 - **Coluna nova no código sem a migration aplicada = falha silenciosa na escrita.**
   O desconto no fiado grava a despesa ("Desconto concedido"/"Perda com fiado") com
   `lancamentos.criado_por` — coluna que só existia no código, não no banco. O insert

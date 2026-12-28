@@ -1,7 +1,7 @@
 'use client'
 
 import { Spinner } from '@/components/Spinner'
-import { useState, useMemo, useTransition, useEffect } from 'react'
+import { useState, useMemo, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { adicionarItemPedido, removerItemPedido, atualizarStatusPedido, atualizarInfoPedido, atualizarDescontoFrete, atualizarObservacoesTermos, cancelarComMotivo, faturarPedido } from '../actions'
 import { gerarOSDePedido } from '@/app/painel/os/actions'
@@ -78,7 +78,10 @@ export function PedidoDetalheClient({
   formas: { id: string; nome: string }[]
 }) {
   const router = useRouter()
-  const [, startTransition] = useTransition()
+  // Dispara a ação sem useTransition: router.refresh() dentro do callback do
+  // useTransition depois da server action deixa o re-render parado no Next 16
+  // (mesmo defeito que travava a aba Trocas).
+  const startTransition = (fn: () => Promise<void>) => { void fn().catch(() => {}) }
   const [itens, setItens] = useState(itensIniciais)
   useEffect(() => { setItens(itensIniciais) }, [itensIniciais])
 
