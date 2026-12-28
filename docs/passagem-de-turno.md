@@ -39,6 +39,23 @@ tocam este ajuste — chave Pix repetida em titular diferente, compra de mercado
 comprovante na chave da IG FRANCA (todos em `comprovantes_pix`/`pagamentos_venda`, tabelas que
 este ajuste não escreveu).
 
+**Histórico:** 28/12/2026 — **aba Trocas destravada (e mais 5 telas com o mesmo defeito).**
+Queixa do dono: "todo botão que aperto a tela buga, tenho que atualizar". Reproduzido em produção
+com Playwright: o clique em Enviei gravava no banco (trocas.status = enviada, data_envio) mas a
+linha continuava "Aberta" — POST da action 200, GET RSC da atualização abortado duas vezes
+(net::ERR_ABORTED). Causa: `router.refresh()` era chamado DENTRO do callback do `useTransition`
+(`iniciar(async () => { await acao(); router.refresh() })`); no Next 16 isso deixa a transição
+pendente e o re-render parado esperando interação — e como todos os botões usam
+`disabled={pendente}`, a tela toda travava até o F5. É defeito conhecido (vercel/next.js #86055
+e #88767). Correção (padrão de Fiados/Vendas): `useState` de pendente + `await acao()` +
+`router.refresh()` FORA de transição. Aplicado em `TrocasClient.tsx` (commit c3d8ef87) e nas
+outras 5 telas com o mesmo padrão — Promoções (`TabelasPromo`, `CategoriaPromo`), Tabelas de
+Preço (`TabelaDetalheClient`), Pedido (`PedidoDetalheClient`) e Clientes-App
+(`ClientesAppClient`) — commit 9a8aa1ab, com a armadilha no AGENTS §9. Verificado em produção
+depois do deploy: o mesmo clique passou a atualizar a linha em 1,4 s sem F5; cliques de teste
+revertidos (as duas trocas voltaram para `aberta`). Carga da tela medida em 1,1–1,8 s (não era
+lentidão). Fica de dever: nada.
+
 **Histórico:** 26/12/2026 (noite) — **o mês 11 foi fechado no app** (por Indrique Gomes
 França: caixa final 2.947,30 em Petrópolis e 508,00 em Teresópolis; a observação diz que o
 caixa final é o último caixa fechado de novembro). O fechamento congelou o estoque do
