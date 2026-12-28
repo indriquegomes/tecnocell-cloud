@@ -167,7 +167,11 @@ export async function auditarFinanceiro(supabase: SB): Promise<Achado[]> {
     'O pago não passa do valor combinado.',
     'Pode ser desconto não lançado ou digitação. Conferir um por um.',
     'atencao',
-    lancamentos.filter((l) => Number(l.valor_pago ?? 0) > Number(l.valor ?? 0) + 0.005)
+    // Só linha com valor POSITIVO. Crédito com fornecedor é linha de Mercadoria com valor
+    // NEGATIVO ("Crédito de pagamento", "Crédito de PIX do cliente"): nela `pago 0 > valor
+    // −418` é verdade e a regra acusava R$ 83.252,65 de alarme falso em 27/12/2026 — é a
+    // convenção do app, não defeito (mesmo motivo já tratado na regra de valor zero).
+    lancamentos.filter((l) => Number(l.valor ?? 0) > 0 && Number(l.valor_pago ?? 0) > Number(l.valor ?? 0) + 0.005)
       .map((l) => ({ valor: Number(l.valor_pago ?? 0) - Number(l.valor ?? 0), rotulo: nome(l) }))))
 
   out.push(achado('pagar_sem_loja', 'Conta a pagar sem loja definida',
