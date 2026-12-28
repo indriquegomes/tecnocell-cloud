@@ -6,6 +6,7 @@ import { pessoaIdPorNome } from '@/lib/pessoa-por-nome'
 import { vinculoEncerrado } from '@/lib/vinculo'
 import { hojeSP } from '@/lib/lembretes'
 import { dataEmMesFechado } from '@/lib/fechamento'
+import { contaFixaDoTitulo, competenciaDoPagamento, descricaoDoPagamento } from '@/lib/conta-fixa'
 
 export type ActionState = { ok: boolean; message: string } | null
 
@@ -98,28 +99,8 @@ export async function excluirLembrete(_prev: ActionState, fd: FormData): Promise
 //  - sem valor no lembrete, não lança nada;
 //  - a pessoa sai do título ("Pagamento: NOME") e a loja do cadastro dela.
 // ── CONTA FIXA x SALÁRIO ───────────────────────────────────────────────────
-// O pagamento recorrente nasceu só para salário (semana de dd/mm, categoria
-// 'Salários'). A partir de 28/12/2026 a mesma aba guarda as contas fixas da loja
-// (aluguel, luz, internet, contabilidade, impostos, tarifa, pró-labore), que vencem
-// TODO MÊS — aluguel não é dívida parcelada, é gasto fixo.
-//
-// A categoria sai do próprio título do lembrete ("Aluguel — loja Petrópolis",
-// "Energia/Luz — Enel"). Sem palavra conhecida no título, é salário: é o que sempre
-// foi, e o comportamento antigo não muda.
-function contaFixaDoTitulo(titulo: string): { categoria: string; fixa: boolean } {
-  const t = (titulo ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
-  if (/aluguel/.test(t)) return { categoria: 'Aluguel', fixa: true }
-  if (/energia|\bluz\b/.test(t)) return { categoria: 'Energia/Luz', fixa: true }
-  if (/internet|telefone|celular|wifi/.test(t)) return { categoria: 'Internet/Telefone', fixa: true }
-  if (/contabil|contador/.test(t)) return { categoria: 'Contabilidade', fixa: true }
-  if (/imposto|\bdas\b|simples|receita/.test(t)) return { categoria: 'Impostos', fixa: true }
-  if (/tarifa/.test(t)) return { categoria: 'Tarifas bancárias', fixa: true }
-  if (/pro.?labore/.test(t)) return { categoria: 'Pró-labore', fixa: true }
-  return { categoria: 'Salários', fixa: false }
-}
-
-const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro']
-
+// A classificação (categoria + competência + descrição) vive em lib/conta-fixa.ts,
+// com teste próprio: aqui só se usa.
 async function lancarPagamentoRecorrente(
   supabase: Awaited<ReturnType<typeof createServiceClient>>,
   lembreteId: string,
@@ -152,15 +133,11 @@ async function lancarPagamentoRecorrente(
   // Desligado não recebe pagamento recorrente: o lembrete dele pode ficar ativo
   // (ninguém lembra de desativar) e seguiria lançando salário de quem já saiu.
   if (vinculoEncerrado(p?.data_demissao, new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' }))) return
-  const ddmm = data.slice(8, 10) + '/' + data.slice(5, 7)
   const pessoa = p?.nome ?? nome
-  // Conta fixa é do MÊS (vence todo mês, não é parcela). Salário continua "semana de
-  // dd/mm", que é como a folha sempre foi lançada.
-  const mes = MESES[Number(data.slice(5, 7)) - 1] ?? data.slice(5, 7)
-  const competencia = conta.fixa ? `${mes}/${data.slice(0, 4)}` : 'semana de ' + ddmm
-  const descricao = conta.fixa
-    ? `${conta.categoria} — ${pessoa} — ${competencia}`
-    : 'Salário — ' + nome + ' — ' + competencia
+  // Competência e descrição: conta fixa é do MÊS (vence todo mês, não é parcela);
+  // salário continua "semana de dd/mm", que é como a folha sempre foi lançada.
+  const competencia = competenciaDoPagamento(data, conta.fixa)
+  const descricao = descricaoDoPagamento(conta.fixa ? pessoa : nome, data, conta)
 
   // TRAVA DE DUPLICATA: esta rotina já gerou duas linhas para a MESMA semana (uma pela
   // geração em lote, outra por este lembrete), e o mês fechou com o salário pago duas
