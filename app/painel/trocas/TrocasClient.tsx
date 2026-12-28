@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useTransition } from 'react'
+import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import type { TrocaLinha } from './page'
 import { AbaterLote } from './AbaterLote'
@@ -52,7 +52,13 @@ export function TrocasClient({
   }
 }) {
   const router = useRouter()
-  const [pendente, iniciar] = useTransition()
+  // pending por estado simples, não por useTransition: no Next 16 o
+  // `router.refresh()` chamado DENTRO do callback do useTransition depois de uma
+  // server action deixa a transição pendente e o re-render parado esperando uma
+  // interação — todos os botões (disabled={pendente}) travam e só o F5 resolve.
+  // O padrão que funciona no app é o de Fiados/Vendas: await da action, estado
+  // volta a falso, `router.refresh()` fora da transição.
+  const [pendente, setPendente] = useState(false)
   const [msg, setMsg] = useState<string | null>(erro ?? null)
   const [filtro, setFiltro] = useState<'todas' | 'aberta' | 'enviada' | 'retornou' | 'abatida' | 'perdida'>('todas')
   const [lojaFiltro, setLojaFiltro] = useState<string>('todas')
@@ -70,13 +76,18 @@ export function TrocasClient({
   })
 
   function rodar(fn: () => Promise<unknown>) {
-    iniciar(async () => {
+    void (async () => {
+      setPendente(true)
       setMsg(null)
-      const r = await fn().catch((e: unknown) => ({ ok: false, erro: e instanceof Error ? e.message : 'erro' }))
-      const res = r as { ok?: boolean; erro?: string } | undefined
-      if (res && res.ok === false && res.erro) setMsg(res.erro)
+      try {
+        const r = await fn().catch((e: unknown) => ({ ok: false, erro: e instanceof Error ? e.message : 'erro' }))
+        const res = r as { ok?: boolean; erro?: string } | undefined
+        if (res && res.ok === false && res.erro) setMsg(res.erro)
+      } finally {
+        setPendente(false)
+      }
       router.refresh()
-    })
+    })()
   }
 
   return (
