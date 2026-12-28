@@ -1,0 +1,103 @@
+{
+ "gerado_em": "2026-12-28T15:09:26.704Z",
+ "antes": [
+  {
+   "id": "3498afa9-676e-42f2-b1f1-1c90834f26c0",
+   "descricao": "aluguel loja petropolis (1/13)",
+   "valor": 2600,
+   "status": "pago",
+   "data_vencimento": "2026-11-30T00:00:00+00:00"
+  },
+  {
+   "id": "28d54e84-a8c8-4dfc-af92-9ae7989e2f6c",
+   "descricao": "aluguel loja petropolis (4/4) (CANCELADA — série antiga de 4 parcelas substituída pela série de 13; a nova 2/13 já vence 30/12)",
+   "valor": 2600,
+   "status": "cancelado",
+   "data_vencimento": "2026-12-30T00:00:00+00:00"
+  },
+  {
+   "id": "6c4459a9-cc1a-458a-ad78-459ed3b809c8",
+   "descricao": "aluguel loja petropolis (2/13)",
+   "valor": 2600,
+   "status": "pago",
+   "data_vencimento": "2026-12-30T00:00:00+00:00"
+  },
+  {
+   "id": "1412618e-2a47-488d-9e8d-a925f0276356",
+   "descricao": "aluguel loja petropolis (3/13)",
+   "valor": 2600,
+   "status": "pendente",
+   "data_vencimento": "2027-01-30T00:00:00+00:00"
+  },
+  {
+   "id": "cff8fd0d-50f1-4893-953b-8c71ab11e598",
+   "descricao": "aluguel loja petropolis (4/13)",
+   "valor": 2600,
+   "status": "pendente",
+   "data_vencimento": "2027-02-28T00:00:00+00:00"
+  },
+  {
+   "id": "03ee3497-bf7a-44b5-b0e9-de0e31b35461",
+   "descricao": "aluguel loja petropolis (5/13)",
+   "valor": 2600,
+   "status": "pendente",
+   "data_vencimento": "2027-03-30T00:00:00+00:00"
+  },
+  {
+   "id": "aac8d55a-9e0c-4b3f-94df-9f58eeac443a",
+   "descricao": "aluguel loja petropolis (6/13)",
+   "valor": 2600,
+   "status": "pendente",
+   "data_vencimento": "2027-04-30T00:00:00+00:00"
+  },
+  {
+   "id": "8ca4f6ea-a4f1-4eea-be1a-69de38c78ec3",
+   "descricao": "aluguel loja petropolis (7/13)",
+   "valor": 2600,
+   "status": "pendente",
+   "data_vencimento": "2027-05-30T00:00:00+00:00"
+  },
+  {
+   "id": "6d071ad0-17cc-4c74-b5a3-0feb55212635",
+   "descricao": "aluguel loja petropolis (8/13)",
+   "valor": 2600,
+   "status": "pendente",
+   "data_vencimento": "2027-06-30T00:00:00+00:00"
+  },
+  {
+   "id": "c46eff11-19ea-4afc-93d4-4662a6b392b6",
+   "descricao": "aluguel loja petropolis (9/13)",
+   "valor": 2600,
+   "status": "pendente",
+   "data_vencimento": "2027-07-30T00:00:00+00:00"
+  },
+  {
+   "id": "43e79e57-32c6-4ee5-9f38-144dd034b728",
+   "descricao": "aluguel loja petropolis (10/13)",
+   "valor": 2600,
+   "status": "pendente",
+   "data_vencimento": "2027-08-30T00:00:00+00:00"
+  },
+  {
+   "id": "ec9e4e9f-d1a7-4234-8a07-3eb235ab81e1",
+   "descricao": "aluguel loja petropolis (11/13)",
+   "valor": 2600,
+   "status": "pendente",
+   "data_vencimento": "2027-09-30T00:00:00+00:00"
+  },
+  {
+   "id": "b2c072fa-6397-4935-a258-324874fd8a58",
+   "descricao": "aluguel loja petropolis (12/13)",
+   "valor": 2600,
+   "status": "pendente",
+   "data_vencimento": "2027-10-30T00:00:00+00:00"
+  },
+  {
+   "id": "1110248e-474a-4cfd-901c-9b447114475b",
+   "descricao": "aluguel loja petropolis (13/13)",
+   "valor": 2600,
+   "status": "pendente",
+   "data_vencimento": "2027-11-30T00:00:00+00:00"
+  }
+ ]
+}
