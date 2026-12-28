@@ -51,13 +51,15 @@ filtro de situação (Aguardando/Comprado/Chegou/Descartado) e busca, ações Co
 fornecedor / Chegou / Descartar / Reabrir / Excluir. Mesmo item normalizado (`normNome`) +
 mesma loja + situação `novo` **não duplica**: soma em `vezes` e `quantidade` e guarda a última
 vez e o último cliente que pediu. Migration **`supabase/migrations/2026-12-28-pedidos-sem-estoque.sql`**
-(criar tabela, índices, RLS ligada sem policy como trocas/encomendas) — **PRECISA SER COLADA
-pelo dono no SQL Editor do Supabase antes de usar a tela** (sem a tabela a tela mostra o aviso
+(criar tabela, índices, RLS ligada sem policy como trocas/encomendas) — colada pelo dono no SQL
+Editor em 28/12/2026 (tabela e 16 colunas conferidas por SQL; sem a tabela a tela mostra o aviso
 "rode a migration" e o modal devolve erro amigável). Arquivos: `app/painel/estoque/pedidos-sem-estoque/`
 (`page.tsx`, `PedidosSemEstoqueClient.tsx`, `actions.ts`), `app/painel/pdv/pdv-modal-pedido-sem-estoque.tsx`,
 `PDVClient.tsx` (botão + estado + modal), `components/Sidebar.tsx` (item no grupo Estoque),
-`lib/permissoes.ts` (rota → `estoque`). `tsc` 0. Fica de dever: colar a migration e subir o
-deploy.
+`lib/permissoes.ts` (rota → `estoque`). `tsc` 0, `npm run verificar` 13 passam. No ar desde o
+deploy do commit `1d87307d`; e2e novo `e2e/pedidos-sem-estoque.spec.ts` passou em produção
+(pediu o item duas vezes → 1 linha com `vezes = 2`, tela Estoque listou; linhas `__QA__` apagadas,
+tabela vazia depois). Fica de dever: nada desta feature.
 
 **Histórico:** 28/12/2026 — **aba Trocas destravada (e mais 5 telas com o mesmo defeito).**
 Queixa do dono: "todo botão que aperto a tela buga, tenho que atualizar". Reproduzido em produção
