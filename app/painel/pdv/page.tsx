@@ -4,6 +4,7 @@ import { lojaAtivaDoCookie } from '@/lib/lojas-usuario'
 import { hojeSP, formatDate } from '@/lib/utils'
 import { PDVClient } from './PDVClient'
 import { NovaEncomenda } from '../encomendas/NovaEncomenda'
+import { EncomendasPDV, type EncomendaPDV } from './EncomendasPDV'
 
 // Config de PDV do usuário logado (lojas permitidas + padrão). Tolerante:
 // se a migration 2026-07-28 não rodou, devolve tudo liberado.
@@ -220,20 +221,35 @@ export default async function PDVPage({ searchParams }: { searchParams?: Promise
     return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib) || a.nome.localeCompare(b.nome)
   })
 
-  // ENCOMENDAS QUE CHEGARAM — aviso para quem vende, na cara. Só sai daqui quando a
-  // encomenda é marcada como entregue (mão do vendedor ou pela venda do mesmo cliente
-  // com o mesmo produto) ou cancelada. Sem isso a peça chegava e ninguém avisava o cliente.
-  let chegadas: { id: string; pessoa_nome: string; item_nome: string; quantidade: number; chegou_em: string | null }[] = []
+  // ENCOMENDAS DA LOJA ATIVA — dois usos no PDV, com regras diferentes:
+  //  - aChegar: encomenda aberta ou comprada, que ainda vai chegar. É a resposta para
+  //    "meu pedido chegou?" no balcão.
+  //  - chegaram: já chegou e o cliente não levou (status aprovada). O bloco verde do
+  //    PDV mostra só as dos últimos 30 dias e as que têm sinal sem destino; a lista
+  //    inteira fica no botão ENCOMENDAS COMPRADAS e na tela Estoque → Encomendas.
+  //    Antes o bloco mostrava 50 de uma vez (103 encomendas em 28/12/2026) e empurrava
+  //    a venda para baixo.
+  let aChegar: EncomendaPDV[] = []
+  let chegaram: EncomendaPDV[] = []
   try {
+    const lojaEncomenda = lojaAtiva ?? cfg?.pdvLojaId ?? null
     let q = supabase.from('encomendas')
-      .select('id, pessoa_nome, item_nome, quantidade, chegou_em')
-      .eq('status', 'aprovada')
-      .order('chegou_em', { ascending: true })
-      .limit(50)
-    if (cfg?.pdvLojaId) q = q.eq('loja_id', cfg.pdvLojaId)
+      .select('id, pessoa_nome, item_nome, quantidade, valor_venda, sinal, sinal_destino, status, chegou_em, created_at')
+      .in('status', ['aberta', 'comprada', 'aprovada'])
+      .order('created_at', { ascending: false })
+      .limit(300)
+    if (lojaEncomenda) q = q.eq('loja_id', lojaEncomenda)
     const { data } = await q
-    chegadas = (data ?? []) as typeof chegadas
+    const lista = (data ?? []) as EncomendaPDV[]
+    aChegar = lista.filter((e) => e.status === 'aberta' || e.status === 'comprada')
+    chegaram = lista.filter((e) => e.status === 'aprovada')
   } catch { /* aviso é extra: falhar aqui não pode derrubar o PDV */ }
+
+  // Bloco verde: só o que pede ação agora — chegou nos últimos 30 dias, ou tem sinal
+  // em aberto sem destino (dinheiro devido ao cliente, não pode sair de vista).
+  const corte30 = new Date(Date.parse(hoje + 'T00:00:00Z') - 30 * 86400000).toISOString().slice(0, 10)
+  const chegadasUrgentes = chegaram.filter((e) =>
+    (e.chegou_em ?? '').slice(0, 10) >= corte30 || (Number(e.sinal ?? 0) > 0 && !e.sinal_destino))
 
   return (
     <div className="space-y-6">
@@ -242,16 +258,24 @@ export default async function PDVPage({ searchParams }: { searchParams?: Promise
           <h2 className="text-2xl font-bold text-gray-900">PDV — Frente de Caixa</h2>
           <p className="text-sm text-gray-400 mt-0.5">{totalProdutos ?? 0} produtos disponíveis</p>
         </div>
-        <NovaEncomenda lojaId={cfg?.pdvLojaId ?? null} lojas={lojasVisiveis.map((l) => ({ id: l.id, nome: l.nome }))} />
+        <div className="flex items-start gap-2">
+          <NovaEncomenda lojaId={cfg?.pdvLojaId ?? null} lojas={lojasVisiveis.map((l) => ({ id: l.id, nome: l.nome }))} />
+          <EncomendasPDV aChegar={aChegar} chegaram={chegaram} />
+        </div>
       </div>
 
-      {chegadas.length > 0 && (
+      {chegadasUrgentes.length > 0 && (
         <div className="rounded-2xl border-2 border-emerald-300 bg-emerald-50 p-4">
           <p className="text-sm font-bold text-emerald-900">
-            🔔 ENCOMENDAS QUE CHEGARAM — avisar o cliente ({chegadas.length})
+            🔔 ENCOMENDAS QUE CHEGARAM — avisar o cliente ({chegadasUrgentes.length})
+            {chegaram.length > chegadasUrgentes.length && (
+              <span className="ml-2 text-xs font-medium text-emerald-700">
+                de {chegaram.length} no total · veja todas em ENCOMENDAS COMPRADAS
+              </span>
+            )}
           </p>
           <ul className="mt-2 space-y-1">
-            {chegadas.map((e) => (
+            {chegadasUrgentes.slice(0, 12).map((e) => (
               <li key={e.id} className="flex flex-wrap items-center gap-2 text-sm text-emerald-900">
                 <span className="font-semibold">{e.pessoa_nome}</span>
                 <span className="text-emerald-700">· {e.item_nome} ({e.quantidade} un)</span>
@@ -259,6 +283,11 @@ export default async function PDVPage({ searchParams }: { searchParams?: Promise
               </li>
             ))}
           </ul>
+          {chegadasUrgentes.length > 12 && (
+            <p className="mt-1.5 text-xs text-emerald-700">
+              mostrando as 12 mais antigas · as outras {chegadasUrgentes.length - 12} estão em ENCOMENDAS COMPRADAS
+            </p>
+          )}
           <p className="mt-2 text-xs text-emerald-700">
             O aviso só sai quando a encomenda for marcada como entregue no Estoque → Encomendas, ou quando a venda do mesmo
             cliente com o mesmo produto sair aqui no PDV.

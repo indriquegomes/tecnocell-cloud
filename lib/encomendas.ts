@@ -136,21 +136,35 @@ export async function marcarEntreguePelaVenda(
 }
 
 /**
- * Arruma a casa: encomenda concluída (entregue ou chegou) há mais de DIAS_CARENCIA e
- * ainda sem destino do sinal sai das telas. Devolver sinal pendente NÃO é arquivado —
- * dinheiro devido ao cliente continua aparecendo.
+ * A encomenda pode sair das telas? Passou a carência contada da entrega ou da chegada.
+ *
+ * O SINAL NÃO SEGURA (28/12/2026): a regra antiga não arquivava encomenda que já
+ * chegou enquanto houvesse sinal sem destino — e como o destino do sinal só é
+ * escolhido no cancelamento, 39 encomendas ficaram presas em "chegou" para sempre
+ * (a lista de 103 em Petrópolis/Teresópolis nunca limpava). Sinal é dinheiro devido
+ * ao cliente em encomenda CANCELADA; chegou ou entregou, o sinal vira abatimento na
+ * venda e não deve nada a ninguém.
+ */
+export function podeArquivar(
+  e: { status?: string | null; chegou_em?: string | null; entregue_em?: string | null; arquivada_em?: string | null },
+  hoje: string,
+): boolean {
+  if (estaArquivada(e.status, e.arquivada_em)) return false
+  const dias = diasParaArquivar(e, hoje)
+  return dias !== null && dias <= 0
+}
+
+/**
+ * Arruma a casa: encomenda concluída (entregue ou chegou) há mais de DIAS_CARENCIA
+ * sai das telas. NÃO apaga — vira `arquivada`, com `arquivada_em`, e continua na
+ * consulta pelo filtro Arquivada.
  */
 export async function arquivarVencidas(supabase: SB, hoje: string): Promise<number> {
-  const limite = new Date(Date.parse(hoje + 'T00:00:00Z') - DIAS_CARENCIA * 86400000).toISOString().slice(0, 10)
   const { data } = await supabase
     .from('encomendas')
-    .select('id, status, sinal, sinal_destino, chegou_em, entregue_em, arquivada_em')
+    .select('id, status, chegou_em, entregue_em, arquivada_em')
     .in('status', [STATUS_ENTREGUE, STATUS_CHEGOU])
-  const ids = (data ?? []).filter((e) => {
-    if (estaArquivada(e.status, e.arquivada_em)) return false
-    if (Number(e.sinal ?? 0) > 0 && !e.sinal_destino) return false // sinal sem destino: fica na tela
-    return diasParaArquivar(e, hoje) !== null && (diasParaArquivar(e, hoje) as number) <= 0 && (e.entregue_em ?? e.chegou_em ?? '').slice(0, 10) <= limite
-  }).map((e) => e.id as string)
+  const ids = (data ?? []).filter((e) => podeArquivar(e, hoje)).map((e) => e.id as string)
   if (ids.length === 0) return 0
   await supabase.from('encomendas').update({ status: STATUS_ARQUIVADA, arquivada_em: new Date().toISOString() }).in('id', ids)
   return ids.length

@@ -5,6 +5,7 @@ import {
   DIAS_CARENCIA,
   diasParaArquivar,
   estaArquivada,
+  podeArquivar,
   sinalDestinoValido,
   textoAvisoCancelamento,
 } from '@/lib/encomendas'
@@ -22,6 +23,13 @@ assert.equal(diasParaArquivar({}, '2026-12-31'), null, 'sem data não dá para a
 assert.equal(estaArquivada('arquivada', null), true)
 assert.equal(estaArquivada('entregue', '2026-12-31T00:00:00Z'), true)
 assert.equal(estaArquivada('entregue', null), false)
+
+// 28/12/2026: chegou há mais de 30 dias e o cliente não veio → sai das telas, MESMO com
+// sinal. Sinal só é dívida em encomenda cancelada; chegou/entregou, o sinal é abatido.
+assert.equal(podeArquivar({ status: 'aprovada', chegou_em: '2026-11-01T10:00:00Z' }, '2026-12-31'), true)
+assert.equal(podeArquivar({ status: 'aprovada', chegou_em: '2026-12-20T10:00:00Z' }, '2026-12-31'), false)
+assert.equal(podeArquivar({ status: 'entregue', chegou_em: '2026-11-01T10:00:00Z', entregue_em: '2026-11-10T10:00:00Z' }, '2026-12-31'), true)
+assert.equal(podeArquivar({ status: 'entregue', chegou_em: '2026-11-01T10:00:00Z', arquivada_em: '2026-12-01T10:00:00Z' }, '2026-12-31'), false, 'arquivada não arquiva de novo')
 
 // Destino do sinal: só as quatro respostas conhecidas. Devolver em espécie não existe.
 assert.equal(sinalDestinoValido('devolver_pix'), true)
