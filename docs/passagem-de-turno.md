@@ -6,7 +6,28 @@
 >
 > Regras do projeto: `AGENTS.md`. Como o sistema funciona: `docs/mapa/`.
 
-**Última atualização:** 26/12/2026 (tarde) — **as duas vendas que saíram sem os 40% da peça
+**Última atualização:** 28/12/2026 (fim de tarde) — **sincronizadas as cobranças que o motoboy
+Rafael Thomaz De Souza recebeu na rua no sábado 26/12**. Palavras do dono: "Amauri junior
+Recebi 224,00 · Center Cell 160,00 · Lucas maia 76,00 · Total 460,00 · Retirei 298,00 pro
+pagamento da minha semana · Sobrou pro acerto na loja 192,00" e depois "esse foi o valor pago ao
+Rafael das corridas dele, ele recebeu na rua e já retirou o dele e eu abati no sistema, você tem
+apenas sincronizar tudo". Feito (`scripts/arquivo/acerto-cobrancas-rua-rafael-28-12.mjs`, backup
+e DESFAZER em `docs/registros-banco/2026-12/backup-acerto-cobrancas-rua-2026-12-28T21-34-00-678Z.
+json`): baixa em Dinheiro dos três fiados de 26/12 pela RPC `receber_fiado_reais` — **#21315
+AMAURI JUNIOR R$ 224,00**, **#21340 CENTER CEL R$ 157,00**, **#21384 LUCAS MAIA R$ 76,00** —
+sem movimento de caixa (o dinheiro foi recebido na rua, e o caixa de 26/12 `b5171201` já está
+fechado com a contagem dele) e **um recebimento em dinheiro de R$ 159,00** no caixa aberto de
+Teresópolis (`341f7521`, aberto 28/12 08:01) como "Acerto do motoboy Rafael Thomaz De Souza —
+sobra das cobranças recebidas na rua em 26/12". O pagamento de **R$ 298,00** ao Rafael já estava
+lançado desde 27/12 (categoria `motoboy`, Dinheiro, pago, **sem** movimento de caixa — nada
+mexido). **Fica de dever:** (1) **os números do dono não fecham com os do app**: o fiado do
+CENTER CEL é R$ 157,00 (ele falou 160,00), então o que sobra é 457,00 − 298,00 = **R$ 159,00**
+(com 160 daria R$ 162,00); os **R$ 192,00** que ele citou não fecham com nenhuma das duas
+contas — **R$ 30,00 sem registro** (ou ele tirou R$ 268,00, ou entrou dinheiro que não está na
+lista). Se ele confirmar que entregou R$ 192,00 na loja, lançar o resto. (2) valor esperado do
+caixa de hoje de Teresópolis depois do acerto: R$ 1.950,00 (`calcular_valor_esperado`).
+
+**Histórico:** 26/12/2026 (tarde) — **as duas vendas que saíram sem os 40% da peça
 quebrada foram ajustadas** (Teresópolis). As duas foram fechadas por quem não é master (Marcel
 Eduardo De Azevedo Zampini na #21193 e João Vítor Maximiano França na #21282) e a trava de
 custo de `finalizarVenda` recusa peça pelo custo ou abaixo dele para não-master — com 40% o
