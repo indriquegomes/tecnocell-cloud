@@ -4,6 +4,7 @@ import { formatBRL, formatDate, hojeSP } from '@/lib/utils'
 import { BotaoCancelar } from '../../encomendas/BotaoCancelar'
 import { BotaoEntregue } from '../../encomendas/BotaoEntregue'
 import { STATUS_LABEL, STATUS_CLS, arquivarVencidas, diasParaArquivar, estaArquivada, DIAS_CARENCIA } from '@/lib/encomendas'
+import { TUTORIAL_ENCOMENDAS } from '@/lib/ajuda-encomendas'
 
 type Encomenda = {
   id: string; pessoa_nome: string; item_nome: string; temporario: boolean;
@@ -47,6 +48,15 @@ export default async function EncomendasPage({ searchParams }: { searchParams: P
           mas o registro fica guardado.
         </p>
       </div>
+
+      {/* Tutorial na tela: a equipe esquece o passo, abre aqui. O mesmo texto é o que a
+          assistente do app responde no chat (lib/ajuda-encomendas.ts). */}
+      <details className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
+        <summary className="cursor-pointer text-sm font-semibold text-[#1B6CA8]">
+          Como funciona a encomenda (clique para abrir)
+        </summary>
+        <pre className="mt-3 whitespace-pre-wrap font-sans text-sm leading-relaxed text-gray-700">{TUTORIAL_ENCOMENDAS}</pre>
+      </details>
 
       {/* Filtro por status */}
       <div className="flex flex-wrap gap-2">

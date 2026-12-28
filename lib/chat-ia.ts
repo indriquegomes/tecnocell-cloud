@@ -33,6 +33,8 @@ function apelidoDe(nome?: string): string | undefined {
   return APELIDOS.find((a) => n.includes(a.chave))?.apelido
 }
 
+import { TUTORIAL_ENCOMENDAS } from '@/lib/ajuda-encomendas'
+
 export function buildSystemPrompt(
   tipo: 'funcionario' | 'cliente',
   contexto: Record<string, unknown>,
@@ -74,6 +76,9 @@ FUNÇÕES PRONTAS (use via consultar_banco com SELECT — NÃO escreva SQL compl
 - SELECT resumo_estoque() → estoque por depósito
 - SELECT resumo_formas('AAAA-MM-DD','AAAA-MM-DD') → vendas por forma de pagamento
 - SELECT resumo_clientes('AAAA-MM-DD','AAAA-MM-DD') → top clientes
+
+COMO FUNCIONA A ENCOMENDA (use isto quando perguntarem sobre encomenda — é a regra oficial):
+${TUTORIAL_ENCOMENDAS}
 
 REGRAS CRÍTICAS (siga SEMPRE, sem exceção):
 - NUNCA invente, arredonde ou "aproxime" um número. Responda o valor EXATO que a consulta retornou.
