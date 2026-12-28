@@ -1,0 +1,4907 @@
+{
+ "5efaa75c-fb5b-4153-b4af-ad485e50313b": {
+  "perfil": {
+   "id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+   "nome": "Vitória Ranyelle de Paiva Silva",
+   "cargo": "vendedor",
+   "permissoes": [
+    "pdv",
+    "vendas",
+    "devolucoes",
+    "os",
+    "pedidos",
+    "clientes",
+    "produtos",
+    "estoque",
+    "compras",
+    "notas_entrada",
+    "financeiro",
+    "fiados",
+    "chat_ia",
+    "venda_desconto",
+    "produto_custo",
+    "venda_abaixo_minimo",
+    "crediario_receber",
+    "financeiro_lancar"
+   ],
+   "ativo": false,
+   "created_at": "2026-09-24T17:54:27.712881+00:00",
+   "updated_at": "2026-10-29T01:15:14.447224+00:00",
+   "is_master": false,
+   "cargo_id": "db283c66-a4d5-4215-91b7-9557cd789c2f",
+   "lojas_permitidas": [
+    "81791d01-dc4a-485c-bbb8-f2b4cda6731c"
+   ],
+   "pdv_loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+   "pdv_deposito_id": "63e4dc8ede713ef765366d69",
+   "caixa_numero": null,
+   "acesso_hora_inicio": null,
+   "acesso_hora_fim": null,
+   "acesso_bloqueia_sabado": false,
+   "acesso_bloqueia_domingo": false,
+   "acesso_bloqueia_feriado": false,
+   "meta_venda_mensal": 0,
+   "tabelas_permitidas": [],
+   "avatar_url": "https://rbjwbfekkhebaschiqda.supabase.co/storage/v1/object/public/produtos/avatars/5efaa75c-fb5b-4153-b4af-ad485e50313b.webp?v=1791629981090",
+   "cor_escala": null,
+   "salario": 0,
+   "chave_pix": "21975990316 (NUBANK)",
+   "username": "vitoria",
+   "motoboy_valor_fixo": 0,
+   "motoboy_adicional_loja": 0,
+   "motoboy_adicional_extra": 0,
+   "motoboy_tipo": "variavel",
+   "vinculo": "clt",
+   "mei_valor_servico": 0,
+   "mei_dia_pagamento": null,
+   "mei_funcoes": null,
+   "clt_vale_transporte": 0,
+   "freelancer": false,
+   "freelancer_valor_hora": 0,
+   "login_bloqueado": false,
+   "data_admissao": "2026-04-01",
+   "data_demissao": "2026-11-30",
+   "data_contrato_inicio": null,
+   "data_contrato_fim": null,
+   "pin_ponto": "1234"
+  },
+  "lembretes": [
+   {
+    "id": "9de764cb-e667-4d5b-b28b-acd140d91047",
+    "titulo": "Pagamento: Vitória Ranyelle de Paiva Silva",
+    "descricao": "PIX",
+    "perfil_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "cargo_id": null,
+    "hora": "05:00:00",
+    "dias": [
+     6
+    ],
+    "ativo": false,
+    "criado_por": null,
+    "created_at": "2026-09-09T17:30:05.643228+00:00",
+    "updated_at": "2026-10-29T15:53:59.505508+00:00",
+    "tipo": "pagamento",
+    "valor": null,
+    "chave_pix": "21975990316",
+    "dia_mes": null,
+    "valor_auto": null
+   }
+  ],
+  "escalas": [
+   {
+    "id": "4f9c7348-5cf3-4552-9aa3-769cf2136149",
+    "perfil_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "dia": 1,
+    "entrada": "08:00:00",
+    "saida": "18:00:00",
+    "ativo": false,
+    "created_at": "2026-09-28T16:25:44.724816+00:00",
+    "pausa_inicio": "13:00:00",
+    "pausa_fim": "14:00:00"
+   },
+   {
+    "id": "3d4626ca-87ae-4b4d-b824-a6fb6f7cd6a7",
+    "perfil_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "dia": 2,
+    "entrada": "08:00:00",
+    "saida": "18:00:00",
+    "ativo": false,
+    "created_at": "2026-09-28T16:25:44.755531+00:00",
+    "pausa_inicio": "13:00:00",
+    "pausa_fim": "14:00:00"
+   },
+   {
+    "id": "8e5e2696-b41f-425e-b99e-3300f143d632",
+    "perfil_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "dia": 3,
+    "entrada": "08:00:00",
+    "saida": "18:00:00",
+    "ativo": false,
+    "created_at": "2026-09-28T16:25:44.787522+00:00",
+    "pausa_inicio": "13:00:00",
+    "pausa_fim": "14:00:00"
+   },
+   {
+    "id": "b8cdd79d-0e10-4207-bc4c-0cf0c9f1bf5b",
+    "perfil_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "dia": 5,
+    "entrada": "08:00:00",
+    "saida": "17:00:00",
+    "ativo": false,
+    "created_at": "2026-09-28T16:25:44.843199+00:00",
+    "pausa_inicio": "13:00:00",
+    "pausa_fim": "14:00:00"
+   },
+   {
+    "id": "c095ff19-11b9-4c1b-a16c-3c921be2c5b7",
+    "perfil_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "dia": 4,
+    "entrada": "08:00:00",
+    "saida": "18:00:00",
+    "ativo": false,
+    "created_at": "2026-09-28T16:25:44.81442+00:00",
+    "pausa_inicio": "13:00:00",
+    "pausa_fim": "14:00:00"
+   }
+  ],
+  "banco_horas": [
+   {
+    "id": "4f4900ea-4860-4197-8058-3ab30251c79a",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "horas": 8.716667,
+    "data": "2026-09-28",
+    "motivo": "solicitacao_loja",
+    "obs": "28/09/2026 · ajuste de horas do outro sistema.",
+    "criado_por": "42a27f40-3e3a-4979-9de1-531f5ed56a13",
+    "criado_em": "2026-09-28T18:12:14.875704+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "ec5f8f7f-3a3d-46c1-aa94-538b141a2ad5",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "horas": -8.716667,
+    "data": "2026-10-07",
+    "motivo": "folga",
+    "obs": "Dia de descanso (folga) — hora extra do mês passado",
+    "criado_por": null,
+    "criado_em": "2026-10-07T21:53:00.19852+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "aa0157ed-c672-47ab-9c8a-da0f264ad789",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "horas": 0.5,
+    "data": "2026-10-08",
+    "motivo": "solicitacao_loja",
+    "obs": null,
+    "criado_por": "53431729-852e-4a55-8168-e1241b756407",
+    "criado_em": "2026-10-08T21:47:25.195832+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "21257198-4c70-4a0f-b1c6-ecc16137e8d0",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "horas": -0.02,
+    "data": "2026-10-13",
+    "motivo": "atraso",
+    "obs": "Trabalhou menos que a escala",
+    "criado_por": null,
+    "criado_em": "2026-10-13T21:00:10.820442+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "c3e8976a-81e3-4c18-9770-7e491b8bbe96",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "horas": -0.02,
+    "data": "2026-10-14",
+    "motivo": "atraso",
+    "obs": "Trabalhou menos que a escala",
+    "criado_por": null,
+    "criado_em": "2026-10-14T21:00:50.654361+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "84100a88-ef47-4a8a-b469-ca640c81adf8",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "horas": 4.13,
+    "data": "2026-10-16",
+    "motivo": "hora_extra",
+    "obs": "Trabalhou além da escala",
+    "criado_por": null,
+    "criado_em": "2026-10-16T20:05:30.259872+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "ede163d5-e345-42f6-88c1-6356e0284419",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "horas": -3.93,
+    "data": "2026-10-17",
+    "motivo": "atraso",
+    "obs": "Trabalhou menos que a escala",
+    "criado_por": null,
+    "criado_em": "2026-10-17T15:00:30.615617+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "4126bbaf-8b38-46e4-a339-3b94cd7a6ad5",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "horas": 0.05,
+    "data": "2026-10-19",
+    "motivo": "hora_extra",
+    "obs": "Trabalhou além da escala",
+    "criado_por": null,
+    "criado_em": "2026-10-19T20:01:58.359004+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "1ddfa66b-b939-4b64-a4b1-26d1398d54f7",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "horas": -8,
+    "data": "2026-10-20",
+    "motivo": "falta",
+    "obs": "Falta (não bateu ponto)",
+    "criado_por": null,
+    "criado_em": "2026-10-21T00:20:38.741794+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "c5607da6-36c3-4604-ac0e-3a319843ef30",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "horas": -0.12,
+    "data": "2026-10-21",
+    "motivo": "atraso",
+    "obs": "Trabalhou menos que a escala",
+    "criado_por": null,
+    "criado_em": "2026-10-21T21:02:40.575339+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "f74f2eca-403e-4730-9d9a-2d5b38aebf6d",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "horas": -1.34,
+    "data": "2026-11-16",
+    "motivo": "outro",
+    "obs": "Ajuste: zera saldo do banco de horas",
+    "criado_por": "53431729-852e-4a55-8168-e1241b756407",
+    "criado_em": "2026-11-16T15:23:36.231564+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "b920c5cc-b18a-4c85-b17c-24fce50e38c7",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "horas": -0.4166666666666667,
+    "data": "2026-10-22",
+    "motivo": "pagamento",
+    "obs": null,
+    "criado_por": "53431729-852e-4a55-8168-e1241b756407",
+    "criado_em": "2026-10-22T18:30:04.04046+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "0d59eeb7-e846-4658-a409-f5bbd15c4944",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "horas": 1,
+    "data": "2026-10-22",
+    "motivo": "outro",
+    "obs": null,
+    "criado_por": "53431729-852e-4a55-8168-e1241b756407",
+    "criado_em": "2026-10-22T18:30:55.839398+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "ad0bbb94-7c22-4432-a50c-4b0201142f90",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "horas": 0.16666666666666666,
+    "data": "2026-10-22",
+    "motivo": "solicitacao_loja",
+    "obs": null,
+    "criado_por": "53431729-852e-4a55-8168-e1241b756407",
+    "criado_em": "2026-10-22T18:31:34.380103+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "9ae1646a-bc12-47b5-8d2d-a4f761cea859",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "horas": -0.3333333333333333,
+    "data": "2026-10-22",
+    "motivo": "outro",
+    "obs": null,
+    "criado_por": "53431729-852e-4a55-8168-e1241b756407",
+    "criado_em": "2026-10-22T18:31:56.503121+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "f619cf14-a56a-4071-af75-a0f7496a232d",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "horas": 0.08,
+    "data": "2026-10-22",
+    "motivo": "hora_extra",
+    "obs": "Trabalhou além da escala",
+    "criado_por": null,
+    "criado_em": "2026-10-22T22:00:27.158278+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "5ddafd18-d0d2-4a3e-b3ff-85bc60aced9b",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "horas": 4.1,
+    "data": "2026-10-23",
+    "motivo": "hora_extra",
+    "obs": "Trabalhou além da escala",
+    "criado_por": null,
+    "criado_em": "2026-10-23T20:05:43.821672+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "15ed2c31-4d5c-437d-ad2d-8a072eee817d",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "horas": 0.1,
+    "data": "2026-11-18",
+    "motivo": "hora_extra",
+    "obs": "Trabalhou além da escala",
+    "criado_por": null,
+    "criado_em": "2026-11-18T21:02:29.526355+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "250d68d9-762b-4f98-976f-2b36300c900d",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "horas": -3.95,
+    "data": "2026-10-24",
+    "motivo": "atraso",
+    "obs": "Trabalhou menos que a escala",
+    "criado_por": null,
+    "criado_em": "2026-10-24T15:00:09.439352+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "b69741a6-1ca8-460c-a64d-10c7525770a3",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "horas": 1.13,
+    "data": "2026-10-26",
+    "motivo": "hora_extra",
+    "obs": "Trabalhou além da escala",
+    "criado_por": null,
+    "criado_em": "2026-10-26T21:00:34.3517+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "b8f9fc80-9163-4517-90ed-7bf7839e64ef",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "horas": 0.12,
+    "data": "2026-10-27",
+    "motivo": "hora_extra",
+    "obs": "Trabalhou além da escala",
+    "criado_por": null,
+    "criado_em": "2026-10-27T21:01:48.539451+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "bb620d27-f479-4e80-923e-ba43ef0d8e0a",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "horas": -0.82,
+    "data": "2026-11-23",
+    "motivo": "atraso",
+    "obs": "Trabalhou menos que a escala",
+    "criado_por": null,
+    "criado_em": "2026-11-23T20:00:21.163643+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "16a4ead5-2732-4459-b9d3-397eeae42946",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "horas": 0.12,
+    "data": "2026-10-28",
+    "motivo": "hora_extra",
+    "obs": "Trabalhou além da escala",
+    "criado_por": null,
+    "criado_em": "2026-10-28T21:02:58.567587+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "b56d436a-ebb0-49d7-80ff-bee68f5471d6",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "horas": 0.1,
+    "data": "2026-10-29",
+    "motivo": "hora_extra",
+    "obs": "Trabalhou além da escala",
+    "criado_por": null,
+    "criado_em": "2026-10-29T21:00:14.203549+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "491586c9-e034-4357-a693-a2f1cfb70c11",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "horas": 5.3,
+    "data": "2026-10-30",
+    "motivo": "solicitacao_loja",
+    "obs": null,
+    "criado_por": "53431729-852e-4a55-8168-e1241b756407",
+    "criado_em": "2026-10-30T19:42:03.537333+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "91fc438b-7702-445c-ac63-f50663a01a41",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "horas": 0.8666666666666667,
+    "data": "2026-10-30",
+    "motivo": "solicitacao_loja",
+    "obs": null,
+    "criado_por": "53431729-852e-4a55-8168-e1241b756407",
+    "criado_em": "2026-10-30T20:14:18.642988+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "c01cb1d1-4f58-4d68-aa0e-9cfab2fd1c66",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "horas": 0.08,
+    "data": "2026-11-16",
+    "motivo": "hora_extra",
+    "obs": "Trabalhou além da escala",
+    "criado_por": null,
+    "criado_em": "2026-11-16T21:00:12.602006+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "c2b03d09-afce-4aa8-bdab-2502d41e67f6",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "horas": 0.07,
+    "data": "2026-11-03",
+    "motivo": "hora_extra",
+    "obs": "Trabalhou além da escala",
+    "criado_por": null,
+    "criado_em": "2026-11-03T21:01:08.108226+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "cdd7d600-2a1a-4f67-a928-ac8eb8c3a503",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "horas": 0.05,
+    "data": "2026-11-04",
+    "motivo": "hora_extra",
+    "obs": "Trabalhou além da escala",
+    "criado_por": null,
+    "criado_em": "2026-11-04T21:03:35.391287+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "0633f118-bfe1-4121-a964-b0aa5160de92",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "horas": 0.15,
+    "data": "2026-11-05",
+    "motivo": "hora_extra",
+    "obs": "Trabalhou além da escala",
+    "criado_por": null,
+    "criado_em": "2026-11-05T21:01:35.27077+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "46e9c18c-a4b2-4079-b964-0771fefc45fd",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "horas": 0.8666666666666667,
+    "data": "2026-11-23",
+    "motivo": "solicitacao_loja",
+    "obs": null,
+    "criado_por": "53431729-852e-4a55-8168-e1241b756407",
+    "criado_em": "2026-11-23T11:09:45.857367+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "2df81701-4af7-4f51-9793-7e42c64eadbb",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "horas": 0.05,
+    "data": "2026-11-09",
+    "motivo": "hora_extra",
+    "obs": "Trabalhou além da escala",
+    "criado_por": null,
+    "criado_em": "2026-11-09T21:03:06.303443+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "26901afe-1b91-4575-9f85-f9a6721e34d4",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "horas": 0.12,
+    "data": "2026-11-24",
+    "motivo": "hora_extra",
+    "obs": "Trabalhou além da escala",
+    "criado_por": null,
+    "criado_em": "2026-11-24T21:00:18.555604+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "bb795a6d-8d61-4635-a4eb-832781676f10",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "horas": 0.02,
+    "data": "2026-11-10",
+    "motivo": "hora_extra",
+    "obs": "Trabalhou além da escala",
+    "criado_por": null,
+    "criado_em": "2026-11-10T21:00:53.380177+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "6ccf3d00-5e39-4c6f-b813-338919f21af0",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "horas": 0.1,
+    "data": "2026-11-11",
+    "motivo": "hora_extra",
+    "obs": "Trabalhou além da escala",
+    "criado_por": null,
+    "criado_em": "2026-11-11T21:00:53.389439+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "e077b23b-6973-4c7c-8061-0367eb445e8f",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "horas": -9,
+    "data": "2026-11-17",
+    "motivo": "falta",
+    "obs": "Falta (não bateu ponto)",
+    "criado_por": null,
+    "criado_em": "2026-11-18T19:56:33.545681+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "919c96fa-b917-47b8-81cd-562914e200e5",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "horas": 0.03,
+    "data": "2026-11-13",
+    "motivo": "hora_extra",
+    "obs": "Trabalhou além da escala",
+    "criado_por": null,
+    "criado_em": "2026-11-13T20:00:11.376378+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "f3c48556-c691-44ae-82cb-2ac2337d1f2a",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "horas": -3.82,
+    "data": "2026-11-19",
+    "motivo": "atraso",
+    "obs": "Trabalhou menos que a escala",
+    "criado_por": null,
+    "criado_em": "2026-11-19T16:03:09.689022+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "058a37ea-d318-4424-93a4-f81231249db0",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "horas": 11.76761,
+    "data": "2026-11-20",
+    "motivo": "dobra",
+    "obs": "Dobra (feriado)",
+    "criado_por": null,
+    "criado_em": "2026-11-20T17:45:07.995282+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "80b5068b-98a0-4c3c-8ef1-6eb5b59ae6bf",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "horas": 2.95,
+    "data": "2026-11-23",
+    "motivo": "solicitacao_loja",
+    "obs": null,
+    "criado_por": "53431729-852e-4a55-8168-e1241b756407",
+    "criado_em": "2026-11-23T11:11:02.979175+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "821d4d4c-c66c-4d01-b816-9cbfbbc22dd2",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "horas": 0.12,
+    "data": "2026-11-25",
+    "motivo": "hora_extra",
+    "obs": "Trabalhou além da escala",
+    "criado_por": null,
+    "criado_em": "2026-11-25T21:00:10.720826+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "37ea4f6a-0e19-4d02-aba1-153aa2ecbc5d",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "horas": -0.03,
+    "data": "2026-11-26",
+    "motivo": "atraso",
+    "obs": "Trabalhou menos que a escala",
+    "criado_por": null,
+    "criado_em": "2026-11-26T20:58:11.462129+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "29d6712e-f0a9-4163-b378-4df83bcd607b",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "horas": 0.07,
+    "data": "2026-11-27",
+    "motivo": "hora_extra",
+    "obs": "Trabalhou além da escala",
+    "criado_por": null,
+    "criado_em": "2026-11-27T20:00:23.506445+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "74412a02-817e-47fe-bc45-dd9d72952203",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "horas": 0.2,
+    "data": "2026-11-30",
+    "motivo": "hora_extra",
+    "obs": "Trabalhou além da escala",
+    "criado_por": null,
+    "criado_em": "2026-11-30T21:00:14.710426+00:00",
+    "confirmado": true
+   }
+  ],
+  "pontos": [
+   {
+    "id": "108cbcce-4838-483a-b681-597a23093ec0",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "pausa",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-09-29T16:31:06.712361+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "9c858693-f0f0-4fd2-8f01-226792a5f977",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "entrada",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-09-29T11:00:00+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "c5a90ff2-5b1d-4493-814f-e71f02e5f90b",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "retorno",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-09-29T17:30:41.972001+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "f34eb875-22a4-4b27-8fe7-3dadbfd10853",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "saida",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-09-29T20:05:18.732347+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "9f30de45-d673-4101-b347-594a516067c3",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "entrada",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-09-30T11:58:07.504457+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "edb82794-a1d7-4b74-ab0d-c39b85100879",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "pausa",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-09-30T16:18:08.160594+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "8914bad8-f847-484c-b996-c17ab8edf295",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "retorno",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-09-30T17:17:39.509679+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "5cdfdbac-7195-4e32-8df7-9cb40f3ecfa4",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "saida",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-09-30T21:01:51.692053+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "8ab07049-63d7-497f-ad93-08fdbf7e70eb",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "entrada",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-01T12:50:09.743666+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "0148e679-7ebd-4719-94cb-f81e4cb4a364",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "pausa",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-01T17:30:02.581671+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "544f44b9-4be4-47a1-84c4-d03e28cb7e6e",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "retorno",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-01T18:30:47.655318+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "dfb76dc6-c301-4f36-a8ac-5d5f1d287ab2",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "saida",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-01T22:22:42.758557+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "b30779d2-93d9-464c-a8f8-f2cece4bfa0a",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "entrada",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-05T11:58:25.715219+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "87220d6f-d46c-4e3f-b2eb-2201d9ec691a",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "pausa",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-05T16:05:03.227862+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "19427ff9-383f-4026-8a4e-ff3961664da5",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "retorno",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-05T17:05:59.759335+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "e334048e-aa44-4672-b3f2-b6db8ae7f398",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "saida",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-05T21:00:52.082901+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "6f32280b-640b-4163-8d4f-a93505fb067c",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "entrada",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-06T11:57:36.620958+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "b1b2f8bc-3e53-496e-b3f0-7229eabf27c7",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "pausa",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-06T16:05:05.411231+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "005bfa98-1a96-4c52-872c-0e7a5499b1be",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "retorno",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-06T17:07:45.984811+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "54e784ab-3715-4615-b453-5ad140eed79d",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "retorno",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-07T17:21:57.852886+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "a34e980f-55a5-4c66-a134-77c8cb793703",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "saida",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-06T21:10:35.761469+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "0ad170dd-affb-409c-bf4d-e8e9b8c32048",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "entrada",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-07T11:55:59.637938+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "abba0abd-3a2f-401f-be2c-fc3d3ba448ad",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "pausa",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-07T16:20:03.830036+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "b834e9b8-1d0e-4e68-95df-3207ee420e3e",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "saida",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-07T21:07:34.091185+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "e272e88e-695d-4ad8-a047-152eb98bf345",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "entrada",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-08T12:59:09.653807+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "f2cf92aa-b5cf-4e3f-9851-b6f1fb67976d",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "pausa",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-08T16:10:11.52815+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "f860ad68-8024-42e6-a551-dbe3626e5159",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "retorno",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-08T17:11:25.19692+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "b1b26349-1f6e-4c6b-9a74-ef3043642829",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "saida",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-08T22:00:35.1816+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "7680f24f-297a-4385-9f6f-73f040ac563c",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "entrada",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-09T10:57:24.627195+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "71246ee6-dfe1-416e-8af5-91747f156bf5",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "saida",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-09T15:01:04.739242+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "da655b40-66b3-49f6-8a43-b4c76cd5e4c1",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "entrada",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-10T10:57:57.330051+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "062df1e0-9d3f-43bc-923c-da395edf5b66",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "pausa",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-10T16:00:29.975917+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "43f55458-0345-4af0-8c6f-076e088f34dc",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "retorno",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-10T17:01:08.428409+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "803fbb10-c73c-4a9c-8b40-cc99fe139adb",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "saida",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-10T20:00:05.091948+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "67ec6175-8890-43ba-8ab0-b227cf1eeeec",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "entrada",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-13T12:01:16.726049+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "69d5327f-d9eb-47f3-aa26-50e4a5dd1117",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "pausa",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-13T16:04:03.512382+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "198c283e-3552-4b3a-ba65-fb14ca004409",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "retorno",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-13T17:04:30.922586+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "23c96b90-e38b-4378-b057-a5044d5368d0",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "saida",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-13T21:00:05.726143+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "450b02a3-65e7-48d8-96f6-3b38ffb9e971",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "entrada",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-14T11:59:14.468913+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "c376e8c7-162f-47fb-bcf8-8c3887d2a1fe",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "pausa",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-14T16:30:21.216971+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "36ad5d6f-d8db-4e8c-b365-ba2daa10f6db",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "retorno",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-14T17:32:06.937471+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "40f359a5-90dc-4527-b9f9-7807ea349e8d",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "saida",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-14T21:00:49.81175+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "edb2733f-6da5-4f5f-b5d3-b874613634f9",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "entrada",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-16T10:57:56.797478+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "b385ad49-1015-495d-8d63-db655ddad282",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "pausa",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-16T16:07:09.839721+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "4ac6b22e-d2e6-4ab0-b291-477ab69f7a0d",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "retorno",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-16T17:07:24.298942+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "53e641d0-60cd-44b5-9816-20d4c9037df0",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "saida",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-16T20:05:29.814976+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "d34c1fe1-5de0-48b7-8c17-fb38afc164de",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "entrada",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-17T10:56:45.193167+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "cf3c1f79-debf-4ad9-aae6-579e4e5d2f3c",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "saida",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-17T15:00:30.220033+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "08623396-9c1f-4c83-9938-932dc2a2cfd0",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "entrada",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-19T10:58:06.560692+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "3c130988-c9b7-4179-8638-c08be303a4fb",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "pausa",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-19T16:07:03.636836+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "f52c2a68-026f-41ed-bfc3-0d46db148d59",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "retorno",
+    "loja_id": null,
+    "criado_em": "2026-10-19T17:07:00+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "56692f9f-8335-4061-b9ba-11f52809e0d7",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "saida",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-19T20:01:57.740292+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "b1bc2e4f-ee37-4ab3-bbe0-24ce10c4b90c",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "entrada",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-21T11:59:01.61501+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "d606650b-c393-498f-8567-4ae65f14a011",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "pausa",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-21T16:07:11.065214+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "bd3254c1-8db2-4930-9bd3-4bb0cee72b51",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "retorno",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-21T17:17:20.930368+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "5f71cced-63c0-46c8-b7fe-1b3c94e7797e",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "saida",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-21T21:02:39.941918+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "c6f0071d-28e9-4241-8fe8-e7df12dec8ed",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "entrada",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-22T12:57:36.114689+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "93f74a01-a62d-4d78-9927-008bd7e34fc5",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "pausa",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-22T16:10:11.621163+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "93464a13-58f0-4218-a314-6eaa4d13065e",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "retorno",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-22T17:08:51.633316+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "7885e989-a4a0-46b5-a8ff-b886d5f0f69a",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "saida",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-22T22:00:26.038927+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "c9f04294-de45-4e7c-85ed-c0d00aad3b63",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "entrada",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-23T10:59:21.62005+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "1681f5fe-91b5-428a-87d7-d868d0eb55f8",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "pausa",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-23T16:00:16.964538+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "9449faa8-6962-4784-93fb-372d49c03e80",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "retorno",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-23T17:00:48.460933+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "158626f2-994a-4844-a8cc-24f681e5ae4b",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "saida",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-23T20:05:43.402877+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "1c5f3c27-f1ca-4529-871e-74fbea3836be",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "entrada",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-24T10:57:18.010046+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "89196ba9-391d-4cf6-81a5-c8f26d2b3a96",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "saida",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-24T15:00:09.095279+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "a0574cf2-8f33-423f-bac2-18178c29968d",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "entrada",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-26T10:56:09.078917+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "17a400e9-0abf-49f8-99fd-4734e9930ad2",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "pausa",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-26T16:04:10.607125+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "93d0e2b7-8d61-47ff-8e8a-5721b2aa1597",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "retorno",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-26T17:00:31.667734+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "73164991-520e-433c-bc98-512153cfe13d",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "saida",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-26T21:00:33.915621+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "01cc3708-8acd-413f-8a7e-8bb4184999a1",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "entrada",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-27T10:58:29.134284+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "8827253e-b41c-4255-a1a8-261d9b8ec0a9",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "pausa",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-27T16:05:02.894499+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "eca2277f-ad35-42d7-a035-1c433a30388a",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "retorno",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-27T17:01:12.449978+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "88122104-9f59-41dd-83a1-40795aea5688",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "saida",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-27T21:01:48.094708+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "cb598ad7-9120-4599-9590-43382aade2fe",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "entrada",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-28T10:56:15.835361+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "ddcd5c2e-34ce-4919-89bd-8326d8760933",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "pausa",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-28T16:00:43.955182+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "837dc359-1a1f-43cb-b6a8-814ac3fab501",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "retorno",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-28T16:59:56.893724+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "54df5f9e-cd18-410e-b192-c74de7064005",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "saida",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-28T21:02:58.058963+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "0c448613-1af3-49af-8d9d-778e5de66684",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "entrada",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-29T10:56:03.31373+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "2b426bfb-eb73-49a8-9704-978356ac27d2",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "pausa",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-29T16:00:03.095214+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "8e0b6478-71a2-4c87-ace7-d60d5f695f77",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "retorno",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-29T16:58:17.607068+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "6302927d-6048-4647-b160-c326ca07ca21",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "saida",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-29T21:00:12.825016+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "ad07a807-e239-42c8-8e9c-779aa8a547af",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "entrada",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-30T10:56:57.944915+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "5b161c23-703b-4bf4-98d6-2633f0e96d97",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "pausa",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-30T15:00:02.562048+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "0b6038cf-e36d-4b50-8cc4-d82c60c7897f",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "retorno",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-30T15:59:16.613136+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "701d91e2-a8c2-4223-96b5-7e9b8ff8aecf",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "saida",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-10-30T20:02:32.080044+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "6d847a0c-f75b-4147-9bd9-05bc6be7fb93",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "entrada",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-03T10:58:28.574071+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "18ca5880-bf0b-434d-882a-b6f975bca2ba",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "pausa",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-03T16:00:13.758463+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "17eed08a-c296-455c-a44b-44d9eb17eede",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "retorno",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-03T16:59:45.951897+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "77104639-6090-4793-a7f7-d0dffd64f6fa",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "saida",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-03T21:01:07.381252+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "52f5216a-86f0-4f75-8cf5-474a9e059bbd",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "entrada",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-04T10:59:48.007779+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "d3c0b87f-ac76-48be-9cbe-4a99f06ccce8",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "pausa",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-04T15:04:09.392569+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "52d6fbb0-7662-46cd-927a-dc62833e807a",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "retorno",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-04T16:05:15.410112+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "016bdcdf-f2b4-4eb4-a325-823de81c47a1",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "saida",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-04T21:03:34.984337+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "370f74c8-4121-4078-b5f0-df3d8bacdfb1",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "entrada",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-05T10:56:27.432443+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "bd3f924d-d8c8-4dbb-8a6b-212aa18c7168",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "pausa",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-05T16:05:04.635029+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "492ab969-d139-47fd-92bd-c44d18c03de7",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "retorno",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-05T17:01:30.712028+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "3e09e610-b399-461d-875f-00490d74744a",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "saida",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-05T21:01:34.732405+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "a5cb8a46-c82f-46d6-8832-c3bcdc096636",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "entrada",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-06T10:55:41.046198+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "e251a5dc-6eaf-4f46-b7e2-92bda11ff4c9",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "pausa",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-06T15:07:03.462337+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "5fc61a12-1244-4de7-afb3-2da64a88be7a",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "retorno",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-06T16:07:23.980341+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "3d5932c0-9873-4a58-81e4-60e14b3bf19e",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "saida",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-06T20:01:56.693295+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "81bea2fe-3a5b-4398-8df1-9028a4f21ed5",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "entrada",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-09T11:00:20.371161+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "b3a55395-6de2-4c7f-94e5-7994ef7aca4d",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "pausa",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-09T16:12:25.851677+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "58b28f2e-0675-46ff-82d6-6da05eb0894f",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "retorno",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-09T17:12:28.122315+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "eaaa481a-f15a-4ed4-bbab-f52ca62e1025",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "saida",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-09T21:03:05.824541+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "007e87a6-0b8d-45e8-88b7-153c4dd13db8",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "entrada",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-10T10:59:19.637649+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "e7c6832d-43c2-41d6-8df7-ade5d06dcc04",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "pausa",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-10T16:00:15.559281+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "c6c18f9c-12be-4d79-8cd8-36c47b42019b",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "retorno",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-10T17:00:24.923758+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "a0c0280f-0cc3-4a8f-b9cf-7d2d4cbfa9cd",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "saida",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-10T21:00:52.625187+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "59f440fc-2529-4172-bacb-83fea70b89ef",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "entrada",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-11T10:55:17.546527+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "d4a95d1f-507d-4dd0-855b-ab563e5af979",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "pausa",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-11T16:04:04.98442+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "aa748059-6944-4500-beda-96cb5a2a9b4e",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "retorno",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-11T17:03:50.535306+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "0aff6288-a917-460a-add9-854f222289c6",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "saida",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-11T21:00:52.970779+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "86e6d549-96c8-44af-ac38-fac1a4a46690",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "entrada",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-12T10:58:52.31216+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "200a1fa1-dfea-415c-99a2-1b6527961893",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "pausa",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-12T16:00:04.489571+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "a2032aa4-18e1-4bfe-991d-fb76091c34cf",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "retorno",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-12T16:59:38.152179+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "410211cc-42c5-475d-898c-e8d805d40932",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "saida",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-12T20:30:17.007547+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "85cf138a-708a-4e2f-a4ae-78ad01979df3",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "entrada",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-13T10:59:18.927517+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "a85ffba4-52dc-4cf2-9397-995d7bfbe9e5",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "pausa",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-13T17:00:05.322931+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "9d262aa2-12a2-4ced-9b37-ebc33b6eab84",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "retorno",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-13T17:59:59.120556+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "ee07ef8e-590d-4fcc-9125-d5bb8bcd8d47",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "saida",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-13T20:00:10.760149+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "551c08b3-8f53-4fbc-9aa1-e4bb83f14da5",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "entrada",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-16T10:56:16.102906+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "f2e9c2a1-5e0d-4b72-bb42-2a09c9583c00",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "pausa",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-16T16:12:10.219583+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "dbfab3a5-6488-4ba8-b03d-291e6ff1e9d1",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "retorno",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-16T17:11:11.206105+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "6fbf3772-a09f-464d-8753-1775098b866e",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "saida",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-16T21:00:10.671427+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "9b1d3b34-7f52-4312-84b1-d8bee6902699",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "entrada",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-18T10:55:40.381951+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "a7ecd470-91cb-428f-9ea6-71ef1ed7a0b7",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "pausa",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-18T16:13:09.650023+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "e8fd776b-ec40-484c-bfb2-e04ccfb2df50",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "retorno",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-18T17:14:00.539936+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "cb30f29d-883d-4e58-b705-582acd1413dd",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "saida",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-18T21:02:28.961291+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "b24dbdf2-a5f8-4555-8411-f46faa090e10",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "entrada",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-19T10:52:59.055364+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "9e794d58-88b8-4c89-9077-0a65e34df37a",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "saida",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-19T16:03:09.116053+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "de8cae29-6bed-4c29-891d-0075c5088e96",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "entrada",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-20T11:52:05.72871+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "dc32fa8d-ca73-4690-9a3e-435330b5621e",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "saida",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-20T17:45:07.426882+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "42c34ddd-6b8b-4ee8-a37d-1aeaf3e50185",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "entrada",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-23T10:55:46.913282+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "685aa000-0f01-4ea7-ab96-250bd201f7c0",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "pausa",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-23T17:00:19.383351+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "f512b769-803a-4aad-a4d0-6284a3dd3871",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "retorno",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-23T17:54:51.969099+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "1988ff11-f944-483f-b01f-8123f72dbdeb",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "saida",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-23T20:00:20.725608+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "1bc84c7f-7c9e-4a3e-a6f5-99103de2bb47",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "entrada",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-24T10:53:18.094183+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "d542e801-7a98-408a-9a84-4d31f4d82578",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "pausa",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-24T16:00:07.138966+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "1f3d48b1-73db-4e72-a274-939c10b82019",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "retorno",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-24T17:00:13.807968+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "759d189e-0ee0-4699-9d3b-4817bfa03560",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "saida",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-24T21:00:18.045715+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "16c37a78-1c0e-4d20-be42-67b86e2d562d",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "entrada",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-25T10:52:44.259746+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "384083ac-75a0-4ec5-b843-943a1933aef0",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "pausa",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-25T16:00:13.423109+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "52953ae7-76a4-4e19-ae44-7818130942a4",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "retorno",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-25T17:01:35.308472+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "cd8e7476-0f85-4396-8e51-864dacbd986f",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "saida",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-25T21:00:10.252853+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "54a6140c-b9dc-402a-a90a-a7424234b7ca",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "entrada",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-26T11:00:10.303662+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "75e8d4f8-9d34-44b0-9b71-73a83f8711d8",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "pausa",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-26T16:02:07.365261+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "2c831e69-c0e1-437b-97ac-5fe8a2269c4a",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "retorno",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-26T17:02:27.403852+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "826387e9-fda6-4072-9912-060458bba434",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "saida",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-26T20:58:10.995276+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "b1fe0e6e-2df2-4f6f-89ed-098b79900d62",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "entrada",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-27T10:54:39.808862+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "0534ba8b-2bbe-411b-9a3a-15fb71b71acc",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "pausa",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-27T17:00:14.248954+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "d34a8828-40c6-4afc-9b56-99c02004100b",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "retorno",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-27T18:02:41.239782+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "df35b170-e32f-444b-889d-cac8bbeeca85",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "saida",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-27T20:00:23.068714+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "280ab6af-62b5-4fe9-aa52-50edd4f81dfa",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "entrada",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-30T10:48:29.62616+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "bc3dbbc8-e28b-4460-896d-75b529f52f2b",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "pausa",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-30T16:03:20.267487+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "7d28f8d6-28d5-44e5-873f-634ce0b638d6",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "retorno",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-30T17:03:12.826348+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "8114422e-6d5f-4c49-ba2d-ff43d43857eb",
+    "usuario_id": "5efaa75c-fb5b-4153-b4af-ad485e50313b",
+    "tipo": "saida",
+    "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+    "criado_em": "2026-11-30T21:00:14.170625+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   }
+  ],
+  "lembretes_feitos": [],
+  "caixas": [
+   {
+    "id": "404b82ef-0758-41ec-bcba-774ae34c88bd",
+    "aberto_por": "5efaa75c-fb5b-4153-b4af-ad485e50313b"
+   },
+   {
+    "id": "f7fb4735-72d0-4495-8ef6-6d5fb7f36b3a",
+    "aberto_por": "5efaa75c-fb5b-4153-b4af-ad485e50313b"
+   },
+   {
+    "id": "e9c4c429-c3e4-4f35-a5a7-a68f1d4cbeca",
+    "aberto_por": "5efaa75c-fb5b-4153-b4af-ad485e50313b"
+   },
+   {
+    "id": "3ed8a908-cc8f-4ab6-a701-7cfffd699004",
+    "aberto_por": "5efaa75c-fb5b-4153-b4af-ad485e50313b"
+   },
+   {
+    "id": "7bc0d60c-a7e8-406d-b7b0-0a4009344f19",
+    "aberto_por": "5efaa75c-fb5b-4153-b4af-ad485e50313b"
+   },
+   {
+    "id": "b1db8a34-2533-4ca8-abe7-d5656eda73ce",
+    "aberto_por": "5efaa75c-fb5b-4153-b4af-ad485e50313b"
+   },
+   {
+    "id": "f794c251-6c79-4fcf-88ee-e86e2ef9c227",
+    "aberto_por": "5efaa75c-fb5b-4153-b4af-ad485e50313b"
+   },
+   {
+    "id": "d134272d-6967-473f-ba0d-f7db93dcee8e",
+    "aberto_por": "5efaa75c-fb5b-4153-b4af-ad485e50313b"
+   },
+   {
+    "id": "2fc96de1-f0bf-4784-887c-b700f4bf91b7",
+    "aberto_por": "5efaa75c-fb5b-4153-b4af-ad485e50313b"
+   },
+   {
+    "id": "89827a54-2c9f-4079-b46c-67f9e0f930c3",
+    "aberto_por": "5efaa75c-fb5b-4153-b4af-ad485e50313b"
+   },
+   {
+    "id": "227715cc-abff-4f00-a526-2ab52a046338",
+    "aberto_por": "5efaa75c-fb5b-4153-b4af-ad485e50313b"
+   },
+   {
+    "id": "07872728-bd49-4eb1-ba2a-b4bf2521b333",
+    "aberto_por": "5efaa75c-fb5b-4153-b4af-ad485e50313b"
+   },
+   {
+    "id": "f732ff38-8bdc-4496-846e-ca8fb132c31e",
+    "aberto_por": "5efaa75c-fb5b-4153-b4af-ad485e50313b"
+   },
+   {
+    "id": "1d68b2f5-3776-41c9-9a5d-edf438d80f34",
+    "aberto_por": "5efaa75c-fb5b-4153-b4af-ad485e50313b"
+   },
+   {
+    "id": "24c501c9-2e67-4650-9f9f-71b9bfdcba14",
+    "aberto_por": "5efaa75c-fb5b-4153-b4af-ad485e50313b"
+   },
+   {
+    "id": "549eaa59-ce65-4f3d-b5f4-107f671d0f77",
+    "aberto_por": "5efaa75c-fb5b-4153-b4af-ad485e50313b"
+   },
+   {
+    "id": "e02d1e1d-49f0-4244-a3f0-050bc6dcad61",
+    "aberto_por": "5efaa75c-fb5b-4153-b4af-ad485e50313b"
+   },
+   {
+    "id": "03701f78-6e36-468a-9320-df8452c57ad7",
+    "aberto_por": "5efaa75c-fb5b-4153-b4af-ad485e50313b"
+   },
+   {
+    "id": "c9a28415-077c-42d5-816f-821eef2210d0",
+    "aberto_por": "5efaa75c-fb5b-4153-b4af-ad485e50313b"
+   },
+   {
+    "id": "765be315-744b-4e51-b28f-0109e88d1a7a",
+    "aberto_por": "5efaa75c-fb5b-4153-b4af-ad485e50313b"
+   },
+   {
+    "id": "1a7a7a90-5b6f-42f5-9213-743ba916399d",
+    "aberto_por": "5efaa75c-fb5b-4153-b4af-ad485e50313b"
+   },
+   {
+    "id": "cd92e847-a5fa-4e61-a746-0ffc44c7ff9a",
+    "aberto_por": "5efaa75c-fb5b-4153-b4af-ad485e50313b"
+   },
+   {
+    "id": "d394e8b5-98bb-4925-8a16-da0b9f3a3804",
+    "aberto_por": "5efaa75c-fb5b-4153-b4af-ad485e50313b"
+   },
+   {
+    "id": "c6bfc8d8-9b84-44c6-8bf6-ae7c46ec9b6e",
+    "aberto_por": "5efaa75c-fb5b-4153-b4af-ad485e50313b"
+   },
+   {
+    "id": "b7811b25-624c-44d4-827f-90a8dc4a23ed",
+    "aberto_por": "5efaa75c-fb5b-4153-b4af-ad485e50313b"
+   },
+   {
+    "id": "7b7cec43-9c9c-4b69-b80e-9ba019afac65",
+    "aberto_por": "5efaa75c-fb5b-4153-b4af-ad485e50313b"
+   },
+   {
+    "id": "1ff44c84-8025-48e4-aecd-f0ff0f72b668",
+    "aberto_por": "5efaa75c-fb5b-4153-b4af-ad485e50313b"
+   },
+   {
+    "id": "224edbb5-8af6-4481-9b68-ba37172683aa",
+    "aberto_por": "5efaa75c-fb5b-4153-b4af-ad485e50313b"
+   },
+   {
+    "id": "2403a1cf-78e8-4cfc-91af-9ac7a0539594",
+    "aberto_por": "5efaa75c-fb5b-4153-b4af-ad485e50313b"
+   },
+   {
+    "id": "1fa82817-1fd1-44f3-8821-b93321a891c0",
+    "aberto_por": "5efaa75c-fb5b-4153-b4af-ad485e50313b"
+   },
+   {
+    "id": "339a1f1a-0cd5-4288-ab2a-ea986be3e1a2",
+    "aberto_por": "5efaa75c-fb5b-4153-b4af-ad485e50313b"
+   },
+   {
+    "id": "66065df7-fc7e-4bd0-8442-4f7d6046dfb2",
+    "aberto_por": "5efaa75c-fb5b-4153-b4af-ad485e50313b"
+   }
+  ],
+  "pessoas": [
+   {
+    "id": "69f399d0ed739acdb883ef7e",
+    "nome": "Vitória Ranyelle de Paiva Silva",
+    "tipo": "cliente",
+    "pessoa_fisica": true,
+    "cpf_cnpj": "15542590705",
+    "email": null,
+    "telefone": "21975990316",
+    "cidade": null,
+    "estado": null,
+    "ultima_alteracao": null,
+    "created_at": "2026-09-04T23:54:46.631228+00:00",
+    "endereco": null,
+    "bairro": null,
+    "cep": null,
+    "limite_credito": 0,
+    "tabela_preco_id": null,
+    "ativo": true,
+    "nome_fantasia": "Vitória Ranyelle",
+    "data_nascimento": null,
+    "celular": null,
+    "numero": null,
+    "complemento": null,
+    "observacoes": null,
+    "rg": null,
+    "origem": "sige",
+    "vendedor_id": null,
+    "nome_norm": "vitoria ranyelle de paiva silva",
+    "rotina_pagamento": null,
+    "nao_vender": false,
+    "nao_vender_motivo": null,
+    "foto_url": null,
+    "permite_fiado": false,
+    "chave_pix": null,
+    "tipo_chave_pix": null,
+    "formas_pagamento": [],
+    "forma_padrao": null,
+    "obs_cobranca": null,
+    "aviso_nota": null,
+    "bloqueado_venda": false
+   }
+  ]
+ },
+ "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9": {
+  "perfil": {
+   "id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+   "nome": "Maria Julia de Souza Ferreira Carvalho",
+   "cargo": "vendedor",
+   "permissoes": [
+    "pdv",
+    "vendas",
+    "devolucoes",
+    "os",
+    "pedidos",
+    "clientes",
+    "produtos",
+    "estoque",
+    "compras",
+    "chat_ia",
+    "venda_desconto",
+    "produto_custo",
+    "venda_abaixo_minimo",
+    "crediario_receber"
+   ],
+   "ativo": false,
+   "created_at": "2026-10-01T13:36:09.96107+00:00",
+   "updated_at": "2026-10-29T15:53:59.505508+00:00",
+   "is_master": false,
+   "cargo_id": "db283c66-a4d5-4215-91b7-9557cd789c2f",
+   "lojas_permitidas": [
+    "e41aa9ea-820d-44d2-a04a-2e4efc8b0946"
+   ],
+   "pdv_loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+   "pdv_deposito_id": null,
+   "caixa_numero": null,
+   "acesso_hora_inicio": null,
+   "acesso_hora_fim": null,
+   "acesso_bloqueia_sabado": false,
+   "acesso_bloqueia_domingo": true,
+   "acesso_bloqueia_feriado": false,
+   "meta_venda_mensal": 0,
+   "tabelas_permitidas": [
+    "74f5fea6-cbc9-4f12-8702-27c54eb9ff88",
+    "8e5f84a6-a0df-4a95-89a5-afe5225240b2",
+    "0bcab965-3d78-5097-8be9-80babb1ef557"
+   ],
+   "avatar_url": null,
+   "cor_escala": null,
+   "salario": 0,
+   "chave_pix": "24988084792",
+   "username": "mariajulia",
+   "motoboy_valor_fixo": 0,
+   "motoboy_adicional_loja": 0,
+   "motoboy_adicional_extra": 0,
+   "motoboy_tipo": "variavel",
+   "vinculo": "estagio",
+   "mei_valor_servico": 0,
+   "mei_dia_pagamento": null,
+   "mei_funcoes": null,
+   "clt_vale_transporte": 0,
+   "freelancer": false,
+   "freelancer_valor_hora": 0,
+   "login_bloqueado": false,
+   "data_admissao": "2026-10-01",
+   "data_demissao": "2026-12-01",
+   "data_contrato_inicio": null,
+   "data_contrato_fim": null,
+   "pin_ponto": "1234"
+  },
+  "lembretes": [
+   {
+    "id": "d57e5a53-50e0-452a-abb8-883a233d49cb",
+    "titulo": "RETIRAR LIXOS COZINHA E BANHEIRO",
+    "descricao": "NÃO ESQUECER DE COLOCAR AS SACOLAS NOVAMENTE NA LIXEIRA",
+    "perfil_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "cargo_id": null,
+    "hora": "17:00:00",
+    "dias": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "ativo": true,
+    "criado_por": "2f248009-d04e-4567-a616-3a910b9d2fd6",
+    "created_at": "2026-10-22T18:22:08.183502+00:00",
+    "updated_at": "2026-10-22T19:28:42.222+00:00",
+    "tipo": "rotina",
+    "valor": null,
+    "chave_pix": null,
+    "dia_mes": null,
+    "valor_auto": null
+   },
+   {
+    "id": "ea9529ae-a984-4968-926d-4288e8a92531",
+    "titulo": "LIMPEZA DA LOJA",
+    "descricao": null,
+    "perfil_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "cargo_id": null,
+    "hora": "15:00:00",
+    "dias": [
+     6
+    ],
+    "ativo": true,
+    "criado_por": "4b6fe389-0c65-4af9-9dbd-b4f788e2b6c0",
+    "created_at": "2026-10-22T19:48:28.651629+00:00",
+    "updated_at": "2026-10-22T19:48:28.623+00:00",
+    "tipo": "rotina",
+    "valor": null,
+    "chave_pix": null,
+    "dia_mes": null,
+    "valor_auto": null
+   },
+   {
+    "id": "24d11d3d-d645-499a-85d4-cf7a4a36888f",
+    "titulo": "LIMPEZA E ORGANIZAÇÃO PRATELEIRA",
+    "descricao": null,
+    "perfil_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "cargo_id": null,
+    "hora": "17:00:00",
+    "dias": [
+     1
+    ],
+    "ativo": true,
+    "criado_por": "4b6fe389-0c65-4af9-9dbd-b4f788e2b6c0",
+    "created_at": "2026-10-22T19:49:01.594783+00:00",
+    "updated_at": "2026-10-22T19:49:01.561+00:00",
+    "tipo": "rotina",
+    "valor": null,
+    "chave_pix": null,
+    "dia_mes": null,
+    "valor_auto": null
+   },
+   {
+    "id": "ac76b6c1-5f84-4a3e-bbc8-3b85f59d4243",
+    "titulo": "REORGANIZAR MERCADORIAS",
+    "descricao": "COLOCAR TODOS OS ITENS IGUAIS JUNTOS, E TENTAR SETORIZAR POR CATEGORIAS",
+    "perfil_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "cargo_id": null,
+    "hora": "17:00:00",
+    "dias": [
+     4,
+     5,
+     6
+    ],
+    "ativo": true,
+    "criado_por": "2f248009-d04e-4567-a616-3a910b9d2fd6",
+    "created_at": "2026-10-22T16:14:08.539252+00:00",
+    "updated_at": "2026-10-22T16:14:08.516+00:00",
+    "tipo": "rotina",
+    "valor": null,
+    "chave_pix": null,
+    "dia_mes": null,
+    "valor_auto": null
+   },
+   {
+    "id": "14457cad-1293-4937-886d-5079ff953c37",
+    "titulo": "LIMPAR ESCADA",
+    "descricao": null,
+    "perfil_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "cargo_id": null,
+    "hora": "17:00:00",
+    "dias": [
+     4
+    ],
+    "ativo": true,
+    "criado_por": "4b6fe389-0c65-4af9-9dbd-b4f788e2b6c0",
+    "created_at": "2026-10-22T19:51:03.296305+00:00",
+    "updated_at": "2026-10-22T19:51:03.19+00:00",
+    "tipo": "rotina",
+    "valor": null,
+    "chave_pix": null,
+    "dia_mes": null,
+    "valor_auto": null
+   }
+  ],
+  "escalas": [
+   {
+    "id": "cbd0a6bd-501e-4a34-83f7-51a1a4dd8fd0",
+    "perfil_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "loja_id": null,
+    "dia": 1,
+    "entrada": "14:00:00",
+    "saida": "19:00:00",
+    "ativo": false,
+    "created_at": "2026-10-01T13:36:10.085475+00:00",
+    "pausa_inicio": "15:00:00",
+    "pausa_fim": "15:30:00"
+   },
+   {
+    "id": "ba5fbbef-c397-469a-94ed-e2eb84416882",
+    "perfil_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "loja_id": null,
+    "dia": 2,
+    "entrada": "14:00:00",
+    "saida": "19:00:00",
+    "ativo": false,
+    "created_at": "2026-10-01T13:36:10.252561+00:00",
+    "pausa_inicio": "15:00:00",
+    "pausa_fim": "15:30:00"
+   },
+   {
+    "id": "6d55c500-64be-4f5f-b61d-a2500627bb9e",
+    "perfil_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "loja_id": null,
+    "dia": 4,
+    "entrada": "14:00:00",
+    "saida": "19:00:00",
+    "ativo": false,
+    "created_at": "2026-10-01T13:36:10.45325+00:00",
+    "pausa_inicio": "15:00:00",
+    "pausa_fim": "15:30:00"
+   },
+   {
+    "id": "6112d5a7-ce99-423a-bb4f-0f35f9f44d33",
+    "perfil_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "loja_id": null,
+    "dia": 5,
+    "entrada": "14:00:00",
+    "saida": "19:00:00",
+    "ativo": false,
+    "created_at": "2026-10-01T13:36:10.525419+00:00",
+    "pausa_inicio": "15:00:00",
+    "pausa_fim": "15:30:00"
+   },
+   {
+    "id": "0227504b-9d74-4655-a188-e4c466fac538",
+    "perfil_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "loja_id": null,
+    "dia": 6,
+    "entrada": "09:00:00",
+    "saida": "17:00:00",
+    "ativo": false,
+    "created_at": "2026-10-01T13:36:10.626101+00:00",
+    "pausa_inicio": "15:00:00",
+    "pausa_fim": "15:30:00"
+   },
+   {
+    "id": "3504f310-1d43-43f7-b01a-1a649fc6e883",
+    "perfil_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "loja_id": null,
+    "dia": 3,
+    "entrada": "14:00:00",
+    "saida": "19:00:00",
+    "ativo": false,
+    "created_at": "2026-10-01T13:36:10.340621+00:00",
+    "pausa_inicio": "15:00:00",
+    "pausa_fim": "15:30:00"
+   }
+  ],
+  "banco_horas": [
+   {
+    "id": "f32e47cb-1134-4082-a2e8-6b5a3c542444",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "horas": -0.05,
+    "data": "2026-11-16",
+    "motivo": "atraso",
+    "obs": "Trabalhou menos que a escala",
+    "criado_por": null,
+    "criado_em": "2026-11-16T22:00:52.651973+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "e028c322-fb87-4ce6-b566-a344bb09279b",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "horas": 1,
+    "data": "2026-10-15",
+    "motivo": "hora_extra",
+    "obs": "Trabalhou al�m da escala",
+    "criado_por": null,
+    "criado_em": "2026-10-16T17:29:37.90431+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "27b4970e-5e37-4b06-acbc-17ffd8f77a0e",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "horas": -12.7,
+    "data": "2026-11-16",
+    "motivo": "outro",
+    "obs": null,
+    "criado_por": "53431729-852e-4a55-8168-e1241b756407",
+    "criado_em": "2026-11-16T20:42:36.426861+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "84c3782d-608a-4772-9f90-9a49c1456259",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "horas": 6.86,
+    "data": "2026-10-22",
+    "motivo": "outro",
+    "obs": "Ajuste de saldo - conferencia do dono",
+    "criado_por": null,
+    "criado_em": "2026-10-22T18:04:16.541123+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "c6319106-7545-4b6b-a2e3-60caa354d385",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "horas": -0.03,
+    "data": "2026-11-17",
+    "motivo": "atraso",
+    "obs": "Trabalhou menos que a escala",
+    "criado_por": null,
+    "criado_em": "2026-11-17T22:00:09.938431+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "234cb8c3-86ae-4898-a997-311d6eb9a127",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "horas": 8.5,
+    "data": "2026-10-30",
+    "motivo": "solicitacao_loja",
+    "obs": null,
+    "criado_por": "53431729-852e-4a55-8168-e1241b756407",
+    "criado_em": "2026-10-30T20:10:07.262047+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "f1b1e044-80a4-4c1d-b6a7-b7709322b945",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "horas": 0.03333333333333333,
+    "data": "2026-10-30",
+    "motivo": "solicitacao_loja",
+    "obs": null,
+    "criado_por": "53431729-852e-4a55-8168-e1241b756407",
+    "criado_em": "2026-10-30T20:10:32.692843+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "69caa20b-8840-465f-9331-8d0ceca4fe04",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "horas": -3.7,
+    "data": "2026-11-14",
+    "motivo": "atraso",
+    "obs": "Trabalhou menos que a escala",
+    "criado_por": null,
+    "criado_em": "2026-11-14T15:05:00.040598+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "cd48f42f-3b63-4785-b850-4eec8b1b4896",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "horas": 0,
+    "data": "2026-11-13",
+    "motivo": "abono",
+    "obs": "Abonada (justificada)",
+    "criado_por": null,
+    "criado_em": "2026-11-15T21:57:50.743716+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "261880dc-74dc-4d5d-a08f-25941d2f3ba9",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "horas": 0,
+    "data": "2026-11-12",
+    "motivo": "abono",
+    "obs": "Abonada (justificada)",
+    "criado_por": null,
+    "criado_em": "2026-11-13T02:53:54.201875+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "4c7dec02-c856-42a8-b159-8e115f33a16c",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "horas": -0.53,
+    "data": "2026-11-21",
+    "motivo": "atraso",
+    "obs": "Trabalhou menos que a escala",
+    "criado_por": null,
+    "criado_em": "2026-11-21T20:01:06.653288+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "6b666d76-8ed3-4619-b338-7b061ef75ce7",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "horas": -0.27,
+    "data": "2026-11-27",
+    "motivo": "atraso",
+    "obs": "Trabalhou menos que a escala",
+    "criado_por": null,
+    "criado_em": "2026-11-27T22:00:02.417849+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "4b571b72-7c6b-4746-bc84-7a5a12582b50",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "horas": -0.07,
+    "data": "2026-12-01",
+    "motivo": "atraso",
+    "obs": "Trabalhou menos que a escala",
+    "criado_por": null,
+    "criado_em": "2026-12-01T22:00:12.755223+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "2417aa5b-09ad-4ca0-8d84-eddecd63a8a8",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "horas": -4.5,
+    "data": "2026-11-26",
+    "motivo": "falta",
+    "obs": "Falta (não bateu ponto)",
+    "criado_por": null,
+    "criado_em": "2026-12-03T19:12:22.608893+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "bc6a3ee9-7d52-4a07-987f-69bd29318c35",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "horas": -5,
+    "data": "2026-12-03",
+    "motivo": "outro",
+    "obs": null,
+    "criado_por": "4b6fe389-0c65-4af9-9dbd-b4f788e2b6c0",
+    "criado_em": "2026-12-03T19:19:08.721041+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "d044e959-13ff-4458-a19b-0d86c6fe5b51",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "horas": -0.17,
+    "data": "2026-12-03",
+    "motivo": "atraso",
+    "obs": "Trabalhou menos que a escala",
+    "criado_por": null,
+    "criado_em": "2026-12-03T22:00:14.985166+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "0e202319-2269-46e3-a01d-ea87271b54e4",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "horas": 0,
+    "data": "2026-12-02",
+    "motivo": "abono",
+    "obs": "Abonada (justificada)",
+    "criado_por": null,
+    "criado_em": "2026-12-04T12:47:15.862709+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "b5cae4da-0684-45d7-9ab1-4aee78963b4a",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "horas": -4.5,
+    "data": "2026-12-10",
+    "motivo": "falta",
+    "obs": "Falta (não bateu ponto)",
+    "criado_por": null,
+    "criado_em": "2026-12-12T00:32:33.039621+00:00",
+    "confirmado": true
+   },
+   {
+    "id": "a16c6603-0f23-4cf4-899f-7dab54a9bcb1",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "horas": -4.5,
+    "data": "2026-12-11",
+    "motivo": "falta",
+    "obs": "Falta (não bateu ponto)",
+    "criado_por": null,
+    "criado_em": "2026-12-12T00:32:32.904094+00:00",
+    "confirmado": true
+   }
+  ],
+  "pontos": [
+   {
+    "id": "ffe5412a-3a87-4ea8-ba6a-54f659469323",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "entrada",
+    "loja_id": null,
+    "criado_em": "2026-10-02T16:47:38.618873+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "4d9b1764-20e6-4dcb-bd86-aefe63a21d9f",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "saida",
+    "loja_id": null,
+    "criado_em": "2026-10-02T20:48:16.617101+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "e8fb4b2a-f717-45c1-a565-6cdd2ae54716",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "entrada",
+    "loja_id": null,
+    "criado_em": "2026-10-02T21:30:42.445173+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "cbce1bcd-4e78-4552-98ad-c07f6fbeddd3",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "saida",
+    "loja_id": null,
+    "criado_em": "2026-10-02T21:30:48.625536+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "607b05f0-17f1-4896-adbb-6c3b30d69516",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "entrada",
+    "loja_id": null,
+    "criado_em": "2026-10-03T16:12:24.718798+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "0df021a0-c419-4f40-bc73-92b7fd19d08a",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "pausa",
+    "loja_id": null,
+    "criado_em": "2026-10-03T16:12:26.990272+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "731fe7c2-49f5-478b-981b-46bcad6d4d88",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "retorno",
+    "loja_id": null,
+    "criado_em": "2026-10-03T17:12:08.552599+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "248918bd-1966-439a-884b-5c44a6531ff4",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "saida",
+    "loja_id": null,
+    "criado_em": "2026-10-03T19:31:59.369416+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "ac1412ad-a1f2-4c3c-98b2-8fd14f40147f",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "entrada",
+    "loja_id": null,
+    "criado_em": "2026-10-05T17:03:02.051718+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "59657038-e3cd-4e93-99a3-849160044c36",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "pausa",
+    "loja_id": null,
+    "criado_em": "2026-10-05T19:59:22.392683+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "36abe016-3265-4ecd-b2b2-99f4ceaf7191",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "retorno",
+    "loja_id": null,
+    "criado_em": "2026-10-05T20:31:05.392463+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "589e2dff-79d2-4e0e-adba-1fe4b89ef000",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "saida",
+    "loja_id": null,
+    "criado_em": "2026-10-05T21:30:21.06257+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "4b9506fc-f318-48a7-af6c-5b10e484ed1d",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "entrada",
+    "loja_id": null,
+    "criado_em": "2026-10-06T17:01:12.178814+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "c79fa614-17c9-488d-8dc0-aac494a074bc",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "pausa",
+    "loja_id": null,
+    "criado_em": "2026-10-06T18:16:46.109241+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "044e7c1a-a54e-4b0a-94b2-04392affd7c1",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "retorno",
+    "loja_id": null,
+    "criado_em": "2026-10-06T19:16:00+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "f3019743-7b4f-4a90-ba4f-dadad0430665",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "saida",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-06T21:59:29.290047+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "11586735-8bbe-4f39-98e4-65ea94bfb752",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "entrada",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-07T16:59:41.784105+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "91f3932a-b31f-455f-ac4c-c9dcddd8a6fc",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "pausa",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-07T19:41:26.593895+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "b4cfcb6b-eca1-43ef-bdf9-de75c7de438d",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "retorno",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-07T20:41:21.54439+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "38062026-1164-45dc-9d71-bb716c4649ef",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "saida",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-07T22:00:16.566378+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "b59e0fbd-7b15-4c54-b9ea-215bf0856a51",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "entrada",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-08T17:01:38.107936+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "4f00974f-4891-4ba2-b562-36c475f4524e",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "pausa",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-08T19:40:26.217779+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "f6117cb8-a6df-4ca4-9e50-aaf7db4b2c88",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "retorno",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-08T20:40:40.477337+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "1569d2e1-20b5-4b9b-93e8-7fa7f5d0ab04",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "saida",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-08T22:00:21.071702+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "2b543e2b-adf5-4265-8a3e-180b0f708e07",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "entrada",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-09T17:03:51.617244+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "7630e7fb-dc2f-4f18-8b3b-13b5d080dd75",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "saida",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-09T21:30:40.702362+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "559967de-4bba-4ac7-8c1a-aa13056a184a",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "entrada",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-10T13:29:30.378359+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "ecbfd3d0-d190-4dc7-8c07-ffd4c43db24e",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "pausa",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-10T15:00:12.398508+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "9a5bcc1e-4f2a-4149-b07b-974181ef6e34",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "retorno",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-10T15:59:45.728355+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "5e78104b-179d-4bd5-a664-af57103b393e",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "saida",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-10T19:34:43.902296+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "c86f14e0-4109-4ecf-8a9d-5a7d690b7545",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "entrada",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-13T16:59:54.277537+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "903b87e2-9d45-446a-85e7-baa996a6f1de",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "pausa",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-13T19:39:51.770183+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "559159c6-cb8d-4108-8adc-3152110033f3",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "retorno",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-13T20:41:11.159472+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "f09a52cf-f395-47d5-8f1b-ef8ea6a8cf85",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "saida",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-13T22:01:01.456008+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "a46b0771-8f3f-4a36-8590-d78583998064",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "entrada",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-14T17:06:33.883423+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "869383b2-346c-463a-a39c-ff684e4a0722",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "pausa",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-14T19:46:27.980786+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "0ab1a1e4-c573-4d43-bfcf-25f6901b4529",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "retorno",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-14T20:46:29.87166+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "e039d3c4-3707-43c3-97b9-48ebec1d7801",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "saida",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-14T22:00:21.512324+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "9bbddf6e-60d7-4117-92a8-2de5eaf54901",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "entrada",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-15T17:00:09.251734+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "706f14fc-805e-4fe3-885b-c7ccc696e748",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "saida",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-15T22:00:18.701204+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "f6bda3b7-dccd-4ad0-9bf9-a05c04376c94",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "entrada",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-16T16:59:15.044324+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "08f7acf4-f12d-4c9d-9c6f-ae2ceb0a0c41",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "pausa",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-16T19:40:10.972829+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "d9788057-9187-4164-be3d-8f8c1e36b9dc",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "retorno",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-16T20:38:15.607203+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "0e2ab72f-9078-4777-9a1b-4dad10e876f5",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "saida",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-16T22:00:10.57754+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "84aed6ca-e2ec-4b22-94e1-e0761a496ed7",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "entrada",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-17T13:33:26.957821+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "523062dc-f143-4f15-950e-7987b7be6076",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "pausa",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-17T16:00:38.30779+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "3051faac-55fb-473a-a8b5-664e115d0424",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "retorno",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-17T16:43:59.017525+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "e3adddb8-91d7-4b4f-9f7d-7caa9dd68999",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "saida",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-17T20:00:17.185023+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "3bc16ea2-9c81-4886-8a54-8d830cddfc32",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "entrada",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-20T17:02:52.571807+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "35282750-cf65-4d4a-9de2-ce1c09abb09d",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "pausa",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-20T18:00:24.378015+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "1a014e9f-c783-48dc-9d27-8b1ed6cffb69",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "retorno",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-20T18:32:31.876805+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "0be278f9-522a-41ac-8250-d3c39f52f5ec",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "saida",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-20T22:00:19.30421+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "a7ab4b64-bb9a-4543-8ff1-de558116bbd1",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "entrada",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-21T17:04:07.589547+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "04be27fc-8bda-4425-b4ad-2431683372cb",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "saida",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-21T18:04:19.447425+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "5959f298-c093-4bae-b958-1199b24e86f3",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "entrada",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-21T18:34:21.159514+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "d914909c-9b45-48bd-a7a7-9309b7d1481b",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "saida",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-21T22:00:40.765542+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "ccb743e1-ca5b-4d2a-b6a7-f92e40c6048e",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "entrada",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-22T16:56:12.157881+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "2d8451c9-efbd-44f9-955e-4f6a4167c0af",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "pausa",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-22T18:35:42.037387+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "2a8771b2-3f66-453c-8178-cdb7445c3d1c",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "retorno",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-22T19:05:50.580351+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "8a6aba01-2110-4adf-b0b8-f54eda22a214",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "saida",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-22T22:00:57.845484+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "a3a6abac-3ab9-4d9e-a1fb-cac5be71f157",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "entrada",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-23T18:25:38.612395+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "a3e0b354-76a4-4c93-9de9-17cce98cd4fa",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "pausa",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-23T20:51:24.192857+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "3fa41f73-5890-4887-a80e-daea91c7889c",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "retorno",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-23T21:21:56.320557+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "583d986a-58e4-466a-a0b0-cd2d7768614f",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "saida",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-23T22:00:32.902678+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "34b484d8-5a73-4d0e-a36a-824b786418a4",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "entrada",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-24T12:09:05.793878+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "9ca64b20-296d-4ea1-9f19-e053b4ee08f6",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "pausa",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-24T15:00:02.929665+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "7494bb46-4589-415a-81d7-b94642df6ebd",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "retorno",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-24T16:21:01.920188+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "53194b2b-68ad-4cbc-bc56-7af96bf90851",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "saida",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-24T19:30:11.759629+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "1eaa0308-052c-4b05-8dcf-5778c062fc3d",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "entrada",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-26T17:00:35.40652+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "db3fffee-9a05-4039-9b96-975a370dce5e",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "pausa",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-26T19:35:10.97177+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "b7ba181e-531c-43e4-99e8-c0d06ed9fbff",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "retorno",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-26T20:05:51.82631+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "219a0b5a-4a13-498f-b246-e929069155b2",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "saida",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-26T22:00:01.848788+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "05b97d17-ec28-46c9-83b6-5f03aa7bcfa5",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "entrada",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-27T16:59:26.375926+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "47704660-cb69-44af-acf0-8bb1078a4679",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "saida",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-27T21:48:22.684236+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "ea1fb323-d73b-4514-bce4-b2045dc2109a",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "entrada",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-28T17:01:06.580219+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "f0ae2350-61a4-4e48-a5be-ea5ecdd64993",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "pausa",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-28T20:00:24.244105+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "3c73c0d1-89e6-4673-9453-fc44d9206034",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "retorno",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-28T20:28:46.973611+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "99e75916-7cd0-41dd-8f99-23cc23f9aa52",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "saida",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-28T21:59:31.856338+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "1449dd76-a722-48b9-8850-9fc5f729b50f",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "entrada",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-29T17:00:05.827647+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "d34bb0c4-b660-4361-add8-41fa02c1ff1e",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "pausa",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-29T18:36:00.43873+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "a8951e45-0319-4e26-adc4-cace0dae8f77",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "retorno",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-29T19:07:30.494541+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "caa39e66-6672-42b0-bb7b-cb47796b7710",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "entrada",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-30T17:00:53.848379+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "04da8409-d261-4302-8bca-14c92df2cec7",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "pausa",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-30T18:11:10.724163+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "b4a255c8-2c83-40d8-a71d-1e3679f86a60",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "retorno",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-30T18:31:30.345614+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "bda4eb6d-7b13-4194-aa0c-c1dd8ceea9b7",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "saida",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-30T21:31:07.898029+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "4b944176-3557-43b4-9ad3-4c66db392393",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "entrada",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-31T12:05:49.443047+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "d141006f-cb21-4c2d-a00d-2c3d2d1daf35",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "pausa",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-31T16:01:01.704127+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "3f278ac4-0a00-4802-a44a-800a11a8a102",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "retorno",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-31T16:59:41.706705+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "b51c8b43-1acc-4183-97c9-78860fc8c3e6",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "saida",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-10-31T20:05:27.659093+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "00b800d3-a043-40a9-b45e-6dc213807c0d",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "entrada",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-03T17:03:00.188545+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "776c9949-d823-4f1b-88b9-4ef7a491696c",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "pausa",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-03T19:48:09.389632+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "e3e571f8-e55c-4793-8617-0935b2ea16d8",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "retorno",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-03T20:18:58.83625+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "9efd07c2-b158-448f-9537-f008272156ad",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "saida",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-03T22:00:19.605517+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "592d98f3-18e9-4795-a555-321aca90c955",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "entrada",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-04T17:00:31.819344+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "6a302358-ba94-4af7-980d-44e5332743ff",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "saida",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-04T21:59:59.974322+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "c4b56f6a-ff88-479d-b1ca-50d92777268a",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "entrada",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-05T17:00:50.730432+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "38d8bae1-e76f-4883-879b-5322e40f491a",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "pausa",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-05T18:30:58.670206+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "7af9e9d9-5d2c-4a9b-8e4c-2d855a68e14e",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "retorno",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-05T19:01:06.531265+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "72f417c7-eb9e-44c6-9e82-7593139ab3a5",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "saida",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-05T22:00:12.61403+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "ef8c0ee3-fadb-4ae1-b65c-4bdb5bd6b618",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "entrada",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-06T17:00:22.539999+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "832cb6bb-b542-4799-98b8-6d4ec705c9f8",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "pausa",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-06T18:01:00.268761+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "03f67293-c160-41f0-8290-0637de0fb71d",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "retorno",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-06T18:30:22.824486+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "8b29fccc-ae5d-4bf1-a979-907dbaab4ae7",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "saida",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-06T22:00:03.48969+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "2bb1bad4-00d1-426b-bc14-e4b8a1ad5e42",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "entrada",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-07T12:22:12.707163+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "a0b58e38-42bb-4c7e-9a1e-3d6be64df0db",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "pausa",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-07T15:03:11.51659+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "6e98d80b-aeed-4a49-addf-8aa7c92e858b",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "retorno",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-07T15:58:44.255916+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "ed2d9e55-8d53-43df-acfd-16e52b203e9d",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "saida",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-07T20:02:04.323321+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "8b71a47b-b8d1-439a-9ffc-e0a90852408e",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "entrada",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-09T17:03:15.363891+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "6c23ec90-39a5-4bdc-a3e9-9e13ef8d5ba7",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "pausa",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-09T18:32:14.533484+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "84b0f57e-08da-4d52-a38c-c4d19e94b3d8",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "retorno",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-09T19:01:46.180706+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "baf07ea4-7c87-4767-8a8a-5249b8e68142",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "saida",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-09T22:00:16.702163+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "3992578d-8185-4b16-8506-fd2cd38f9edf",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "entrada",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-10T17:00:57.68131+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "f3717da3-4a8b-4a40-a385-a3dc8c079fb9",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "pausa",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-10T18:45:59.59914+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "c0718321-15df-450f-a03c-3e87a4741230",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "retorno",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-10T19:26:10.453364+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "03c764e4-4c3e-4285-ae8b-abbed7c2870e",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "saida",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-10T22:00:01.949071+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "843474a7-a458-4a92-907b-8deb02891cb8",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "entrada",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-11T17:11:08.927055+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "6384a042-9699-41e8-806a-de4385f6d46e",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "pausa",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-11T18:31:46.577831+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "450fe6e2-bbf5-45d9-9c97-aeb59657e62f",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "retorno",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-11T19:01:02.707622+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "1d7b04fa-8098-4080-85ef-a6de6ae74788",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "saida",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-11T22:12:35.670426+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "a9f37c5b-7b2d-4b62-bbf7-d4507868bcb2",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "entrada",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-14T11:16:07.035759+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "e48a61b9-40fd-4b25-b91c-67e237a7304b",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "saida",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-14T15:04:58.839262+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "97486307-ef84-4988-8254-ddad0e96df63",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "entrada",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-16T17:04:58.291373+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "2d69edc3-a60d-45f0-ae04-2540e5451290",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "pausa",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-16T18:27:17.125736+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "321dc347-9ddb-4528-8250-ead84761cc43",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "retorno",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-16T18:56:59.813936+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "e6a6769e-0d27-4ec3-bfa9-96d188220867",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "saida",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-16T22:00:52.195993+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "0949902b-5e23-473d-9e32-b34e4f0d6b07",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "entrada",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-17T17:02:29.157391+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "10783aac-7a1c-4641-a346-fb90e3a2a52f",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "pausa",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-17T18:45:23.789333+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "b7d22c9a-48ae-4186-b42e-f384ccdec61e",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "retorno",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-17T19:15:33.124268+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "4ab42ba8-031b-416f-b814-2481c8d7ec5e",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "saida",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-17T22:00:09.358488+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "6349f8f5-904b-4fc9-8e36-fa3ccb7ce592",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "entrada",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-18T17:00:24.028779+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "53d8417e-11b2-4cc4-be5d-2b728e8339b0",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "pausa",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-18T18:07:30.661177+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "478ac0aa-c2f6-4afa-981b-46cb2d6bb2f9",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "retorno",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-18T18:37:36.004468+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "7dc31166-6626-4a49-90a5-18163e2b22cf",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "saida",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-18T22:00:02.996196+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "c99868e6-fc8b-4aa7-aa8e-d66a6f1ded18",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "entrada",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-19T17:00:13.520829+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "0f3a7455-2a91-473d-b5d1-913081ecdbf1",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "pausa",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-19T19:39:07.180424+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "2b645df3-3dc4-4264-afd1-663be80f5b5a",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "retorno",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-19T20:09:35.98024+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "090ad9fc-1fd1-410c-a19e-d7946a2a38a6",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "saida",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-19T22:00:17.315599+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "9d1cc58b-ddc5-4da1-a46a-76c735d8aa65",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "entrada",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-21T12:03:39.248162+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "0b09a2a7-8432-4aef-8872-7c388cebef2a",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "pausa",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-21T15:14:59.099742+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "253a6460-e5c4-4e97-ab2b-f83638d7f45c",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "retorno",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-21T16:14:30.075452+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "84797ab1-1ad4-4e2e-9aa9-49ee6867c86e",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "saida",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-21T20:01:06.010746+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "3ceaeb5e-a1aa-4b09-87a9-e0a46779006b",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "entrada",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-23T17:00:33.950904+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "2ed887b7-d3c3-4679-bad4-3693d2beed9e",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "pausa",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-23T18:18:37.54659+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "f7e4a19a-91b3-49e2-a706-468482c5ff68",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "retorno",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-23T18:48:42.284143+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "930330f3-6a51-4fab-a156-4f67e045b3b7",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "saida",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-23T22:01:07.508146+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "3f3edaaf-822b-4a69-85b7-dba5734b231a",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "entrada",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-24T17:00:20.657252+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "c7e3a89c-3e01-4738-9664-d35e8a40979c",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "pausa",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-24T18:30:44.085755+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "ae5a3016-a805-43b8-8902-4288063a2f77",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "retorno",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-24T18:59:51.563181+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "6d60cc36-9207-4008-bb9a-07d0fd696bab",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "saida",
+    "loja_id": null,
+    "criado_em": "2026-11-24T22:00:00+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "9d4acb91-3085-492c-9692-b7f4aaf72586",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "retorno",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-25T18:31:10.989122+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "444eb868-3812-4531-85fa-461101d72234",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "entrada",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-25T17:00:20.218525+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "dcebc33d-af27-44bb-bcfb-b794ac2b8c6a",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "pausa",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-25T18:01:44.425883+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "65e15668-bbf6-4ba5-9a4c-8d2df3bce4b3",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "saida",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-25T22:00:05.043534+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "b57a0ab8-d886-4e3b-929b-c159c2529ad8",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "entrada",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-27T17:46:24.51861+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "52730254-586c-4005-ab82-e02ec54c256d",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "saida",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-27T22:00:01.661121+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "c4a2a0a5-d9f2-47c5-bcb6-4519626ff460",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "entrada",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-28T11:59:57.151439+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "d16095bc-93af-417d-a7ed-358aaa6b8bb6",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "pausa",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-28T15:01:10.870032+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "1f8b0515-3fa7-4f94-90c7-a1972a8ca091",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "retorno",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-28T19:39:59.107776+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "6d300d0a-86df-4103-be80-776ebacaec19",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "entrada",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-30T16:29:09.831772+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "ba58648c-5b2a-48f2-9ff8-f6730923ca4d",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "saida",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-11-30T22:00:58.30789+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "15c0e82d-234a-4f4e-8ba0-d58e29cd05dd",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "entrada",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-12-01T17:23:23.320458+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "92e2486c-b836-48f3-b0c9-b9ebba20300e",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "pausa",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-12-01T17:50:36.105147+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "44f244f2-a330-4228-a99a-d18de6da1bcd",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "retorno",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-12-01T18:01:30.710529+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "8b66738a-fa6d-4bfa-8a79-12e15743c866",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "saida",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-12-01T22:00:12.147337+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "bbbb851e-1e38-4c8a-bfa3-0b2a2b4b4530",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "entrada",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-12-03T16:59:47.136953+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "ddc76de2-7848-4db7-ac15-791a1623081f",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "pausa",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-12-03T19:44:55.42602+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "dd1e7eb6-45cf-4558-bfb2-920cc80c06dd",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "retorno",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-12-03T20:25:07.965151+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "0c499c32-e201-4fb1-a614-f7a3d2b4b631",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "saida",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-12-03T22:00:14.276342+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "b6181894-9e8f-4423-86d5-fde2fd07e99e",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "entrada",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-12-04T16:59:46.710344+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "f7e2b573-767a-454f-b3e4-af85d3b54db7",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "saida",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-12-04T22:01:40.808831+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "1633a3e1-07ed-48ad-8b92-58c8c6fc8713",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "entrada",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-12-05T16:20:44.067102+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "6b32261f-2ac0-4f81-9fe3-c7eeaacaff5e",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "entrada",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-12-07T17:00:21.634607+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "2cf208d4-d839-4d5d-ac17-94111b3a4513",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "pausa",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-12-07T18:12:51.072121+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "fa4a5eea-107b-4054-a1d8-35650b91169a",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "retorno",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-12-07T18:42:14.158741+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "520ddb79-e3b1-4028-af54-ad5f50945393",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "saida",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-12-07T22:04:37.817458+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "fe0d6980-f2b6-4122-bde6-ccef6e3d1e62",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "entrada",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-12-08T13:26:05.263316+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "b5fe2bf4-714e-4b2c-b33c-05d216d4c74a",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "pausa",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-12-08T17:14:51.580384+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "6966a8f0-43ee-4344-b3ea-265464a98376",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "retorno",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-12-08T17:45:38.443549+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "0b7da62f-3a41-4213-a20d-f5a0d4b6ee36",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "saida",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-12-08T22:04:56.58335+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "be09d095-0b50-420d-be0f-9ab128b86958",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "entrada",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-12-09T11:42:17.153396+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "1c5434c3-d84d-4822-a912-a72838970094",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "pausa",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-12-09T16:02:51.914363+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "3ba47159-6857-4f80-8e58-6be23e8b6683",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "retorno",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-12-09T16:58:53.793126+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   },
+   {
+    "id": "b8a6eb57-1817-46f0-aac5-51d26e553410",
+    "usuario_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "tipo": "saida",
+    "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+    "criado_em": "2026-12-09T22:03:57.255525+00:00",
+    "pago_em": null,
+    "dobra_tipo": null,
+    "dobra_data": null
+   }
+  ],
+  "lembretes_feitos": [
+   {
+    "id": "bddc5c77-c95a-4d77-8f54-e027f69c17f3",
+    "lembrete_id": "d57e5a53-50e0-452a-abb8-883a233d49cb",
+    "data": "2026-10-22",
+    "perfil_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "feito_em": "2026-10-22T22:00:40.407069+00:00",
+    "comprovante_url": null
+   },
+   {
+    "id": "f08d8a26-4ca7-4288-8955-37e652e044af",
+    "lembrete_id": "d57e5a53-50e0-452a-abb8-883a233d49cb",
+    "data": "2026-10-26",
+    "perfil_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "feito_em": "2026-10-26T21:59:46.945566+00:00",
+    "comprovante_url": null
+   },
+   {
+    "id": "1f952aa6-823a-42c2-96ec-654570573b3e",
+    "lembrete_id": "d57e5a53-50e0-452a-abb8-883a233d49cb",
+    "data": "2026-10-27",
+    "perfil_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "feito_em": "2026-10-27T21:48:16.40127+00:00",
+    "comprovante_url": null
+   },
+   {
+    "id": "5c5dce33-f763-4430-bfcf-22a69a9c9d52",
+    "lembrete_id": "d57e5a53-50e0-452a-abb8-883a233d49cb",
+    "data": "2026-10-28",
+    "perfil_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "feito_em": "2026-10-28T21:56:30.421826+00:00",
+    "comprovante_url": null
+   },
+   {
+    "id": "dca2ad87-a465-46a5-add0-7b7d9270c07d",
+    "lembrete_id": "d57e5a53-50e0-452a-abb8-883a233d49cb",
+    "data": "2026-10-29",
+    "perfil_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "feito_em": "2026-10-29T21:58:57.722562+00:00",
+    "comprovante_url": null
+   },
+   {
+    "id": "3812c0c3-8d03-4f09-8f50-430f2ea2e809",
+    "lembrete_id": "d57e5a53-50e0-452a-abb8-883a233d49cb",
+    "data": "2026-10-30",
+    "perfil_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "feito_em": "2026-10-30T21:30:52.957456+00:00",
+    "comprovante_url": null
+   },
+   {
+    "id": "7d1d2e55-8d95-499a-a7d6-0929e9d3d307",
+    "lembrete_id": "ac76b6c1-5f84-4a3e-bbc8-3b85f59d4243",
+    "data": "2026-10-30",
+    "perfil_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "feito_em": "2026-10-30T21:30:56.083318+00:00",
+    "comprovante_url": null
+   },
+   {
+    "id": "9bdc90cb-604a-4762-be2e-b03f24e04e09",
+    "lembrete_id": "d57e5a53-50e0-452a-abb8-883a233d49cb",
+    "data": "2026-10-31",
+    "perfil_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "feito_em": "2026-10-31T20:05:17.25433+00:00",
+    "comprovante_url": null
+   },
+   {
+    "id": "c089eacb-3d99-40bd-8577-6e7751495fc8",
+    "lembrete_id": "ea9529ae-a984-4968-926d-4288e8a92531",
+    "data": "2026-10-31",
+    "perfil_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "feito_em": "2026-10-31T20:05:19.364236+00:00",
+    "comprovante_url": null
+   },
+   {
+    "id": "d7ed619e-0020-4f15-84a5-af803dc5dcc5",
+    "lembrete_id": "d57e5a53-50e0-452a-abb8-883a233d49cb",
+    "data": "2026-11-03",
+    "perfil_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "feito_em": "2026-11-03T22:00:14.720052+00:00",
+    "comprovante_url": null
+   },
+   {
+    "id": "6804a5d0-384e-4d73-892f-d7ee65ddf7f6",
+    "lembrete_id": "d57e5a53-50e0-452a-abb8-883a233d49cb",
+    "data": "2026-11-04",
+    "perfil_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "feito_em": "2026-11-04T21:51:07.4749+00:00",
+    "comprovante_url": null
+   },
+   {
+    "id": "dc328323-06a0-424a-948f-5dd69b5bd913",
+    "lembrete_id": "d57e5a53-50e0-452a-abb8-883a233d49cb",
+    "data": "2026-11-05",
+    "perfil_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "feito_em": "2026-11-05T21:13:10.715978+00:00",
+    "comprovante_url": null
+   },
+   {
+    "id": "ec156e8b-d7e2-4808-ae43-a5e0c65bb0c8",
+    "lembrete_id": "ac76b6c1-5f84-4a3e-bbc8-3b85f59d4243",
+    "data": "2026-11-05",
+    "perfil_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "feito_em": "2026-11-05T21:38:37.423662+00:00",
+    "comprovante_url": null
+   },
+   {
+    "id": "5f01aaf2-2438-458d-88e9-b326c5b602cc",
+    "lembrete_id": "14457cad-1293-4937-886d-5079ff953c37",
+    "data": "2026-11-05",
+    "perfil_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "feito_em": "2026-11-05T21:38:39.806254+00:00",
+    "comprovante_url": null
+   },
+   {
+    "id": "4b43b71a-b976-47c3-8b7e-c6eb32483004",
+    "lembrete_id": "d57e5a53-50e0-452a-abb8-883a233d49cb",
+    "data": "2026-11-06",
+    "perfil_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "feito_em": "2026-11-06T21:59:19.95131+00:00",
+    "comprovante_url": null
+   },
+   {
+    "id": "ac1ca022-82cd-4e8f-98b7-b58e3495161f",
+    "lembrete_id": "ac76b6c1-5f84-4a3e-bbc8-3b85f59d4243",
+    "data": "2026-11-06",
+    "perfil_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "feito_em": "2026-11-06T21:59:22.108316+00:00",
+    "comprovante_url": null
+   },
+   {
+    "id": "fc38a76c-3c28-40b9-9d81-673e759cd532",
+    "lembrete_id": "24d11d3d-d645-499a-85d4-cf7a4a36888f",
+    "data": "2026-11-16",
+    "perfil_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "feito_em": "2026-11-16T22:00:50.212032+00:00",
+    "comprovante_url": null
+   },
+   {
+    "id": "f6a35127-ee3a-4c5d-bb4f-8b2185934ddf",
+    "lembrete_id": "d57e5a53-50e0-452a-abb8-883a233d49cb",
+    "data": "2026-11-17",
+    "perfil_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "feito_em": "2026-11-17T21:56:45.422103+00:00",
+    "comprovante_url": null
+   },
+   {
+    "id": "6998d225-ac42-482d-aab8-1b297d84f64f",
+    "lembrete_id": "d57e5a53-50e0-452a-abb8-883a233d49cb",
+    "data": "2026-11-25",
+    "perfil_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "feito_em": "2026-11-25T21:59:21.135979+00:00",
+    "comprovante_url": null
+   },
+   {
+    "id": "69f558c7-f76e-4de2-878e-083c88724978",
+    "lembrete_id": "d57e5a53-50e0-452a-abb8-883a233d49cb",
+    "data": "2026-12-03",
+    "perfil_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "feito_em": "2026-12-03T21:59:31.904181+00:00",
+    "comprovante_url": null
+   },
+   {
+    "id": "b89aa5de-37ac-40d7-936b-5c9fcccde0bc",
+    "lembrete_id": "ea9529ae-a984-4968-926d-4288e8a92531",
+    "data": "2026-12-05",
+    "perfil_id": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9",
+    "feito_em": "2026-12-05T19:54:38.216386+00:00",
+    "comprovante_url": null
+   }
+  ],
+  "caixas": [
+   {
+    "id": "d0b6057a-216d-41a5-9279-0f3fbbb71ae3",
+    "aberto_por": "b888d1e5-c735-4b3f-ba90-151e2ea9e7c9"
+   }
+  ],
+  "pessoas": [
+   {
+    "id": "cacf47b0-cd57-47a3-a492-2bda0cf54661",
+    "nome": "Maria Julia de Souza Ferreira Carvalho",
+    "tipo": "cliente",
+    "pessoa_fisica": true,
+    "cpf_cnpj": null,
+    "email": null,
+    "telefone": "24988084792",
+    "cidade": null,
+    "estado": null,
+    "ultima_alteracao": null,
+    "created_at": "2026-10-06T20:22:59.492861+00:00",
+    "endereco": null,
+    "bairro": null,
+    "cep": null,
+    "limite_credito": 0,
+    "tabela_preco_id": null,
+    "ativo": true,
+    "nome_fantasia": null,
+    "data_nascimento": null,
+    "celular": "24988084792",
+    "numero": null,
+    "complemento": null,
+    "observacoes": null,
+    "rg": null,
+    "origem": null,
+    "vendedor_id": null,
+    "nome_norm": "maria julia de souza ferreira carvalho",
+    "rotina_pagamento": null,
+    "nao_vender": false,
+    "nao_vender_motivo": null,
+    "foto_url": null,
+    "permite_fiado": false,
+    "chave_pix": null,
+    "tipo_chave_pix": null,
+    "formas_pagamento": [],
+    "forma_padrao": null,
+    "obs_cobranca": null,
+    "aviso_nota": null,
+    "bloqueado_venda": false
+   }
+  ]
+ }
+}

@@ -4,6 +4,7 @@ import { createServiceClient, requirePermissao } from '@/lib/supabase/server'
 import { TODAS_PERMISSOES } from '@/lib/permissoes'
 import { normalizarUsuario } from '@/lib/utils'
 import { vinculoEncerrado } from '@/lib/vinculo'
+import { apagarExFuncionario } from '@/lib/ex-funcionario'
 import { revalidatePath } from 'next/cache'
 
 export type ActionResult = { ok: true; message: string } | { ok: false; message: string }
@@ -243,6 +244,16 @@ export async function atualizarPerfil(_: ActionResult | null, fd: FormData): Pro
   }
 
   revalidatePath('/painel/usuarios')
+
+  // Saída do funcionário: apaga tudo dele do app (login, cadastro, RH e o cadastro de
+  // cliente). Regra do dono (27/12/2026) — desligado não é para aparecer em lugar nenhum,
+  // e o histórico de vendas fica porque é texto, não vínculo.
+  if (desligado) {
+    const r = await apagarExFuncionario(supabase, userId)
+    if (!r.ok) return { ok: false, message: 'Perfil desligado, mas a limpeza falhou: ' + (r.message ?? '') }
+    revalidatePath('/painel/usuarios')
+    return { ok: true, message: r.message ?? 'Ex-funcionário apagado do app.' }
+  }
   return { ok: true, message: 'Perfil atualizado' }
 }
 
@@ -273,8 +284,8 @@ export async function liberarLogin(id: string) {
 }
 
 // Apaga um usuário (ex-funcionário) POR INTEIRO: login (auth) + cadastro (perfis)
-// + registros de RH dele (ponto/banco de horas). O histórico de VENDAS fica
-// guardado — vendas grava o nome do vendedor como texto, sem ligação com o cadastro.
+// + registros de RH dele (ponto/banco de horas) + o cadastro dele como cliente.
+// Mesma limpeza que a saída do funcionário faz — a função mora em lib/ex-funcionario.ts.
 export async function excluirUsuario(_: ActionResult | null, fd: FormData): Promise<ActionResult> {
   const token = fd.get('access_token') as string
   const userId = fd.get('user_id') as string
@@ -285,39 +296,9 @@ export async function excluirUsuario(_: ActionResult | null, fd: FormData): Prom
   if (atual.id === userId) return { ok: false, message: 'Você não pode apagar a própria conta.' }
 
   const supabase = await createServiceClient()
-  // Não deixa apagar Master — nem por flag própria, nem por cargo master (dev tester/Gerente).
-  const { data: alvo } = await supabase.from('perfis').select('is_master, cargo_id').eq('id', userId).maybeSingle()
-  if (!alvo) return { ok: false, message: 'Cadastro não encontrado.' }
-  if (alvo.is_master) return { ok: false, message: 'Não dá pra apagar conta Master.' }
-  if (alvo.cargo_id) {
-    const { data: cargo } = await supabase.from('cargos').select('is_master').eq('id', alvo.cargo_id as string).maybeSingle()
-    if (cargo?.is_master) return { ok: false, message: 'Não dá pra apagar conta de cargo Master.' }
-  }
-
-  // 1) Limpa referências que travariam o delete (FK NO ACTION).
-  // rotas_motoboy foi apagada do sistema junto com a tela de Entregas (26/10).
-  await supabase.from('lembretes_feitos').delete().eq('perfil_id', userId)
-  await supabase.from('escala_excecoes').update({ criado_por: null }).eq('criado_por', userId)
-  await supabase.from('lembretes').update({ criado_por: null }).eq('criado_por', userId)
-  // Caixa aberto por ela: solta o vínculo e MANTÉM a linha do caixa (valores,
-  // horários e loja são história do fechamento). `caixas.aberto_por` é FK sem
-  // `on delete`, então sem isto o delete do perfil morre com
-  // "violates foreign key constraint caixas_aberto_por_fkey".
-  const { error: errCaixa } = await supabase.from('caixas').update({ aberto_por: null }).eq('aberto_por', userId)
-  if (errCaixa) return { ok: false, message: 'Falha ao soltar o caixa do cadastro: ' + errCaixa.message }
-
-  // 2) Registros de RH do próprio ex-funcionário (sem FK — apaga na mão).
-  await supabase.from('pontos').delete().eq('usuario_id', userId)
-  await supabase.from('banco_horas').delete().eq('usuario_id', userId)
-
-  // 3) Apaga o cadastro (escalas/escala_excecoes/lembretes dele vão por CASCADE).
-  const { error: errPerfil } = await supabase.from('perfis').delete().eq('id', userId)
-  if (errPerfil) return { ok: false, message: 'Falha ao apagar cadastro: ' + errPerfil.message }
-
-  // 4) Apaga o login.
-  const { error: errAuth } = await supabase.auth.admin.deleteUser(userId)
-  if (errAuth) return { ok: false, message: 'Cadastro apagado, mas login falhou: ' + errAuth.message }
+  const r = await apagarExFuncionario(supabase, userId)
+  if (!r.ok) return { ok: false, message: r.message ?? 'Falha ao apagar usuário.' }
 
   revalidatePath('/painel/usuarios')
-  return { ok: true, message: 'Usuário apagado. O histórico de vendas dele ficou guardado.' }
+  return { ok: true, message: r.message ?? 'Usuário apagado.' }
 }
