@@ -61,6 +61,16 @@ descontinuação.
   concluída em Petrópolis). Toda mudança em **banco, caixa, estoque ou
   financeiro** exige autorização do dono + ser reversível e auditada. Nada de
   chutar em dado real.
+- **Chave PIX, conta e cadastro de chave não se trocam por conta própria.**
+  Mexer em `contas.chave_pix` / `contas.titular`, em `configuracoes`
+  (`pix_do_dia:<loja>`), em `pessoas.chave_pix` ou em `pessoa_chaves_pix` exige
+  **ordem do dono naquele momento, com a palavra dele**. Achar divergência não é
+  permissão para arrumar: relatar e esperar. Isso vale mesmo quando o dado
+  parece errado pelo cadastro, porque a chave errada no lugar errado já foi
+  apontada e o dono é quem sabe de quem é a conta. Trocar sem permissão e voltar
+  depois deixa o PIX do dia e o abatimento do fechamento em loop, que é o que
+  aconteceu em 29/12/2026: as duas contas foram trocadas e devolvidas três vezes
+  no mesmo dia e o abatimento do fechamento ligava e desligava.
 - **Trava de deploy — palavra-chave do dono.** Nada de commit/push/deploy de
   mudança financeira/banco nem das correções da auditoria SIGE×TecnoCell
   (desconto de vendas, canceladas, fiado, vale) sem a palavra-chave. A
