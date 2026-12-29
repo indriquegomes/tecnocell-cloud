@@ -5,6 +5,7 @@ import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { createHash } from 'node:crypto'
 import { logAtividade } from '@/lib/log-atividade'
+import { exigirEscadaEmOrdem, registrarLiberacaoDaEscada } from '@/lib/escada-preco-trava'
 
 // Extensão do NOME do arquivo (file.name) é o que o cliente digita — só trocar
 // "malicioso.html" pra "malicioso.jpg" já bastava antes disso. Bucket "produtos"
@@ -58,7 +59,7 @@ async function salvarPrecosTabela(supabase: Awaited<ReturnType<typeof createServ
 }
 
 export async function criarProduto(formData: FormData) {
-  await requirePermissao('produtos')
+  const usuario = await requirePermissao('produtos')
   const podeCusto = await podeAcao('produto_custo')
   const supabase = await createServiceClient()
   // nome só com espaço passa pelo required do HTML5 (não é vazio pro navegador)
@@ -79,6 +80,17 @@ export async function criarProduto(formData: FormData) {
     if (erroDup) redirect(`/painel/produtos/novo?erro=${encodeURIComponent('Não deu pra checar se o código já existe: ' + erroDup.message)}`)
     if (dup) redirect(`/painel/produtos/novo?erro=${encodeURIComponent(`Já existe um produto ativo com o código "${codigoNovo}" (${dup.nome}).`)}`)
   }
+  // ESCADA DE PREÇO: preço que dá prejuízo (no custo ou abaixo) ou que quebra a
+  // ordem custo → tabela 1 → tabela 2 → varejo não salva. Só passa com a senha de
+  // liberação do dono — e aí fica registrado quem mandou salvar assim.
+  const travaEscada = await exigirEscadaEmOrdem({
+    custo: podeCusto ? Number((formData.get('preco_custo') as string) || 0) : 0,
+    atacado1: Number((formData.get('preco_atacado1') as string) || 0),
+    atacado2: Number((formData.get('preco_atacado2') as string) || 0),
+    varejo: Number((formData.get('preco_varejo') as string) || 0),
+  }, formData.get('senha_liberacao') as string | null)
+  if (!travaEscada.ok) redirect(`/painel/produtos/novo?erro=${encodeURIComponent(travaEscada.mensagem)}`)
+
   const id = crypto.randomUUID()
   const imagemFile = formData.get('imagem') as File | null
   const imagem_url = imagemFile ? await uploadImagem(supabase, imagemFile, id) : null
@@ -121,12 +133,13 @@ export async function criarProduto(formData: FormData) {
     redirect(`/painel/produtos/novo?erro=${encodeURIComponent(error.message)}`)
   }
   await salvarPrecosTabela(supabase, id, formData)
+  if (travaEscada.liberadoComSenha) await registrarLiberacaoDaEscada(supabase, id, usuario)
   revalidatePath('/painel/produtos')
   redirect('/painel/produtos')
 }
 
 export async function editarProduto(id: string, formData: FormData) {
-  await requirePermissao('produtos')
+  const usuario = await requirePermissao('produtos')
   const podeCusto = await podeAcao('produto_custo')
   const supabase = await createServiceClient()
   const nomeEditado = (formData.get('nome') as string)?.trim() || ''
@@ -162,10 +175,20 @@ export async function editarProduto(id: string, formData: FormData) {
   if (novaImagem) updates.imagem_url = novaImagem
 
   // CUSTO: guarda o valor de antes para registrar de/para depois de gravar.
-  const { data: antesCusto } = podeCusto
-    ? await supabase.from('produtos').select('preco_custo').eq('id', id).maybeSingle()
-    : { data: null }
+  // Lido SEMPRE (não só para quem tem 'produto_custo'): a escada de preço precisa
+  // do custo do cadastro para julgar o preço novo de quem só mexe na tabela.
+  const { data: antesCusto } = await supabase.from('produtos').select('preco_custo').eq('id', id).maybeSingle()
   const custoAntes = Number((antesCusto as { preco_custo?: number } | null)?.preco_custo ?? 0)
+
+  // ESCADA DE PREÇO na edição: sem permissão de custo o custo que vale é o que já
+  // está no cadastro (o form não manda custo para quem não pode mexer nele).
+  const travaEscada = await exigirEscadaEmOrdem({
+    custo: podeCusto ? Number((formData.get('preco_custo') as string) || 0) : custoAntes,
+    atacado1: Number((formData.get('preco_atacado1') as string) || 0),
+    atacado2: Number((formData.get('preco_atacado2') as string) || 0),
+    varejo: Number((formData.get('preco_varejo') as string) || 0),
+  }, formData.get('senha_liberacao') as string | null)
+  if (!travaEscada.ok) redirect(`/painel/produtos/${id}/editar?erro=${encodeURIComponent(travaEscada.mensagem)}`)
 
   const { error } = await supabase.from('produtos').update(updates).eq('id', id)
   if (error) {
@@ -190,6 +213,7 @@ export async function editarProduto(id: string, formData: FormData) {
     }
   }
   await salvarPrecosTabela(supabase, id, formData)
+  if (travaEscada.liberadoComSenha) await registrarLiberacaoDaEscada(supabase, id, usuario)
   revalidatePath('/painel/produtos')
   redirect('/painel/produtos')
 }

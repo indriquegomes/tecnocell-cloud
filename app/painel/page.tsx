@@ -78,6 +78,7 @@ export default async function DashboardPage({
     { data: metasAtivas },
     { data: lojasList },
     minhasVendasMes,
+    { count: precosForaDaEscada },
   ] = await Promise.all([
     supabase.from('produtos').select('*', { count: 'exact', head: true }).eq('ativo', true),
     supabase.from('pessoas').select('*', { count: 'exact', head: true }).eq('tipo', 'cliente'),
@@ -116,6 +117,12 @@ export default async function DashboardPage({
             .eq('vendedor_id', userId).eq('status', 'concluida').eq('uso_interno', false)
             .gte('created_at', `${inicioMes}T00:00:00-03:00`).order('created_at', { ascending: false }).order('id').range(from, to))
       : Promise.resolve([] as { total: number | null; created_at: string; numero: number | null }[]),
+    // Aviso da ESCADA DE PREÇO (só a tela da estoquista): COUNT do que está com o
+    // preço fora da ordem e ainda sem explicação — a lista e a explicação moram em
+    // /painel/estoque/precos. Vem no lote paralelo pra não custar uma ida a mais.
+    role === 'estoquista'
+      ? supabase.from('v_escada_pendente').select('produto_id', { count: 'exact', head: true })
+      : Promise.resolve({ count: 0 }),
   ])
 
   // ---- Tudo isto vem SOMADO do banco agora (dashboard_resumo) ----
@@ -200,6 +207,9 @@ export default async function DashboardPage({
   // Já vem pronta do RPC (top 12 pelo menor saldo-mínimo) — antes era mais uma query.
   const listaRepor: { nome: string; saldo: number; min: number }[] =
     role === 'estoquista' ? (R.lista_repor ?? []) : []
+
+  // Aviso da escada de preço: quantas peças ainda esperam explicação (0 = tudo em dia)
+  const precosPendentes = precosForaDaEscada ?? 0
 
   // ---- METAS ativas (já vieram no lote paralelo) ----
   const metaIds = (metasAtivas ?? []).map((m) => m.id)
@@ -391,6 +401,19 @@ export default async function DashboardPage({
             <Link href="/painel/estoque" className="mt-4 inline-flex rounded-lg bg-white px-2.5 py-1.5 text-xs font-semibold text-gray-700 shadow-sm hover:bg-gray-50 transition">Ver estoque →</Link>
           </div>
         </div>
+
+        {precosPendentes > 0 && (
+          <div className="rounded-2xl border border-rose-200 bg-rose-50 p-5 shadow-sm">
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-rose-700">Aviso — preços fora da escada</p>
+            <p className="mt-1.5 text-sm text-rose-800">
+              <b className="tabular-nums">{precosPendentes.toLocaleString('pt-BR')}</b> peças com preço no custo, abaixo dele ou fora da ordem custo, tabela 1, tabela 2 e varejo.
+              Cada uma só sai da lista com a sua explicação escrita, e o aviso só sai daqui quando a lista zerar.
+            </p>
+            <Link href="/painel/estoque/precos" className="mt-3 inline-flex rounded-lg bg-rose-600 px-3 py-1.5 text-sm font-semibold text-white transition hover:bg-rose-700">
+              Ver as peças e explicar →
+            </Link>
+          </div>
+        )}
 
         {listaRepor.length > 0 && (
           <div className="rounded-2xl border border-gray-200 bg-white shadow-sm">

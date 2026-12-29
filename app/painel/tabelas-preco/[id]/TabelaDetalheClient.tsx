@@ -53,6 +53,8 @@ export function TabelaDetalheClient({
   const [itens, setItens] = useState(itensIniciais)
   const [editandoId, setEditandoId] = useState<string | null>(null)
   const [editValor, setEditValor] = useState('')
+  const [senhaEdicao, setSenhaEdicao] = useState('')
+  const [erroEdicao, setErroEdicao] = useState('')
 
   // Adicionar produto
   const [buscaProd, setBuscaProd] = useState('')
@@ -157,6 +159,7 @@ export function TabelaDetalheClient({
     fd.set('produto_id', produtoSelecionado.id)
     fd.set('preco', novoPreco)
     fd.set('quantidade_minima', novaQtdMin || '1')
+    if (senhaEdicao) fd.set('senha_liberacao', senhaEdicao)
     const res = await adicionarItemTabela(tabela.id, fd)
     if (res?.error) {
       setErroAdicionar(res.error)
@@ -183,11 +186,25 @@ export function TabelaDetalheClient({
   const handleSalvarEdicao = async (itemId: string) => {
     const novoVal = parseFloat(editValor)
     if (isNaN(novoVal) || novoVal < 0) return
+    setErroEdicao('')
+    let res: { erro?: string } = {}
+    try {
+      res = await atualizarPrecoItem(itemId, tabela.id, novoVal, senhaEdicao)
+    } catch {
+      setErroEdicao('Não foi possível salvar o preço. Tente de novo.')
+      return
+    }
+    // Escada de preço: o preço caiu no custo, abaixo dele ou fora da ordem.
+    // A linha continua aberta pra digitar a senha do dono ou corrigir o valor.
+    if (res?.erro) {
+      setErroEdicao(res.erro)
+      return
+    }
     setItens((prev) =>
       prev.map((i) => (i.id === itemId ? { ...i, preco: novoVal } : i))
     )
     setEditandoId(null)
-    await atualizarPrecoItem(itemId, tabela.id, novoVal)
+    setSenhaEdicao('')
     router.refresh()
   }
 
@@ -299,6 +316,17 @@ export function TabelaDetalheClient({
             <label className="mb-1.5 block text-sm font-medium text-gray-700">Preço nesta tabela</label>
             <CampoDinheiro value={Number(novoPreco) || 0} onChange={(r) => setNovoPreco(String(r))} className="w-full" />
           </div>
+          <div className="w-56">
+            <label className="mb-1.5 block text-sm font-medium text-gray-700">Senha do dono (se travar)</label>
+            <input
+              type="password"
+              value={senhaEdicao}
+              onChange={(e) => setSenhaEdicao(e.target.value)}
+              placeholder="preço fora da escada"
+              autoComplete="off"
+              className="w-full rounded-lg border border-gray-200 px-2.5 py-2 text-sm text-gray-600"
+            />
+          </div>
           <button
             onClick={handleAdicionar}
             disabled={!produtoSelecionado || !(Number(novoPreco) > 0) || adicionando}
@@ -351,26 +379,37 @@ export function TabelaDetalheClient({
                   <td className="px-4 py-3 text-sm text-right text-gray-400">{fmt(precoPadrao)}</td>
                   <td className="px-4 py-3 text-right">
                     {editando ? (
-                      <div className="flex items-center justify-end gap-2">
-                        <div className="w-32">
-                          <CampoDinheiro
-                            autoFocus
-                            value={Number(editValor) || 0}
-                            onChange={(r) => setEditValor(String(r))}
-                            onKeyDown={(e) => {
-                              if (e.key === 'Enter') handleSalvarEdicao(item.id)
-                              if (e.key === 'Escape') setEditandoId(null)
-                            }}
-                          />
+                      <div className="flex flex-col items-end gap-1">
+                        <div className="flex items-center justify-end gap-2">
+                          <div className="w-32">
+                            <CampoDinheiro
+                              autoFocus
+                              value={Number(editValor) || 0}
+                              onChange={(r) => setEditValor(String(r))}
+                              onKeyDown={(e) => {
+                                if (e.key === 'Enter') handleSalvarEdicao(item.id)
+                                if (e.key === 'Escape') { setEditandoId(null); setErroEdicao('') }
+                              }}
+                            />
+                          </div>
+                          <button onClick={() => handleSalvarEdicao(item.id)}
+                            className="text-xs text-green-600 font-semibold hover:text-green-800">✓</button>
+                          <button onClick={() => { setEditandoId(null); setErroEdicao(''); setSenhaEdicao('') }}
+                            className="text-xs text-gray-400 hover:text-gray-600">✕</button>
                         </div>
-                        <button onClick={() => handleSalvarEdicao(item.id)}
-                          className="text-xs text-green-600 font-semibold hover:text-green-800">✓</button>
-                        <button onClick={() => setEditandoId(null)}
-                          className="text-xs text-gray-400 hover:text-gray-600">✕</button>
+                        <input
+                          type="password"
+                          value={senhaEdicao}
+                          onChange={(e) => setSenhaEdicao(e.target.value)}
+                          placeholder="senha do dono (se travar)"
+                          autoComplete="off"
+                          className="w-56 rounded-lg border border-gray-200 px-2 py-1 text-[11px] text-gray-600"
+                        />
+                        {erroEdicao && <p className="max-w-xs text-right text-[11px] text-rose-600">{erroEdicao}</p>}
                       </div>
                     ) : (
                       tabela.usa_preco_custo ? <span className="text-sm font-semibold text-gray-800">{fmt(item.preco)}</span> : <button
-                        onClick={() => { setEditandoId(item.id); setEditValor(item.preco.toString()) }}
+                        onClick={() => { setEditandoId(item.id); setEditValor(item.preco.toString()); setErroEdicao(''); setSenhaEdicao('') }}
                         className="text-sm font-semibold text-gray-800 hover:text-blue-600 group-hover:underline decoration-dashed underline-offset-2 transition">
                         {fmt(item.preco)}
                       </button>

@@ -49,6 +49,19 @@ export function PrecoFields({
           <p className="mt-1 text-[11px] text-gray-400">Piso de venda. Só quem tem a permissão &quot;Vender abaixo do mínimo&quot; fecha venda abaixo disso.</p>
         </div>
       )}
+      <div className="sm:col-span-2">
+        <label className="mb-1.5 block text-sm font-medium text-gray-700">Senha do dono (só se o preço ficar fora da ordem)</label>
+        <input
+          type="password"
+          name="senha_liberacao"
+          autoComplete="off"
+          placeholder="deixe em branco quando a escada está em ordem"
+          className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-700"
+        />
+        <p className="mt-1 text-[11px] text-gray-400">
+          A escada é custo → tabela 1 → tabela 2 → varejo, cada degrau acima do anterior. Preço no custo, abaixo dele ou fora dessa ordem não salva sem esta senha.
+        </p>
+      </div>
     </div>
   )
 }

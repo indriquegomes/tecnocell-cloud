@@ -2,6 +2,7 @@
 
 import { createServiceClient, fetchAll, requirePermissao } from '@/lib/supabase/server'
 import { palavrasBusca, aplicaBusca } from '@/lib/busca-produtos'
+import { exigirEscadaEmOrdem, registrarLiberacaoDaEscada } from '@/lib/escada-preco-trava'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import ExcelJS from 'exceljs'
@@ -90,19 +91,59 @@ export async function atualizarVigencia(id: string, formData: FormData) {
   redirect(`/painel/tabelas-preco/${id}`)
 }
 
+// Avalia um preço NOVO contra os outros degraus do produto (custo do cadastro e
+// as outras duas tabelas) — a escada custo → tabela 1 → tabela 2 → varejo. Serve
+// tanto para adicionar quanto para editar preço na tabela; `senha_liberacao` só
+// é exigida quando o preço cai no custo, abaixo dele ou fora da ordem.
+async function avaliarEscadaDoItem(
+  supabase: Awaited<ReturnType<typeof createServiceClient>>,
+  produtoId: string,
+  tabelaId: string,
+  precoNovo: number,
+  senhaLiberacao?: string | null,
+) {
+  const [{ data: atual }, { data: tab }] = await Promise.all([
+    supabase.from('v_produto_precos_escada').select('custo, atacado1, atacado2, varejo').eq('produto_id', produtoId).maybeSingle(),
+    supabase.from('tabelas_preco').select('nome').eq('id', tabelaId).maybeSingle(),
+  ])
+  const d = (atual ?? {}) as { custo?: number | null; atacado1?: number | null; atacado2?: number | null; varejo?: number | null }
+  const nomeTabela = (tab as { nome?: string } | null)?.nome ?? ''
+  return exigirEscadaEmOrdem({
+    custo: d.custo ?? null,
+    atacado1: nomeTabela === 'ATACADO1' ? precoNovo : d.atacado1 ?? null,
+    atacado2: nomeTabela === 'ATACADO2' ? precoNovo : d.atacado2 ?? null,
+    varejo: nomeTabela === 'VAREJO' ? precoNovo : d.varejo ?? null,
+  }, senhaLiberacao)
+}
+
 export async function adicionarItemTabela(tabelaId: string, formData: FormData) {
-  await requirePermissao('produtos')
+  const usuario = await requirePermissao('produtos')
   await bloquearTabelaCusto(tabelaId)
   const supabase = await createServiceClient()
 
+  const produtoId = formData.get('produto_id') as string
+  const precoNovo = Math.max(0, parseFloat(formData.get('preco') as string) || 0)
+  const quantidadeMinima = Math.max(1, parseInt(formData.get('quantidade_minima') as string) || 1)
+
+  // ESCADA DE PREÇO: lançar preço na tabela também passa pelo porteiro. Só o
+  // preço de balcão (quantidade_minima 1) é degrau da escada; faixa progressiva
+  // fica fora (não existe nenhuma cadastrada hoje).
+  let liberadoComSenha = false
+  if (produtoId && quantidadeMinima === 1) {
+    const trava = await avaliarEscadaDoItem(supabase, produtoId, tabelaId, precoNovo, formData.get('senha_liberacao') as string | null)
+    if (!trava.ok) return { error: trava.mensagem }
+    liberadoComSenha = trava.liberadoComSenha
+  }
+
   const { error } = await supabase.from('itens_tabela_preco').insert({
     tabela_id: tabelaId,
-    produto_id: formData.get('produto_id') as string,
-    preco: Math.max(0, parseFloat(formData.get('preco') as string) || 0),
-    quantidade_minima: Math.max(1, parseInt(formData.get('quantidade_minima') as string) || 1),
+    produto_id: produtoId,
+    preco: precoNovo,
+    quantidade_minima: quantidadeMinima,
   })
 
   if (error) return { error: /duplicate|unique/i.test(error.message) ? 'Já existe uma faixa com essa quantidade mínima pra esse produto.' : error.message }
+  if (liberadoComSenha) await registrarLiberacaoDaEscada(supabase, produtoId, usuario)
   revalidatePath(`/painel/tabelas-preco/${tabelaId}`)
   return { ok: true }
 }
@@ -116,18 +157,48 @@ export async function removerItemTabela(id: string, tabelaId: string) {
   redirect(`/painel/tabelas-preco/${tabelaId}`)
 }
 
-export async function atualizarPrecoItem(id: string, tabelaId: string, preco: number) {
-  await requirePermissao('produtos')
+export async function atualizarPrecoItem(
+  id: string,
+  tabelaId: string,
+  preco: number,
+  senhaLiberacao?: string,
+): Promise<{ erro?: string }> {
+  const usuario = await requirePermissao('produtos')
   await bloquearTabelaCusto(tabelaId)
   const supabase = await createServiceClient()
+
+  // ESCADA DE PREÇO: o preço novo é avaliado junto com os outros degraus do
+  // produto (custo do cadastro + as outras duas tabelas). Caiu no custo, abaixo
+  // dele ou abaixo do degrau anterior? Só salva com a senha de liberação do dono.
+  // Devolve `{ erro }` em vez de throw: em produção o Next troca a mensagem de um
+  // throw de server action por um texto genérico, e a tela precisa dizer QUAL
+  // degrau furou.
+  const { data: item } = await supabase.from('itens_tabela_preco').select('produto_id, quantidade_minima').eq('id', id).maybeSingle()
+  const alvo = item as { produto_id?: string | null; quantidade_minima?: number | null } | null
+  if (alvo?.produto_id && Number(alvo.quantidade_minima ?? 1) === 1) {
+    const trava = await avaliarEscadaDoItem(supabase, alvo.produto_id, tabelaId, preco, senhaLiberacao)
+    if (!trava.ok) return { erro: trava.mensagem }
+
+    const { error } = await supabase.from('itens_tabela_preco').update({ preco }).eq('id', id)
+    if (error) throw new Error(error.message)
+    if (trava.liberadoComSenha) await registrarLiberacaoDaEscada(supabase, alvo.produto_id, usuario)
+    revalidatePath(`/painel/tabelas-preco/${tabelaId}`)
+    return {}
+  }
+
   const { error } = await supabase
     .from('itens_tabela_preco')
     .update({ preco })
     .eq('id', id)
   if (error) throw new Error(error.message)
   revalidatePath(`/painel/tabelas-preco/${tabelaId}`)
+  return {}
 }
 
+// IMPORTAR EM LOTE (multiplicador e planilha) não passa pela trava da escada de
+// propósito: são milhares de linhas de uma vez e travar a importação inteira por
+// causa de uma peça deixaria a tabela pela metade. O que sai da escada aqui cai
+// no aviso "Preços fora da escada" para a estoquista explicar ou corrigir.
 export async function importarTodosComMultiplicador(
   tabelaId: string,
   multiplicador: number,

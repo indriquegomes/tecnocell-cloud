@@ -18,6 +18,7 @@ const ANALISAR = [
   { href: '/painel/estoque/reposicao', label: 'Reposição' },
   { href: '/painel/estoque/conferencia', label: 'Conferência' },
   { href: '/painel/estoque/comparar', label: 'Comparar lojas' },
+  { href: '/painel/estoque/precos', label: 'Preços fora da escada' },
 ]
 const GERIR = [
   { href: '/painel/estoque/transferencias', label: 'Transferências' },
