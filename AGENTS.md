@@ -44,6 +44,16 @@ descontinuação.
    código, textos de tela. Só isso — outras abreviações e nomes internos do
    código/banco NÃO entram nessa regra. A lista de apelidos e os nomes
    completos fica em `docs/mapa/glossario.md`, seção "Pessoas".
+4. **Resposta objetiva no fim — obrigatório.** Toda resposta técnica termina
+   com um bloco `Resumo.` de **até 4 linhas**, em texto puro (sem negrito, sem
+   título, sem dois-pontos decorativo), respondendo nesta ordem: o que foi
+   feito, o que está valendo agora (o número, quando houver) e o que falta o
+   dono decidir ou fazer. Pendência entra como **pergunta fechada** ("quer que
+   eu faça X?"), nunca como lista de tarefas. A análise técnica continua acima,
+   completa (causa, prova, número, risco); o bloco é para ele entender em dez
+   segundos sem reler o resto — dentro do resumo, nada de nome de arquivo,
+   tabela ou função. Resposta que já é curta: o resumo é a própria última
+   linha. Regra completa em `~/.dsh/AGENTS.md`.
 
 ## 2. Dado é real: autorização e trava de deploy
 
