@@ -9,10 +9,12 @@
 // No PC da loja quem sobe é o PM2 (ecosystem.config.cjs).
 import fs from 'node:fs'
 import path from 'node:path'
+import crypto from 'node:crypto'
 import { pathToFileURL } from 'node:url'
 import makeWASocket, { useMultiFileAuthState, fetchLatestBaileysVersion, Browsers } from '@whiskeysockets/baileys'
 import { pino } from 'pino'
 import QRCode from 'qrcode'
+import { createClient } from '@supabase/supabase-js'
 import { env, RAIZ_REPO } from '../bot/lib/env.mjs'
 import { regraPara, REGRAS, dentroDoHorario, horarioDaLojaConfig } from './lib/respostas.mjs'
 
@@ -37,6 +39,14 @@ const ARQ_QUEDAS = path.join(DIR, `quedas_${SLUG}.jsonl`)
 // O que o Baileys sabe da queda (erro de websocket, retry, decriptação) não aparece
 // com o logger mudo: vai para arquivo, senão a investigação só tem o nosso lado.
 const ARQ_BAILEYS_LOG = path.join(DIR, `baileys_${SLUG}.log`)
+
+// QR público. Quem está na loja precisa escanear e o dono nem sempre está lá; manda
+// print por WhatsApp quase nunca dá tempo, porque cada código vale ~20 s. Então o bot
+// publica o QR num bucket público do Supabase e uma págininha que se atualiza sozinha,
+// num caminho com segredo aleatório: o link inteiro é a senha, quem não tem o link não
+// acha o arquivo. O segredo fica no disco para o link não mudar a cada reinício.
+const ARQ_QR_SEGREDO = path.join(DIR, `qr_publico_${SLUG}.txt`)
+const BUCKET_QR = 'bot-qr'
 
 // Número que DEVE estar logado nesta loja (BOT_WHATSAPP_NUMERO no ecosystem). É a
 // trava que impede o bot de Teresópolis atender sendo Petrópolis: número errado,
@@ -122,6 +132,50 @@ function alerta(texto) {
   console.error(`[atend] ALERTA: ${texto}`)
 }
 function limpaAlerta() { try { fs.unlinkSync(ARQ_ALERTA) } catch {} }
+
+// ------------------------------------------------------------- QR pelo celular
+let qrSegredo = null
+function segredoDoQr() {
+  if (qrSegredo) return qrSegredo
+  try { qrSegredo = (fs.readFileSync(ARQ_QR_SEGREDO, 'utf8').trim() || null) } catch {}
+  if (!qrSegredo) {
+    qrSegredo = crypto.randomBytes(16).toString('hex')
+    try { fs.writeFileSync(ARQ_QR_SEGREDO, qrSegredo) } catch {}
+  }
+  return qrSegredo
+}
+
+let sbQr = null
+const clienteQr = () => (sbQr ??= createClient(env('NEXT_PUBLIC_SUPABASE_URL'), env('SUPABASE_SERVICE_ROLE_KEY'), { auth: { persistSession: false } }))
+
+let paginaQrPublicada = false
+let publicandoQr = false
+let ultimoQrPublicado = 0
+// Sobe o QR atual para o bucket e avisa uma vez o link da página do app que mostra
+// sempre o código novo (o Supabase entrega HTML como texto puro, então a página mora
+// no app). Só roda enquanto o bot está esperando alguém escanear.
+async function publicaQr() {
+  if (publicandoQr || Date.now() - ultimoQrPublicado < 8000) return
+  publicandoQr = true
+  try {
+    const segredo = segredoDoQr()
+    const nomePng = `qr-${SLUG}-${segredo}.png`
+    const sb = clienteQr()
+    const { error } = await sb.storage.from(BUCKET_QR).upload(nomePng, fs.readFileSync(ARQ_QR), {
+      contentType: 'image/png', upsert: true, cacheControl: '0',
+    })
+    if (error) { console.error('[atend] falha ao publicar o QR:', error.message); return }
+    ultimoQrPublicado = Date.now()
+    if (paginaQrPublicada) return
+    paginaQrPublicada = true
+    console.log(`[atend] QR pela internet (abra no celular de quem esta na loja): https://tecnocell-cloud.vercel.app/api/bot/qr?loja=${SLUG}&s=${segredo}`)
+  } catch (e) {
+    console.error('[atend] falha ao publicar o QR:', e?.message || e)
+  } finally {
+    publicandoQr = false
+  }
+}
+
 
 // ------------------------------------------------------------ sessão WhatsApp
 let conectado = false
@@ -363,7 +417,10 @@ async function iniciaSessao() {
     if (qr) {
       recebeuQr = true
       QRCode.toFile(ARQ_QR, qr, { width: 512, margin: 2 })
-        .then(() => { if (deveLogar('qr', 60 * 1000)) console.log(`[atend] QR pronto pra escanear: ${ARQ_PAGINA}`) })
+        .then(() => {
+          if (deveLogar('qr', 60 * 1000)) console.log(`[atend] QR pronto pra escanear: ${ARQ_PAGINA}`)
+          return publicaQr()
+        })
         .catch((e) => console.error('[atend] falha ao salvar QR:', e?.message || e))
     }
 
