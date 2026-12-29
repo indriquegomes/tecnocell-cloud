@@ -6,7 +6,30 @@
 >
 > Regras do projeto: `AGENTS.md`. Como o sistema funciona: `docs/mapa/`.
 
-**Última atualização:** 28/12/2026 (fim de tarde) — **sincronizadas as cobranças que o motoboy
+**Última atualização:** 29/12/2026 (manhã) — **quitação do fiado #21574 (BRENO EMANOEL
+OLIVEIRA, 28/12) consertada: era dinheiro e virou PIX R$ 74,00 + R$ 3,00 de trocos
+anteriores abatidos**. O lançamento tinha saído todo em Dinheiro (R$ 77,00) com movimento de
+caixa de 77,00 em dinheiro; passou a forma `PIX`, conta `46f729d4` (Conta Principal
+Teresópolis), `historico_pagamentos` com `{PIX, 74}` + `{Troco abatido, 3}` e o movimento
+virou recebimento **PIX de R$ 74,00**. Script
+`scripts/arquivo/consertar-quitacao-21574-breno-28-12.mjs`, backup
+`docs/registros-banco/2026-12/backup-quitacao-21574-breno-2026-12-29T09-45-36-242Z.json`.
+Depois do conserto o **PIX do dia de Teresópolis fecha em R$ 7.044,74** (79 lançamentos:
+R$ 2.416,80 de vendas + R$ 4.627,94 de fiado recebido) e a **gaveta esperada em R$ 2.073,00**
+(200,00 de abertura + 700,00 de vendas em dinheiro + 1.173,00 de fiado recebido em dinheiro,
+já incluindo o acerto de 159,00 + 3,00 do dia 28/12) — com R$ 2.074,00 contado, sobra R$ 1,00.
+**Outro achado (não é dinheiro faltando):** o conferidor continua apontando **1 PIX sem
+comprovante — venda #21746 (MIGUEL FERNANDO SILVA PEREIRA, R$ 88,30, 18:49)**, porque o
+cliente pagou em dois PIX: há dois comprovantes no dia, **60,30 e 28,00, que somam os 88,30**
+e não casam com nenhum lançamento. `pixSemComprovante` (`lib/pix-pendentes.ts`) só casa
+comprovante com soma de ITENS (até 3), nunca um item com soma de comprovantes — o inverso.
+Fica de dever melhorar isso se o dono quiser. Nenhum outro caso de PIX lançado como dinheiro
+foi achado no dia (procurei recebimentos em dinheiro com valor de comprovante sobrando).
+**Fica de dever (o mais urgente):** o **caixa de Teresópolis aberto em 28/12 às 08:01
+continua ABERTO em 29/12 às 06:47** — a loja precisa fechar o caixa de 28/12 (o sistema já
+está avisando "caixa aberto fora de hora").
+
+**Histórico:** 28/12/2026 (fim de tarde) — **sincronizadas as cobranças que o motoboy
 Rafael Thomaz De Souza recebeu na rua no sábado 26/12**. Palavras do dono: "Amauri junior
 Recebi 224,00 · Center Cell 160,00 · Lucas maia 76,00 · Total 460,00 · Retirei 298,00 pro
 pagamento da minha semana · Sobrou pro acerto na loja 192,00" e depois "esse foi o valor pago ao
