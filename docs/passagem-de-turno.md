@@ -6,7 +6,35 @@
 >
 > Regras do projeto: `AGENTS.md`. Como o sistema funciona: `docs/mapa/`.
 
-**Última atualização:** 29/12/2026 (manhã) — **caixa de Teresópolis de 28/12 FECHADO**
+**Última atualização:** 29/12/2026 (manhã) — **auditoria das chaves/contas das duas lojas
+(`scripts/arquivo/auditar-chaves-e-contas-29-12.mjs`, só leitura) e todas as telas testadas**
+(`e2e/todas-as-telas.spec.ts`, nova: **58 de 58 telas do menu abrem sem erro** em produção, só
+GET). Resultado da auditoria: (1) cada loja com a sua chave própria — Petrópolis
+`38216415000170` / "38.216.415 JOAO VITOR MAXIMIANO", Teresópolis `69.719.272/0001-42` /
+"J V M FRANCA ELETRONICOS"; (2) **nenhuma chave de fornecedor ativo dentro de conta de loja**;
+(3) **a rota da conta do PIX por loja** (`forma_conta_loja`, FP003) está certa — desde 17/12 os
+lançamentos de PIX de Teresópolis vão para a conta de Teresópolis (antes de 17/12 iam para a de
+Petrópolis: 575 lançamentos em dezembro, R$ 50.208,65 — já consertado naquele dia, nada a
+fazer); (4) grupos do Telegram certos: Petrópolis `-5388974048`, Teresópolis `-5518480222` (o
+grupo `-5455313100`, com 4 comprovantes, não está ligado a loja nenhuma); (5) depósitos e caixa
+padrão certos nas duas lojas; (6) `pix_do_dia` por loja: Teresópolis → H2O, Petrópolis → INOVA;
+(7) **só 3 lançamentos** de PIX cruzados de loja (conta da outra loja) desde 17/12 e os três são
+pagamentos reais (salário do João Vítor Maximiano França, gastos de São Paulo e motoboy Lucas da
+Silva Mello). **ATENÇÃO — REGRESSÃO:** durante desta auditoria a conta **Conta Principal
+Teresópolis (PagBank)** estava **de novo com a chave do H2O** (`67.262.680/0001-92`, titular
+STOR ONE LTDA) — alguém ou algum script a trocou depois do conserto das 08:19, fora do app (a
+porteira `lib/chave-conta.ts` recusa isso pela tela). Rodei o conserto de novo
+(`consertar-chave-h2o-stor-one-29-12.mjs`, 08:31) e conferi: volou para `69.719.272/0001-42`.
+**Quem mexer nesse cadastro, conferir depois.** Pendências anotadas: (a) a pessoa "TECNOCELL
+PETROPOLIS" (tipo `ambos`) tem a chave do CNPJ da loja na ficha — hoje não causa abatimento
+(`ehContaPropria` olha o documento próprio antes), mas é ficha de fornecedor com identidade de
+loja, só com lançamentos antigos de setembro; (b) lançamentos de PIX pagos **sem conta**
+(2 de 22/12, 1 de 19/12 de Teresópolis; alguns em Petrópolis) — dinheiro que existe mas não
+entra no saldo de conta nenhuma; (c) `formas_pagamento` tem "Pagamento Cartão Crédito"/"Débito"
+duplicadas, uma por loja (é o desenho: cada loja tem a sua máquina) e as antigas
+"Crédito/Débito PagBank" inativas ainda apontando para a conta de Petrópolis.
+
+**Histórico:** 29/12/2026 (manhã) — **caixa de Teresópolis de 28/12 FECHADO**
 (`341f7521`, aberto 28/12 08:01, fechado 29/12 07:17; script
 `scripts/arquivo/fechar-caixa-tere-2026-12-28.mjs`, backup
 `docs/registros-banco/2026-12/backup-fechar-caixa-tere-28-12-2026-12-29T10-17-13-296Z.json`).
