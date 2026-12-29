@@ -1,0 +1,55 @@
+{
+ "feitoEm": "2026-12-29T17:29:34.860Z",
+ "pedido": "Baixa do PIX do TIAGO CELULARES no fiado #20562 saiu 51,00 e era 13,00 (o comprovante de hoje é 50,00 = 37,00 do #21545 + 13,00 do #20562)",
+ "antes": {
+  "fiado": {
+   "id": "f253994b-793a-48b6-9a11-dd8557b1ce3b",
+   "codigo": null,
+   "descricao": "A Receber — Fiado #20562",
+   "valor": 65,
+   "data_competencia": "2026-12-21T00:00:00+00:00",
+   "data_vencimento": "2026-12-21T00:00:00+00:00",
+   "data_pagamento": "2026-12-29T17:23:06.392503+00:00",
+   "tipo": "receber",
+   "status": "pago",
+   "forma_pagamento": "PIX",
+   "pessoa_nome": "TIAGO CELULARES",
+   "created_at": "2026-12-21T19:12:24.126636+00:00",
+   "updated_at": "2026-12-29T17:23:06.392503+00:00",
+   "venda_id": "6df0592e-806b-4dc8-babc-39bf6055b3f6",
+   "valor_pago": 65,
+   "historico_pagamentos": [
+    {
+     "data": "2026-12-22T21:33:20.969933+00:00",
+     "forma": "PIX",
+     "valor": 14
+    },
+    {
+     "data": "2026-12-29T17:23:06.360Z",
+     "forma": "PIX",
+     "valor": 51
+    }
+   ],
+   "conta_id": "24bff81f-9728-4e10-9b1b-9aad26a2952d",
+   "categoria": "Fiado (a receber)",
+   "pessoa_id": "63d91da559a9c829747289aa",
+   "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+   "comprovante_url": null,
+   "devolucao_id": null,
+   "subcategoria": null,
+   "criado_por": null
+  },
+  "movimento": {
+   "id": "2d55b8f6-60f1-4706-8c0a-0cb454e15aad",
+   "caixa_id": "4cfcc478-33a5-4c6b-9e5f-56527a13c933",
+   "tipo": "recebimento",
+   "motivo": "Fiado recebido — TIAGO CELULARES",
+   "forma_pagamento": "PIX",
+   "valor": 51,
+   "created_at": "2026-12-29T17:23:06.673629+00:00",
+   "lancamento_id": "f253994b-793a-48b6-9a11-dd8557b1ce3b",
+   "origem": "pdv"
+  }
+ },
+ "DESFAZER": "update lancamentos set valor_pago = 65, status = 'pago', data_pagamento = '2026-12-29T17:23:06.392503+00:00', conta_id = '24bff81f-9728-4e10-9b1b-9aad26a2952d', historico_pagamentos = '[{\"data\":\"2026-12-22T21:33:20.969933+00:00\",\"forma\":\"PIX\",\"valor\":14},{\"data\":\"2026-12-29T17:23:06.360Z\",\"forma\":\"PIX\",\"valor\":51}]'::jsonb where id = 'f253994b-793a-48b6-9a11-dd8557b1ce3b';\nupdate movimentos_caixa set valor = 51 where id = '2d55b8f6-60f1-4706-8c0a-0cb454e15aad';"
+}

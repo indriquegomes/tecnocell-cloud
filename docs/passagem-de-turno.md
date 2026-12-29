@@ -6,7 +6,17 @@
 >
 > Regras do projeto: `AGENTS.md`. Como o sistema funciona: `docs/mapa/`.
 
-**Última atualização:** 29/12/2026 — **bot de Teresópolis fora do ar desde 26/12 12:54**:
+**Última atualização:** 29/12/2026 (tarde) — **baixa errada do PIX do TIAGO CELULARES em
+Petrópolis consertada**: o atendente abateu **R$ 51,00** no fiado `#20562` (65,00) e o certo
+era **R$ 13,00**. O PIX do cliente hoje é **um só, de R$ 50,00** (14:28, pagador 58.094.713
+TIAGO LOPES NEVES): 37,00 foram para o fiado `#21545` (certo) e 13,00 para o `#20562` — 37 +
+13 = 50. Feito (`scripts/arquivo/consertar-baixa-51-tiago-20562-29-12.mjs`, backup
+`docs/registros-banco/2026-12/backup-baixa-51-tiago-20562-2026-12-29T17-29-34-860Z.json`):
+`#20562` voltou a **pendente** com valor_pago 27,00 (14,00 de 22/12 + 13,00 de hoje), histórico
+corrigido e **R$ 38,00 em aberto**; o movimento do caixa `4cfcc478` (PIX, Fiado recebido —
+TIAGO CELULARES) caiu de 51,00 para **13,00**.
+
+**Histórico:** 29/12/2026 — **bot de Teresópolis fora do ar desde 26/12 12:54**:
 o WhatsApp removeu o aparelho do bot (`<conflict type="device_removed">`), a credencial foi
 apagada como manda o procedimento e ficou esperando QR até 29/12. Ver a rodada de 29/12/2026
 logo abaixo do histórico. No mesmo dia ficou de pé a auditoria das chaves/contas das duas lojas
