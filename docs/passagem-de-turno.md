@@ -6,7 +6,28 @@
 >
 > Regras do projeto: `AGENTS.md`. Como o sistema funciona: `docs/mapa/`.
 
-**Última atualização:** 29/12/2026 (manhã) — **quitação do fiado #21574 (BRENO EMANOEL
+**Última atualização:** 29/12/2026 (manhã) — **caixa de Teresópolis de 28/12 FECHADO**
+(`341f7521`, aberto 28/12 08:01, fechado 29/12 07:17; script
+`scripts/arquivo/fechar-caixa-tere-2026-12-28.mjs`, backup
+`docs/registros-banco/2026-12/backup-fechar-caixa-tere-28-12-2026-12-29T10-17-13-296Z.json`).
+Esperado da gaveta R$ 2.073,00 (200,00 de troco + 700,00 de vendas em dinheiro + 1.173,00 de
+fiado recebido em dinheiro), **contado R$ 2.072,00 → falta R$ 1,00** (dentro do limite de
+R$ 20,00), gravado na observação do fechamento. PIX do dia: **R$ 7.044,74** em três destinos,
+todos conta própria — JOAO VITOR MAXIMIANO FRANCA R$ 4.229,19 (22 comprovantes), STOR ONE LTDA
+R$ 2.592,55 (22) e J V M FRANCA ELETRONICOS R$ 165,00 (1); **nada abatido de fornecedor**. O
+caixa de Teresópolis de 29/12 ainda não foi aberto. Resumo para o funcionário na área de
+trabalho: `resumo-caixa-teresopolis-28-12-2026.txt`. **ATENÇÃO — contradição para o dono
+decidir:** as duas contas PagBank (`24bff81f` Petrópolis e `46f729d4` Teresópolis) estão com
+`chave_pix` **67262680000192** e titular **STOR ONE LTDA** — a MESMA chave que a ficha do H2O
+tem (`pessoas.cpf_cnpj`/`chave_pix` = 67.262.680/0001-92 e chave `64ee28c7` ativa). Por estar
+na conta, o fechamento de hoje tratou os R$ 2.592,55 da STOR ONE como **conta própria** e não
+abateu nada; em 24/12, quando essa chave contava como H2O (ordem do dono daquele dia: "a única
+verdade é que essa conta é da H2O"), o fechamento abateu **R$ 895,00** do H2O. As duas réguas
+não podem valer ao mesmo tempo: ou a chave é a conta que recebe o PIX dos clientes (e então o
+abatimento de 895,00 de 24/12 foi indevido), ou é do H2O (e então hoje faltou abater
+R$ 2.592,55). Nada foi mexido nesse cadastro nesta rodada.
+
+**Histórico:** 29/12/2026 (manhã) — **quitação do fiado #21574 (BRENO EMANOEL
 OLIVEIRA, 28/12) consertada: era dinheiro e virou PIX R$ 74,00 + R$ 3,00 de trocos
 anteriores abatidos**. O lançamento tinha saído todo em Dinheiro (R$ 77,00) com movimento de
 caixa de 77,00 em dinheiro; passou a forma `PIX`, conta `46f729d4` (Conta Principal
