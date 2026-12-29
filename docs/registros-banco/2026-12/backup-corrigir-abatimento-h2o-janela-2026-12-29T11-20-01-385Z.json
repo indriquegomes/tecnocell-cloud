@@ -1,0 +1,104 @@
+{
+ "feitoEm": "2026-12-29T11:20:01.385Z",
+ "motivo": "O abatimento no H2O de 29/12 usou resolverPixDoDia sem limite de fim e pegou comprovantes de depois do fechamento; devolve o excesso e refaz o rastro com o valor da janela",
+ "notas_antes": [
+  {
+   "id": "d751fc8e-9304-4788-8f66-0d2f0bbaeefa",
+   "descricao": "COMPRA MERCADORIA - NOTA 175 (abateu 819,70 de PIX do cliente ao fornecedor) (abateu 3685,20 de PIX do cliente ao fornecedor)",
+   "valor": 35643.1,
+   "valor_pago": 0,
+   "status": "pendente",
+   "historico_pagamentos": [
+    {
+     "data": "2026-12-26T19:43:20.209Z",
+     "forma": "PIX do cliente ao fornecedor",
+     "valor": 819.7,
+     "caixa_id": "97117241-f87d-4e59-b135-a8428ef57313",
+     "lancamento_id": null
+    },
+    {
+     "data": "2026-12-29T11:19:08.853Z",
+     "forma": "PIX do cliente ao fornecedor",
+     "valor": 3685.2,
+     "caixa_id": "b1b232be-2bc4-45bd-a31e-54bdd673c4d0",
+     "lancamento_id": null
+    }
+   ]
+  },
+  {
+   "id": "9aeb48f5-64dc-47e6-afff-5ee6c94888c4",
+   "descricao": "COMPRA MERCADORIA - NOTA 176 (abateu 1056,20 de PIX do cliente ao fornecedor)",
+   "valor": 5143.8,
+   "valor_pago": 0,
+   "status": "pendente",
+   "historico_pagamentos": [
+    {
+     "data": "2026-12-29T11:19:09.306Z",
+     "forma": "PIX do cliente ao fornecedor",
+     "valor": 1056.2,
+     "caixa_id": "9f8014d3-4c3a-4769-8e0e-64007b7d5faf",
+     "lancamento_id": null
+    }
+   ]
+  }
+ ],
+ "caixas_antes": [
+  {
+   "caixa_id": "b1b232be-2bc4-45bd-a31e-54bdd673c4d0",
+   "pix_resolucao": {
+    "janela": {
+     "de": "2026-12-28T11:02:24.420579+00:00",
+     "ate": "2026-12-28T20:31:44.262Z"
+    },
+    "naoAbatido": 0,
+    "contaPropria": [
+     {
+      "nome": "JOAO VITOR MAXIMIANO FRANCA",
+      "total": 3754.2,
+      "comprovantes": 21
+     }
+    ],
+    "fornecedores": [
+     {
+      "nome": "H2O",
+      "abatido": 3685.2,
+      "credito": 0,
+      "resolvido": 3685.2,
+      "comprovantes": 31,
+      "fornecedorId": "698ca68bab433fc39fef7b75"
+     }
+    ],
+    "naoIdentificado": {
+     "total": 0,
+     "comprovantes": 0
+    }
+   }
+  },
+  {
+   "caixa_id": "9f8014d3-4c3a-4769-8e0e-64007b7d5faf",
+   "pix_resolucao": {
+    "janela": {
+     "de": "2026-12-28T20:31:50.999318+00:00",
+     "ate": "2026-12-28T21:56:01.243Z"
+    },
+    "naoAbatido": 0,
+    "contaPropria": [],
+    "fornecedores": [
+     {
+      "nome": "H2O",
+      "abatido": 1056.2,
+      "credito": 0,
+      "resolvido": 1056.2,
+      "comprovantes": 6,
+      "fornecedorId": "698ca68bab433fc39fef7b75"
+     }
+    ],
+    "naoIdentificado": {
+     "total": 0,
+     "comprovantes": 0
+    }
+   }
+  }
+ ],
+ "DESFAZER": "update lancamentos set valor = 35643.1, historico_pagamentos = '[{\"data\":\"2026-12-26T19:43:20.209Z\",\"forma\":\"PIX do cliente ao fornecedor\",\"valor\":819.7,\"caixa_id\":\"97117241-f87d-4e59-b135-a8428ef57313\",\"lancamento_id\":null},{\"data\":\"2026-12-29T11:19:08.853Z\",\"forma\":\"PIX do cliente ao fornecedor\",\"valor\":3685.2,\"caixa_id\":\"b1b232be-2bc4-45bd-a31e-54bdd673c4d0\",\"lancamento_id\":null}]'::jsonb where id = 'd751fc8e-9304-4788-8f66-0d2f0bbaeefa';\nupdate lancamentos set valor = 5143.8, historico_pagamentos = '[{\"data\":\"2026-12-29T11:19:09.306Z\",\"forma\":\"PIX do cliente ao fornecedor\",\"valor\":1056.2,\"caixa_id\":\"9f8014d3-4c3a-4769-8e0e-64007b7d5faf\",\"lancamento_id\":null}]'::jsonb where id = '9aeb48f5-64dc-47e6-afff-5ee6c94888c4';"
+}

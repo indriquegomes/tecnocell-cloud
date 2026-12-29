@@ -1,0 +1,108 @@
+{
+ "feitoEm": "2026-12-29T11:19:06.728Z",
+ "pedido": "A chave 67.262.680/0001-92 (STOR ONE LTDA, Itaú) é do H2O: devolver a chave própria das duas contas PagBank e abater do H2O o PIX dos fechamentos de 28/12 que saiu como conta própria",
+ "contas_antes": [
+  {
+   "id": "24bff81f-9728-4e10-9b1b-9aad26a2952d",
+   "nome": "Conta Principal Petrópolis (PagBank)",
+   "chave_pix": "67262680000192",
+   "titular": "STOR ONE LTDA"
+  },
+  {
+   "id": "46f729d4-7456-431f-823b-60283533d67b",
+   "nome": "Conta Principal Teresópolis (PagBank)",
+   "chave_pix": "67262680000192",
+   "titular": "STOR ONE LTDA"
+  }
+ ],
+ "fechamentos_antes": [
+  {
+   "caixa_id": "341f7521-732f-4cb9-a1ae-bc9af6d5fc4e",
+   "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+   "pix_resolucao": {
+    "janela": {
+     "de": "2026-12-28T11:01:21.594519+00:00",
+     "ate": "2026-12-29T10:17:13.296Z"
+    },
+    "naoAbatido": 0,
+    "contaPropria": [
+     {
+      "nome": "JOAO VITOR MAXIMIANO FRANCA",
+      "total": 4229.19,
+      "comprovantes": 22
+     },
+     {
+      "nome": "STOR ONE LTDA",
+      "total": 2592.55,
+      "comprovantes": 22
+     },
+     {
+      "nome": "J V M FRANCA ELETRONICOS",
+      "total": 165,
+      "comprovantes": 1
+     }
+    ],
+    "fornecedores": [],
+    "naoIdentificado": {
+     "total": 0,
+     "comprovantes": 0
+    }
+   },
+   "abater": 2592.55
+  },
+  {
+   "caixa_id": "b1b232be-2bc4-45bd-a31e-54bdd673c4d0",
+   "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+   "pix_resolucao": {
+    "janela": {
+     "de": "2026-12-28T11:02:24.420579+00:00",
+     "ate": "2026-12-28T20:31:44.262Z"
+    },
+    "naoAbatido": 0,
+    "contaPropria": [
+     {
+      "nome": "JOAO VITOR MAXIMIANO FRANCA",
+      "total": 3754.2,
+      "comprovantes": 21
+     },
+     {
+      "nome": "STOR ONE LTDA",
+      "total": 2629,
+      "comprovantes": 25
+     }
+    ],
+    "fornecedores": [],
+    "naoIdentificado": {
+     "total": 0,
+     "comprovantes": 0
+    }
+   },
+   "abater": 2629
+  },
+  {
+   "caixa_id": "9f8014d3-4c3a-4769-8e0e-64007b7d5faf",
+   "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+   "pix_resolucao": {
+    "janela": {
+     "de": "2026-12-28T20:31:50.999318+00:00",
+     "ate": "2026-12-28T21:56:01.243Z"
+    },
+    "naoAbatido": 0,
+    "contaPropria": [
+     {
+      "nome": "STOR ONE LTDA",
+      "total": 695.2,
+      "comprovantes": 5
+     }
+    ],
+    "fornecedores": [],
+    "naoIdentificado": {
+     "total": 0,
+     "comprovantes": 0
+    }
+   },
+   "abater": 695.2
+  }
+ ],
+ "DESFAZER": "update contas set chave_pix = '67262680000192', titular = 'STOR ONE LTDA' where id = '24bff81f-9728-4e10-9b1b-9aad26a2952d';\nupdate contas set chave_pix = '67262680000192', titular = 'STOR ONE LTDA' where id = '46f729d4-7456-431f-823b-60283533d67b';\nOs abatimentos no H2O estão no histórico das notas com forma \"PIX do cliente ao fornecedor\" e caixa_id dos caixas abaixo — desfazer = devolver as notas (ver backup de cada abatimento)."
+}

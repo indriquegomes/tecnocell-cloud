@@ -16,16 +16,28 @@ R$ 20,00), gravado na observação do fechamento. PIX do dia: **R$ 7.044,74** em
 todos conta própria — JOAO VITOR MAXIMIANO FRANCA R$ 4.229,19 (22 comprovantes), STOR ONE LTDA
 R$ 2.592,55 (22) e J V M FRANCA ELETRONICOS R$ 165,00 (1); **nada abatido de fornecedor**. O
 caixa de Teresópolis de 29/12 ainda não foi aberto. Resumo para o funcionário na área de
-trabalho: `resumo-caixa-teresopolis-28-12-2026.txt`. **ATENÇÃO — contradição para o dono
-decidir:** as duas contas PagBank (`24bff81f` Petrópolis e `46f729d4` Teresópolis) estão com
-`chave_pix` **67262680000192** e titular **STOR ONE LTDA** — a MESMA chave que a ficha do H2O
-tem (`pessoas.cpf_cnpj`/`chave_pix` = 67.262.680/0001-92 e chave `64ee28c7` ativa). Por estar
-na conta, o fechamento de hoje tratou os R$ 2.592,55 da STOR ONE como **conta própria** e não
-abateu nada; em 24/12, quando essa chave contava como H2O (ordem do dono daquele dia: "a única
-verdade é que essa conta é da H2O"), o fechamento abateu **R$ 895,00** do H2O. As duas réguas
-não podem valer ao mesmo tempo: ou a chave é a conta que recebe o PIX dos clientes (e então o
-abatimento de 895,00 de 24/12 foi indevido), ou é do H2O (e então hoje faltou abater
-R$ 2.592,55). Nada foi mexido nesse cadastro nesta rodada.
+trabalho: `resumo-caixa-teresopolis-28-12-2026.txt`. **A chave 67.262.680/0001-92 (STOR ONE
+LTDA, Itaú) É DO H2O** — ordem do dono em 29/12/2026 ("essa é a verdade da chave do H2O;
+procure por divergências em todo o app e conserte agora"). Consertos feitos
+(`scripts/arquivo/consertar-chave-h2o-stor-one-29-12.mjs`, backup
+`docs/registros-banco/2026-12/backup-chave-h2o-stor-one-2026-12-29T11-19-06-728Z.json`):
+**(1)** as duas contas PagBank estavam com `chave_pix` = 67262680000192 e titular STOR ONE LTDA
+(a chave do FORNECEDOR) — devolvidas à chave própria: `24bff81f` → 38216415000170 / "38.216.415
+JOAO VITOR MAXIMIANO", `46f729d4` → 69.719.272/0001-42 / "J V M FRANCA ELETRONICOS" (valores
+conferidos no backup `backup-pix-stor-one-23-12-...json`); **(2)** os **três fechamentos de
+28/12** que trataram a STOR ONE como conta própria e não abateram o H2O foram corrigidos:
+Teresópolis `341f7521` **R$ 2.592,55**, Petrópolis `b1b232be` **R$ 2.629,00** e Petrópolis
+`9f8014d3` **R$ 695,20** — **R$ 5.916,75 abatidos na dívida do H2O** (notas 178, 175 e 176),
+rastro `pix_resolucao` refeito. A ficha do H2O já estava certa (CNPJ/chave 67.262.680/0001-92,
+chave `64ee28c7` com favorecido STOR ONE LTDA, banco Itaú, ativa) e é a única pessoa com esse
+CNPJ. **Erro meu, corrigido no mesmo minuto** (`scripts/arquivo/corrigir-abatimento-h2o-janela-
+29-12.mjs`, backup `backup-corrigir-abatimento-h2o-janela-2026-12-29T11-20-01-385Z.json`):
+`resolverPixDoDia(s, lojaId, desde)` **não tem limite de fim** — relendo depois do fechamento
+ele puxa também os comprovantes que chegaram depois, e o mesmo comprovante ainda entraria no
+fechamento seguinte. O primeiro abatimento saiu R$ 7.333,95; devolvi R$ 1.056,20 na nota 175 e
+R$ 361,00 na 176, e as descrições das notas foram corrigidas para o valor certo. **Armadilha
+para lembrar:** ao re-rodar o PIX do dia de um caixa JÁ fechado, use o valor do rastro da
+época (`caixas.pix_resolucao`), nunca uma nova leitura do `resolverPixDoDia`.
 
 **Histórico:** 29/12/2026 (manhã) — **quitação do fiado #21574 (BRENO EMANOEL
 OLIVEIRA, 28/12) consertada: era dinheiro e virou PIX R$ 74,00 + R$ 3,00 de trocos
