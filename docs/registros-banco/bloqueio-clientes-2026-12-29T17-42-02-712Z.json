@@ -1,0 +1,15 @@
+{
+  "quando": "2026-12-29T17:42:02.713Z",
+  "o_que": "bloqueado_venda = true nos clientes abaixo (o PDV recusa a venda; senha de liberação libera)",
+  "desfazer": "update pessoas set bloqueado_venda=false, nao_vender_motivo=null where id='a6aa4124-cdc4-4656-a556-80f27f8b3c89';",
+  "antes": [
+    {
+      "id": "a6aa4124-cdc4-4656-a556-80f27f8b3c89",
+      "nome": "Lucas Miranda da paixão",
+      "ativo": true,
+      "nao_vender": false,
+      "nao_vender_motivo": null,
+      "bloqueado_venda": false
+    }
+  ]
+}

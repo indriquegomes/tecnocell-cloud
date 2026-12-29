@@ -1,0 +1,51 @@
+{
+  "quando": "2026-12-29T17:45:52.644Z",
+  "o_que": "cancelamento do vale-credito de R$ 43,90 de Lucas Miranda da paixao (credito 21cd222b), sem abrir conta a pagar — ordem do dono 29/12/2026, reembolso dado por fora do app",
+  "antes": [
+    {
+      "id": "21cd222b-5279-445c-b6c5-965a472a17fe",
+      "pessoa_id": "a6aa4124-cdc4-4656-a556-80f27f8b3c89",
+      "pessoa_nome": "Lucas Miranda da paixão",
+      "valor": 43.9,
+      "tipo": "credito",
+      "descricao": "Devolução de compra",
+      "devolucao_id": "c252ee02-ad14-4e53-9de2-4d8e77fed7f0",
+      "venda_id": null,
+      "created_at": "2026-09-15T15:12:24.024906+00:00",
+      "estorna_credito_id": null,
+      "lancamento_id": null,
+      "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c"
+    }
+  ],
+  "depois": [
+    {
+      "id": "21cd222b-5279-445c-b6c5-965a472a17fe",
+      "pessoa_id": "a6aa4124-cdc4-4656-a556-80f27f8b3c89",
+      "pessoa_nome": "Lucas Miranda da paixão",
+      "valor": 43.9,
+      "tipo": "credito",
+      "descricao": "Devolução de compra",
+      "devolucao_id": "c252ee02-ad14-4e53-9de2-4d8e77fed7f0",
+      "venda_id": null,
+      "created_at": "2026-09-15T15:12:24.024906+00:00",
+      "estorna_credito_id": null,
+      "lancamento_id": null,
+      "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c"
+    },
+    {
+      "id": "e12e5d45-b48c-4362-9070-fe6ac5bf776d",
+      "pessoa_id": "a6aa4124-cdc4-4656-a556-80f27f8b3c89",
+      "pessoa_nome": "Lucas Miranda da paixão",
+      "valor": 43.9,
+      "tipo": "estorno",
+      "descricao": "Estorno de crédito #21cd222b-5279-445c-b6c5-965a472a17fe — sem devolução de dinheiro",
+      "devolucao_id": null,
+      "venda_id": null,
+      "created_at": "2026-12-29T17:45:53.026702+00:00",
+      "estorna_credito_id": "21cd222b-5279-445c-b6c5-965a472a17fe",
+      "lancamento_id": null,
+      "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c"
+    }
+  ],
+  "desfazer": "delete from creditos_clientes where pessoa_id='a6aa4124-cdc4-4656-a556-80f27f8b3c89' and tipo='estorno' and estorna_credito_id='21cd222b-5279-445c-b6c5-965a472a17fe';"
+}

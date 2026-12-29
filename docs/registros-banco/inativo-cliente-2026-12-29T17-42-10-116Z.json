@@ -1,0 +1,16 @@
+{
+  "quando": "2026-12-29T17:42:10.054Z",
+  "o_que": "bloqueio definitivo + inativacao do cadastro Lucas Miranda da paixão (a6aa4124-cdc4-4656-a556-80f27f8b3c89)",
+  "antes": {
+    "id": "a6aa4124-cdc4-4656-a556-80f27f8b3c89",
+    "nome": "Lucas Miranda da paixão",
+    "ativo": true,
+    "bloqueado_venda": true,
+    "nao_vender": true,
+    "nao_vender_motivo": "BLOQUEIO DEFINITIVO EM 29/12/2026 - NAO VENDER: cliente nao traz lucro (1 venda no historico, R\\$ 95,80) e teve atitude constrangedora e duvidosa com a loja. NAO ATENDER, NAO REABRIR CONTA E NAO ACEITAR NOVO CADASTRO EM NENHUMA LOJA.",
+    "permite_fiado": false,
+    "limite_credito": 0,
+    "observacoes": null
+  },
+  "desfazer": "update pessoas set ativo=true, bloqueado_venda=true, nao_vender=true, nao_vender_motivo='BLOQUEIO DEFINITIVO EM 29/12/2026 - NAO VENDER: cliente nao traz lucro (1 venda no historico, R\\$ 95,80) e teve atitude constrangedora e duvidosa com a loja. NAO ATENDER, NAO REABRIR CONTA E NAO ACEITAR NOVO CADASTRO EM NENHUMA LOJA.', permite_fiado=false, observacoes=null where id='a6aa4124-cdc4-4656-a556-80f27f8b3c89';"
+}
