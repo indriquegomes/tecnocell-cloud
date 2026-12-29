@@ -88,7 +88,7 @@ export async function criarProduto(formData: FormData) {
     atacado1: Number((formData.get('preco_atacado1') as string) || 0),
     atacado2: Number((formData.get('preco_atacado2') as string) || 0),
     varejo: Number((formData.get('preco_varejo') as string) || 0),
-  }, formData.get('senha_liberacao') as string | null)
+  }, formData.get('senha_liberacao') as string | null, usuario)
   if (!travaEscada.ok) redirect(`/painel/produtos/novo?erro=${encodeURIComponent(travaEscada.mensagem)}`)
 
   const id = crypto.randomUUID()
@@ -187,7 +187,7 @@ export async function editarProduto(id: string, formData: FormData) {
     atacado1: Number((formData.get('preco_atacado1') as string) || 0),
     atacado2: Number((formData.get('preco_atacado2') as string) || 0),
     varejo: Number((formData.get('preco_varejo') as string) || 0),
-  }, formData.get('senha_liberacao') as string | null)
+  }, formData.get('senha_liberacao') as string | null, usuario)
   if (!travaEscada.ok) redirect(`/painel/produtos/${id}/editar?erro=${encodeURIComponent(travaEscada.mensagem)}`)
 
   const { error } = await supabase.from('produtos').update(updates).eq('id', id)

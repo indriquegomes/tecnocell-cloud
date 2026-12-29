@@ -101,6 +101,7 @@ async function avaliarEscadaDoItem(
   tabelaId: string,
   precoNovo: number,
   senhaLiberacao?: string | null,
+  usuario?: { id: string; email: string | null } | null,
 ) {
   const [{ data: atual }, { data: tab }] = await Promise.all([
     supabase.from('v_produto_precos_escada').select('custo, atacado1, atacado2, varejo').eq('produto_id', produtoId).maybeSingle(),
@@ -113,7 +114,7 @@ async function avaliarEscadaDoItem(
     atacado1: nomeTabela === 'ATACADO1' ? precoNovo : d.atacado1 ?? null,
     atacado2: nomeTabela === 'ATACADO2' ? precoNovo : d.atacado2 ?? null,
     varejo: nomeTabela === 'VAREJO' ? precoNovo : d.varejo ?? null,
-  }, senhaLiberacao)
+  }, senhaLiberacao, usuario)
 }
 
 export async function adicionarItemTabela(tabelaId: string, formData: FormData) {
@@ -130,7 +131,7 @@ export async function adicionarItemTabela(tabelaId: string, formData: FormData) 
   // fica fora (não existe nenhuma cadastrada hoje).
   let liberadoComSenha = false
   if (produtoId && quantidadeMinima === 1) {
-    const trava = await avaliarEscadaDoItem(supabase, produtoId, tabelaId, precoNovo, formData.get('senha_liberacao') as string | null)
+    const trava = await avaliarEscadaDoItem(supabase, produtoId, tabelaId, precoNovo, formData.get('senha_liberacao') as string | null, usuario)
     if (!trava.ok) return { error: trava.mensagem }
     liberadoComSenha = trava.liberadoComSenha
   }
@@ -176,7 +177,7 @@ export async function atualizarPrecoItem(
   const { data: item } = await supabase.from('itens_tabela_preco').select('produto_id, quantidade_minima').eq('id', id).maybeSingle()
   const alvo = item as { produto_id?: string | null; quantidade_minima?: number | null } | null
   if (alvo?.produto_id && Number(alvo.quantidade_minima ?? 1) === 1) {
-    const trava = await avaliarEscadaDoItem(supabase, alvo.produto_id, tabelaId, preco, senhaLiberacao)
+    const trava = await avaliarEscadaDoItem(supabase, alvo.produto_id, tabelaId, preco, senhaLiberacao, usuario)
     if (!trava.ok) return { erro: trava.mensagem }
 
     const { error } = await supabase.from('itens_tabela_preco').update({ preco }).eq('id', id)

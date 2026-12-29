@@ -1,5 +1,6 @@
 import type { createServiceClient } from '@/lib/supabase/server'
 import { verificarSenhaLiberacao } from '@/lib/senha-liberacao'
+import { logAtividade } from '@/lib/log-atividade'
 import {
   problemasDaEscada,
   problemasTexto,
@@ -29,6 +30,7 @@ export type ResultadoTrava =
 export async function exigirEscadaEmOrdem(
   degraus: Degraus,
   senha: string | null | undefined,
+  usuario?: { id: string; email: string | null } | null,
 ): Promise<ResultadoTrava> {
   const problemas = problemasDaEscada(degraus)
   if (problemas.length === 0) return { ok: true, liberadoComSenha: false }
@@ -44,6 +46,10 @@ export async function exigirEscadaEmOrdem(
 
   const conferida = await verificarSenhaLiberacao(digitada)
   if (conferida.ok) return { ok: true, liberadoComSenha: true }
+
+  // Senha errada fica registrada (sem o valor digitado, nunca): é o rastro de quem
+  // tentou passar um preço fora da escada sem autorização.
+  await logAtividade('preco.escada_senha_errada', { degraus: problemas.map((p) => p.chave) }, usuario ?? null)
 
   return {
     ok: false,
