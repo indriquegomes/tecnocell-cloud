@@ -418,23 +418,34 @@ async function iniciaSessao() {
         return
       }
       if (code === CODIGO_SESSAO_MORTA) {
-        // 401 tem DUAS origens: logout de verdade (a credencial morreu) e CONFLITO —
-        // o WhatsApp manda <stream:error><conflict/></stream:error> quando outra
-        // conexão assume o mesmo vínculo, e o Baileys traduz conflito sem
-        // type="replaced" também para 401 (getErrorCodeFromStreamError). Apagar a
-        // credencial num conflito custa um QR novo à toa: a sessão pode estar viva.
-        // Conflito = reconecta com a mesma credencial; só depois de 3 conflitos em
-        // 10 min é que a sessão é dada como morta.
+        // 401 chega de dois jeitos e a diferença decide se a credencial morre:
+        //   <conflict type="device_removed"> — o vínculo foi DESFEITO (o aparelho
+        //     saiu da lista de aparelhos conectados do celular, ou o WhatsApp o
+        //     removeu). A credencial está morta: apaga e pede QR. Reconectar com ela
+        //     só produziria 401 em série.
+        //   outro conflict (sem type, ou replaced já tratado no 440) — outra conexão
+        //     assumiu o mesmo vínculo, a sessão segue válida: reconecta com a mesma
+        //     credencial e só depois de 3 tentativas em 10 min é que apaga.
+        // O Baileys 7 entrega em `error.data` o NÓ FILHO do <stream:error> (o próprio
+        // <conflict type="..."/>), não o nó pai: conferir `content` não achava nada e
+        // todo conflito caía no caminho de apagar credencial.
         const noErro = lastDisconnect?.error?.data
-        const ehConflito = Array.isArray(noErro?.content) && noErro.content.some((c) => c?.tag === 'conflict')
-        if (ehConflito) {
+        const filhoConflito = noErro?.tag === 'conflict'
+          ? noErro
+          : (Array.isArray(noErro?.content) ? noErro.content.find((c) => c?.tag === 'conflict') : null)
+        const tipoConflito = String(filhoConflito?.attrs?.type || '')
+        const aparelhoRemovido = tipoConflito === 'device_removed'
+        const ehConflito = !!filhoConflito && !aparelhoRemovido
+        if (aparelhoRemovido) {
+          console.error('[atend] o WhatsApp DESLIGOU este aparelho (conflict device_removed) — a sessão está morta, limpando credencial e gerando QR novo')
+        } else if (ehConflito) {
           const agora = Date.now()
           conflitos = conflitos.filter((t) => agora - t < 10 * 60 * 1000)
           conflitos.push(agora)
           if (conflitos.length < 3) {
             quedas++
             const ms = esperaQueda(quedas, 15000)
-            console.error(`[atend] conflito de vínculo (401 conflict) — reconectando em ${Math.round(ms / 1000)}s com a mesma credencial (${conflitos.length} em 10 min)`)
+            console.error(`[atend] conflito de vínculo (401 conflict${tipoConflito ? ` ${tipoConflito}` : ''}) — reconectando em ${Math.round(ms / 1000)}s com a mesma credencial (${conflitos.length} em 10 min)`)
             reconecta('conflito 401', ms)
             return
           }
@@ -447,7 +458,9 @@ async function iniciaSessao() {
         apagaCredencial()
         quedas = 0
         semSessao = 0
-        alerta(`sessão do WhatsApp de ${LOJA.nome} caiu (401). Precisa escanear o QR: ${ARQ_PAGINA}`)
+        alerta(aparelhoRemovido
+          ? `o WhatsApp desligou o bot de ${LOJA.nome}: o aparelho foi removido na lista de aparelhos conectados do celular. Escaneie o QR de novo: ${ARQ_PAGINA}`
+          : `sessão do WhatsApp de ${LOJA.nome} caiu (401). Precisa escanear o QR: ${ARQ_PAGINA}`)
         reconecta('401 — QR novo', 2000)
         return
       }
