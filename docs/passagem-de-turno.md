@@ -6,7 +6,12 @@
 >
 > Regras do projeto: `AGENTS.md`. Como o sistema funciona: `docs/mapa/`.
 
-**Última atualização:** 29/12/2026 (manhã) — **auditoria das chaves/contas das duas lojas
+**Última atualização:** 29/12/2026 — **bot de Teresópolis fora do ar desde 26/12 12:54**:
+o WhatsApp removeu o aparelho do bot (`<conflict type="device_removed">`), a credencial foi
+apagada como manda o procedimento e ficou esperando QR até 29/12. Ver a rodada de 29/12/2026
+logo abaixo do histórico. No mesmo dia ficou de pé a auditoria das chaves/contas das duas lojas
+
+**Histórico:** 29/12/2026 (manhã) — **auditoria das chaves/contas das duas lojas
 (`scripts/arquivo/auditar-chaves-e-contas-29-12.mjs`, só leitura) e todas as telas testadas**
 (`e2e/todas-as-telas.spec.ts`, nova: **58 de 58 telas do menu abrem sem erro** em produção, só
 GET). Resultado da auditoria: (1) cada loja com a sua chave própria — Petrópolis
@@ -331,6 +336,34 @@ R$ 297,00) — dezembro fechou as invariantes sem falha nenhuma. qa-ligacoes: 34
 duplicadas vazias apagadas, "h20" juntado no
 H2O, dívida fantasma de R$ 615,90 cancelada, aluguel do Edson Canedo ligado à ficha, tipo da
 chave de nome do ARNALDO RIBEIRO TAVARES FILHO preenchido.
+
+## Rodada de 29/12/2026 — bot de Teresópolis calado desde 26/12: o WhatsApp removeu o aparelho
+
+Relato do dono: o bot respondeu bem de 23/12 a 26/12, no domingo não respondeu (certo, a loja
+não abre) e na segunda também não. **Causa:** às **26/12 12:54** (15:54 UTC) o WhatsApp mandou
+`<stream:error><conflict type="device_removed"/></stream:error>` — o aparelho do bot foi
+removido da lista de aparelhos conectados do celular. O log interno do Baileys
+(`bot-whatsapp/data/baileys_teresopolis.log`) guarda o nó exato; o mesmo já tinha acontecido em
+24/12 08:17. A credencial ficou morta e foi apagada, como manda o procedimento, e o bot passou a
+esperar QR (160 tentativas de pareamento até 29/12 de manhã).
+
+**O que o bot fez de certo no período:** respostas por dia (UTC) 21/12: 8, 23/12: **82**, 24/12:
+**48**, 25/12 (Natal): 6, 26/12: **47**. Última resposta às 26/12 12:51, três minutos antes de o
+aparelho ser removido. E **zero queda de 50 min** desde a subida para o Baileys 7.3.0 — o
+conserto de 23/12 se sustentou a semana inteira (quedas registradas no período são só 408 de QR
+e um 428 de conexão terminada, que reconecta sozinho).
+
+**Bug achado no conserto de 24/12 e corrigido agora:** o Baileys 7 entrega em `error.data` o nó
+FILHO do `stream:error` (o próprio `<conflict type="..."/>`), não o nó pai. A checagem que eu
+tinha escrito olhava `content` do nó pai, então nunca achava nada e **todo** 401 caía no caminho
+de apagar credencial — o mesmo que o conserto queria evitar. Agora o bot lê o `conflict` e o
+`type`: `device_removed` = vínculo desfeito (apaga e pede QR, com alerta dizendo que o aparelho
+foi removido no celular); outros conflitos reconectam com a mesma credencial e só apagam depois
+de 3 em 10 minutos.
+
+**Fica de dever:** o bot ficou três dias fora do ar e ninguém soube — o único aviso é um arquivo
+de texto na pasta (`ALERTA-<loja>.txt`) e a página do QR. Avisar o dono na hora (Telegram, que o
+projeto já usa) é o que evita perder um fim de semana inteiro; espera decisão dele.
 
 ## Rodada de 24/12/2026 (tarde) — ITOOLS CENTRO: quitação em PIX lançada como cartão
 
