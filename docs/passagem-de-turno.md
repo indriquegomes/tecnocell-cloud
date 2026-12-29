@@ -361,6 +361,17 @@ de apagar credencial — o mesmo que o conserto queria evitar. Agora o bot lê o
 foi removido no celular); outros conflitos reconectam com a mesma credencial e só apagam depois
 de 3 em 10 minutos.
 
+**QR pela internet (feito no mesmo dia).** O dono não estava na loja e perguntou se dava para
+mandar o QR por WhatsApp: dá, mas cada código vale ~20 s e o print quase nunca chega a tempo.
+Solução: o bot publica o PNG do QR no bucket público `bot-qr` do Supabase, em caminho com
+segredo (`qr-<loja>-<segredo>.png`, guardado em `bot-whatsapp/data/qr_publico_<loja>.txt`), e a
+rota pública **`/api/bot/qr?loja=<loja>&s=<segredo>`** monta a página que mostra o código sempre
+novo, atualizando a cada 3 s. Publicar HTML direto no bucket não serve — o Supabase entrega
+como texto puro (`content-type: text/plain`), por isso a página mora no app. Conferido no ar:
+página responde 200 em `tecnocell-cloud.vercel.app` e o PNG muda a cada QR novo. Também criei
+na área de trabalho o atalho `Abrir QR do bot WhatsApp.bat`, que abre a página local para quem
+estiver no PC da loja.
+
 **Fica de dever:** o bot ficou três dias fora do ar e ninguém soube — o único aviso é um arquivo
 de texto na pasta (`ALERTA-<loja>.txt`) e a página do QR. Avisar o dono na hora (Telegram, que o
 projeto já usa) é o que evita perder um fim de semana inteiro; espera decisão dele.
