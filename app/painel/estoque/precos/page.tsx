@@ -7,6 +7,7 @@ import { formatBRL } from '@/lib/utils'
 import { temPermissao } from '@/lib/permissoes'
 import { problemasDaEscada, MOTIVOS_ESCADA } from '@/lib/escada-preco'
 import { explicarPreco, salvarPrecosDoProduto } from './actions'
+import { AjudaEscada } from './AjudaEscada'
 
 // Aviso da escada de preço: peças cujo preço quebrou a ordem
 // custo → tabela 1 → tabela 2 → varejo. A peça só sai daqui quando o preço é
@@ -143,6 +144,8 @@ export default async function PrecosForaDaEscadaPage({
         <h2 className="text-2xl font-bold text-gray-900">Preços fora da escada</h2>
         <Dica texto="Peça cujo preço quebrou a ordem custo → tabela 1 → tabela 2 → varejo. Corrija o preço aqui mesmo, ou explique a quebra (promoção, queima de estoque, venda casada, desconto para cliente, 40% da tela sem garantia)." />
       </div>
+
+      <AjudaEscada />
 
       {params.erro && (
         <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">{params.erro}</div>
