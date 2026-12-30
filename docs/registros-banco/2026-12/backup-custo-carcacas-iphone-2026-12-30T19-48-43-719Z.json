@@ -1,0 +1,85 @@
+{
+ "feitoEm": "2026-12-30T19:48:43.719Z",
+ "pedido": "Baixar o custo das carcaças de iPhone encalhadas (paradas há mais de 3 meses) pela lógica da fila das gerações; nada sobe e preço não muda",
+ "corteDeVenda": "2026-09-30",
+ "desceram": [
+  {
+   "id": "686be7d0cb1226adca614e4c",
+   "codigo": "10744",
+   "nome": "CARCAÇA IPHONE 12 PRO MAX AZUL COMPLETA ORIGINAL RETIRADA COM: BATERIA, CÂMERA FRONTAL, FLEX CONECTOR E ALTOS FALANTES.",
+   "custoAntes": 300,
+   "custoDepois": 253.33
+  },
+  {
+   "id": "63dec6bd59a9c82738d5cad4",
+   "codigo": "01936",
+   "nome": "CARCAÇA IPHONE 6G PRATA",
+   "custoAntes": 50,
+   "custoDepois": 45.01
+  },
+  {
+   "id": "63dec6bd59a9c82738d5cad8",
+   "codigo": "01938",
+   "nome": "CARCAÇA IPHONE 6S PLUS PRATA",
+   "custoAntes": 125,
+   "custoDepois": 112.64
+  },
+  {
+   "id": "63dec6bd59a9c82738d5caf2",
+   "codigo": "01952",
+   "nome": "CARCAÇA IPHONE 8 PRETA",
+   "custoAntes": 185,
+   "custoDepois": 112.64
+  },
+  {
+   "id": "64355837d4261886bbac16d9",
+   "codigo": "01954",
+   "nome": "CARCAÇA IPHONE SE 2020 PRETA",
+   "custoAntes": 170,
+   "custoDepois": 112.64
+  },
+  {
+   "id": "63dec6bd59a9c82738d5caf6",
+   "codigo": "01955",
+   "nome": "CARCAÇA IPHONE X BRANCA",
+   "custoAntes": 202.94,
+   "custoDepois": 112.64
+  },
+  {
+   "id": "63dec6bd59a9c82738d5caf8",
+   "codigo": "01956",
+   "nome": "CARCAÇA IPHONE X PRETA",
+   "custoAntes": 282.18,
+   "custoDepois": 112.64
+  },
+  {
+   "id": "6435591dc265b781e58fc735",
+   "codigo": "01960",
+   "nome": "CARCAÇA IPHONE XS BRANCA",
+   "custoAntes": 275,
+   "custoDepois": 120
+  },
+  {
+   "id": "63dec6bd59a9c82738d5cb00",
+   "codigo": "01961",
+   "nome": "CARCAÇA IPHONE XS PRETA",
+   "custoAntes": 350,
+   "custoDepois": 120
+  },
+  {
+   "id": "66e33a2d454388987eb24199",
+   "codigo": "01971",
+   "nome": "CARCAÇA RETIRADA IPHONE 13 PRO PRETA",
+   "custoAntes": 350,
+   "custoDepois": 253.33
+  }
+ ],
+ "ficamComoEstao": [
+  "11950",
+  "01939",
+  "01950",
+  "01949",
+  "01951"
+ ],
+ "DESFAZER": "repor produtos.preco_custo e a linha da tabela CUSTO com o custoAntes de cada peça em \"desceram\""
+}
