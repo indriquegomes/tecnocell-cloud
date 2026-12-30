@@ -1,0 +1,34 @@
+{
+ "pedido": "Mouse XTRIKE WH: custo 40 e tabela 1 em 50 (ordem do dono)",
+ "produtoId": "3a6b18f5-b12f-4bb2-9a10-3f923ae57c6b",
+ "nome": "MOUSE COM FIO GAMER XTRIKE ME GM-314 WH",
+ "antes": {
+  "produto": {
+   "preco_custo": 55,
+   "preco": 105
+  },
+  "tabelas": [
+   {
+    "tabela_id": "0bcab965-3d78-5097-8be9-80babb1ef557",
+    "preco": 105,
+    "quantidade_minima": 1
+   },
+   {
+    "tabela_id": "2e58e047-8cfe-47a6-b172-b26a29bf7f2b",
+    "preco": 55,
+    "quantidade_minima": 1
+   },
+   {
+    "tabela_id": "74f5fea6-cbc9-4f12-8702-27c54eb9ff88",
+    "preco": 65,
+    "quantidade_minima": 1
+   },
+   {
+    "tabela_id": "8e5f84a6-a0df-4a95-89a5-afe5225240b2",
+    "preco": 85,
+    "quantidade_minima": 1
+   }
+  ]
+ },
+ "DESFAZER": "repor produtos.preco_custo e itens_tabela_preco.preco dos valores de \"antes\""
+}
