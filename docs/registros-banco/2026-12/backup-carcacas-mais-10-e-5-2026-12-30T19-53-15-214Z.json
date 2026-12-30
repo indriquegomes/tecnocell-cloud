@@ -1,0 +1,106 @@
+{
+ "pedido": "Carcacas paradas: 14 LILAS retirada +R$ 10,00 em cada tabela e as outras +R$ 5,00 em todas as tabelas",
+ "backup": [
+  {
+   "codigo": "11950",
+   "produto_id": "69ef7b7a8f293484a79ad70d",
+   "nome": "CARCAÇA IPHONE 14 LILÁS *ORIGINAL RETIRADA*",
+   "preco_cadastro_antes": 330,
+   "tabelas_antes": [
+    {
+     "tabela": "VAREJO",
+     "preco": 330
+    },
+    {
+     "tabela": "CUSTO",
+     "preco": 110
+    },
+    {
+     "tabela": "ATACADO1",
+     "preco": 200
+    },
+    {
+     "tabela": "ATACADO2",
+     "preco": 225
+    }
+   ],
+   "mais": 10
+  },
+  {
+   "codigo": "01939",
+   "produto_id": "63dec6bd59a9c82738d5cada",
+   "nome": "CARCAÇA IPHONE 6S PRATA",
+   "preco_cadastro_antes": 144,
+   "tabelas_antes": [
+    {
+     "tabela": "VAREJO",
+     "preco": 144
+    },
+    {
+     "tabela": "CUSTO",
+     "preco": 40.01
+    },
+    {
+     "tabela": "ATACADO1",
+     "preco": 81
+    },
+    {
+     "tabela": "ATACADO2",
+     "preco": 96
+    }
+   ],
+   "mais": 5
+  },
+  {
+   "codigo": "01950",
+   "produto_id": "63dec6bd59a9c82738d5caee",
+   "nome": "CARCAÇA IPHONE 8 PLUS PRETA",
+   "preco_cadastro_antes": 339,
+   "tabelas_antes": [
+    {
+     "tabela": "VAREJO",
+     "preco": 339
+    },
+    {
+     "tabela": "CUSTO",
+     "preco": 104.33
+    },
+    {
+     "tabela": "ATACADO1",
+     "preco": 201
+    },
+    {
+     "tabela": "ATACADO2",
+     "preco": 226
+    }
+   ],
+   "mais": 5
+  },
+  {
+   "codigo": "01949",
+   "produto_id": "63dec6bd59a9c82738d5caec",
+   "nome": "CARCAÇA IPHONE 8 PLUS BRANCA",
+   "preco_cadastro_antes": 414,
+   "tabelas_antes": [
+    {
+     "tabela": "VAREJO",
+     "preco": 414
+    },
+    {
+     "tabela": "CUSTO",
+     "preco": 105
+    },
+    {
+     "tabela": "ATACADO1",
+     "preco": 251
+    },
+    {
+     "tabela": "ATACADO2",
+     "preco": 276
+    }
+   ],
+   "mais": 5
+  }
+ ],
+ "DESFAZER": "repor itens_tabela_preco.preco e produtos.preco dos valores de tabelas_antes e preco_cadastro_antes"
+}
