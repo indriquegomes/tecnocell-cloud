@@ -1,0 +1,2124 @@
+{
+ "feitoEm": "2026-12-30T20:38:31.581Z",
+ "pedido": "Queima de estoque a valor de custo no bloco das tampas de aparelho antigo, paradas e com estoque",
+ "lote": [
+  {
+   "id": "63dec6be59a9c82738d5cc04",
+   "codigo": "06863",
+   "nome": "TAMPA MOTOROLA G5S PLUS XT1802 DOURADA",
+   "custo": 32.43,
+   "precoAntes": 64.9,
+   "antes": [
+    {
+     "id": "0808837e-e234-5bbe-8f50-696d0a46c0b6",
+     "tabela": "ATACADO1",
+     "preco": 56
+    },
+    {
+     "id": "42fa6712-50c1-5444-825e-cece37ac1469",
+     "tabela": "ATACADO2",
+     "preco": 60.45
+    },
+    {
+     "id": "7638806b-8e23-5e6e-8a32-d8a5d63a2498",
+     "tabela": "VAREJO",
+     "preco": 64.9
+    },
+    {
+     "id": "94f9a1df-b710-411f-93c7-0673d37d46cf",
+     "tabela": "CUSTO",
+     "preco": 32.43
+    }
+   ]
+  },
+  {
+   "id": "63dec6be59a9c82738d5cc08",
+   "codigo": "06866",
+   "nome": "TAMPA MOTOROLA G5S XT1792 CINZA/PRATA",
+   "custo": 30.43,
+   "precoAntes": 64.9,
+   "antes": [
+    {
+     "id": "2fe91ab0-eeac-54be-8b70-229513190d22",
+     "tabela": "ATACADO1",
+     "preco": 56
+    },
+    {
+     "id": "3646eca0-8b24-4c89-a0de-3d2801a1db78",
+     "tabela": "CUSTO",
+     "preco": 30.43
+    },
+    {
+     "id": "8ed59e6f-39d5-59f6-8091-252d4bb8c957",
+     "tabela": "ATACADO2",
+     "preco": 60.45
+    },
+    {
+     "id": "a7a0178d-3208-5bbb-86a2-45c2de4c4b86",
+     "tabela": "VAREJO",
+     "preco": 64.9
+    }
+   ]
+  },
+  {
+   "id": "63dec6be59a9c82738d5cc06",
+   "codigo": "06864",
+   "nome": "TAMPA MOTOROLA G5S XT1792 AZUL",
+   "custo": 32.5,
+   "precoAntes": 64.9,
+   "antes": [
+    {
+     "id": "0b90eb30-7396-534a-8719-2abf2f2bc10e",
+     "tabela": "VAREJO",
+     "preco": 64.9
+    },
+    {
+     "id": "2df19264-9a5c-5bb8-88e0-f7c117e04d7a",
+     "tabela": "ATACADO1",
+     "preco": 56
+    },
+    {
+     "id": "6cd544c3-5cf2-40d5-aec8-4ef7df260cda",
+     "tabela": "CUSTO",
+     "preco": 32.5
+    },
+    {
+     "id": "fb434561-bee3-51ad-87ea-8711abc11523",
+     "tabela": "ATACADO2",
+     "preco": 60.45
+    }
+   ]
+  },
+  {
+   "id": "63dec6be59a9c82738d5cc02",
+   "codigo": "06862",
+   "nome": "TAMPA MOTOROLA G5S PLUS XT1802 CINZA",
+   "custo": 36.83,
+   "precoAntes": 64.9,
+   "antes": [
+    {
+     "id": "b48df411-4787-5238-87ea-e6c3e483ceae",
+     "tabela": "ATACADO1",
+     "preco": 56
+    },
+    {
+     "id": "c2c4ad49-433f-419e-b61e-437d720fd4a5",
+     "tabela": "CUSTO",
+     "preco": 36.83
+    },
+    {
+     "id": "d61a1678-9c99-5724-85c3-6b7592d54e2d",
+     "tabela": "VAREJO",
+     "preco": 64.9
+    },
+    {
+     "id": "e2da8b21-4fa1-5a52-8563-c31579ad8892",
+     "tabela": "ATACADO2",
+     "preco": 60.45
+    }
+   ]
+  },
+  {
+   "id": "652136d0b02f12f28a1e8cc7",
+   "codigo": "06884",
+   "nome": "TAMPA MOTOROLA G60S XT2133 PRETA",
+   "custo": 14.29,
+   "precoAntes": 44.9,
+   "antes": [
+    {
+     "id": "1c00c824-6db4-49be-a028-cca1f18367f4",
+     "tabela": "CUSTO",
+     "preco": 14.29
+    },
+    {
+     "id": "544ef5e2-70c0-59a5-8532-a960449181e4",
+     "tabela": "VAREJO",
+     "preco": 44.9
+    },
+    {
+     "id": "77e02704-4239-5648-884d-adbb227316f3",
+     "tabela": "ATACADO1",
+     "preco": 36
+    },
+    {
+     "id": "b32ee098-2f66-587a-80d3-add5dcaa87f2",
+     "tabela": "ATACADO2",
+     "preco": 40.45
+    }
+   ]
+  },
+  {
+   "id": "63dec6be59a9c82738d5cbf6",
+   "codigo": "06853",
+   "nome": "TAMPA MOTOROLA G5 PLUS XT1683 CINZA",
+   "custo": 31.65,
+   "precoAntes": 64.9,
+   "antes": [
+    {
+     "id": "0b64f0ac-d791-5f9c-82ff-278866e921e9",
+     "tabela": "ATACADO1",
+     "preco": 46
+    },
+    {
+     "id": "74d43a7d-fa25-4920-b38d-be1903c46a2a",
+     "tabela": "CUSTO",
+     "preco": 31.65
+    },
+    {
+     "id": "ab3cf789-4267-587d-8d93-c5a2b5d04c4b",
+     "tabela": "ATACADO2",
+     "preco": 61
+    },
+    {
+     "id": "d02aca6a-91f6-5517-80bf-acd8cd6a32f6",
+     "tabela": "VAREJO",
+     "preco": 64.9
+    }
+   ]
+  },
+  {
+   "id": "63dec6be59a9c82738d5cd8a",
+   "codigo": "07144",
+   "nome": "TAMPA SAMSUNG J7 PRO J730 AZUL",
+   "custo": 30,
+   "precoAntes": 90,
+   "antes": [
+    {
+     "id": "19211483-2625-470b-a733-4c1c04d3585d",
+     "tabela": "CUSTO",
+     "preco": 30
+    },
+    {
+     "id": "1f05ed08-09b4-5b9a-85bc-2216736a9282",
+     "tabela": "VAREJO",
+     "preco": 90
+    },
+    {
+     "id": "947407ad-6a08-5218-83b0-898e265b90a2",
+     "tabela": "ATACADO2",
+     "preco": 61
+    },
+    {
+     "id": "e57f76f2-a083-5ab3-8756-3b25ef24c669",
+     "tabela": "ATACADO1",
+     "preco": 46
+    }
+   ]
+  },
+  {
+   "id": "63dec6be59a9c82738d5cbf4",
+   "codigo": "06850",
+   "nome": "TAMPA MOTOROLA G4/G4 PLUS XT1626/XT1644 PRETA",
+   "custo": 12.2,
+   "precoAntes": 39.9,
+   "antes": [
+    {
+     "id": "1dcb3576-c631-4655-9bb6-af4d4e0d70bc",
+     "tabela": "CUSTO",
+     "preco": 12.2
+    },
+    {
+     "id": "728bd828-b370-55da-8330-86b4966b2d04",
+     "tabela": "ATACADO1",
+     "preco": 21
+    },
+    {
+     "id": "95a8e989-3a0a-5d39-8650-992dba3fa18d",
+     "tabela": "VAREJO",
+     "preco": 39.9
+    },
+    {
+     "id": "cacdd5d5-5893-5626-88c0-c0d80359059a",
+     "tabela": "ATACADO2",
+     "preco": 36
+    }
+   ]
+  },
+  {
+   "id": "63dec6bd59a9c82738d5cb3e",
+   "codigo": "06684",
+   "nome": "TAMPA IPHONE 4G BRANCA",
+   "custo": 10.74,
+   "precoAntes": 34.9,
+   "antes": [
+    {
+     "id": "76d9369c-2f1f-56a8-8942-ab695cc14222",
+     "tabela": "VAREJO",
+     "preco": 34.9
+    },
+    {
+     "id": "92ba46dc-69ce-5df5-86c2-dd608a0dba2a",
+     "tabela": "ATACADO1",
+     "preco": 21
+    },
+    {
+     "id": "b503a1ae-8c6a-51d9-8f06-20daf8ccef5d",
+     "tabela": "ATACADO2",
+     "preco": 27.95
+    },
+    {
+     "id": "c09d3601-270e-4809-8c11-e1e9c660cc4b",
+     "tabela": "CUSTO",
+     "preco": 10.74
+    }
+   ]
+  },
+  {
+   "id": "63dec6be59a9c82738d5cc0a",
+   "codigo": "06867",
+   "nome": "TAMPA MOTOROLA G5S XT1792 DOURADA",
+   "custo": 25,
+   "precoAntes": 64.9,
+   "antes": [
+    {
+     "id": "578e7fb3-43f5-48fd-a712-8e16697736d4",
+     "tabela": "CUSTO",
+     "preco": 25
+    },
+    {
+     "id": "db77266d-0ce8-57f4-8146-4fba3e5ad125",
+     "tabela": "ATACADO1",
+     "preco": 56
+    },
+    {
+     "id": "dd41d1fe-5cdc-5464-83d0-e3c39874338b",
+     "tabela": "ATACADO2",
+     "preco": 60.45
+    },
+    {
+     "id": "e3904ab8-47d1-5dc8-8e2c-cea0e6c14bbb",
+     "tabela": "VAREJO",
+     "preco": 64.9
+    }
+   ]
+  },
+  {
+   "id": "6a6a21a7832db6037fc800f4",
+   "codigo": "12352",
+   "nome": "TAMPA MOTOROLA G22 XT2231 VERDE CLARO",
+   "custo": 15,
+   "precoAntes": 54.9,
+   "antes": [
+    {
+     "id": "0e6bdbfe-f9f7-4d1c-9bcc-738e052378bc",
+     "tabela": "CUSTO",
+     "preco": 15
+    },
+    {
+     "id": "7d31b5aa-45e0-5205-8dca-91aef3eb4bb8",
+     "tabela": "ATACADO2",
+     "preco": 45
+    },
+    {
+     "id": "a8f83ffb-872a-5e37-834a-ab7b5a99700b",
+     "tabela": "ATACADO1",
+     "preco": 45
+    },
+    {
+     "id": "d8835816-2782-59b3-8523-407011735b47",
+     "tabela": "VAREJO",
+     "preco": 54.9
+    }
+   ]
+  },
+  {
+   "id": "63dec6be59a9c82738d5cd88",
+   "codigo": "07145",
+   "nome": "TAMPA SAMSUNG J7 PRO J730 DOURADA",
+   "custo": 35,
+   "precoAntes": 65,
+   "antes": [
+    {
+     "id": "2661c98b-66a2-5c13-8e41-e21bc8ea1a24",
+     "tabela": "VAREJO",
+     "preco": 65
+    },
+    {
+     "id": "3c67b6d9-3b58-4af1-8e08-5cc637683296",
+     "tabela": "CUSTO",
+     "preco": 35
+    },
+    {
+     "id": "83f14d89-7012-53bb-8510-e227152ab7c7",
+     "tabela": "ATACADO1",
+     "preco": 46
+    },
+    {
+     "id": "ae8155f3-e52c-509d-87e6-8f37a3f4cc30",
+     "tabela": "ATACADO2",
+     "preco": 61
+    }
+   ]
+  },
+  {
+   "id": "64372205810e96b8428554e8",
+   "codigo": "06865",
+   "nome": "TAMPA MOTOROLA G5S XT1792 BRANCA",
+   "custo": 31.5,
+   "precoAntes": 64.9,
+   "antes": [
+    {
+     "id": "481b0e3c-826d-51c8-86e4-5cf6e7d61f5c",
+     "tabela": "ATACADO1",
+     "preco": 56
+    },
+    {
+     "id": "588d24a5-6fab-5a6a-8cd8-c60e0173d272",
+     "tabela": "ATACADO2",
+     "preco": 60.45
+    },
+    {
+     "id": "a0464153-7c09-4a94-b600-ba40fab4a2c7",
+     "tabela": "CUSTO",
+     "preco": 31.5
+    },
+    {
+     "id": "fac0f1d7-46fb-5192-8c69-befa62c6726d",
+     "tabela": "VAREJO",
+     "preco": 64.9
+    }
+   ]
+  },
+  {
+   "id": "646d1fd2bb131c91c4fc8142",
+   "codigo": "07123",
+   "nome": "TAMPA SAMSUNG J4 PLUS J415 DOURADA",
+   "custo": 15.25,
+   "precoAntes": 39.9,
+   "antes": [
+    {
+     "id": "66dee2f7-8bf0-47d2-8adb-d930e463c153",
+     "tabela": "CUSTO",
+     "preco": 15.25
+    },
+    {
+     "id": "ce6bd7b7-e4e9-5abd-8d0a-3775feb5ae68",
+     "tabela": "VAREJO",
+     "preco": 39.9
+    },
+    {
+     "id": "d028b0e9-4d15-5e68-81bd-b9909b61ed58",
+     "tabela": "ATACADO2",
+     "preco": 32.95
+    },
+    {
+     "id": "f2677c46-a6a3-5aa9-821f-9bfa485db941",
+     "tabela": "ATACADO1",
+     "preco": 26
+    }
+   ]
+  },
+  {
+   "id": "64355d943e6a6e048d87c525",
+   "codigo": "07146",
+   "nome": "TAMPA SAMSUNG J7 PRO J730 ROSA",
+   "custo": 30,
+   "precoAntes": 65,
+   "antes": [
+    {
+     "id": "2d79e2c0-644c-5da3-8bb1-3969ac49d5df",
+     "tabela": "ATACADO2",
+     "preco": 61
+    },
+    {
+     "id": "49846b0b-9957-44bb-ad2e-32447535086d",
+     "tabela": "CUSTO",
+     "preco": 30
+    },
+    {
+     "id": "656896da-48c1-5c1d-8530-1b6ba249ef54",
+     "tabela": "ATACADO1",
+     "preco": 46
+    },
+    {
+     "id": "804fd89b-c56b-5453-8d2d-2086b540b519",
+     "tabela": "VAREJO",
+     "preco": 65
+    }
+   ]
+  },
+  {
+   "id": "668974cc1c4725ac30ef5023",
+   "codigo": "06843",
+   "nome": "TAMPA MOTOROLA G32 XT2235 PRATA",
+   "custo": 29,
+   "precoAntes": 87,
+   "antes": [
+    {
+     "id": "348829e9-9b1e-5c04-8cf1-a5db424cbe9a",
+     "tabela": "VAREJO",
+     "preco": 87
+    },
+    {
+     "id": "3ba53f4d-749a-4281-9277-dcbf6a55f4f8",
+     "tabela": "CUSTO",
+     "preco": 29
+    },
+    {
+     "id": "4de80650-0ba5-516b-8551-b39b32f58451",
+     "tabela": "ATACADO1",
+     "preco": 61
+    },
+    {
+     "id": "8ea32430-dd2e-52c8-8dc0-7a3ba5990464",
+     "tabela": "ATACADO2",
+     "preco": 76
+    }
+   ]
+  },
+  {
+   "id": "63dec6be59a9c82738d5cbf8",
+   "codigo": "06854",
+   "nome": "TAMPA MOTOROLA G5 PLUS XT1792 DOURADA",
+   "custo": 28,
+   "precoAntes": 84,
+   "antes": [
+    {
+     "id": "03a3c099-21a3-5625-8fcc-17ffa8ac5b64",
+     "tabela": "ATACADO2",
+     "preco": 61
+    },
+    {
+     "id": "3ed27926-08f6-4153-b8db-0a927a975afe",
+     "tabela": "CUSTO",
+     "preco": 28
+    },
+    {
+     "id": "c43ccc2b-e048-5812-8b08-35decdb7dc64",
+     "tabela": "ATACADO1",
+     "preco": 46
+    },
+    {
+     "id": "dce2169e-5345-5516-84ba-955c0197bbde",
+     "tabela": "VAREJO",
+     "preco": 84
+    }
+   ]
+  },
+  {
+   "id": "656a210a7e11e19036ccb8d7",
+   "codigo": "06764",
+   "nome": "TAMPA MOTOROLA E22 XT2239 AZUL CLARO",
+   "custo": 8,
+   "precoAntes": 49.9,
+   "antes": [
+    {
+     "id": "0c7cd08a-0c02-5789-8026-b0c9a6958d6c",
+     "tabela": "VAREJO",
+     "preco": 49.9
+    },
+    {
+     "id": "d6f04cec-3ab4-4475-acba-5a87cb1edf8e",
+     "tabela": "CUSTO",
+     "preco": 8
+    },
+    {
+     "id": "ea0570d1-462a-531e-8b4a-ac0673f4b186",
+     "tabela": "ATACADO1",
+     "preco": 31
+    },
+    {
+     "id": "f902f0a6-0423-5223-8a3c-ab919dc31f87",
+     "tabela": "ATACADO2",
+     "preco": 46
+    }
+   ]
+  },
+  {
+   "id": "63dec6be59a9c82738d5cc24",
+   "codigo": "06882",
+   "nome": "TAMPA MOTOROLA G60S XT2133 AZUL CLARO",
+   "custo": 11,
+   "precoAntes": 44.9,
+   "antes": [
+    {
+     "id": "09f21c4c-1dd2-533d-857e-786788385c22",
+     "tabela": "ATACADO1",
+     "preco": 36
+    },
+    {
+     "id": "55d78142-5933-5216-863a-fdc0fc94d55f",
+     "tabela": "VAREJO",
+     "preco": 44.9
+    },
+    {
+     "id": "6d703d03-6d3e-4eb8-b523-31ea384da4e5",
+     "tabela": "CUSTO",
+     "preco": 11
+    },
+    {
+     "id": "cedd0f12-68f2-5468-8e98-50309d2f27d1",
+     "tabela": "ATACADO2",
+     "preco": 40.45
+    }
+   ]
+  },
+  {
+   "id": "645e7a080e3699031485c59f",
+   "codigo": "06766",
+   "nome": "TAMPA MOTOROLA E22 XT2239 PRETA",
+   "custo": 10.27,
+   "precoAntes": 49.9,
+   "antes": [
+    {
+     "id": "3a7eb47e-5162-5333-8a91-695aa8106340",
+     "tabela": "VAREJO",
+     "preco": 49.9
+    },
+    {
+     "id": "7d0a19ab-706a-5be0-8ef2-bbaa4615e73b",
+     "tabela": "ATACADO2",
+     "preco": 46
+    },
+    {
+     "id": "a796a855-c2f3-5a45-8e6f-31e0b0f19443",
+     "tabela": "ATACADO1",
+     "preco": 31
+    },
+    {
+     "id": "dddc78fd-ea7d-4b04-8be2-c4c73fc6599a",
+     "tabela": "CUSTO",
+     "preco": 10.27
+    }
+   ]
+  },
+  {
+   "id": "63dec6be59a9c82738d5cc00",
+   "codigo": "06859",
+   "nome": "TAMPA MOTOROLA G50 5G XT2137 AZUL ESCURO",
+   "custo": 20.25,
+   "precoAntes": 49.9,
+   "antes": [
+    {
+     "id": "2ede1724-b39f-526d-8b92-c12bfdf19e8d",
+     "tabela": "VAREJO",
+     "preco": 49.9
+    },
+    {
+     "id": "6e28c0c7-efab-51ac-8765-537f3b8ce3e6",
+     "tabela": "ATACADO2",
+     "preco": 45.45
+    },
+    {
+     "id": "b7f77aed-0a73-4789-9a86-c9ddfd85c66f",
+     "tabela": "CUSTO",
+     "preco": 20.25
+    },
+    {
+     "id": "d3e49bf2-77c7-529a-85ca-1ffd861b23b5",
+     "tabela": "ATACADO1",
+     "preco": 41
+    }
+   ]
+  },
+  {
+   "id": "63dec6be59a9c82738d5cd5a",
+   "codigo": "07119",
+   "nome": "TAMPA SAMSUNG J4 J400 DOURADA",
+   "custo": 20,
+   "precoAntes": 54,
+   "antes": [
+    {
+     "id": "56e26199-ace9-408d-a63d-d1f9577d9734",
+     "tabela": "CUSTO",
+     "preco": 20
+    },
+    {
+     "id": "740c8482-d624-5ae5-8a2c-58b9e311ae88",
+     "tabela": "ATACADO2",
+     "preco": 46
+    },
+    {
+     "id": "d8c5a73e-e668-5ece-8263-538f630dfda7",
+     "tabela": "ATACADO1",
+     "preco": 31
+    },
+    {
+     "id": "da58899c-9b2d-5983-86ec-24474155a2de",
+     "tabela": "VAREJO",
+     "preco": 54
+    }
+   ]
+  },
+  {
+   "id": "63dec6bd59a9c82738d5cb40",
+   "codigo": "06686",
+   "nome": "TAMPA IPHONE 4S BRANCA",
+   "custo": 9.8,
+   "precoAntes": 34.9,
+   "antes": [
+    {
+     "id": "22d52fbc-3270-47c6-ad63-424b1bf024f4",
+     "tabela": "CUSTO",
+     "preco": 9.8
+    },
+    {
+     "id": "5de5d387-6f12-5b07-8440-d53b6ac1b702",
+     "tabela": "VAREJO",
+     "preco": 34.9
+    },
+    {
+     "id": "680b183a-7fa6-58f4-8585-f9e9a0f47b68",
+     "tabela": "ATACADO2",
+     "preco": 27.95
+    },
+    {
+     "id": "99d2bf22-c2fa-55a4-840d-2696338773be",
+     "tabela": "ATACADO1",
+     "preco": 21
+    }
+   ]
+  },
+  {
+   "id": "64355738741bafff7605ded0",
+   "codigo": "06685",
+   "nome": "TAMPA IPHONE 4G PRETA",
+   "custo": 12,
+   "precoAntes": 39.9,
+   "antes": [
+    {
+     "id": "4606c275-553e-5422-8de3-76a41c60c1fa",
+     "tabela": "ATACADO2",
+     "preco": 36
+    },
+    {
+     "id": "46a01890-4da2-570a-8fef-95ec76d82b31",
+     "tabela": "ATACADO1",
+     "preco": 21
+    },
+    {
+     "id": "d2a04245-381a-5665-8ee1-11c4c7a2c173",
+     "tabela": "VAREJO",
+     "preco": 39.9
+    },
+    {
+     "id": "e8e65d54-50a8-4cf6-8d9b-b9c03e4699f9",
+     "tabela": "CUSTO",
+     "preco": 12
+    }
+   ]
+  },
+  {
+   "id": "63dec6be59a9c82738d5cd5c",
+   "codigo": "07120",
+   "nome": "TAMPA SAMSUNG J4 J400 PRETA",
+   "custo": 16.5,
+   "precoAntes": 54,
+   "antes": [
+    {
+     "id": "3e8f9a1f-4eca-4be9-b8b4-176389ee52ce",
+     "tabela": "CUSTO",
+     "preco": 16.5
+    },
+    {
+     "id": "8a0f0193-a696-5389-8f5c-d6f27d65fda7",
+     "tabela": "VAREJO",
+     "preco": 54
+    },
+    {
+     "id": "b5de46a7-1ddd-5280-8381-0a172f6f395b",
+     "tabela": "ATACADO1",
+     "preco": 31
+    },
+    {
+     "id": "e2335009-5ea5-5420-8581-a00ff8278b28",
+     "tabela": "ATACADO2",
+     "preco": 46
+    }
+   ]
+  },
+  {
+   "id": "69650e871f598756f380bcdd",
+   "codigo": "11630",
+   "nome": "TAMPA MOTOROLA G53 PRETA",
+   "custo": 16,
+   "precoAntes": 59.9,
+   "antes": [
+    {
+     "id": "57673873-d0d2-5094-82ea-5b9236a7d388",
+     "tabela": "ATACADO1",
+     "preco": 35
+    },
+    {
+     "id": "72a582d1-a132-5c4e-8fad-33a51d553d81",
+     "tabela": "VAREJO",
+     "preco": 59.9
+    },
+    {
+     "id": "a8cb7dd7-546e-46ba-bf10-bae46d463285",
+     "tabela": "CUSTO",
+     "preco": 16
+    },
+    {
+     "id": "ea6bde4c-a205-53cb-8de6-07318cf9972d",
+     "tabela": "ATACADO2",
+     "preco": 50
+    }
+   ]
+  },
+  {
+   "id": "63dec6be59a9c82738d5cd7a",
+   "codigo": "07137",
+   "nome": "TAMPA SAMSUNG J7 J700/J7 NEO J701 BRANCA",
+   "custo": 15.55,
+   "precoAntes": 39.9,
+   "antes": [
+    {
+     "id": "78a13885-0cce-5dca-8d9e-eef0d4c4fa25",
+     "tabela": "ATACADO1",
+     "preco": 21
+    },
+    {
+     "id": "9fb4966c-54b3-5ba6-86be-7e1cf90d8e45",
+     "tabela": "ATACADO2",
+     "preco": 36
+    },
+    {
+     "id": "cc6dac5b-4f94-440a-9c84-71bf6c192e55",
+     "tabela": "CUSTO",
+     "preco": 15.55
+    },
+    {
+     "id": "e5a1059f-52a8-5ade-8723-6fe9dd971f39",
+     "tabela": "VAREJO",
+     "preco": 39.9
+    }
+   ]
+  },
+  {
+   "id": "63dec6be59a9c82738d5cd6a",
+   "codigo": "07130",
+   "nome": "TAMPA SAMSUNG J5 PRIME G570 DOURADA",
+   "custo": 15.46,
+   "precoAntes": 59.9,
+   "antes": [
+    {
+     "id": "12327bdd-c2d3-5f1f-8336-001aa4c5128a",
+     "tabela": "ATACADO2",
+     "preco": 41
+    },
+    {
+     "id": "84fa3cf6-3e38-5b81-87d5-2a7cc7bc0666",
+     "tabela": "ATACADO1",
+     "preco": 26
+    },
+    {
+     "id": "b80e7e87-43b4-45f7-815a-4ddc34b8bf69",
+     "tabela": "CUSTO",
+     "preco": 15.46
+    },
+    {
+     "id": "dc81c017-5f3e-548e-8cbb-76ea286d4dec",
+     "tabela": "VAREJO",
+     "preco": 59.9
+    }
+   ]
+  },
+  {
+   "id": "6435679a68226080c2f92794",
+   "codigo": "06860",
+   "nome": "TAMPA MOTOROLA G50 5G XT2137 VERDE HOLOGRAFICO",
+   "custo": 30.5,
+   "precoAntes": 64.9,
+   "antes": [
+    {
+     "id": "0b4677c6-e03d-52dd-8fd3-14ee5143660a",
+     "tabela": "ATACADO1",
+     "preco": 41
+    },
+    {
+     "id": "25519d58-c29e-464c-b14f-4e0e22f56993",
+     "tabela": "CUSTO",
+     "preco": 30.5
+    },
+    {
+     "id": "62e9d1f2-aab8-5c8b-8324-376115e9ebf2",
+     "tabela": "ATACADO2",
+     "preco": 56
+    },
+    {
+     "id": "e65f110b-3255-5b56-873f-6377e686c6ca",
+     "tabela": "VAREJO",
+     "preco": 64.9
+    }
+   ]
+  },
+  {
+   "id": "63dec6be59a9c82738d5cd3a",
+   "codigo": "07095",
+   "nome": "TAMPA SAMSUNG GRAN PRIME G530 DOURADA",
+   "custo": 5,
+   "precoAntes": 39.9,
+   "antes": [
+    {
+     "id": "2462e6ab-6424-5284-824b-4d2f1fea108d",
+     "tabela": "VAREJO",
+     "preco": 39.9
+    },
+    {
+     "id": "4a67202a-beb8-4c98-b21f-14d31fc306e1",
+     "tabela": "CUSTO",
+     "preco": 5
+    },
+    {
+     "id": "61047bdf-4103-5f4f-80b1-c89c1ecd1355",
+     "tabela": "ATACADO1",
+     "preco": 14
+    },
+    {
+     "id": "f24ba7db-7342-529f-8da1-788ff59f4e83",
+     "tabela": "ATACADO2",
+     "preco": 29
+    }
+   ]
+  },
+  {
+   "id": "64764f29c523edf3a120e8aa",
+   "codigo": "06861",
+   "nome": "TAMPA MOTOROLA G52 XT2221 PRETA",
+   "custo": 30,
+   "precoAntes": 64.9,
+   "antes": [
+    {
+     "id": "1d4a9ff1-8ee0-573d-8d25-48eaa8cdec40",
+     "tabela": "ATACADO2",
+     "preco": 56
+    },
+    {
+     "id": "5d3bd25e-af46-5b3a-8198-b4d47dfc1992",
+     "tabela": "ATACADO1",
+     "preco": 41
+    },
+    {
+     "id": "600eabfc-2079-4232-a592-eec65ee88315",
+     "tabela": "CUSTO",
+     "preco": 30
+    },
+    {
+     "id": "6aab1236-fd1b-5aeb-8fc5-14f1af5156f9",
+     "tabela": "VAREJO",
+     "preco": 64.9
+    }
+   ]
+  },
+  {
+   "id": "63dec6be59a9c82738d5cd52",
+   "codigo": "07114",
+   "nome": "TAMPA SAMSUNG J3 J320 BRANCA",
+   "custo": 6.53,
+   "precoAntes": 39,
+   "antes": [
+    {
+     "id": "5627d38b-1dfd-5db3-8c31-2dd02a962f25",
+     "tabela": "ATACADO2",
+     "preco": 26
+    },
+    {
+     "id": "8647a849-b6e4-5cd4-8395-2ba5db037e76",
+     "tabela": "ATACADO1",
+     "preco": 11
+    },
+    {
+     "id": "86cb2d63-40ad-4f83-9c0f-5c8bc12f73ad",
+     "tabela": "CUSTO",
+     "preco": 6.53
+    },
+    {
+     "id": "b9cd86da-c053-5803-8346-f3875deb09bf",
+     "tabela": "VAREJO",
+     "preco": 39
+    }
+   ]
+  },
+  {
+   "id": "66103b56ee6b4e0b87c87302",
+   "codigo": "06842",
+   "nome": "TAMPA MOTOROLA G31 XT2173 VERDE",
+   "custo": 25,
+   "precoAntes": 96,
+   "antes": [
+    {
+     "id": "2035d425-8502-5486-812a-15f92117c1ec",
+     "tabela": "ATACADO2",
+     "preco": 76
+    },
+    {
+     "id": "3fe2c5a7-a9aa-457f-898a-acfce32ce3c7",
+     "tabela": "CUSTO",
+     "preco": 25
+    },
+    {
+     "id": "5f5a6b40-cf79-5d56-86b7-60d141916cdd",
+     "tabela": "VAREJO",
+     "preco": 96
+    },
+    {
+     "id": "dab41d9d-86b2-528a-83c1-0e0de4181ae7",
+     "tabela": "ATACADO1",
+     "preco": 61
+    }
+   ]
+  },
+  {
+   "id": "63dec6be59a9c82738d5cd86",
+   "codigo": "07143",
+   "nome": "TAMPA SAMSUNG J7 PRIME G610 G611 ROSA",
+   "custo": 12,
+   "precoAntes": 49.9,
+   "antes": [
+    {
+     "id": "021ab38c-a906-50b2-8266-c8f16872ff01",
+     "tabela": "ATACADO1",
+     "preco": 31
+    },
+    {
+     "id": "063d2aae-edd7-5369-8831-aaeef9f59b09",
+     "tabela": "ATACADO2",
+     "preco": 46
+    },
+    {
+     "id": "6e6f88d4-ee96-4599-9072-479200b99555",
+     "tabela": "CUSTO",
+     "preco": 12
+    },
+    {
+     "id": "fa671577-9934-59e6-8c75-49039fc368e4",
+     "tabela": "VAREJO",
+     "preco": 49.9
+    }
+   ]
+  },
+  {
+   "id": "63dec6be59a9c82738d5cc1e",
+   "codigo": "06879",
+   "nome": "TAMPA MOTOROLA G6 XT1925 ROSA",
+   "custo": 11.96,
+   "precoAntes": 44.9,
+   "antes": [
+    {
+     "id": "0515e37f-f294-4256-805e-d009d3251096",
+     "tabela": "CUSTO",
+     "preco": 11.96
+    },
+    {
+     "id": "5eefee56-4c28-5e89-81c1-0cee442debb7",
+     "tabela": "VAREJO",
+     "preco": 44.9
+    },
+    {
+     "id": "83b5128f-a321-5c2a-8e2e-362f810f1515",
+     "tabela": "ATACADO2",
+     "preco": 37.95
+    },
+    {
+     "id": "f0f6aa7d-f2ff-5ff8-8092-7dba267a382f",
+     "tabela": "ATACADO1",
+     "preco": 31
+    }
+   ]
+  },
+  {
+   "id": "63dec6be59a9c82738d5cd70",
+   "codigo": "07133",
+   "nome": "TAMPA SAMSUNG J6 J600 PRETA",
+   "custo": 23,
+   "precoAntes": 59.9,
+   "antes": [
+    {
+     "id": "63b13ba7-0db3-4ad9-86ad-b05d97d8a60e",
+     "tabela": "CUSTO",
+     "preco": 23
+    },
+    {
+     "id": "9c4b117e-84a1-577c-8f4c-7c6fb5332ca0",
+     "tabela": "VAREJO",
+     "preco": 59.9
+    },
+    {
+     "id": "be1853e8-6261-523c-881c-150cb81dbf4e",
+     "tabela": "ATACADO1",
+     "preco": 31
+    },
+    {
+     "id": "cda05c4a-4747-5419-809d-b9e564aaeacf",
+     "tabela": "ATACADO2",
+     "preco": 46
+    }
+   ]
+  },
+  {
+   "id": "6532db96cd6379f5896dfbfc",
+   "codigo": "06832",
+   "nome": "TAMPA MOTOROLA G23 XT2333-4 ROSA",
+   "custo": 23,
+   "precoAntes": 49.9,
+   "antes": [
+    {
+     "id": "3b1437cd-5ddd-51b6-8cee-de34344b6a09",
+     "tabela": "VAREJO",
+     "preco": 49.9
+    },
+    {
+     "id": "3d2d9cd4-f1fb-5922-8ad8-311354e6e9bf",
+     "tabela": "ATACADO2",
+     "preco": 45.45
+    },
+    {
+     "id": "8bdc9d30-9679-5f2c-82c0-8ff72227bbc5",
+     "tabela": "ATACADO1",
+     "preco": 41
+    },
+    {
+     "id": "da72e536-073d-4940-bad2-102d69d1dec2",
+     "tabela": "CUSTO",
+     "preco": 23
+    }
+   ]
+  },
+  {
+   "id": "6532dae3174315a4b80e5024",
+   "codigo": "06768",
+   "nome": "TAMPA MOTOROLA E32 XT2227 DOURADA",
+   "custo": 22,
+   "precoAntes": 59.9,
+   "antes": [
+    {
+     "id": "3273961d-740b-59e8-85b6-b1014e8f35e2",
+     "tabela": "ATACADO1",
+     "preco": 31
+    },
+    {
+     "id": "812bda79-4210-5c79-836d-32b4418c4cde",
+     "tabela": "ATACADO2",
+     "preco": 46
+    },
+    {
+     "id": "c88e4e53-f140-5e26-8ac8-c15a363b45ea",
+     "tabela": "VAREJO",
+     "preco": 59.9
+    },
+    {
+     "id": "e57ef472-acd7-4a7f-8bbf-0fef7ca65fce",
+     "tabela": "CUSTO",
+     "preco": 22
+    }
+   ]
+  },
+  {
+   "id": "69bc42c0de7d49232334d812",
+   "codigo": "11862",
+   "nome": "TAMPA MOTOROLA G7 PLUS XT1965 BRANCA",
+   "custo": 11,
+   "precoAntes": 39.9,
+   "antes": [
+    {
+     "id": "2626620f-9f7f-542c-88fb-b05316531a1f",
+     "tabela": "VAREJO",
+     "preco": 39.9
+    },
+    {
+     "id": "b629447e-3a80-418a-b20f-b28a2e92abb2",
+     "tabela": "CUSTO",
+     "preco": 11
+    },
+    {
+     "id": "c6fa2f44-b422-5164-8fc8-241a1c7bbbe0",
+     "tabela": "ATACADO2",
+     "preco": 35
+    },
+    {
+     "id": "e301c61b-4a65-5a87-8a9d-1018b30d5e36",
+     "tabela": "ATACADO1",
+     "preco": 20
+    }
+   ]
+  },
+  {
+   "id": "63dec6be59a9c82738d5cc38",
+   "codigo": "06895",
+   "nome": "TAMPA MOTOROLA G7 XT1962 BRANCA",
+   "custo": 7,
+   "precoAntes": 34.9,
+   "antes": [
+    {
+     "id": "08339cc3-338f-587e-861a-cd5f9cd26b2a",
+     "tabela": "ATACADO1",
+     "preco": 26
+    },
+    {
+     "id": "3a68f4b5-9d73-5620-84b0-adbcc2f65db2",
+     "tabela": "VAREJO",
+     "preco": 34.9
+    },
+    {
+     "id": "47c09856-a948-5715-87dd-2b8c193c355f",
+     "tabela": "ATACADO2",
+     "preco": 30.45
+    },
+    {
+     "id": "65427210-299b-4dc8-9887-75f0d543524c",
+     "tabela": "CUSTO",
+     "preco": 7
+    }
+   ]
+  },
+  {
+   "id": "64356cb2e720aefcec09b672",
+   "codigo": "06893",
+   "nome": "TAMPA MOTOROLA G7 POWER ROSA/ROXO XT1955",
+   "custo": 21,
+   "precoAntes": 44.9,
+   "antes": [
+    {
+     "id": "1575f472-8eb9-5117-83f5-5385c1669df0",
+     "tabela": "ATACADO2",
+     "preco": 41
+    },
+    {
+     "id": "612dad0b-1811-4db2-a395-c034506dd6dc",
+     "tabela": "CUSTO",
+     "preco": 21
+    },
+    {
+     "id": "af8ea003-7037-5954-8e7c-3693e497120d",
+     "tabela": "ATACADO1",
+     "preco": 26
+    },
+    {
+     "id": "b217110b-51f4-55b7-8e15-d2fa56398eb6",
+     "tabela": "VAREJO",
+     "preco": 44.9
+    }
+   ]
+  },
+  {
+   "id": "666c5d8cf763ff4c86641beb",
+   "codigo": "06851",
+   "nome": "TAMPA MOTOROLA G41 XT2167 AZUL",
+   "custo": 10,
+   "precoAntes": 86,
+   "antes": [
+    {
+     "id": "2c79caa4-0854-5fba-8a06-96c7e99684d6",
+     "tabela": "ATACADO1",
+     "preco": 51
+    },
+    {
+     "id": "46d8fcb8-31d3-53a7-879b-d434f522f052",
+     "tabela": "ATACADO2",
+     "preco": 66
+    },
+    {
+     "id": "74682bf9-36db-45d4-a880-57e2c6a0778c",
+     "tabela": "CUSTO",
+     "preco": 10
+    },
+    {
+     "id": "d08f9521-74bf-5f29-883d-3999b5bfa529",
+     "tabela": "VAREJO",
+     "preco": 86
+    }
+   ]
+  },
+  {
+   "id": "6a873d18550a665654a6a84e",
+   "codigo": "12496",
+   "nome": "TAMPA MOTOROLA G62 AZUL",
+   "custo": 10,
+   "precoAntes": 54.9,
+   "antes": [
+    {
+     "id": "7b0c5ffc-9e21-56ac-8790-33580b2709b9",
+     "tabela": "ATACADO2",
+     "preco": 55
+    },
+    {
+     "id": "8fb75c46-64ee-5d39-8250-fbda093d762e",
+     "tabela": "ATACADO1",
+     "preco": 55
+    },
+    {
+     "id": "90a74aab-e420-4ef5-8d3c-ad68757ad548",
+     "tabela": "CUSTO",
+     "preco": 10
+    },
+    {
+     "id": "d74a1812-a360-5d52-8116-bdf3a331bc0c",
+     "tabela": "VAREJO",
+     "preco": 54.9
+    }
+   ]
+  },
+  {
+   "id": "6a873d2b507e11610a41da75",
+   "codigo": "12497",
+   "nome": "TAMPA MOTOROLA G62 VERDE",
+   "custo": 10,
+   "precoAntes": 54.9,
+   "antes": [
+    {
+     "id": "4e7d672d-9aeb-5bdc-8ef4-7110ee42bae4",
+     "tabela": "VAREJO",
+     "preco": 54.9
+    },
+    {
+     "id": "a3019358-415d-4097-97fa-a50226838be3",
+     "tabela": "CUSTO",
+     "preco": 10
+    },
+    {
+     "id": "b636af7a-64f7-5ccd-828e-0bceb090c919",
+     "tabela": "ATACADO1",
+     "preco": 55
+    },
+    {
+     "id": "dc12e876-aca2-51bb-873d-b2e449f553df",
+     "tabela": "ATACADO2",
+     "preco": 55
+    }
+   ]
+  },
+  {
+   "id": "646d2394fa175aa7ddb1210b",
+   "codigo": "06873",
+   "nome": "TAMPA MOTOROLA G6 PLUS XT1926 DOURADA",
+   "custo": 19.67,
+   "precoAntes": 44.9,
+   "antes": [
+    {
+     "id": "32eea60e-d5e1-4d72-9b1c-f5c1ef21147b",
+     "tabela": "CUSTO",
+     "preco": 19.67
+    },
+    {
+     "id": "7f183361-8345-5e46-8d0d-f6c1e6640cf7",
+     "tabela": "ATACADO2",
+     "preco": 37.95
+    },
+    {
+     "id": "98981415-069e-5804-8832-5b620ac48777",
+     "tabela": "VAREJO",
+     "preco": 44.9
+    },
+    {
+     "id": "c99e244d-f4f3-5740-8862-db44921f886f",
+     "tabela": "ATACADO1",
+     "preco": 31
+    }
+   ]
+  },
+  {
+   "id": "63dec6bd59a9c82738d5cb50",
+   "codigo": "06694",
+   "nome": "TAMPA IPHONE 8 VERMELHA",
+   "custo": 9.62,
+   "precoAntes": 34.9,
+   "antes": [
+    {
+     "id": "3377bbc2-e856-40bb-a5d5-798cd700354e",
+     "tabela": "CUSTO",
+     "preco": 9.62
+    },
+    {
+     "id": "90efbc02-3114-5010-8311-92bd48b91588",
+     "tabela": "VAREJO",
+     "preco": 34.9
+    },
+    {
+     "id": "ebaf0ecd-e119-5f3c-86a7-3552efa50103",
+     "tabela": "ATACADO2",
+     "preco": 30.45
+    },
+    {
+     "id": "f9677b44-23ed-5001-88e3-ab3b2c069791",
+     "tabela": "ATACADO1",
+     "preco": 26
+    }
+   ]
+  },
+  {
+   "id": "63dec6be59a9c82738d5cc2a",
+   "codigo": "06887",
+   "nome": "TAMPA MOTOROLA G7 PLAY XT1952 DOURADA",
+   "custo": 9.19,
+   "precoAntes": 29.9,
+   "antes": [
+    {
+     "id": "3d5c9241-403b-5e23-8fb0-8a683f671ca5",
+     "tabela": "ATACADO2",
+     "preco": 27.95
+    },
+    {
+     "id": "42ae3397-fabd-508c-8ed1-335f1e307dbf",
+     "tabela": "ATACADO1",
+     "preco": 26
+    },
+    {
+     "id": "4d192fdc-7c64-51c9-82ab-bb2dca4edd96",
+     "tabela": "VAREJO",
+     "preco": 29.9
+    },
+    {
+     "id": "ca9f1484-f906-4110-873e-d9485ecb0b27",
+     "tabela": "CUSTO",
+     "preco": 9.19
+    }
+   ]
+  },
+  {
+   "id": "63dec6be59a9c82738d5cd50",
+   "codigo": "07113",
+   "nome": "TAMPA SAMSUNG J2 PRIME G532 ROSA",
+   "custo": 6.05,
+   "precoAntes": 39,
+   "antes": [
+    {
+     "id": "0dd143c1-edfe-5e47-80b7-15241248d1e4",
+     "tabela": "VAREJO",
+     "preco": 39
+    },
+    {
+     "id": "25e05f1e-89af-5fbc-89a4-a05e4e16b2f8",
+     "tabela": "ATACADO2",
+     "preco": 26
+    },
+    {
+     "id": "9bc1b8dd-0e86-53ed-8dd0-841c938b4b64",
+     "tabela": "ATACADO1",
+     "preco": 11
+    },
+    {
+     "id": "f343a92d-0e2a-4fd3-bc8d-c4317337bf40",
+     "tabela": "CUSTO",
+     "preco": 6.05
+    }
+   ]
+  },
+  {
+   "id": "63dec6be59a9c82738d5cd36",
+   "codigo": "07093",
+   "nome": "TAMPA SAMSUNG GRAN PRIME G530 BRANCA",
+   "custo": 9,
+   "precoAntes": 39.9,
+   "antes": [
+    {
+     "id": "0a6ff92b-a782-5e9c-872c-b7d0b2ff478e",
+     "tabela": "VAREJO",
+     "preco": 39.9
+    },
+    {
+     "id": "0dea6279-0189-5184-8efc-b446326721e8",
+     "tabela": "ATACADO1",
+     "preco": 14
+    },
+    {
+     "id": "4e8bfb6b-becf-488f-8dad-3a0dce54f67d",
+     "tabela": "CUSTO",
+     "preco": 9
+    },
+    {
+     "id": "f991fc06-3439-57f9-85de-6cdba397e8a1",
+     "tabela": "ATACADO2",
+     "preco": 29
+    }
+   ]
+  },
+  {
+   "id": "63dec6be59a9c82738d5cd5e",
+   "codigo": "07121",
+   "nome": "TAMPA SAMSUNG J4 J400 ROXA/VIOLETA/LILAS",
+   "custo": 18,
+   "precoAntes": 54,
+   "antes": [
+    {
+     "id": "173dbaea-f3bb-4dbe-a28a-cd7dec3e2055",
+     "tabela": "CUSTO",
+     "preco": 18
+    },
+    {
+     "id": "424d5971-7939-5a46-8129-d5cb09483508",
+     "tabela": "ATACADO2",
+     "preco": 46
+    },
+    {
+     "id": "78780e84-8514-5ca8-86ae-6ee1450034e8",
+     "tabela": "ATACADO1",
+     "preco": 31
+    },
+    {
+     "id": "92e38aeb-d02b-5396-8b20-48ce37aa5637",
+     "tabela": "VAREJO",
+     "preco": 54
+    }
+   ]
+  },
+  {
+   "id": "63dec6be59a9c82738d5cd76",
+   "codigo": "07136",
+   "nome": "TAMPA SAMSUNG J6 PLUS J610 VERMELHA",
+   "custo": 18,
+   "precoAntes": 39.9,
+   "antes": [
+    {
+     "id": "16f07771-3814-49c0-aef6-558f51eeceb5",
+     "tabela": "CUSTO",
+     "preco": 18
+    },
+    {
+     "id": "4c248df8-06e0-5c28-8650-58f853b74a79",
+     "tabela": "ATACADO1",
+     "preco": 21
+    },
+    {
+     "id": "67073386-9acd-591d-8d99-10780f278480",
+     "tabela": "ATACADO2",
+     "preco": 36
+    },
+    {
+     "id": "dc85db4d-2dbd-59bc-8eba-c1f3e5bf41a4",
+     "tabela": "VAREJO",
+     "preco": 39.9
+    }
+   ]
+  },
+  {
+   "id": "643568c4696d0e3de313277b",
+   "codigo": "06868",
+   "nome": "TAMPA MOTOROLA G5S XT1792 PRETA",
+   "custo": 18,
+   "precoAntes": 91,
+   "antes": [
+    {
+     "id": "86626cc6-bcb3-490a-b232-f35ac229b0ff",
+     "tabela": "CUSTO",
+     "preco": 18
+    },
+    {
+     "id": "a08e6b3b-69ef-5c3b-8201-3f531dfe1cd5",
+     "tabela": "ATACADO2",
+     "preco": 71
+    },
+    {
+     "id": "cf5562c8-4646-5cd0-827c-dea7f5015e91",
+     "tabela": "ATACADO1",
+     "preco": 56
+    },
+    {
+     "id": "f2400d1e-795f-581c-8fe1-fe242425ca45",
+     "tabela": "VAREJO",
+     "preco": 91
+    }
+   ]
+  },
+  {
+   "id": "646d23c3f21c918bbfa47b3d",
+   "codigo": "06858",
+   "nome": "TAMPA MOTOROLA G50 4G XT2137 PRETA",
+   "custo": 17,
+   "precoAntes": 44.9,
+   "antes": [
+    {
+     "id": "303031b6-d379-4c87-b6c6-9c936cded39c",
+     "tabela": "CUSTO",
+     "preco": 17
+    },
+    {
+     "id": "36024e50-1555-5e40-80b0-a3086acd842b",
+     "tabela": "ATACADO2",
+     "preco": 42.95
+    },
+    {
+     "id": "6390567f-41a5-511f-8c7d-aeaa218abe35",
+     "tabela": "ATACADO1",
+     "preco": 41
+    },
+    {
+     "id": "ccce208c-415e-5476-8e0d-c1a5f6ab6bb4",
+     "tabela": "VAREJO",
+     "preco": 44.9
+    }
+   ]
+  },
+  {
+   "id": "643556a1696d0e3de312ff8e",
+   "codigo": "06701",
+   "nome": "TAMPA IPHONE XR AMARELA",
+   "custo": 15,
+   "precoAntes": 39.9,
+   "antes": [
+    {
+     "id": "0268e77d-f702-4d87-b125-6402d846bcdb",
+     "tabela": "CUSTO",
+     "preco": 15
+    },
+    {
+     "id": "48c1a68f-b9e4-5b72-865d-041d076d9982",
+     "tabela": "ATACADO1",
+     "preco": 31
+    },
+    {
+     "id": "4a104602-1214-5d1f-8853-954ece36f46d",
+     "tabela": "VAREJO",
+     "preco": 39.9
+    },
+    {
+     "id": "ab0cf7f9-2816-54d9-8fd8-1e3c47605857",
+     "tabela": "ATACADO2",
+     "preco": 35.45
+    }
+   ]
+  },
+  {
+   "id": "64356c83200cf6a321e67c33",
+   "codigo": "06848",
+   "nome": "TAMPA MOTOROLA G4/G4 PLUS XT1626/XT1644 AZUL",
+   "custo": 15,
+   "precoAntes": 49.9,
+   "antes": [
+    {
+     "id": "97511080-647c-4f86-a059-36397346adba",
+     "tabela": "CUSTO",
+     "preco": 15
+    },
+    {
+     "id": "b316450e-b6c5-5bad-8da1-1b1d8539bc0a",
+     "tabela": "ATACADO1",
+     "preco": 21
+    },
+    {
+     "id": "f523df77-1e40-5b69-8b80-36c2f0eeb969",
+     "tabela": "VAREJO",
+     "preco": 49.9
+    },
+    {
+     "id": "fd10adba-1ec2-59c0-8aae-0c09f0f46a14",
+     "tabela": "ATACADO2",
+     "preco": 36
+    }
+   ]
+  },
+  {
+   "id": "64a419d7df3aad7ac38bba3d",
+   "codigo": "07106",
+   "nome": "TAMPA SAMSUNG J2 CORE J260 ROSE GOLD",
+   "custo": 15,
+   "precoAntes": 59.9,
+   "antes": [
+    {
+     "id": "58ad70c5-3199-533b-8690-baf9327a4556",
+     "tabela": "VAREJO",
+     "preco": 59.9
+    },
+    {
+     "id": "6085da47-adf7-5ef8-846b-37e0ff577f05",
+     "tabela": "ATACADO2",
+     "preco": 41
+    },
+    {
+     "id": "96870872-b7b1-4a8e-b50f-623598ba2b59",
+     "tabela": "CUSTO",
+     "preco": 15
+    },
+    {
+     "id": "bf32bf09-2a6c-55d5-83d4-09a1fe8df157",
+     "tabela": "ATACADO1",
+     "preco": 26
+    }
+   ]
+  },
+  {
+   "id": "66a2b0ffd262beab6e45c10e",
+   "codigo": "06765",
+   "nome": "TAMPA MOTOROLA E22 XT2239 BRANCA",
+   "custo": 7.5,
+   "precoAntes": 49.9,
+   "antes": [
+    {
+     "id": "11db8ae2-9e23-5e9d-8541-4198e7606dc8",
+     "tabela": "ATACADO1",
+     "preco": 31
+    },
+    {
+     "id": "9bea6e20-6f7e-585d-84c5-0cc2e21b6abf",
+     "tabela": "VAREJO",
+     "preco": 49.9
+    },
+    {
+     "id": "aec35f53-512b-41e2-8541-149f8b92e792",
+     "tabela": "CUSTO",
+     "preco": 7.5
+    },
+    {
+     "id": "ffacbacb-d037-5e8b-8a0c-40d951d9f708",
+     "tabela": "ATACADO2",
+     "preco": 46
+    }
+   ]
+  },
+  {
+   "id": "697b654116697af07f57f715",
+   "codigo": "11716",
+   "nome": "TAMPA MOTOROLA G13 CINZA",
+   "custo": 7.5,
+   "precoAntes": 39.9,
+   "antes": [
+    {
+     "id": "4b99a331-f290-5b77-8c7a-188f3a2c3f71",
+     "tabela": "ATACADO2",
+     "preco": 35
+    },
+    {
+     "id": "ae7b971e-986d-4214-901a-aae20edeaf0e",
+     "tabela": "CUSTO",
+     "preco": 7.5
+    },
+    {
+     "id": "bbfdff6a-c3a4-5f68-877e-76a8ec909462",
+     "tabela": "VAREJO",
+     "preco": 39.9
+    },
+    {
+     "id": "de4b9168-e195-54ba-84a4-677dcb8e2c59",
+     "tabela": "ATACADO1",
+     "preco": 20
+    }
+   ]
+  },
+  {
+   "id": "6a6a21be0122d6e1171ddf4e",
+   "codigo": "12353",
+   "nome": "TAMPA MOTOROLA G22 XT2231 ROSA CLARO",
+   "custo": 15,
+   "precoAntes": 54.9,
+   "antes": [
+    {
+     "id": "3ad08311-18a9-4753-ac9f-74d78c787bc3",
+     "tabela": "CUSTO",
+     "preco": 15
+    },
+    {
+     "id": "5b843929-da90-5ab8-8bd9-578e7100c344",
+     "tabela": "ATACADO2",
+     "preco": 45
+    },
+    {
+     "id": "873a93ee-ed24-568c-81fd-35156c4c6afd",
+     "tabela": "VAREJO",
+     "preco": 54.9
+    },
+    {
+     "id": "e204fd6a-93c2-57b9-805f-da879cbef647",
+     "tabela": "ATACADO1",
+     "preco": 45
+    }
+   ]
+  },
+  {
+   "id": "63dec6be59a9c82738d5cd64",
+   "codigo": "07126",
+   "nome": "TAMPA SAMSUNG J5 J500 BRANCA",
+   "custo": 4.87,
+   "precoAntes": 39.9,
+   "antes": [
+    {
+     "id": "3bb6343b-be3b-5e59-8283-fd095a12edb0",
+     "tabela": "ATACADO1",
+     "preco": 11
+    },
+    {
+     "id": "7c17554f-dfc9-4ffb-badd-362193c8b279",
+     "tabela": "CUSTO",
+     "preco": 4.87
+    },
+    {
+     "id": "7cba8c29-b903-5e5d-8c31-b309875b028c",
+     "tabela": "ATACADO2",
+     "preco": 26
+    },
+    {
+     "id": "8f742b00-686b-5b57-8c9d-8c09ee428b6f",
+     "tabela": "VAREJO",
+     "preco": 39.9
+    }
+   ]
+  },
+  {
+   "id": "63dec6be59a9c82738d5cd7e",
+   "codigo": "07139",
+   "nome": "TAMPA SAMSUNG J7 J700/J7 NEO J701 PRETA",
+   "custo": 7.17,
+   "precoAntes": 34.9,
+   "antes": [
+    {
+     "id": "41cfc76b-5447-5858-8fa3-038e0cbfdb7c",
+     "tabela": "VAREJO",
+     "preco": 34.9
+    },
+    {
+     "id": "6ccb135b-f7b5-5bfc-8ea6-10640e3dbf64",
+     "tabela": "ATACADO2",
+     "preco": 27.95
+    },
+    {
+     "id": "76b37d0f-c155-58b8-8586-3fd901c24d6b",
+     "tabela": "ATACADO1",
+     "preco": 21
+    },
+    {
+     "id": "f6dc0718-ca81-4369-8fa5-42747e829e63",
+     "tabela": "CUSTO",
+     "preco": 7.17
+    }
+   ]
+  },
+  {
+   "id": "63dec6be59a9c82738d5cd62",
+   "codigo": "07124",
+   "nome": "TAMPA SAMSUNG J4 PLUS J415 PRETA",
+   "custo": 14.22,
+   "precoAntes": 39.9,
+   "antes": [
+    {
+     "id": "4e5d8de3-b774-522c-8c42-c5d709c05482",
+     "tabela": "ATACADO1",
+     "preco": 26
+    },
+    {
+     "id": "711cae4f-a841-5baf-811b-3dbea36267c6",
+     "tabela": "ATACADO2",
+     "preco": 32.95
+    },
+    {
+     "id": "c2510dbc-9b08-4199-bbb8-bc9453bc42f2",
+     "tabela": "CUSTO",
+     "preco": 14.22
+    },
+    {
+     "id": "f8e5b392-78fa-535b-8016-ebd1b71672d9",
+     "tabela": "VAREJO",
+     "preco": 39.9
+    }
+   ]
+  },
+  {
+   "id": "63dec6bd59a9c82738d5cb4a",
+   "codigo": "06691",
+   "nome": "TAMPA IPHONE 8 PLUS VERMELHA",
+   "custo": 6.75,
+   "precoAntes": 34.9,
+   "antes": [
+    {
+     "id": "25db46c9-15b1-5c90-81e1-82500dd06832",
+     "tabela": "ATACADO2",
+     "preco": 32.95
+    },
+    {
+     "id": "7e6e2520-0640-4f9e-b66f-afdd0056575f",
+     "tabela": "CUSTO",
+     "preco": 6.75
+    },
+    {
+     "id": "998d98fc-0786-5171-8161-75f853f8b665",
+     "tabela": "ATACADO1",
+     "preco": 31
+    },
+    {
+     "id": "a9f8cb42-90ee-5643-87f8-9a1fd147775b",
+     "tabela": "VAREJO",
+     "preco": 34.9
+    }
+   ]
+  },
+  {
+   "id": "64356ce13e6a6e048d88033a",
+   "codigo": "06833",
+   "nome": "TAMPA MOTOROLA G3 XT1543 AMARELA",
+   "custo": 12,
+   "precoAntes": 49.9,
+   "antes": [
+    {
+     "id": "2efb78ce-ad56-573f-8626-3f23e6ffeb67",
+     "tabela": "VAREJO",
+     "preco": 49.9
+    },
+    {
+     "id": "e8195806-197b-53d3-8454-da5eb9151fb5",
+     "tabela": "ATACADO1",
+     "preco": 16
+    },
+    {
+     "id": "ed09f4e4-fb1f-5242-8ce6-34f1fbec9e48",
+     "tabela": "ATACADO2",
+     "preco": 31
+    },
+    {
+     "id": "f14323e1-8ef3-4e09-a299-065582586dff",
+     "tabela": "CUSTO",
+     "preco": 12
+    }
+   ]
+  },
+  {
+   "id": "643721e27301b79807289bc2",
+   "codigo": "06837",
+   "nome": "TAMPA MOTOROLA G3 XT1543 VERDE AGUA",
+   "custo": 12,
+   "precoAntes": 34.9,
+   "antes": [
+    {
+     "id": "15b0b073-ba6f-594b-8b80-70800c13e64a",
+     "tabela": "ATACADO2",
+     "preco": 31
+    },
+    {
+     "id": "27156c88-a4eb-5ca5-882b-5a6047ea51de",
+     "tabela": "VAREJO",
+     "preco": 34.9
+    },
+    {
+     "id": "6cbcd09d-8ced-5736-89a0-fc36e7744ba4",
+     "tabela": "ATACADO1",
+     "preco": 16
+    },
+    {
+     "id": "a6081194-dca4-4eea-988e-8ece4406353b",
+     "tabela": "CUSTO",
+     "preco": 12
+    }
+   ]
+  },
+  {
+   "id": "697b654e1110a022d04db576",
+   "codigo": "11717",
+   "nome": "TAMPA MOTOROLA G13 ROXO",
+   "custo": 6,
+   "precoAntes": 39.9,
+   "antes": [
+    {
+     "id": "84f60b5b-cd26-42af-b8d8-f7fca90bea0b",
+     "tabela": "CUSTO",
+     "preco": 6
+    },
+    {
+     "id": "a578cf12-9a3b-5cfd-84f7-f5020fe1bad4",
+     "tabela": "VAREJO",
+     "preco": 39.9
+    },
+    {
+     "id": "ac698721-c937-5c08-85e1-aa1079524462",
+     "tabela": "ATACADO1",
+     "preco": 20
+    },
+    {
+     "id": "dbcd944f-a22e-51ae-8fd2-c76f8268110a",
+     "tabela": "ATACADO2",
+     "preco": 35
+    }
+   ]
+  },
+  {
+   "id": "63dec6be59a9c82738d5cd3c",
+   "codigo": "07096",
+   "nome": "TAMPA SAMSUNG GRAN PRIME G530 PRETA",
+   "custo": 9.25,
+   "precoAntes": 39.9,
+   "antes": [
+    {
+     "id": "6a69fc7f-7f7d-57de-85c7-05bb8ebfed3f",
+     "tabela": "ATACADO1",
+     "preco": 14
+    },
+    {
+     "id": "852bae45-d0ba-530c-80b2-8402bba49854",
+     "tabela": "ATACADO2",
+     "preco": 29
+    },
+    {
+     "id": "a2e2854f-b58a-54e1-885e-d1c8eba34e46",
+     "tabela": "VAREJO",
+     "preco": 39.9
+    },
+    {
+     "id": "b641f53b-17af-445a-b196-611f91501f5b",
+     "tabela": "CUSTO",
+     "preco": 9.25
+    }
+   ]
+  },
+  {
+   "id": "63dec6be59a9c82738d5cd56",
+   "codigo": "07116",
+   "nome": "TAMPA SAMSUNG J3 J320 PRETA",
+   "custo": 9,
+   "precoAntes": 39,
+   "antes": [
+    {
+     "id": "3a0b7238-e953-5219-8cf1-60a146267a9b",
+     "tabela": "ATACADO1",
+     "preco": 11
+    },
+    {
+     "id": "3fd29305-bc00-4d52-90e4-e9c0668192c2",
+     "tabela": "CUSTO",
+     "preco": 9
+    },
+    {
+     "id": "bff70522-6dec-5f18-8a10-e7acaf033a72",
+     "tabela": "ATACADO2",
+     "preco": 26
+    },
+    {
+     "id": "debae2a6-0523-5eef-822c-82d043b50506",
+     "tabela": "VAREJO",
+     "preco": 39
+    }
+   ]
+  },
+  {
+   "id": "63dec6be59a9c82738d5cd48",
+   "codigo": "07109",
+   "nome": "TAMPA SAMSUNG J2 PRIME G532 BRANCA",
+   "custo": 5.88,
+   "precoAntes": 39.9,
+   "antes": [
+    {
+     "id": "2b3e7368-c613-4b4c-bd22-d7677a336f2d",
+     "tabela": "CUSTO",
+     "preco": 5.88
+    },
+    {
+     "id": "5325b28d-cc2e-5dc5-8921-89db5bf45807",
+     "tabela": "VAREJO",
+     "preco": 39.9
+    },
+    {
+     "id": "945d2f18-a87e-575d-8f42-d6d68bf3b82e",
+     "tabela": "ATACADO2",
+     "preco": 26
+    },
+    {
+     "id": "a718c131-e27e-5371-87e9-dd122bde7046",
+     "tabela": "ATACADO1",
+     "preco": 11
+    }
+   ]
+  },
+  {
+   "id": "63dec6be59a9c82738d5cbe6",
+   "codigo": "06836",
+   "nome": "TAMPA MOTOROLA G3 XT1543 PRETA",
+   "custo": 5,
+   "precoAntes": 34.9,
+   "antes": [
+    {
+     "id": "07ca20e2-e73e-402d-a35b-5d9311f9199a",
+     "tabela": "CUSTO",
+     "preco": 5
+    },
+    {
+     "id": "3ff596d1-c421-5af2-8525-53b54d25dcc9",
+     "tabela": "ATACADO2",
+     "preco": 31
+    },
+    {
+     "id": "7ee86d54-fa0d-5748-8fc6-2c51d8726b90",
+     "tabela": "VAREJO",
+     "preco": 34.9
+    },
+    {
+     "id": "c48e3b64-ea59-5fb5-87a8-02f63f27e34c",
+     "tabela": "ATACADO1",
+     "preco": 16
+    }
+   ]
+  },
+  {
+   "id": "65a7d29a4a7e7fba70ba1674",
+   "codigo": "07108",
+   "nome": "TAMPA SAMSUNG J2 J200 PRETA",
+   "custo": 5,
+   "precoAntes": 39.9,
+   "antes": [
+    {
+     "id": "012d6c90-3ba8-557d-8ad8-d9f2193af324",
+     "tabela": "VAREJO",
+     "preco": 39.9
+    },
+    {
+     "id": "09e8ee9d-c394-43e6-a137-0b1c1428ad1f",
+     "tabela": "CUSTO",
+     "preco": 5
+    },
+    {
+     "id": "569e53a2-b412-5791-8ce4-387a4b3fca70",
+     "tabela": "ATACADO2",
+     "preco": 32.95
+    },
+    {
+     "id": "ad4929fa-902e-5e43-819e-6b3704076fc9",
+     "tabela": "ATACADO1",
+     "preco": 26
+    }
+   ]
+  },
+  {
+   "id": "63dec6be59a9c82738d5cd4a",
+   "codigo": "07110",
+   "nome": "TAMPA SAMSUNG J2 PRIME G532 DOURADA",
+   "custo": 4.34,
+   "precoAntes": 39.9,
+   "antes": [
+    {
+     "id": "1bc743cb-5bab-55e8-894c-d0c4aa9b9892",
+     "tabela": "VAREJO",
+     "preco": 39.9
+    },
+    {
+     "id": "54b37608-bf4c-550e-84c1-6847bdda23a1",
+     "tabela": "ATACADO1",
+     "preco": 11
+    },
+    {
+     "id": "6d82153c-cdca-5868-8c60-eba2c5b9fea0",
+     "tabela": "ATACADO2",
+     "preco": 26
+    },
+    {
+     "id": "7b1c4abf-4b00-4d3a-8ee5-217facd6b329",
+     "tabela": "CUSTO",
+     "preco": 4.34
+    }
+   ]
+  },
+  {
+   "id": "63dec6be59a9c82738d5cd4e",
+   "codigo": "07112",
+   "nome": "TAMPA SAMSUNG J2 PRIME G532 PRETA",
+   "custo": 3.5,
+   "precoAntes": 39.9,
+   "antes": [
+    {
+     "id": "1b24dc33-719f-5785-8b2a-fe299f214410",
+     "tabela": "ATACADO2",
+     "preco": 26
+    },
+    {
+     "id": "2145e8e9-7cdd-5195-8b86-f1639ed46aed",
+     "tabela": "VAREJO",
+     "preco": 39.9
+    },
+    {
+     "id": "26ad2089-cc0c-48a1-af4c-4c9f06d9fb30",
+     "tabela": "CUSTO",
+     "preco": 3.5
+    },
+    {
+     "id": "71776b67-41ca-5d5e-8298-2869d9c2403b",
+     "tabela": "ATACADO1",
+     "preco": 11
+    }
+   ]
+  }
+ ],
+ "DESFAZER": "repor itens_tabela_preco.preco e produtos.preco de \"antes\" e apagar as explicações criadas agora"
+}
