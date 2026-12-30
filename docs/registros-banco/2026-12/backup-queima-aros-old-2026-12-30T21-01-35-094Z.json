@@ -1,0 +1,442 @@
+{
+ "feitoEm": "2026-12-30T21:01:35.094Z",
+ "pedido": "Queima de estoque a valor de custo no bloco dos aros, molduras, chassis e NFC de aparelho antigo",
+ "lote": [
+  {
+   "id": "65fec5313b22dd9e774f8b5a",
+   "codigo": "00421",
+   "nome": "ARO MOLDURA MOTOROLA G41 XT2167 CHAMPAGNE",
+   "custo": 40,
+   "precoAntes": 114,
+   "antes": [
+    {
+     "id": "83b17435-a807-5a71-848e-48c2fe6e80f5",
+     "tabela": "ATACADO1",
+     "preco": 61
+    },
+    {
+     "id": "e8b2fb7a-c1fc-46b9-a8e8-6524bcef7ce9",
+     "tabela": "CUSTO",
+     "preco": 40
+    },
+    {
+     "id": "ea0c8ea1-8a1c-57ee-8dbe-6bf8df821c75",
+     "tabela": "VAREJO",
+     "preco": 114
+    },
+    {
+     "id": "f91ff59f-fba0-58b6-855d-75b359c59f72",
+     "tabela": "ATACADO2",
+     "preco": 76
+    }
+   ]
+  },
+  {
+   "id": "6435652f0e4e4b8ae002eaad",
+   "codigo": "00467",
+   "nome": "ARO MOLDURA SAMSUNG J7 METAL J710 PRATA",
+   "custo": 30,
+   "precoAntes": 84,
+   "antes": [
+    {
+     "id": "16a8d0eb-ec6d-4cde-ac6f-dcd466e4cc32",
+     "tabela": "CUSTO",
+     "preco": 30
+    },
+    {
+     "id": "2b94ae57-939f-57ba-84c5-b8734ca8156e",
+     "tabela": "ATACADO1",
+     "preco": 41
+    },
+    {
+     "id": "6d6eb9d9-f0ac-5920-8f78-da7a5e004806",
+     "tabela": "VAREJO",
+     "preco": 84
+    },
+    {
+     "id": "c9690eb4-39a5-5c82-89bc-e8c0a4a756cd",
+     "tabela": "ATACADO2",
+     "preco": 56
+    }
+   ]
+  },
+  {
+   "id": "6470e1abbc504626ab1125ba",
+   "codigo": "00358",
+   "nome": "ARO CHASSI MOTOROLA G7 PLUS XT1965 VERMELHO",
+   "custo": 30,
+   "precoAntes": 84,
+   "antes": [
+    {
+     "id": "18baddf9-2924-40e1-b688-232f6bf37be6",
+     "tabela": "CUSTO",
+     "preco": 30
+    },
+    {
+     "id": "30a094be-c6fb-5beb-8337-f56eb2c07873",
+     "tabela": "ATACADO1",
+     "preco": 41
+    },
+    {
+     "id": "7c8f5207-8b93-5be9-8f29-391024eefd47",
+     "tabela": "VAREJO",
+     "preco": 84
+    },
+    {
+     "id": "f914edaf-3e79-5cae-8c0e-1c24a8eaf25d",
+     "tabela": "ATACADO2",
+     "preco": 56
+    }
+   ]
+  },
+  {
+   "id": "65a2d143462d0f2dc0eec4cb",
+   "codigo": "00359",
+   "nome": "ARO CHASSI MOTOROLA G7 POWER",
+   "custo": 26.5,
+   "precoAntes": 84,
+   "antes": [
+    {
+     "id": "023dfc76-6ddc-5925-8c08-ce3cab45ffe8",
+     "tabela": "ATACADO2",
+     "preco": 56
+    },
+    {
+     "id": "2e6c7f33-ca99-54fa-88d9-f020487490d5",
+     "tabela": "VAREJO",
+     "preco": 84
+    },
+    {
+     "id": "5b244773-5b47-474a-af48-8ef2dd075de7",
+     "tabela": "CUSTO",
+     "preco": 26.5
+    },
+    {
+     "id": "77215636-d47a-5734-8ee5-259b27f3a753",
+     "tabela": "ATACADO1",
+     "preco": 41
+    }
+   ]
+  },
+  {
+   "id": "64296ee4a314d53669ac88bd",
+   "codigo": "00356",
+   "nome": "ARO CHASSI MOTOROLA G7 PLAY PRETO XT1952",
+   "custo": 21.05,
+   "precoAntes": 84,
+   "antes": [
+    {
+     "id": "03242566-1777-538b-84a7-65644da98385",
+     "tabela": "VAREJO",
+     "preco": 84
+    },
+    {
+     "id": "a0b342c0-81d1-43e6-bdf5-181da866e24c",
+     "tabela": "CUSTO",
+     "preco": 21.05
+    },
+    {
+     "id": "b51fe822-1ce1-53ef-8caf-05a01097e779",
+     "tabela": "ATACADO2",
+     "preco": 56
+    },
+    {
+     "id": "d01626dd-4469-55d8-87b9-ea809adc6d64",
+     "tabela": "ATACADO1",
+     "preco": 41
+    }
+   ]
+  },
+  {
+   "id": "6435bb6ed4261886bbad1c76",
+   "codigo": "00353",
+   "nome": "ARO CHASSI MOTOROLA G6 XT1925 PRATA",
+   "custo": 20,
+   "precoAntes": 84,
+   "antes": [
+    {
+     "id": "8f7f6968-db63-4dfa-a805-55c279e23faa",
+     "tabela": "CUSTO",
+     "preco": 20
+    },
+    {
+     "id": "9109ba67-251a-5bc6-8d88-a2f6ce6a6dcf",
+     "tabela": "ATACADO2",
+     "preco": 56
+    },
+    {
+     "id": "bc8d45db-3a75-529e-81b0-15ee0ebd842f",
+     "tabela": "ATACADO1",
+     "preco": 41
+    },
+    {
+     "id": "f2e019a7-c01c-5c61-8817-003b7169c324",
+     "tabela": "VAREJO",
+     "preco": 84
+    }
+   ]
+  },
+  {
+   "id": "643720f23b3dbe9743fa8c5d",
+   "codigo": "00352",
+   "nome": "ARO CHASSI MOTOROLA G6 XT1925 AZUL ESCURO",
+   "custo": 20,
+   "precoAntes": 84,
+   "antes": [
+    {
+     "id": "7844cafa-fb00-43e7-9cad-ef6752d31cd4",
+     "tabela": "CUSTO",
+     "preco": 20
+    },
+    {
+     "id": "a7e6867f-bf45-5a18-8147-bf2d3952b42b",
+     "tabela": "ATACADO2",
+     "preco": 56
+    },
+    {
+     "id": "b04ee65f-7045-516b-8206-853484e09f89",
+     "tabela": "ATACADO1",
+     "preco": 41
+    },
+    {
+     "id": "cc8fd855-7cd2-524e-8384-928dc4044981",
+     "tabela": "VAREJO",
+     "preco": 84
+    }
+   ]
+  },
+  {
+   "id": "64d78d58c5285cd7ae5c056e",
+   "codigo": "00393",
+   "nome": "ARO CHASSI SAMSUNG J5 METAL J510 DOURADO",
+   "custo": 20,
+   "precoAntes": 77,
+   "antes": [
+    {
+     "id": "1ee68813-c11b-500c-8974-816f2d74d454",
+     "tabela": "VAREJO",
+     "preco": 77
+    },
+    {
+     "id": "4c1096b1-d241-56ac-8534-ba0dad1fa6d0",
+     "tabela": "ATACADO1",
+     "preco": 36
+    },
+    {
+     "id": "5f65a040-48b0-5e97-89a1-a7a920293b77",
+     "tabela": "ATACADO2",
+     "preco": 51
+    },
+    {
+     "id": "e0a7643b-4c16-481e-a892-5f877b7f438f",
+     "tabela": "CUSTO",
+     "preco": 20
+    }
+   ]
+  },
+  {
+   "id": "643572c4b85dbc9591a1a42b",
+   "codigo": "00460",
+   "nome": "ARO MOLDURA SAMSUNG J2 PRIME G532 PRATA",
+   "custo": 15,
+   "precoAntes": 62,
+   "antes": [
+    {
+     "id": "16d7c2e2-2891-59d7-87fb-a970a53470e9",
+     "tabela": "ATACADO1",
+     "preco": 26
+    },
+    {
+     "id": "802b39a5-5db6-4d47-b429-bad6013b58f9",
+     "tabela": "CUSTO",
+     "preco": 15
+    },
+    {
+     "id": "a54b52f2-83a8-5cc9-83a4-c6370a43f0a9",
+     "tabela": "ATACADO2",
+     "preco": 41
+    },
+    {
+     "id": "e64cf5b7-f397-592f-80b5-dfb649a148c8",
+     "tabela": "VAREJO",
+     "preco": 62
+    }
+   ]
+  },
+  {
+   "id": "64356810d0072ac0076c9a50",
+   "codigo": "00404",
+   "nome": "ARO INTERNO CARCAÇA MOTOROLA G2 XT1069",
+   "custo": 10,
+   "precoAntes": 10,
+   "antes": [
+    {
+     "id": "5f10e371-3652-574b-870f-4341d5ae92c9",
+     "tabela": "ATACADO1",
+     "preco": 10
+    },
+    {
+     "id": "baf518e9-840c-4931-8d94-e393d4d288be",
+     "tabela": "CUSTO",
+     "preco": 10
+    },
+    {
+     "id": "dc3f6dfa-1e91-596e-8765-8526cea535e0",
+     "tabela": "VAREJO",
+     "preco": 10
+    },
+    {
+     "id": "e48aa4fb-ac86-5cbc-88c1-98f508cdd9e5",
+     "tabela": "ATACADO2",
+     "preco": 10
+    }
+   ]
+  },
+  {
+   "id": "651433dbcd1b28d2c4734933",
+   "codigo": "00459",
+   "nome": "ARO MOLDURA SAMSUNG GRAN PRIME G530 COM BOTOES EXTERNOS",
+   "custo": 10,
+   "precoAntes": 42,
+   "antes": [
+    {
+     "id": "0e91f8bd-692a-55b5-8e60-4b5f32aac146",
+     "tabela": "VAREJO",
+     "preco": 42
+    },
+    {
+     "id": "615c771a-50fc-5053-80e6-6313e26368fd",
+     "tabela": "ATACADO1",
+     "preco": 13
+    },
+    {
+     "id": "86adda2a-bd68-596e-83c2-49034b3d97fa",
+     "tabela": "ATACADO2",
+     "preco": 28
+    },
+    {
+     "id": "8ef3ad4f-5d82-4627-8c88-d2145516ec04",
+     "tabela": "CUSTO",
+     "preco": 10
+    }
+   ]
+  },
+  {
+   "id": "64296f0aa314d53669ac88df",
+   "codigo": "00416",
+   "nome": "ARO MOLDURA MOTOROLA E2 BRANCO",
+   "custo": 9.5,
+   "precoAntes": 54,
+   "antes": [
+    {
+     "id": "29048203-00d8-4d12-ae85-51533dd588d9",
+     "tabela": "CUSTO",
+     "preco": 9.5
+    },
+    {
+     "id": "4084d76f-b346-5d0f-8369-ca94718df22d",
+     "tabela": "ATACADO2",
+     "preco": 36
+    },
+    {
+     "id": "8bb274a4-378e-5953-86e1-b8c11920d821",
+     "tabela": "ATACADO1",
+     "preco": 21
+    },
+    {
+     "id": "a4299c8c-61a9-529b-8136-60be3300e4aa",
+     "tabela": "VAREJO",
+     "preco": 54
+    }
+   ]
+  },
+  {
+   "id": "64355e53ac44302280cacbdb",
+   "codigo": "05706",
+   "nome": "NFC SAMSUNG J6 J600",
+   "custo": 8,
+   "precoAntes": 54,
+   "antes": [
+    {
+     "id": "1645d49a-e601-5448-8d6e-45e74cad91b3",
+     "tabela": "VAREJO",
+     "preco": 54
+    },
+    {
+     "id": "2665565f-69c0-5edc-8f2a-26c9180488f5",
+     "tabela": "ATACADO1",
+     "preco": 21
+    },
+    {
+     "id": "462e1aad-4490-4fa4-87e4-13f30486f19c",
+     "tabela": "CUSTO",
+     "preco": 8
+    },
+    {
+     "id": "74035ccb-6011-5041-8de4-d20c1a8b1804",
+     "tabela": "ATACADO2",
+     "preco": 36
+    }
+   ]
+  },
+  {
+   "id": "6568a9816c79c7ad45ec9a23",
+   "codigo": "00345",
+   "nome": "ARO CHASSI MOTOROLA G20 XT2128-1",
+   "custo": 0.01,
+   "precoAntes": 69,
+   "antes": [
+    {
+     "id": "872568c4-55d6-4390-aec5-249eaa77e5bb",
+     "tabela": "CUSTO",
+     "preco": 0.01
+    },
+    {
+     "id": "a8edf51a-8cd1-5223-85b3-bd0142f673fc",
+     "tabela": "ATACADO2",
+     "preco": 46
+    },
+    {
+     "id": "c60a19ed-9e68-554b-897c-9c8ca10d0463",
+     "tabela": "VAREJO",
+     "preco": 69
+    },
+    {
+     "id": "e7b99cfe-0580-518e-8e06-5cd49f6b3940",
+     "tabela": "ATACADO1",
+     "preco": 31
+    }
+   ]
+  },
+  {
+   "id": "6568ac35ed53aecb9db3a0de",
+   "codigo": "00344",
+   "nome": "ARO CHASSI MOTOROLA G2 XT1068",
+   "custo": 0.01,
+   "precoAntes": 39,
+   "antes": [
+    {
+     "id": "1a6918e1-4fdd-5207-8e9b-a7f1f8c9c77d",
+     "tabela": "ATACADO2",
+     "preco": 26
+    },
+    {
+     "id": "aa748fc2-595e-5789-8f64-f95527defdbd",
+     "tabela": "ATACADO1",
+     "preco": 11
+    },
+    {
+     "id": "ba768e2a-7751-4821-bd7b-8c5348375bce",
+     "tabela": "CUSTO",
+     "preco": 0.01
+    },
+    {
+     "id": "cef901c4-88b0-5aaa-8eac-68ca96efc6b5",
+     "tabela": "VAREJO",
+     "preco": 39
+    }
+   ]
+  }
+ ],
+ "DESFAZER": "repor itens_tabela_preco.preco e produtos.preco de \"antes\" e apagar as explicações criadas agora"
+}
