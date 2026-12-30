@@ -1,0 +1,12 @@
+{
+ "pedido": "Carcaça 8 PLUS ROSA sem estoque: nao deu para apagar (tem 1 venda no historico), foi desativada",
+ "produto": {
+  "id": "63dec6bd59a9c82738d5caf0",
+  "codigo": "01951",
+  "nome": "CARCAÇA IPHONE 8 PLUS ROSA",
+  "ativo_antes": true,
+  "preco": 339,
+  "custo": 106.81
+ },
+ "DESFAZER": "update produtos set ativo = true where id = 63dec6bd59a9c82738d5caf0"
+}
