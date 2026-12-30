@@ -75,11 +75,15 @@ const montarAba = (nome, lista) => {
   ws.autoFilter = { from: 'A1', to: 'L1' }
 }
 
+const CATS_DO_GRUPO = ['FRONTAL', 'BATERIA', 'TOUCH', 'LCD']
+const ehDoGrupo = (x) => CATS_DO_GRUPO.includes(String(x.categoria).toUpperCase()) || String(x.nome).toUpperCase().includes('CONECTOR')
 const iguaisAtacado = linhas.filter((x) => x.semDegrauAtacado)
 const iguaisVarejo = linhas.filter((x) => x.semDegrauVarejo)
 const tresIguais = linhas.filter((x) => x.tresIguais)
+const doGrupo = linhas.filter(ehDoGrupo)
 montarAba('1 - Tabela 1 = Tabela 2', iguaisAtacado)
 montarAba('2 - Tabela 2 = Varejo', iguaisVarejo)
+montarAba('3 - Telas frontais baterias', doGrupo)
 montarAba('Tudo junto', linhas)
 
 const resumo = wb.addWorksheet('Resumo')
@@ -91,6 +95,7 @@ resumo.getRow(3).font = { bold: true }
 resumo.addRow(['Tabela 1 igual à tabela 2 (sem degrau de atacado)', iguaisAtacado.length, iguaisAtacado.filter((x) => x.estoque > 0).length])
 resumo.addRow(['Tabela 2 igual ao varejo (loja e balcão no mesmo preço)', iguaisVarejo.length, iguaisVarejo.filter((x) => x.estoque > 0).length])
 resumo.addRow(['Os três no mesmo valor', tresIguais.length, tresIguais.filter((x) => x.estoque > 0).length])
+resumo.addRow(['Só telas, frontais, baterias e conectores (aba 3)', doGrupo.length, doGrupo.filter((x) => x.estoque > 0).length])
 resumo.addRow([])
 resumo.addRow(['De onde veio', 'Importação do SIGE em setembro/2026: o mesmo preço foi copiado para as três tabelas'])
 resumo.addRow(['Por que não apareceu antes', 'A régua da escada acusa tabela 2 ABAIXO da tabela 1; quando os valores são iguais ela não acusa'])
@@ -103,7 +108,7 @@ const arquivo = 'docs/registros/2026-12/entrada/escada-degrau-zerado-30-12.xlsx'
 await wb.xlsx.writeFile(arquivo)
 console.log('planilha gravada:', arquivo)
 console.log(`tabela 1 = tabela 2: ${iguaisAtacado.length} | tabela 2 = varejo: ${iguaisVarejo.length} | os três iguais: ${tresIguais.length}`)
-console.log('\nas 30 mais caras (tabela 1 = tabela 2):')
-for (const x of iguaisAtacado.slice(0, 30)) {
-  console.log(`  ${x.codigo.padEnd(6)} ${x.nome.slice(0, 52).padEnd(52)} ${x.categoria.slice(0, 12).padEnd(12)} custo ${x.custo.toFixed(2).padStart(8)} | T1 ${x.a1.toFixed(2).padStart(8)} | T2 ${x.a2.toFixed(2).padStart(8)} | varejo ${x.v.toFixed(2).padStart(8)} | est ${x.estoque}`)
+console.log(`\nsó telas, frontais, baterias e conectores: ${doGrupo.length} (de cima pra baixo pela tabela 1)`)
+for (const x of doGrupo) {
+  console.log(`  ${String(doGrupo.indexOf(x) + 1).padStart(2)}. ${x.codigo.padEnd(6)} ${x.nome.slice(0, 54).padEnd(54)} ${x.categoria.slice(0, 9).padEnd(9)} custo ${x.custo.toFixed(2).padStart(8)} | T1=T2 ${x.a1.toFixed(2).padStart(8)} | varejo ${x.v.toFixed(2).padStart(8)} | est ${x.estoque}${x.top20 ? ' | TOP20' : ''}`)
 }
