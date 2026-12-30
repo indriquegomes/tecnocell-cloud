@@ -1,0 +1,123 @@
+{
+ "feitoEm": "2026-12-30T19:59:15.322Z",
+ "pedido": "Carcaças encalhadas: preço de queima igual ao custo nas três tabelas, com explicação de queima de estoque",
+ "lote": [
+  {
+   "id": "69ef7b7a8f293484a79ad70d",
+   "codigo": "11950",
+   "nome": "CARCAÇA IPHONE 14 LILÁS *ORIGINAL RETIRADA*",
+   "custo": 110,
+   "precoAntes": 340,
+   "antes": [
+    {
+     "id": "42ba708c-2698-591d-8198-2a059c873a66",
+     "tabela": "VAREJO",
+     "preco": 340
+    },
+    {
+     "id": "8ee524aa-87d1-4041-9867-6187036c81ba",
+     "tabela": "CUSTO",
+     "preco": 110
+    },
+    {
+     "id": "b7414da7-59ab-5924-80d3-d667a2bcd157",
+     "tabela": "ATACADO1",
+     "preco": 210
+    },
+    {
+     "id": "6f900ef3-887f-53d6-8e86-f18259d8b459",
+     "tabela": "ATACADO2",
+     "preco": 235
+    }
+   ]
+  },
+  {
+   "id": "63dec6bd59a9c82738d5cada",
+   "codigo": "01939",
+   "nome": "CARCAÇA IPHONE 6S PRATA",
+   "custo": 45.01,
+   "precoAntes": 149,
+   "antes": [
+    {
+     "id": "a22553af-006d-51ca-8ae8-fa4f4ecdc5c9",
+     "tabela": "VAREJO",
+     "preco": 149
+    },
+    {
+     "id": "c469575d-763d-491c-9a11-ab035df5f344",
+     "tabela": "CUSTO",
+     "preco": 45.01
+    },
+    {
+     "id": "63ce635c-58b9-5ac2-8b0f-410a3690f550",
+     "tabela": "ATACADO1",
+     "preco": 86
+    },
+    {
+     "id": "49385821-3ba4-5815-8cc3-3c2f617b0659",
+     "tabela": "ATACADO2",
+     "preco": 101
+    }
+   ]
+  },
+  {
+   "id": "63dec6bd59a9c82738d5caee",
+   "codigo": "01950",
+   "nome": "CARCAÇA IPHONE 8 PLUS PRETA",
+   "custo": 109.33,
+   "precoAntes": 344,
+   "antes": [
+    {
+     "id": "80d9c2b9-ac74-542a-8ff6-34235462f0a7",
+     "tabela": "VAREJO",
+     "preco": 344
+    },
+    {
+     "id": "b2983db7-4aa2-40c6-b5cd-2dc958088f7e",
+     "tabela": "CUSTO",
+     "preco": 109.33
+    },
+    {
+     "id": "510d80ed-9ca9-54bd-8dc5-71996d2089cf",
+     "tabela": "ATACADO1",
+     "preco": 206
+    },
+    {
+     "id": "d5993d35-8174-513e-80be-8d5296dd973d",
+     "tabela": "ATACADO2",
+     "preco": 231
+    }
+   ]
+  },
+  {
+   "id": "63dec6bd59a9c82738d5caec",
+   "codigo": "01949",
+   "nome": "CARCAÇA IPHONE 8 PLUS BRANCA",
+   "custo": 110,
+   "precoAntes": 419,
+   "antes": [
+    {
+     "id": "57fffbae-49be-5674-8de0-ede03cc47c9d",
+     "tabela": "VAREJO",
+     "preco": 419
+    },
+    {
+     "id": "8dffc142-c4bc-4bcb-b773-247e25ca2d7d",
+     "tabela": "CUSTO",
+     "preco": 110
+    },
+    {
+     "id": "8e324d05-f704-53a1-8652-db7157e3b1a6",
+     "tabela": "ATACADO1",
+     "preco": 256
+    },
+    {
+     "id": "7503bdb7-c2b8-5317-8d7a-09fd69c2f169",
+     "tabela": "ATACADO2",
+     "preco": 281
+    }
+   ]
+  }
+ ],
+ "DESFAZER": "repor itens_tabela_preco.preco e produtos.preco de \"antes\" e apagar as linhas de precos_explicacoes criadas por este script (id em explicacaoId)"
+}
