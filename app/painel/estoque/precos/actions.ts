@@ -1,8 +1,8 @@
 'use server'
 
 import { createServiceClient, requirePermissao, podeAcao } from '@/lib/supabase/server'
-import { MOTIVOS_ESCADA } from '@/lib/escada-preco'
-import { exigirEscadaEmOrdem, registrarLiberacaoDaEscada } from '@/lib/escada-preco-trava'
+import { MOTIVOS_ESCADA, problemasDaEscada } from '@/lib/escada-preco'
+import { registrarLiberacaoDaEscada } from '@/lib/escada-preco-trava'
 import { salvarPrecosTabela } from '@/lib/precos-tabela'
 import { logAtividade } from '@/lib/log-atividade'
 import { revalidatePath } from 'next/cache'
@@ -64,16 +64,17 @@ export async function explicarPreco(formData: FormData) {
   redirect(voltar)
 }
 
-// EDIÇÃO RÁPIDA DO PREÇO na própria lista da escada: a estoquista corrige custo,
-// tabela 1, tabela 2 e varejo sem sair da tela, e a peça sai da lista na hora se a
-// escada voltar para o lugar.
+// EDIÇÃO RÁPIDA DO PREÇO na própria lista da escada: corrige custo, tabela 1,
+// tabela 2 e varejo sem sair da tela, e a peça sai da lista na hora.
 //
-// Passa pelo MESMO porteiro do cadastro (`exigirEscadaEmOrdem`): preço no custo,
-// abaixo dele ou fora da ordem não salva, a não ser com a senha de liberação do
-// dono. Quando trava, volta para a lista com a mensagem e o campo de senha aberto
-// só naquela linha (`?pendente=<id do produto>`).
+// SÓ O DONO (master) edita preço aqui — a tela é de correção de catálogo, não do
+// balcão. Por isso NÃO pede a senha de liberação: quem está fazendo é a própria
+// pessoa que a senha protege. Preço salvo que continua fora da escada fica
+// registrado como "liberado pelo dono" (o rastro de que foi o dono que mandou),
+// e a peça sai do aviso. Nas outras telas (cadastro de produto e tabela de preço)
+// a trava com senha continua valendo para todo mundo.
 export async function salvarPrecosDoProduto(formData: FormData) {
-  const usuario = await requirePermissao('produtos')
+  const usuario = await requirePermissao('master')
   const supabase = await createServiceClient()
 
   const produtoId = String(formData.get('produto_id') ?? '').trim()
@@ -105,11 +106,6 @@ export async function salvarPrecosDoProduto(formData: FormData) {
   const podeCusto = await podeAcao('produto_custo')
   const custo = podeCusto && custoInformado > 0 ? custoInformado : custoAntes
 
-  const trava = await exigirEscadaEmOrdem({ custo, atacado1, atacado2, varejo }, formData.get('senha_liberacao') as string | null, usuario)
-  if (!trava.ok) {
-    redirect(montar({ pendente: produtoId, msg: trava.mensagem }))
-  }
-
   const agora = new Date().toISOString()
   const { error } = await supabase.from('produtos').update({
     preco: varejo,                                  // preço de balcão = varejo (regra do cadastro)
@@ -125,7 +121,13 @@ export async function salvarPrecosDoProduto(formData: FormData) {
       produto_id: produtoId, de: custoAntes, para: custo, origem: 'escada de preço',
     }, usuario)
   }
-  if (trava.liberadoComSenha) await registrarLiberacaoDaEscada(supabase, produtoId, usuario)
+  // salvou fora da escada (preço de promoção, de queima, ou decisão dele): fica o
+  // rastro "liberado pelo dono" e a peça sai do aviso — sem isso ela voltaria.
+  const problemas = problemasDaEscada({ custo, atacado1, atacado2, varejo })
+  if (problemas.length > 0) {
+    await registrarLiberacaoDaEscada(supabase, produtoId, usuario)
+    await logAtividade('preco.escada_fora_do_dono', { produto_id: produtoId, problemas: problemas.map((p) => p.chave) }, usuario)
+  }
 
   revalidatePath('/painel/estoque/precos')
   revalidatePath('/painel/produtos')
