@@ -1,0 +1,43 @@
+{
+ "quando": "2026-12-30T20:56:51.026Z",
+ "motivo": "aviso de pagamento de advogado e de credito de celular no ultimo dia do mes (dia_mes 31)",
+ "criados": [
+  {
+   "id": "cd1e1ce9-5a12-4b87-8d7d-d21ce2136a92",
+   "titulo": "Monteverde & Miller Sociedade De Advogados",
+   "descricao": "Honorários do advogado — PIX — vence todo último dia do mês.",
+   "perfil_id": null,
+   "cargo_id": null,
+   "hora": "05:00:00",
+   "dias": [],
+   "ativo": true,
+   "criado_por": "53431729-852e-4a55-8168-e1241b756407",
+   "created_at": "2026-12-30T20:56:50.812906+00:00",
+   "updated_at": "2026-12-30T20:56:50.812906+00:00",
+   "tipo": "pagamento",
+   "valor": 810.5,
+   "chave_pix": null,
+   "dia_mes": 31,
+   "valor_auto": null
+  },
+  {
+   "id": "a8300c4d-3398-4e42-b838-3f7a73716ec7",
+   "titulo": "Crédito de celular — recargas",
+   "descricao": "Recarga dos celulares das duas lojas — PIX — todo último dia do mês. O valor varia: digite o total do mês ao marcar pago.",
+   "perfil_id": null,
+   "cargo_id": null,
+   "hora": "05:00:00",
+   "dias": [],
+   "ativo": true,
+   "criado_por": "53431729-852e-4a55-8168-e1241b756407",
+   "created_at": "2026-12-30T20:56:50.812906+00:00",
+   "updated_at": "2026-12-30T20:56:50.812906+00:00",
+   "tipo": "pagamento",
+   "valor": null,
+   "chave_pix": null,
+   "dia_mes": 31,
+   "valor_auto": null
+  }
+ ],
+ "DESFAZER": "delete from lembretes where id in ('cd1e1ce9-5a12-4b87-8d7d-d21ce2136a92','a8300c4d-3398-4e42-b838-3f7a73716ec7')"
+}

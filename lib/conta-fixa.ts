@@ -22,8 +22,15 @@ export function contaFixaDoTitulo(titulo: string): ContaFixa {
   const t = (titulo ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
   if (/aluguel/.test(t)) return { categoria: 'Aluguel', fixa: true }
   if (/energia|\bluz\b/.test(t)) return { categoria: 'Energia/Luz', fixa: true }
+  // Recarga de celular da loja entra em "Outras despesas", que é onde ela sempre foi
+  // lançada à mão; a regra de internet/telefone vem depois e pegaria o "celular" do
+  // título, mandando a recarga para uma categoria que nem existe no catálogo.
+  if (/recarga|credito de celular/.test(t)) return { categoria: 'Outras despesas', fixa: true }
   if (/internet|telefone|celular|wifi/.test(t)) return { categoria: 'Internet/Telefone', fixa: true }
   if (/contabil|contador/.test(t)) return { categoria: 'Contabilidade', fixa: true }
+  // Advogado é conta fixa da categoria Jurídico (honorários mensais). Sem esta linha
+  // o título do escritório caía no padrão do salário e o lançamento nascia em Salários.
+  if (/advog|honorari|juridic/.test(t)) return { categoria: 'Jurídico', fixa: true }
   if (/imposto|\bdas\b|simples|receita/.test(t)) return { categoria: 'Impostos', fixa: true }
   if (/tarifa/.test(t)) return { categoria: 'Tarifas bancárias', fixa: true }
   if (/pro.?labore/.test(t)) return { categoria: 'Pró-labore', fixa: true }

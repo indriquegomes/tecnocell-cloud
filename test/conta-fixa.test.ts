@@ -34,6 +34,18 @@ test('conta fixa usa o MÊS como competência, salário usa a semana', () => {
   assert.equal(competenciaDoPagamento('2026-12-30', false), 'semana de 30/12')
 })
 
+test('advogado e recarga de celular são conta fixa, cada um na sua categoria', () => {
+  const adv = contaFixaDoTitulo('Monteverde & Miller Sociedade De Advogados')
+  assert.equal(adv.fixa, true)
+  assert.equal(adv.categoria, 'Jurídico')
+  assert.equal(contaFixaDoTitulo('Honorários advogado').categoria, 'Jurídico')
+  // recarga saiu do "celular" de internet/telefone (categoria que não existe no catálogo)
+  const rec = contaFixaDoTitulo('Crédito de celular — recargas')
+  assert.equal(rec.fixa, true)
+  assert.equal(rec.categoria, 'Outras despesas')
+  assert.equal(contaFixaDoTitulo('Internet — Vivo Fibra').categoria, 'Internet/Telefone')
+})
+
 test('descrição do lançamento: conta fixa traz categoria, nome e mês', () => {
   const conta = contaFixaDoTitulo('Aluguel — loja Petrópolis')
   assert.equal(
