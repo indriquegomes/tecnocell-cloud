@@ -1,0 +1,381 @@
+{
+ "feitoEm": "2026-12-30T18:12:56.223Z",
+ "pedido": "Reativar o MOUSE COM FIO GAMER XTRIKE ME GM-314 WH e apagar por completo os produtos inativos que nunca foram usados",
+ "reativado": {
+  "id": "3a6b18f5-b12f-4bb2-9a10-3f923ae57c6b",
+  "codigo": null,
+  "nome": "MOUSE COM FIO GAMER XTRIKE ME GM-314 WH",
+  "ativo": false,
+  "servico": false,
+  "preco": 105,
+  "preco_custo": 55,
+  "categoria": "ACESSÓRIOS"
+ },
+ "apagados": [
+  {
+   "id": "63e11c5359a9c815ccd589eb",
+   "codigo": "05377",
+   "nome": "LENTE CAMERA SAMSUNG S9 G960",
+   "vendas": 0,
+   "movs": 0,
+   "encomendas": 0,
+   "trocas": 0,
+   "estoque": 0
+  },
+  {
+   "id": "640a4a06a311ff6d8d637722",
+   "codigo": "02171",
+   "nome": "CHIP VIVO",
+   "vendas": 0,
+   "movs": 0,
+   "encomendas": 0,
+   "trocas": 0,
+   "estoque": 0
+  },
+  {
+   "id": "64639a5e166a10019c3ef1c8",
+   "codigo": "02172",
+   "nome": "CHIP VIVO",
+   "vendas": 0,
+   "movs": 0,
+   "encomendas": 0,
+   "trocas": 0,
+   "estoque": 0
+  }
+ ],
+ "ficam": [
+  {
+   "id": "24729d2f-9aae-4429-be36-f301bad402cb",
+   "codigo": "11430",
+   "nome": "PLACA CONECTOR MOTOROLA G15 XT2521-2",
+   "vendas": 1,
+   "movs": 0,
+   "encomendas": 0,
+   "trocas": 0,
+   "estoque": 0
+  },
+  {
+   "id": "3a6b18f5-b12f-4bb2-9a10-3f923ae57c6b",
+   "codigo": null,
+   "nome": "MOUSE COM FIO GAMER XTRIKE ME GM-314 WH",
+   "vendas": 0,
+   "movs": 1,
+   "encomendas": 0,
+   "trocas": 0,
+   "estoque": 1
+  },
+  {
+   "id": "6675ce5e0a6e2f72b4dc40c2",
+   "codigo": "05052",
+   "nome": "GAVETA XIAOMI REDMI 9A AZUL",
+   "vendas": 1,
+   "movs": 0,
+   "encomendas": 0,
+   "trocas": 0,
+   "estoque": 0
+  },
+  {
+   "id": "69c676509800df0efa00cb91",
+   "codigo": "11873",
+   "nome": "FRONTAL SAMSUNG A12 A127/M12 M125/M127 LCD PREMIUM COM ARO (VERSÃO A127F)",
+   "vendas": 9,
+   "movs": 0,
+   "encomendas": 0,
+   "trocas": 0,
+   "estoque": 0
+  },
+  {
+   "id": "6a95dd1efd21341458d65664",
+   "codigo": "12545",
+   "nome": "FRONTAL REALME C71 PREMIUM SEM ARO",
+   "vendas": 1,
+   "movs": 0,
+   "encomendas": 0,
+   "trocas": 0,
+   "estoque": 0
+  },
+  {
+   "id": "6c78d510-357f-4db3-a850-6bc8be62932b",
+   "codigo": "06170",
+   "nome": "PLACA CONECTOR MOTOROLA G10 XT2127",
+   "vendas": 8,
+   "movs": 0,
+   "encomendas": 0,
+   "trocas": 0,
+   "estoque": 0
+  },
+  {
+   "id": "aaa06b2f-cd52-4f7c-b65c-774f7c25081c",
+   "codigo": "04029",
+   "nome": "FRONTAL MOTOROLA G53 XT2335 LCD PREMIUM SEM ARO *PROMOÇÃO TOP20*",
+   "vendas": 22,
+   "movs": 1,
+   "encomendas": 0,
+   "trocas": 0,
+   "estoque": 0
+  },
+  {
+   "id": "b7134f3a-d82f-4f08-8ecf-eaf5937d8ff5",
+   "codigo": null,
+   "nome": "FRONTAL SAMSUNG A12 A127/M12 M125/M127 LCD PREMIUM COM ARO (VERSÃO A127F)",
+   "vendas": 1,
+   "movs": 3,
+   "encomendas": 0,
+   "trocas": 0,
+   "estoque": 0
+  },
+  {
+   "id": "b77c3e09-9eb4-4ce9-96ea-a081d0692162",
+   "codigo": "06372",
+   "nome": "PLACA CONECTOR XIAOMI REDMI A2/A2 PLUS",
+   "vendas": 3,
+   "movs": 0,
+   "encomendas": 0,
+   "trocas": 0,
+   "estoque": 0
+  },
+  {
+   "id": "c4a88860-190b-45dc-93e6-143b1b7a9e86",
+   "codigo": "03998",
+   "nome": "FRONTAL MOTOROLA G34 XT2363 LCD PREMIUM SEM ARO *PROMOÇÃO TOP20*",
+   "vendas": 22,
+   "movs": 0,
+   "encomendas": 0,
+   "trocas": 0,
+   "estoque": 0
+  },
+  {
+   "id": "e74c5a2c-5b21-4c87-9223-8f8012c11802",
+   "codigo": "03074",
+   "nome": "FLEX LCD EXTENSOR SAMSUNG A54",
+   "vendas": 1,
+   "movs": 0,
+   "encomendas": 0,
+   "trocas": 0,
+   "estoque": 0
+  }
+ ],
+ "detalheApagados": {
+  "63e11c5359a9c815ccd589eb": {
+   "produto": {
+    "id": "63e11c5359a9c815ccd589eb",
+    "nome": "LENTE CAMERA SAMSUNG S9 G960",
+    "descricao": null,
+    "preco": 19.8,
+    "preco_custo": 2.3,
+    "categoria": "COMPONENTE",
+    "marca": "SAMSUNG",
+    "ativo": false,
+    "visivel_catalogo": true,
+    "imagem_url": null,
+    "codigo": "05377",
+    "created_at": "2026-09-05T01:48:04.175428+00:00",
+    "updated_at": "2026-09-05T01:48:04.175428+00:00",
+    "ean": null,
+    "fornecedor_id": null,
+    "prateleira": "G - 0580",
+    "estoque_minimo": 0,
+    "controla_serie": false,
+    "modelo": null,
+    "unidade": "UN",
+    "preco_minimo": null,
+    "busca_norm": "lente camera samsung s9 g960 05377 samsung",
+    "permite_estoque_negativo": false,
+    "servico": false,
+    "promocao_top20": false
+   },
+   "itens_tabela_preco": [
+    {
+     "id": "fb33cc30-bdc6-5137-8352-433ff4ef0787",
+     "tabela_id": "0bcab965-3d78-5097-8be9-80babb1ef557",
+     "produto_id": "63e11c5359a9c815ccd589eb",
+     "preco": 19.8,
+     "created_at": "2026-09-16T20:01:49.358511+00:00",
+     "quantidade_minima": 1
+    },
+    {
+     "id": "2d53edcd-eae9-55b2-89e1-849971a51c13",
+     "tabela_id": "74f5fea6-cbc9-4f12-8702-27c54eb9ff88",
+     "produto_id": "63e11c5359a9c815ccd589eb",
+     "preco": 11,
+     "created_at": "2026-09-05T03:05:23.89933+00:00",
+     "quantidade_minima": 1
+    },
+    {
+     "id": "c7aa76f8-2aec-54b1-88bb-85c579d554a2",
+     "tabela_id": "8e5f84a6-a0df-4a95-89a5-afe5225240b2",
+     "produto_id": "63e11c5359a9c815ccd589eb",
+     "preco": 26,
+     "created_at": "2026-09-05T03:05:26.860397+00:00",
+     "quantidade_minima": 1
+    }
+   ],
+   "estoque": [
+    {
+     "id": "8f8e32dd-77e3-5b4f-8356-5afa67417335",
+     "produto_id": "63e11c5359a9c815ccd589eb",
+     "deposito_id": "63d9054d59a9c829747233d4",
+     "quantidade": 0,
+     "updated_at": "2026-11-03T14:15:29.906443+00:00"
+    },
+    {
+     "id": "3bd68811-40cf-433b-8b05-81ff99b57e52",
+     "produto_id": "63e11c5359a9c815ccd589eb",
+     "deposito_id": "63e4dc8ede713ef765366d69",
+     "quantidade": 0,
+     "updated_at": "2026-11-03T14:15:29.906443+00:00"
+    },
+    {
+     "id": "65694448-30f8-5b3a-8891-28a95fb971d2",
+     "produto_id": "63e11c5359a9c815ccd589eb",
+     "deposito_id": "d25c7649-0f96-4c80-a7d2-f7e9f5203506",
+     "quantidade": 0,
+     "updated_at": "2026-11-03T14:15:29.906443+00:00"
+    }
+   ]
+  },
+  "640a4a06a311ff6d8d637722": {
+   "produto": {
+    "id": "640a4a06a311ff6d8d637722",
+    "nome": "CHIP VIVO",
+    "descricao": null,
+    "preco": 56,
+    "preco_custo": 7.77,
+    "categoria": "ACESSÓRIOS",
+    "marca": "CHINA",
+    "ativo": false,
+    "visivel_catalogo": true,
+    "imagem_url": null,
+    "codigo": "02171",
+    "created_at": "2026-09-05T01:48:03.27783+00:00",
+    "updated_at": "2026-09-05T01:48:03.27783+00:00",
+    "ean": null,
+    "fornecedor_id": null,
+    "prateleira": null,
+    "estoque_minimo": 0,
+    "controla_serie": false,
+    "modelo": null,
+    "unidade": "UN",
+    "preco_minimo": null,
+    "busca_norm": "chip vivo 02171 china",
+    "permite_estoque_negativo": false,
+    "servico": false,
+    "promocao_top20": false
+   },
+   "itens_tabela_preco": [
+    {
+     "id": "8248e142-e23f-541f-8f08-b40595e54d9b",
+     "tabela_id": "0bcab965-3d78-5097-8be9-80babb1ef557",
+     "produto_id": "640a4a06a311ff6d8d637722",
+     "preco": 56,
+     "created_at": "2026-09-16T20:01:48.738225+00:00",
+     "quantidade_minima": 1
+    },
+    {
+     "id": "b67e7b12-ed09-577a-87a1-9a7ce9172b2a",
+     "tabela_id": "74f5fea6-cbc9-4f12-8702-27c54eb9ff88",
+     "produto_id": "640a4a06a311ff6d8d637722",
+     "preco": 22,
+     "created_at": "2026-09-05T03:05:23.304727+00:00",
+     "quantidade_minima": 1
+    },
+    {
+     "id": "c5cb4bef-4992-5526-83ed-d3b8176be822",
+     "tabela_id": "8e5f84a6-a0df-4a95-89a5-afe5225240b2",
+     "produto_id": "640a4a06a311ff6d8d637722",
+     "preco": 37,
+     "created_at": "2026-09-05T03:05:26.350725+00:00",
+     "quantidade_minima": 1
+    }
+   ],
+   "estoque": [
+    {
+     "id": "105ab4fd-4887-5851-8f69-10f698f773fa",
+     "produto_id": "640a4a06a311ff6d8d637722",
+     "deposito_id": "63d9054d59a9c829747233d4",
+     "quantidade": 0,
+     "updated_at": "2026-09-05T03:58:17.856+00:00"
+    },
+    {
+     "id": "1c5eb3a5-7875-5ff2-8697-d6245bee7f8d",
+     "produto_id": "640a4a06a311ff6d8d637722",
+     "deposito_id": "d25c7649-0f96-4c80-a7d2-f7e9f5203506",
+     "quantidade": 0,
+     "updated_at": "2026-09-05T03:58:27.406+00:00"
+    }
+   ]
+  },
+  "64639a5e166a10019c3ef1c8": {
+   "produto": {
+    "id": "64639a5e166a10019c3ef1c8",
+    "nome": "CHIP VIVO",
+    "descricao": null,
+    "preco": 63,
+    "preco_custo": 25,
+    "categoria": "ACESSÓRIOS",
+    "marca": "CHINA",
+    "ativo": false,
+    "visivel_catalogo": true,
+    "imagem_url": null,
+    "codigo": "02172",
+    "created_at": "2026-09-05T01:48:03.27783+00:00",
+    "updated_at": "2026-09-05T01:48:03.27783+00:00",
+    "ean": "7388",
+    "fornecedor_id": null,
+    "prateleira": null,
+    "estoque_minimo": 0,
+    "controla_serie": false,
+    "modelo": null,
+    "unidade": "UN",
+    "preco_minimo": null,
+    "busca_norm": "chip vivo 02172 china",
+    "permite_estoque_negativo": false,
+    "servico": false,
+    "promocao_top20": false
+   },
+   "itens_tabela_preco": [
+    {
+     "id": "1c12860a-97bb-5c19-840b-6945b5f05617",
+     "tabela_id": "0bcab965-3d78-5097-8be9-80babb1ef557",
+     "produto_id": "64639a5e166a10019c3ef1c8",
+     "preco": 63,
+     "created_at": "2026-09-16T20:01:48.738225+00:00",
+     "quantidade_minima": 1
+    },
+    {
+     "id": "7014782e-c03f-59d8-8f71-195463d24a45",
+     "tabela_id": "74f5fea6-cbc9-4f12-8702-27c54eb9ff88",
+     "produto_id": "64639a5e166a10019c3ef1c8",
+     "preco": 27,
+     "created_at": "2026-09-05T03:05:23.304727+00:00",
+     "quantidade_minima": 1
+    },
+    {
+     "id": "d88864ea-9abe-59cc-8dfb-9ee205924f5d",
+     "tabela_id": "8e5f84a6-a0df-4a95-89a5-afe5225240b2",
+     "produto_id": "64639a5e166a10019c3ef1c8",
+     "preco": 42,
+     "created_at": "2026-09-05T03:05:26.350725+00:00",
+     "quantidade_minima": 1
+    }
+   ],
+   "estoque": [
+    {
+     "id": "4f2f5858-e36a-5525-8ba5-944f8a3c256c",
+     "produto_id": "64639a5e166a10019c3ef1c8",
+     "deposito_id": "63d9054d59a9c829747233d4",
+     "quantidade": 0,
+     "updated_at": "2026-09-05T03:58:17.856+00:00"
+    },
+    {
+     "id": "64afc188-33e0-5d24-8f7a-8093dd4c6739",
+     "produto_id": "64639a5e166a10019c3ef1c8",
+     "deposito_id": "d25c7649-0f96-4c80-a7d2-f7e9f5203506",
+     "quantidade": 0,
+     "updated_at": "2026-09-05T03:58:27.406+00:00"
+    }
+   ]
+  }
+ },
+ "DESFAZER": "inserir de volta, na ordem: itens_tabela_preco, estoque e produtos de \"detalheApagados\""
+}
