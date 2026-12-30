@@ -1,0 +1,56 @@
+{
+ "pedido": "Os dois ARO CHASSI MOTOROLA com custo R$ 0,01 passam a R$ 10,00 nas tabelas e no custo",
+ "backup": [
+  {
+   "codigo": "00345",
+   "produto_id": "6568a9816c79c7ad45ec9a23",
+   "nome": "ARO CHASSI MOTOROLA G20 XT2128-1",
+   "custo_antes": 0.01,
+   "preco_antes": 69,
+   "tabelas_antes": [
+    {
+     "tabela": "VAREJO",
+     "preco": 69
+    },
+    {
+     "tabela": "CUSTO",
+     "preco": 0.01
+    },
+    {
+     "tabela": "ATACADO1",
+     "preco": 31
+    },
+    {
+     "tabela": "ATACADO2",
+     "preco": 46
+    }
+   ]
+  },
+  {
+   "codigo": "00344",
+   "produto_id": "6568ac35ed53aecb9db3a0de",
+   "nome": "ARO CHASSI MOTOROLA G2 XT1068",
+   "custo_antes": 0.01,
+   "preco_antes": 39,
+   "tabelas_antes": [
+    {
+     "tabela": "VAREJO",
+     "preco": 39
+    },
+    {
+     "tabela": "CUSTO",
+     "preco": 0.01
+    },
+    {
+     "tabela": "ATACADO1",
+     "preco": 11
+    },
+    {
+     "tabela": "ATACADO2",
+     "preco": 26
+    }
+   ]
+  }
+ ],
+ "DESFAZER": "repor custo_antes, preco_antes e tabelas_antes"
+}
