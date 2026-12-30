@@ -40,6 +40,9 @@ const numero = (v: unknown): number | null => {
   return Number.isFinite(n) && n > 0 ? n : null
 }
 
+// Até 2% abaixo da tabela 2 é arredondamento de vitrine, não degrau furrado.
+export const TOLERANCIA_VAREJO_TABELA2 = 0.02
+
 export function problemasDaEscada(d: Degraus): ProblemaEscada[] {
   const custo = numero(d.custo)
   const a1 = numero(d.atacado1)
@@ -66,7 +69,12 @@ export function problemasDaEscada(d: Degraus): ProblemaEscada[] {
       texto: `Tabela 2 em ${formatBRL(a2)} ficou abaixo da tabela 1, que é ${formatBRL(a1)}.`,
     })
   }
-  if (a2 !== null && ve !== null && ve < a2) {
+  // Varejo um fiapo abaixo da tabela 2 é ARREDONDAMENTO DE VITRINE (59,90 contra
+  // tabela 2 de 61,00): não é degrau furrado e não vira trabalho para a estoquista.
+  // Só conta como quebra quando a diferença passa de 2% do valor da tabela 2 —
+  // a mesma tolerância que a view `v_escada_pendente` aplica (migration
+  // 2026-12-30-escada-preco-tolerancia).
+  if (a2 !== null && ve !== null && ve < a2 && (a2 - ve) / a2 > TOLERANCIA_VAREJO_TABELA2) {
     out.push({
       chave: 'varejo_abaixo_da_2',
       texto: `Varejo em ${formatBRL(ve)} ficou abaixo da tabela 2, que é ${formatBRL(a2)}.`,

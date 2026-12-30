@@ -44,7 +44,10 @@ export default async function PrecosForaDaEscadaPage({
   const pagina = Math.max(1, parseInt(params.pagina ?? '1', 10) || 1)
   const busca = (params.busca ?? '').trim()
   const cat = (params.cat ?? '').trim()
-  const soComEstoque = params.estoque === '1'
+  // Padrão da tela = SÓ QUEM TEM ESTOQUE (decisão do dono, 30/12): a fila da
+  // estoquista cai de ~2.650 para ~1.820 e as peças que não existem na prateleira
+  // ficam a um clique, em "todo o catálogo".
+  const soComEstoque = params.estoque !== '0'
   const de = (pagina - 1) * POR_PAGINA
 
   // Busca por CÓDIGO ou NOME (a estoquista trabalha pelo código): resolve os ids no
@@ -127,14 +130,14 @@ export default async function PrecosForaDaEscadaPage({
   const voltarParams = new URLSearchParams()
   if (busca) voltarParams.set('busca', busca)
   if (cat) voltarParams.set('cat', cat)
-  if (soComEstoque) voltarParams.set('estoque', '1')
+  voltarParams.set('estoque', soComEstoque ? '1' : '0')
   if (pagina > 1) voltarParams.set('pagina', String(pagina))
   const voltar = '/painel/estoque/precos' + (voltarParams.toString() ? `?${voltarParams}` : '')
   const categoriasLista = ((categorias ?? []) as { nome: string | null }[]).map((c) => c.nome).filter(Boolean) as string[]
   const paramsPaginacao: Record<string, string> = {
     ...(busca ? { busca } : {}),
     ...(cat ? { cat } : {}),
-    ...(soComEstoque ? { estoque: '1' } : {}),
+    ...{ estoque: soComEstoque ? '1' : '0' },
   }
 
   return (
@@ -191,14 +194,17 @@ export default async function PrecosForaDaEscadaPage({
             ))}
           </select>
         </div>
-        <label className="flex cursor-pointer items-center gap-2 pb-2 text-sm text-gray-600">
-          <input type="checkbox" name="estoque" value="1" defaultChecked={soComEstoque} className="h-4 w-4 rounded border-gray-300" />
-          Só quem tem estoque
-        </label>
+        <div>
+          <label className="mb-1 block text-xs font-medium text-gray-500">Estoque</label>
+          <select name="estoque" defaultValue={soComEstoque ? '1' : '0'} className="rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-700">
+            <option value="1">Só quem tem estoque</option>
+            <option value="0">Todo o catálogo</option>
+          </select>
+        </div>
         <button type="submit" className="rounded-lg bg-[#1B6CA8] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#155a8c]">
           Filtrar
         </button>
-        {(busca || cat || soComEstoque) && (
+        {(busca || cat || !soComEstoque) && (
           <a href="/painel/estoque/precos" className="text-sm text-gray-500 hover:text-gray-700">Limpar filtro</a>
         )}
       </form>

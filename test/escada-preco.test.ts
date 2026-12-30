@@ -55,6 +55,15 @@ test('varejo abaixo da tabela 2', () => {
   assert.deepEqual(r.map((p) => p.chave), ['varejo_abaixo_da_2'])
 })
 
+test('varejo um fiapo abaixo da tabela 2 é arredondamento de vitrine e não é quebra', () => {
+  // 59,90 contra tabela 2 de 61,00 (1,8%) é preço de vitrine, não degrau furrado.
+  assert.deepEqual(problemasDaEscada({ custo: 30, atacado1: 45, atacado2: 61, varejo: 59.9 }), [])
+  assert.equal(escadaEmOrdem({ custo: 30, atacado1: 45, atacado2: 61, varejo: 59.9 }), true)
+  // passou de 2% volta a ser quebra
+  const acimaDoLimite = problemasDaEscada({ custo: 30, atacado1: 45, atacado2: 61, varejo: 59 })
+  assert.deepEqual(acimaDoLimite.map((p) => p.chave), ['varejo_abaixo_da_2'])
+})
+
 test('escada colapsada no custo acusa tabela 1 e varejo no custo', () => {
   const r = problemasDaEscada({ custo: 25, atacado1: 25, atacado2: 25, varejo: 25 })
   assert.deepEqual(r.map((p) => p.chave).sort(), ['tabela_1_no_custo', 'varejo_no_custo'].sort())
