@@ -103,12 +103,19 @@ export default async function PrecosForaDaEscadaPage({
   ])
 
   const erroLista = consulta.error
-  const itensBase = ((consulta.linhas ?? []) as unknown as (Linha & { estoque?: number })[]).map((l) => ({
+  const brutos = ((consulta.linhas ?? []) as unknown as (Linha & { estoque?: number })[]).map((l) => ({
     ...l,
     problemas: problemasDaEscada(l),
     codigo: null as string | null,
     estoque: Number(l.estoque ?? 0),
   }))
+  // Linha que a regra nova já não acusa (arredondamento de vitrine) só aparece
+  // enquanto a view não receber o SQL novo — aí ela é escondida e o aviso explica.
+  const escondidas = brutos.filter((i) => i.problemas.length === 0).length
+  const itensBase = brutos.filter((i) => i.problemas.length > 0)
+  if (escondidas > 0 && !avisoSql) {
+    avisoSql = `A lista ainda contava ${escondidas} peça${escondidas === 1 ? '' : 's'} só por arredondamento de vitrine (varejo um fiapo abaixo da tabela 2). Elas já estão escondidas aqui, mas o contador só acerta depois de colar o SQL supabase/migrations/2026-12-30-escada-preco-tolerancia.sql no SQL Editor.`
+  }
 
   // Código das peças desta página (a estoquista acha pela prateleira, não pelo nome).
   if (itensBase.length) {
