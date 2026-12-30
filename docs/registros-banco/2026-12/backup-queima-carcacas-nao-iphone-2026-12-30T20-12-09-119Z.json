@@ -1,0 +1,456 @@
+{
+ "feitoEm": "2026-12-30T20:12:09.119Z",
+ "pedido": "Queima de estoque a valor de custo nas carcaças que não são de iPhone, paradas e com estoque",
+ "lote": [
+  {
+   "id": "63dec6bd59a9c82738d5cb02",
+   "codigo": "01962",
+   "nome": "CARCAÇA MOTOROLA G7 PLUS XT1965 AZUL ESCURO",
+   "custo": 65,
+   "precoAntes": 189,
+   "antes": [
+    {
+     "id": "45edc83b-b7d9-53f6-8526-38903d6f8977",
+     "tabela": "ATACADO2",
+     "preco": 126
+    },
+    {
+     "id": "6a33d6e1-7118-4d6a-8a80-441d13053a88",
+     "tabela": "CUSTO",
+     "preco": 65
+    },
+    {
+     "id": "b3eef141-0ca6-5837-87fb-3fcd142b5213",
+     "tabela": "ATACADO1",
+     "preco": 101
+    },
+    {
+     "id": "e13fb137-519c-5427-819b-886f36772bdb",
+     "tabela": "VAREJO",
+     "preco": 189
+    }
+   ]
+  },
+  {
+   "id": "63dec6bd59a9c82738d5cb04",
+   "codigo": "01966",
+   "nome": "CARCAÇA MOTOROLA X4 XT1900 PRETA",
+   "custo": 42.5,
+   "precoAntes": 99,
+   "antes": [
+    {
+     "id": "01d3f40e-b4ff-56d2-8c67-6485bba24fef",
+     "tabela": "ATACADO1",
+     "preco": 51
+    },
+    {
+     "id": "1bdf9686-1778-506a-855b-860cce292391",
+     "tabela": "ATACADO2",
+     "preco": 66
+    },
+    {
+     "id": "8e54970c-af48-579b-8d56-6df1c1e321d3",
+     "tabela": "VAREJO",
+     "preco": 99
+    },
+    {
+     "id": "caf5f4a2-7665-4842-a61a-76bb22a77036",
+     "tabela": "CUSTO",
+     "preco": 42.5
+    }
+   ]
+  },
+  {
+   "id": "64356601ae3e48d99a57f315",
+   "codigo": "01978",
+   "nome": "CARCAÇA SAMSUNG J1 2016 J120 DOURADA",
+   "custo": 15,
+   "precoAntes": 62,
+   "antes": [
+    {
+     "id": "26173c3a-c505-5bc5-82f6-358e25fd48a3",
+     "tabela": "ATACADO2",
+     "preco": 41
+    },
+    {
+     "id": "64edabf6-2c59-5c85-87e0-4fa5539365a7",
+     "tabela": "ATACADO1",
+     "preco": 26
+    },
+    {
+     "id": "c26579e3-9e72-5ea7-82ee-6ea826f26847",
+     "tabela": "VAREJO",
+     "preco": 62
+    },
+    {
+     "id": "ce63500e-8af8-48cd-acda-bf42db9a2ef7",
+     "tabela": "CUSTO",
+     "preco": 15
+    }
+   ]
+  },
+  {
+   "id": "6435662ecd478cacfdafc2c1",
+   "codigo": "01979",
+   "nome": "CARCAÇA SAMSUNG J1 2016 J120 PRETA",
+   "custo": 15,
+   "precoAntes": 62,
+   "antes": [
+    {
+     "id": "10aec20a-e540-575b-8244-149fe8d60a5e",
+     "tabela": "VAREJO",
+     "preco": 62
+    },
+    {
+     "id": "5dd8a62d-81ac-5f9b-8a15-2bd704789555",
+     "tabela": "ATACADO1",
+     "preco": 26
+    },
+    {
+     "id": "ec3d32e2-3a82-446a-a375-3793d2a15e3f",
+     "tabela": "CUSTO",
+     "preco": 15
+    },
+    {
+     "id": "f72bf909-d972-5f4a-84e7-2b362e8863e4",
+     "tabela": "ATACADO2",
+     "preco": 41
+    }
+   ]
+  },
+  {
+   "id": "64356649200cf6a321e67386",
+   "codigo": "01974",
+   "nome": "CARCAÇA SAMSUNG GRAN PRIME G531 BRANCA",
+   "custo": 15,
+   "precoAntes": 62,
+   "antes": [
+    {
+     "id": "38e8fa5f-56b7-56c5-8059-49eb6e792a9f",
+     "tabela": "ATACADO2",
+     "preco": 41
+    },
+    {
+     "id": "9e9aae97-89d4-5ad1-86ea-0d97e39b46c3",
+     "tabela": "ATACADO1",
+     "preco": 26
+    },
+    {
+     "id": "cbd9fbee-890e-5527-84de-4b2046d20240",
+     "tabela": "VAREJO",
+     "preco": 62
+    },
+    {
+     "id": "d68f333e-3473-417b-a375-707c8ae90a7c",
+     "tabela": "CUSTO",
+     "preco": 15
+    }
+   ]
+  },
+  {
+   "id": "643567f30b3adebc07956696",
+   "codigo": "00405",
+   "nome": "ARO INTERNO CARCAÇA MOTOROLA X2 XT1097",
+   "custo": 10,
+   "precoAntes": 54,
+   "antes": [
+    {
+     "id": "0db5692c-6088-40ff-9fdd-64fae0322ea4",
+     "tabela": "CUSTO",
+     "preco": 10
+    },
+    {
+     "id": "b78a724a-9dc7-51b4-8062-a9eeb90160b1",
+     "tabela": "VAREJO",
+     "preco": 54
+    },
+    {
+     "id": "bc62c492-3d9e-55c9-8a8b-0682238a5d7b",
+     "tabela": "ATACADO2",
+     "preco": 36
+    },
+    {
+     "id": "eb594e8f-31f2-52d0-8012-df771663cb7a",
+     "tabela": "ATACADO1",
+     "preco": 21
+    }
+   ]
+  },
+  {
+   "id": "64356810d0072ac0076c9a50",
+   "codigo": "00404",
+   "nome": "ARO INTERNO CARCAÇA MOTOROLA G2 XT1069",
+   "custo": 10,
+   "precoAntes": 54,
+   "antes": [
+    {
+     "id": "5f10e371-3652-574b-870f-4341d5ae92c9",
+     "tabela": "ATACADO1",
+     "preco": 21
+    },
+    {
+     "id": "baf518e9-840c-4931-8d94-e393d4d288be",
+     "tabela": "CUSTO",
+     "preco": 10
+    },
+    {
+     "id": "dc3f6dfa-1e91-596e-8765-8526cea535e0",
+     "tabela": "VAREJO",
+     "preco": 54
+    },
+    {
+     "id": "e48aa4fb-ac86-5cbc-88c1-98f508cdd9e5",
+     "tabela": "ATACADO2",
+     "preco": 36
+    }
+   ]
+  },
+  {
+   "id": "64356fb7d0072ac0076ca7f9",
+   "codigo": "01964",
+   "nome": "CARCAÇA MOTOROLA ONE ZOOM XT2010 ROXO",
+   "custo": 40,
+   "precoAntes": 189,
+   "antes": [
+    {
+     "id": "30cb45d0-8d78-4919-87ca-4f445a7a682f",
+     "tabela": "CUSTO",
+     "preco": 40
+    },
+    {
+     "id": "87598621-3655-5cef-8cf5-069e844b6cc8",
+     "tabela": "VAREJO",
+     "preco": 189
+    },
+    {
+     "id": "dbffdcb0-939b-58dd-8a27-2c8fb2c986ab",
+     "tabela": "ATACADO1",
+     "preco": 101
+    },
+    {
+     "id": "e0fc0767-10eb-50d3-8f96-13e00f394c7c",
+     "tabela": "ATACADO2",
+     "preco": 126
+    }
+   ]
+  },
+  {
+   "id": "643571fe0b3adebc07957b3c",
+   "codigo": "01975",
+   "nome": "CARCAÇA SAMSUNG GRAN PRIME G531 DOURADA",
+   "custo": 15,
+   "precoAntes": 62,
+   "antes": [
+    {
+     "id": "a2768fbc-b858-5e19-800f-ffc627064891",
+     "tabela": "ATACADO2",
+     "preco": 41
+    },
+    {
+     "id": "a384eb65-4db4-594e-8c5e-d227d578dcd6",
+     "tabela": "VAREJO",
+     "preco": 62
+    },
+    {
+     "id": "add8cc22-f028-5e53-8f1b-82c0d6ec02c8",
+     "tabela": "ATACADO1",
+     "preco": 26
+    },
+    {
+     "id": "dfb215c4-ad68-4230-802d-1ab9974b1877",
+     "tabela": "CUSTO",
+     "preco": 15
+    }
+   ]
+  },
+  {
+   "id": "64357211e720aefcec09c3ca",
+   "codigo": "01976",
+   "nome": "CARCAÇA SAMSUNG GRAN PRIME G531 PRATA",
+   "custo": 15,
+   "precoAntes": 62,
+   "antes": [
+    {
+     "id": "0ad1a5d8-a917-5bf3-830a-b6df84f5f7d1",
+     "tabela": "ATACADO1",
+     "preco": 26
+    },
+    {
+     "id": "4d774561-3f32-43a9-b3c7-440db3acbbc3",
+     "tabela": "CUSTO",
+     "preco": 15
+    },
+    {
+     "id": "bc79114b-b3eb-5c02-8590-9db1d1492b6f",
+     "tabela": "ATACADO2",
+     "preco": 41
+    },
+    {
+     "id": "e75a17ce-dfc4-50d2-84f1-c7eeac721dd8",
+     "tabela": "VAREJO",
+     "preco": 62
+    }
+   ]
+  },
+  {
+   "id": "64357243696d0e3de3133459",
+   "codigo": "01983",
+   "nome": "CARCAÇA SAMSUNG J6 J600 PRETA",
+   "custo": 24,
+   "precoAntes": 92,
+   "antes": [
+    {
+     "id": "739f3126-d2a9-465a-ad9f-9abc145583bc",
+     "tabela": "CUSTO",
+     "preco": 24
+    },
+    {
+     "id": "839e7f3f-5a78-522d-8526-fa4c613b4595",
+     "tabela": "ATACADO1",
+     "preco": 46
+    },
+    {
+     "id": "c11d817d-ed89-557c-8d54-dafbebbc6395",
+     "tabela": "ATACADO2",
+     "preco": 61
+    },
+    {
+     "id": "f88402f8-5099-51d1-88ba-b2b244c2a73a",
+     "tabela": "VAREJO",
+     "preco": 92
+    }
+   ]
+  },
+  {
+   "id": "64496b26996286763ec78a2e",
+   "codigo": "01965",
+   "nome": "CARCAÇA MOTOROLA X4 XT1900 AZUL CLARO",
+   "custo": 25,
+   "precoAntes": 99,
+   "antes": [
+    {
+     "id": "8b232ace-301c-5b8a-82b5-aeb49d6027d5",
+     "tabela": "VAREJO",
+     "preco": 99
+    },
+    {
+     "id": "8df93fb8-3a05-587b-85ee-1a046895ae4c",
+     "tabela": "ATACADO1",
+     "preco": 51
+    },
+    {
+     "id": "fb8742ea-3061-4575-b55e-20cadad665af",
+     "tabela": "CUSTO",
+     "preco": 25
+    },
+    {
+     "id": "fd16b40c-ce59-5a63-8589-40eaabb4b59b",
+     "tabela": "ATACADO2",
+     "preco": 66
+    }
+   ]
+  },
+  {
+   "id": "646d243aee7161acd36434df",
+   "codigo": "01967",
+   "nome": "CARCAÇA MOTOROLA Z2 PLAY XT1710 AZUL",
+   "custo": 25,
+   "precoAntes": 99,
+   "antes": [
+    {
+     "id": "aaa0b562-20ad-5645-8e97-fcbd97b9daf7",
+     "tabela": "ATACADO1",
+     "preco": 51
+    },
+    {
+     "id": "c2aacbbf-3202-5b59-894e-aac664f078cd",
+     "tabela": "ATACADO2",
+     "preco": 66
+    },
+    {
+     "id": "c497e64d-53ea-535c-8dad-253756129960",
+     "tabela": "VAREJO",
+     "preco": 99
+    },
+    {
+     "id": "c7543298-14bd-4b97-bf7c-e4693870cfbd",
+     "tabela": "CUSTO",
+     "preco": 25
+    }
+   ]
+  },
+  {
+   "id": "646d2481f35c825de79ccfe0",
+   "codigo": "01968",
+   "nome": "CARCAÇA MOTOROLA Z2 PLAY XT1710 DOURADA",
+   "custo": 25,
+   "precoAntes": 99,
+   "antes": [
+    {
+     "id": "771b0bb7-0a54-4aa2-aa5f-ca1dd4195828",
+     "tabela": "CUSTO",
+     "preco": 25
+    },
+    {
+     "id": "7fdce4dd-83ab-5f41-8ae2-31ae943da7b3",
+     "tabela": "ATACADO2",
+     "preco": 66
+    },
+    {
+     "id": "ccb4a41c-bfae-5f44-8143-a3de8c7272fe",
+     "tabela": "VAREJO",
+     "preco": 99
+    },
+    {
+     "id": "d11370f2-0620-53b4-8340-00515b42cdf1",
+     "tabela": "ATACADO1",
+     "preco": 51
+    }
+   ]
+  },
+  {
+   "id": "657b233de062c4dcded674c2",
+   "codigo": "01987",
+   "nome": "CARCAÇA/CASE HD XBOX 360 SLIM",
+   "custo": 22.95,
+   "precoAntes": 77,
+   "antes": [
+    {
+     "id": "522ea560-76bb-5798-8516-163be3172221",
+     "tabela": "VAREJO",
+     "preco": 77
+    },
+    {
+     "id": "62200348-a8e4-4137-9cb3-1e5b0a68d181",
+     "tabela": "CUSTO",
+     "preco": 22.95
+    },
+    {
+     "id": "6a67324c-eba3-5af4-8da0-c15ac26c9813",
+     "tabela": "ATACADO1",
+     "preco": 36
+    },
+    {
+     "id": "db59066d-4c83-592e-8bd2-60f0e577a391",
+     "tabela": "ATACADO2",
+     "preco": 51
+    }
+   ]
+  },
+  {
+   "id": "92ccaabc-3bf5-4081-969f-4be9c53990b7",
+   "codigo": null,
+   "nome": "CARCAÇA SAMSUNG A20S A207 PRETA",
+   "custo": 70,
+   "precoAntes": 100,
+   "antes": [
+    {
+     "id": "c9b85403-2b6e-49bc-8345-31782d8e01cd",
+     "tabela": "CUSTO",
+     "preco": 70
+    }
+   ]
+  }
+ ],
+ "DESFAZER": "repor itens_tabela_preco.preco e produtos.preco de \"antes\" e apagar as explicações criadas agora"
+}
