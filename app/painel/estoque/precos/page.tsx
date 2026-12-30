@@ -153,6 +153,12 @@ export default async function PrecosForaDaEscadaPage({
         <IconPackage className="h-6 w-6 shrink-0 text-[#1B6CA8]" />
         <h2 className="text-2xl font-bold text-gray-900">Preços fora da escada</h2>
         <Dica texto="Peça cujo preço quebrou a ordem custo → tabela 1 → tabela 2 → varejo. Corrija o preço aqui mesmo, ou explique a quebra (promoção, queima de estoque, venda casada, desconto para cliente, 40% da tela sem garantia)." />
+        <a
+          href={`/painel/estoque/precos/exportar?estoque=${soComEstoque ? '1' : '0'}`}
+          className="ml-auto rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-semibold text-gray-700 transition hover:bg-gray-50"
+        >
+          Baixar em Excel
+        </a>
       </div>
 
       <AjudaEscada />
