@@ -1,0 +1,47 @@
+{
+ "feitoEm": "2026-12-30T18:08:34.498Z",
+ "pedido": "Serviço sai do grupo de itens e vai para a categoria própria SERVIÇO",
+ "categoriaCriada": {
+  "hierarquia": "SERVIÇO",
+  "nome": "SERVIÇO",
+  "descricao": "Taxas e serviços: entrega, aplicação de película, recuperação de perda"
+ },
+ "produtosAntes": [
+  {
+   "id": "646689a5b824ccb5529eb181",
+   "codigo": "06466",
+   "nome": "RECUPERAÇÃO PERDA",
+   "categoria": "ACESSÓRIOS",
+   "servico": true
+  },
+  {
+   "id": "67f42a2cf35dc69471a1399a",
+   "codigo": "02830",
+   "nome": "ENTREGA EXPRESSA",
+   "categoria": "ACESSÓRIOS",
+   "servico": true
+  },
+  {
+   "id": "68f13c585252ef12f20e1660",
+   "codigo": "11225",
+   "nome": "TAXA DE ENTREGA CIDADE R$10,00",
+   "categoria": "ACESSÓRIOS",
+   "servico": true
+  },
+  {
+   "id": "69f3ac3e52591296cfae9268",
+   "codigo": "11961",
+   "nome": "TAXA DE ENTREGA INTERIOR OU GUAPI R$15,00",
+   "categoria": "ACESSÓRIOS",
+   "servico": true
+  },
+  {
+   "id": "6a63770b190c2cd0af409ef2",
+   "codigo": "12342",
+   "nome": "TAXA DE APLICAÇÃO DE PELÍCULA",
+   "categoria": "ACESSÓRIOS",
+   "servico": true
+  }
+ ],
+ "DESFAZER": "devolver produtos.categoria dos produtos de \"produtosAntes\" para o valor de \"categoria\" e apagar a linha de categorias com hierarquia SERVIÇO"
+}
