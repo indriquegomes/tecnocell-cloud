@@ -3,9 +3,9 @@
 import { createServiceClient, requirePermissao, podeAcao } from '@/lib/supabase/server'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
-import { createHash } from 'node:crypto'
 import { logAtividade } from '@/lib/log-atividade'
 import { exigirEscadaEmOrdem, registrarLiberacaoDaEscada } from '@/lib/escada-preco-trava'
+import { salvarPrecosTabela } from '@/lib/precos-tabela'
 
 // Extensão do NOME do arquivo (file.name) é o que o cliente digita — só trocar
 // "malicioso.html" pra "malicioso.jpg" já bastava antes disso. Bucket "produtos"
@@ -32,30 +32,16 @@ async function uploadImagem(supabase: Awaited<ReturnType<typeof createServiceCli
   return data.publicUrl
 }
 
-// Mesmo uuid5 do importador (carregar-tabela-preco.mjs) — o id do item de tabela é
-// determinístico, então o upsert acha o existente em vez de duplicar.
-function uuid5(nome: string): string {
-  const h = createHash('sha1').update(nome).digest('hex')
-  return h.slice(0, 8) + '-' + h.slice(8, 12) + '-5' + h.slice(13, 16) + '-8' + h.slice(17, 20) + '-' + h.slice(20, 32)
-}
-
-// Grava (upsert) o preço do produto nas 3 tabelas: ATACADO1, ATACADO2, VAREJO.
-// CUSTO fica de fora — é sempre o preco_custo do produto (não se digita).
-async function salvarPrecosTabela(supabase: Awaited<ReturnType<typeof createServiceClient>>, produtoId: string, formData: FormData) {
-  const { data: tabelas } = await supabase.from('tabelas_preco').select('id, nome').in('nome', ['ATACADO1', 'ATACADO2', 'VAREJO'])
-  const campoDe = (nome: string) => nome === 'ATACADO1' ? 'preco_atacado1' : nome === 'ATACADO2' ? 'preco_atacado2' : 'preco_varejo'
-  const itens = (tabelas ?? []).map((t) => ({
-    id: uuid5(`tecnocell:itemtabela:${t.id}:${produtoId}`),
-    tabela_id: t.id,
-    produto_id: produtoId,
-    preco: Math.max(0, parseFloat((formData.get(campoDe(t.nome)) as string) || '0')),
-    quantidade_minima: 1,
-  }))
-  // conflito pela chave natural (tabela_id, produto_id, quantidade_minima) — o mesmo
-  // índice único que o trigger da CUSTO usa. Assim nunca duplica: a VAREJO foi importada
-  // com id uuid5('tecnocell:itemtabela:VAREJO:<produto>') e bateria errado pelo id.
-  const { error } = await supabase.from('itens_tabela_preco').upsert(itens, { onConflict: 'tabela_id,produto_id,quantidade_minima' })
-  if (error) console.error('salvarPrecosTabela:', error.message)
+// Grava as 3 tabelas de venda a partir do formulário do produto. O helper mora em
+// lib/precos-tabela.ts porque a edição rápida da tela de escada de preço grava do
+// mesmo jeito (mesmo uuid5, mesmo conflito pela chave natural).
+async function salvarPrecosDoFormulario(supabase: Awaited<ReturnType<typeof createServiceClient>>, produtoId: string, formData: FormData) {
+  const num = (campo: string) => Math.max(0, parseFloat((formData.get(campo) as string) || '0'))
+  await salvarPrecosTabela(supabase, produtoId, {
+    atacado1: num('preco_atacado1'),
+    atacado2: num('preco_atacado2'),
+    varejo: num('preco_varejo'),
+  })
 }
 
 export async function criarProduto(formData: FormData) {
@@ -132,7 +118,7 @@ export async function criarProduto(formData: FormData) {
     if (error.code === '23505') redirect(`/painel/produtos/novo?erro=${encodeURIComponent(`Já existe um produto ativo com o código "${codigoNovo}".`)}`)
     redirect(`/painel/produtos/novo?erro=${encodeURIComponent(error.message)}`)
   }
-  await salvarPrecosTabela(supabase, id, formData)
+  await salvarPrecosDoFormulario(supabase, id, formData)
   if (travaEscada.liberadoComSenha) await registrarLiberacaoDaEscada(supabase, id, usuario)
   revalidatePath('/painel/produtos')
   redirect('/painel/produtos')
@@ -212,7 +198,7 @@ export async function editarProduto(id: string, formData: FormData) {
       })
     }
   }
-  await salvarPrecosTabela(supabase, id, formData)
+  await salvarPrecosDoFormulario(supabase, id, formData)
   if (travaEscada.liberadoComSenha) await registrarLiberacaoDaEscada(supabase, id, usuario)
   revalidatePath('/painel/produtos')
   redirect('/painel/produtos')

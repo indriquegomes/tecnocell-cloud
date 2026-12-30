@@ -1,7 +1,10 @@
 'use server'
 
-import { createServiceClient, requirePermissao } from '@/lib/supabase/server'
+import { createServiceClient, requirePermissao, podeAcao } from '@/lib/supabase/server'
 import { MOTIVOS_ESCADA } from '@/lib/escada-preco'
+import { exigirEscadaEmOrdem, registrarLiberacaoDaEscada } from '@/lib/escada-preco-trava'
+import { salvarPrecosTabela } from '@/lib/precos-tabela'
+import { logAtividade } from '@/lib/log-atividade'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 
@@ -20,7 +23,11 @@ export async function explicarPreco(formData: FormData) {
   const motivo = String(formData.get('motivo') ?? '').trim()
   const obs = String(formData.get('obs') ?? '').trim()
   const pagina = String(formData.get('pagina') ?? '').trim()
-  const voltar = '/painel/estoque/precos' + (pagina && pagina !== '1' ? `?pagina=${encodeURIComponent(pagina)}` : '')
+  // volta pro mesmo recorte em que a pessoa estava (busca, categoria, página)
+  const pedido = String(formData.get('voltar') ?? '')
+  const voltar = pedido.startsWith('/painel/estoque/precos')
+    ? pedido
+    : '/painel/estoque/precos' + (pagina && pagina !== '1' ? `?pagina=${encodeURIComponent(pagina)}` : '')
   const erro = (m: string) => redirect(`${voltar}${voltar.includes('?') ? '&' : '?'}erro=${encodeURIComponent(m)}`)
 
   if (!produtoId) erro('Peça não identificada.')
@@ -55,4 +62,73 @@ export async function explicarPreco(formData: FormData) {
   revalidatePath('/painel/estoque/precos')
   revalidatePath('/painel')
   redirect(voltar)
+}
+
+// EDIÇÃO RÁPIDA DO PREÇO na própria lista da escada: a estoquista corrige custo,
+// tabela 1, tabela 2 e varejo sem sair da tela, e a peça sai da lista na hora se a
+// escada voltar para o lugar.
+//
+// Passa pelo MESMO porteiro do cadastro (`exigirEscadaEmOrdem`): preço no custo,
+// abaixo dele ou fora da ordem não salva, a não ser com a senha de liberação do
+// dono. Quando trava, volta para a lista com a mensagem e o campo de senha aberto
+// só naquela linha (`?pendente=<id do produto>`).
+export async function salvarPrecosDoProduto(formData: FormData) {
+  const usuario = await requirePermissao('produtos')
+  const supabase = await createServiceClient()
+
+  const produtoId = String(formData.get('produto_id') ?? '').trim()
+  const pagina = String(formData.get('pagina') ?? '').trim()
+  // `voltar` só aceita o caminho desta tela (nada de redirecionar para fora)
+  const pedido = String(formData.get('voltar') ?? '')
+  const base = pedido.startsWith('/painel/estoque/precos') ? pedido.split('?')[0] : '/painel/estoque/precos'
+  const qs = new URLSearchParams(pedido.includes('?') ? pedido.slice(pedido.indexOf('?') + 1) : '')
+  if (pagina && pagina !== '1') qs.set('pagina', pagina)
+  const montar = (extra: Record<string, string> = {}) => {
+    const p = new URLSearchParams(qs)
+    for (const [k, v] of Object.entries(extra)) { if (v) p.set(k, v); else p.delete(k) }
+    const s = p.toString()
+    return base + (s ? `?${s}` : '')
+  }
+
+  if (!produtoId) redirect(montar())
+
+  const num = (campo: string) => Math.max(0, Number(String(formData.get(campo) ?? '').replace(',', '.')) || 0)
+  const atacado1 = num('preco_atacado1')
+  const atacado2 = num('preco_atacado2')
+  const varejo = num('preco_varejo')
+  const custoInformado = num('preco_custo')
+
+  const { data: antes } = await supabase.from('produtos').select('preco_custo, preco').eq('id', produtoId).maybeSingle()
+  const custoAntes = Number((antes as { preco_custo?: number } | null)?.preco_custo ?? 0)
+
+  // custo só muda para quem tem a permissão de mexer em custo
+  const podeCusto = await podeAcao('produto_custo')
+  const custo = podeCusto && custoInformado > 0 ? custoInformado : custoAntes
+
+  const trava = await exigirEscadaEmOrdem({ custo, atacado1, atacado2, varejo }, formData.get('senha_liberacao') as string | null, usuario)
+  if (!trava.ok) {
+    redirect(montar({ pendente: produtoId, msg: trava.mensagem }))
+  }
+
+  const agora = new Date().toISOString()
+  const { error } = await supabase.from('produtos').update({
+    preco: varejo,                                  // preço de balcão = varejo (regra do cadastro)
+    ...(podeCusto && custo !== custoAntes ? { preco_custo: custo } : {}),
+    updated_at: agora,
+  }).eq('id', produtoId)
+  if (error) redirect(montar({ pendente: produtoId, msg: 'Não foi possível salvar o preço: ' + error.message }))
+
+  await salvarPrecosTabela(supabase, produtoId, { atacado1, atacado2, varejo })
+
+  if (podeCusto && Math.abs(custo - custoAntes) > 0.001) {
+    await logAtividade('produto.custo_ajustado', {
+      produto_id: produtoId, de: custoAntes, para: custo, origem: 'escada de preço',
+    }, usuario)
+  }
+  if (trava.liberadoComSenha) await registrarLiberacaoDaEscada(supabase, produtoId, usuario)
+
+  revalidatePath('/painel/estoque/precos')
+  revalidatePath('/painel/produtos')
+  revalidatePath('/painel')
+  redirect(montar())
 }
