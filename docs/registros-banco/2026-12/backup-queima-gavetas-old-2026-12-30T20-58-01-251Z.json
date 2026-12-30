@@ -1,0 +1,1051 @@
+{
+ "feitoEm": "2026-12-30T20:58:01.251Z",
+ "pedido": "Queima de estoque a valor de custo no bloco das tampas de aparelho antigo, paradas e com estoque",
+ "lote": [
+  {
+   "id": "63e11c5159a9c815ccd58463",
+   "codigo": "04872",
+   "nome": "GAVETA MOTOROLA G5S XT1792 PRATA",
+   "custo": 7,
+   "precoAntes": 27.9,
+   "antes": [
+    {
+     "id": "3e49513b-3057-5f08-8aa7-85e4bdd67269",
+     "tabela": "ATACADO1",
+     "preco": 15
+    },
+    {
+     "id": "99700af0-5b79-4c8c-9ee7-b724faaeca49",
+     "tabela": "CUSTO",
+     "preco": 7
+    },
+    {
+     "id": "df808e6f-49a3-5310-82c7-3889540bcd94",
+     "tabela": "ATACADO2",
+     "preco": 21.45
+    },
+    {
+     "id": "dfdff645-c0e5-530b-88be-46bebf3b7247",
+     "tabela": "VAREJO",
+     "preco": 27.9
+    }
+   ]
+  },
+  {
+   "id": "63e11c5159a9c815ccd58483",
+   "codigo": "04877",
+   "nome": "GAVETA MOTOROLA G6 PLAY XT1944 PRETA",
+   "custo": 4.87,
+   "precoAntes": 27.9,
+   "antes": [
+    {
+     "id": "17a46006-26b5-5340-8418-029fe5f829d2",
+     "tabela": "VAREJO",
+     "preco": 27.9
+    },
+    {
+     "id": "4df2eda2-c57b-5262-8ba6-dbfd57de130c",
+     "tabela": "ATACADO1",
+     "preco": 15
+    },
+    {
+     "id": "533561a8-1b99-4d3e-9bd7-657905cf55d5",
+     "tabela": "CUSTO",
+     "preco": 4.87
+    },
+    {
+     "id": "5ef1729a-0cfb-51da-84e9-604c7c175472",
+     "tabela": "ATACADO2",
+     "preco": 21.45
+    }
+   ]
+  },
+  {
+   "id": "63e11c5159a9c815ccd58461",
+   "codigo": "04871",
+   "nome": "GAVETA MOTOROLA G5S XT1792 DOURADA",
+   "custo": 5.5,
+   "precoAntes": 27.9,
+   "antes": [
+    {
+     "id": "23d26ff9-9a18-51f6-8714-681a9363dfc4",
+     "tabela": "ATACADO1",
+     "preco": 15
+    },
+    {
+     "id": "4e38e2f4-6664-496a-8975-969bd90deaf0",
+     "tabela": "CUSTO",
+     "preco": 5.5
+    },
+    {
+     "id": "520e239c-b360-5404-8847-4812970f4411",
+     "tabela": "VAREJO",
+     "preco": 27.9
+    },
+    {
+     "id": "d9c0d6da-fc9e-53eb-8c45-4cc9b9eb1c9d",
+     "tabela": "ATACADO2",
+     "preco": 21.45
+    }
+   ]
+  },
+  {
+   "id": "63e11c5159a9c815ccd584bd",
+   "codigo": "04882",
+   "nome": "GAVETA MOTOROLA G6 XT1925 PRETA",
+   "custo": 6,
+   "precoAntes": 27.9,
+   "antes": [
+    {
+     "id": "2265bd30-ed7c-4e0b-b43f-9e61b2009fea",
+     "tabela": "CUSTO",
+     "preco": 6
+    },
+    {
+     "id": "8bc2fe34-7380-56db-8971-22526492dc46",
+     "tabela": "ATACADO1",
+     "preco": 15
+    },
+    {
+     "id": "a30b9422-4fe3-5bb1-8090-7ae59a1e6cd5",
+     "tabela": "ATACADO2",
+     "preco": 21.45
+    },
+    {
+     "id": "ace8fd90-9dd8-51ed-8798-b54c22d576f3",
+     "tabela": "VAREJO",
+     "preco": 27.9
+    }
+   ]
+  },
+  {
+   "id": "63e11c5159a9c815ccd5847f",
+   "codigo": "04875",
+   "nome": "GAVETA MOTOROLA G6 PLAY XT1944 DOURADA",
+   "custo": 5,
+   "precoAntes": 27.9,
+   "antes": [
+    {
+     "id": "3524062c-6be8-4529-935c-ffc767d65b5d",
+     "tabela": "CUSTO",
+     "preco": 5
+    },
+    {
+     "id": "91ca3a67-7466-5f50-8d71-afb3690eb97f",
+     "tabela": "ATACADO1",
+     "preco": 15
+    },
+    {
+     "id": "d7dd0550-790b-5a6a-8277-d68ddf188b11",
+     "tabela": "ATACADO2",
+     "preco": 21.45
+    },
+    {
+     "id": "de729d20-6d57-5cc8-8ce0-6285dc92b11c",
+     "tabela": "VAREJO",
+     "preco": 27.9
+    }
+   ]
+  },
+  {
+   "id": "63e11c5359a9c815ccd58843",
+   "codigo": "04870",
+   "nome": "GAVETA MOTOROLA G5S PLUS XT1802 DOURADA",
+   "custo": 8.35,
+   "precoAntes": 27.9,
+   "antes": [
+    {
+     "id": "016f5211-5a9a-55a8-8075-9e19307c6c0b",
+     "tabela": "VAREJO",
+     "preco": 27.9
+    },
+    {
+     "id": "29405616-6ac5-5399-8c87-1f51a0c99b00",
+     "tabela": "ATACADO1",
+     "preco": 15
+    },
+    {
+     "id": "e2120359-2e57-4e14-82da-91f0485b1c3d",
+     "tabela": "CUSTO",
+     "preco": 8.35
+    },
+    {
+     "id": "ff749d5c-cfa8-50c6-8ae0-181e78f014fd",
+     "tabela": "ATACADO2",
+     "preco": 21.45
+    }
+   ]
+  },
+  {
+   "id": "642709779727ea56ebf47bea",
+   "codigo": "04878",
+   "nome": "GAVETA MOTOROLA G6 PLUS XT1926 AZUL ESCURO",
+   "custo": 5,
+   "precoAntes": 27.9,
+   "antes": [
+    {
+     "id": "4dd3b191-0f3b-4651-b72d-297729ec39fd",
+     "tabela": "CUSTO",
+     "preco": 5
+    },
+    {
+     "id": "62efd497-6faf-552e-8ee9-6cc91a5dccf2",
+     "tabela": "VAREJO",
+     "preco": 27.9
+    },
+    {
+     "id": "b2ced231-a032-5726-80c5-33030317cf4f",
+     "tabela": "ATACADO2",
+     "preco": 21.45
+    },
+    {
+     "id": "b535251c-3ae0-5be5-82de-3ccbd8bbdcea",
+     "tabela": "ATACADO1",
+     "preco": 15
+    }
+   ]
+  },
+  {
+   "id": "63e11c5259a9c815ccd5878b",
+   "codigo": "04888",
+   "nome": "GAVETA MOTOROLA G7 PLUS XT1965 PRATA",
+   "custo": 8,
+   "precoAntes": 27.9,
+   "antes": [
+    {
+     "id": "a3afcd81-353f-58ae-80d9-1f3e964a2be2",
+     "tabela": "ATACADO1",
+     "preco": 15
+    },
+    {
+     "id": "add49f21-3c81-51b1-8293-f1b00a47bf12",
+     "tabela": "VAREJO",
+     "preco": 27.9
+    },
+    {
+     "id": "f7dc4d37-353b-57c9-8fbf-c5dfb8d01fee",
+     "tabela": "ATACADO2",
+     "preco": 21.45
+    },
+    {
+     "id": "f89dc2f5-c81e-4285-9493-2e46b703ff5f",
+     "tabela": "CUSTO",
+     "preco": 8
+    }
+   ]
+  },
+  {
+   "id": "63e11c5159a9c815ccd584bf",
+   "codigo": "04880",
+   "nome": "GAVETA MOTOROLA G6 XT1925 AZUL ESCURO",
+   "custo": 5,
+   "precoAntes": 27.9,
+   "antes": [
+    {
+     "id": "0592a690-0b4e-41b9-bb88-7707b527e6e0",
+     "tabela": "CUSTO",
+     "preco": 5
+    },
+    {
+     "id": "39e93f8f-48d3-5ddc-8b67-c24803496b3e",
+     "tabela": "ATACADO2",
+     "preco": 21.45
+    },
+    {
+     "id": "824c0161-edd8-5263-81fe-fadea09b52ab",
+     "tabela": "VAREJO",
+     "preco": 27.9
+    },
+    {
+     "id": "82a0af59-fce6-5464-8dfe-5071bb2424e4",
+     "tabela": "ATACADO1",
+     "preco": 15
+    }
+   ]
+  },
+  {
+   "id": "645bd7985f1bc28d8cdf03b9",
+   "codigo": "04889",
+   "nome": "GAVETA MOTOROLA G7 PLUS XT1965 PRETA",
+   "custo": 6.6,
+   "precoAntes": 27.9,
+   "antes": [
+    {
+     "id": "08ab5971-8f8e-502b-8e2e-6b74b26b860a",
+     "tabela": "VAREJO",
+     "preco": 27.9
+    },
+    {
+     "id": "34b5b89c-f586-431f-b6bc-4a1123cb443b",
+     "tabela": "CUSTO",
+     "preco": 6.6
+    },
+    {
+     "id": "4162b0dd-5adc-5c4b-8549-b14bd7c10b4c",
+     "tabela": "ATACADO2",
+     "preco": 21.45
+    },
+    {
+     "id": "b3ebe966-98ae-5262-877b-1cfcecbde183",
+     "tabela": "ATACADO1",
+     "preco": 15
+    }
+   ]
+  },
+  {
+   "id": "63e11c5159a9c815ccd58441",
+   "codigo": "04886",
+   "nome": "GAVETA MOTOROLA G7 PLAY XT1952 PRETA",
+   "custo": 3.66,
+   "precoAntes": 27.9,
+   "antes": [
+    {
+     "id": "3ec0d0e4-ca8b-5f27-8125-38cd92bead2c",
+     "tabela": "ATACADO1",
+     "preco": 15
+    },
+    {
+     "id": "72ab0bbf-3607-4262-aee4-f2856338d432",
+     "tabela": "CUSTO",
+     "preco": 3.66
+    },
+    {
+     "id": "94131624-a476-551b-8480-bfa92f3230c3",
+     "tabela": "VAREJO",
+     "preco": 27.9
+    },
+    {
+     "id": "951b95da-392d-53b0-8851-2a605f2ddf26",
+     "tabela": "ATACADO2",
+     "preco": 21.45
+    }
+   ]
+  },
+  {
+   "id": "63e11c5159a9c815ccd58481",
+   "codigo": "04876",
+   "nome": "GAVETA MOTOROLA G6 PLAY XT1944 PRATA",
+   "custo": 5,
+   "precoAntes": 27.9,
+   "antes": [
+    {
+     "id": "1afd8110-08e0-58ec-81a6-d653542a3377",
+     "tabela": "ATACADO2",
+     "preco": 21.45
+    },
+    {
+     "id": "335688fb-270f-5d2b-88ba-a773d5300c8a",
+     "tabela": "VAREJO",
+     "preco": 27.9
+    },
+    {
+     "id": "8d00857d-9ee2-4236-9260-cfc9d3b7bf8e",
+     "tabela": "CUSTO",
+     "preco": 5
+    },
+    {
+     "id": "f80ef2f5-1924-5bca-8e85-2a4be542670a",
+     "tabela": "ATACADO1",
+     "preco": 15
+    }
+   ]
+  },
+  {
+   "id": "63e11c5259a9c815ccd5863d",
+   "codigo": "04885",
+   "nome": "GAVETA MOTOROLA G7 PLAY XT1952 DOURADA",
+   "custo": 5,
+   "precoAntes": 27.9,
+   "antes": [
+    {
+     "id": "2f6d1f2e-f991-5d92-849e-05c300ed65e6",
+     "tabela": "VAREJO",
+     "preco": 27.9
+    },
+    {
+     "id": "3fe1675f-c8c7-5f93-893d-55e5d5d20ec9",
+     "tabela": "ATACADO2",
+     "preco": 21.45
+    },
+    {
+     "id": "a0020692-a688-54cc-8c8f-c8beab74cd22",
+     "tabela": "ATACADO1",
+     "preco": 15
+    },
+    {
+     "id": "e633668c-0938-4674-a1d0-54b863e05189",
+     "tabela": "CUSTO",
+     "preco": 5
+    }
+   ]
+  },
+  {
+   "id": "63e11c5259a9c815ccd5877f",
+   "codigo": "04998",
+   "nome": "GAVETA SAMSUNG J4 CORE J410 PRETA",
+   "custo": 11.67,
+   "precoAntes": 34.9,
+   "antes": [
+    {
+     "id": "15c256a0-a308-5df9-82b2-08fc9a41e7b6",
+     "tabela": "ATACADO1",
+     "preco": 15
+    },
+    {
+     "id": "546a7f31-3435-4ea6-a087-bf29fe6d68bf",
+     "tabela": "CUSTO",
+     "preco": 11.67
+    },
+    {
+     "id": "63bad4c2-64d9-5b70-805f-3b963c59f52f",
+     "tabela": "ATACADO2",
+     "preco": 30
+    },
+    {
+     "id": "bac9e2df-feb7-510b-8929-449218d735ca",
+     "tabela": "VAREJO",
+     "preco": 34.9
+    }
+   ]
+  },
+  {
+   "id": "63e11c5159a9c815ccd583e5",
+   "codigo": "04893",
+   "nome": "GAVETA MOTOROLA G7 XT1962 PRETA",
+   "custo": 7.73,
+   "precoAntes": 27.9,
+   "antes": [
+    {
+     "id": "10919b2c-4da1-4d0c-ae7a-2b11b1977db4",
+     "tabela": "CUSTO",
+     "preco": 7.73
+    },
+    {
+     "id": "77e6cd04-a38e-569b-87c4-710769d6ed3a",
+     "tabela": "ATACADO2",
+     "preco": 21.45
+    },
+    {
+     "id": "7d45405b-fbe8-5691-8135-b727333b4fbb",
+     "tabela": "VAREJO",
+     "preco": 27.9
+    },
+    {
+     "id": "c2393182-2e20-5ef8-8cd3-fbaaafbea40c",
+     "tabela": "ATACADO1",
+     "preco": 15
+    }
+   ]
+  },
+  {
+   "id": "63e11c5359a9c815ccd58885",
+   "codigo": "05000",
+   "nome": "GAVETA SAMSUNG J4/J400 J4 PLUS/J410 DOURADA",
+   "custo": 5.5,
+   "precoAntes": 27.9,
+   "antes": [
+    {
+     "id": "39233158-2ac3-5c32-8ab7-bc9e6ff97281",
+     "tabela": "ATACADO2",
+     "preco": 21.45
+    },
+    {
+     "id": "622b9787-ddee-5361-8422-e525b498cb1b",
+     "tabela": "ATACADO1",
+     "preco": 15
+    },
+    {
+     "id": "93af05dd-1c36-5b58-8211-607624c155e2",
+     "tabela": "VAREJO",
+     "preco": 27.9
+    },
+    {
+     "id": "af4e97cc-b1ed-44fa-95b1-163feb12e415",
+     "tabela": "CUSTO",
+     "preco": 5.5
+    }
+   ]
+  },
+  {
+   "id": "645bd5913a5da76f24791a08",
+   "codigo": "04881",
+   "nome": "GAVETA MOTOROLA G6 XT1925 DOURADA",
+   "custo": 7.33,
+   "precoAntes": 27.9,
+   "antes": [
+    {
+     "id": "6db343e9-9a23-5f93-81ec-5be8b24e3526",
+     "tabela": "VAREJO",
+     "preco": 27.9
+    },
+    {
+     "id": "8241d06f-7ed8-578f-8c84-d82d42b0ce1d",
+     "tabela": "ATACADO1",
+     "preco": 15
+    },
+    {
+     "id": "b44bc847-5dcc-4133-8aaa-4a18d4bbcff0",
+     "tabela": "CUSTO",
+     "preco": 7.33
+    },
+    {
+     "id": "ea34df60-5d61-5b28-8725-8f6dfd428956",
+     "tabela": "ATACADO2",
+     "preco": 21.45
+    }
+   ]
+  },
+  {
+   "id": "6a43c2cfc37e32b400072b5e",
+   "codigo": "12244",
+   "nome": "GAVETA MOTOROLA G31 AZUL CLARO",
+   "custo": 4.99,
+   "precoAntes": 20,
+   "antes": [
+    {
+     "id": "0499754b-440d-5bd0-83a2-f26cfe9dc3e1",
+     "tabela": "VAREJO",
+     "preco": 20
+    },
+    {
+     "id": "090dbab7-1e9e-5315-8b72-c4cdde5096fd",
+     "tabela": "ATACADO1",
+     "preco": 20
+    },
+    {
+     "id": "62522456-143d-43f5-845c-4f363713cc7e",
+     "tabela": "CUSTO",
+     "preco": 4.99
+    },
+    {
+     "id": "f257caaa-3f27-5056-8543-40c7cb627797",
+     "tabela": "ATACADO2",
+     "preco": 20
+    }
+   ]
+  },
+  {
+   "id": "645bd74e2654f9f7ba92b31c",
+   "codigo": "04887",
+   "nome": "GAVETA MOTOROLA G7 PLUS XT1965 AZUL ESCURO",
+   "custo": 4.98,
+   "precoAntes": 27.9,
+   "antes": [
+    {
+     "id": "0f932273-407b-5962-890c-7c5937e75d8a",
+     "tabela": "VAREJO",
+     "preco": 27.9
+    },
+    {
+     "id": "61e2afcb-88f1-5772-8892-4836790e7620",
+     "tabela": "ATACADO2",
+     "preco": 21.45
+    },
+    {
+     "id": "b85b20f6-8511-4516-825f-ab93d711179e",
+     "tabela": "CUSTO",
+     "preco": 4.98
+    },
+    {
+     "id": "ba04db7d-3254-508b-8934-9a2c0f1b2466",
+     "tabela": "ATACADO1",
+     "preco": 15
+    }
+   ]
+  },
+  {
+   "id": "63e11c5159a9c815ccd5847d",
+   "codigo": "04874",
+   "nome": "GAVETA MOTOROLA G6 PLAY XT1944 AZUL",
+   "custo": 4,
+   "precoAntes": 27.9,
+   "antes": [
+    {
+     "id": "29935907-897b-4ce1-8e13-aa6d0f8248a9",
+     "tabela": "CUSTO",
+     "preco": 4
+    },
+    {
+     "id": "2d32c65c-41f7-5b9b-861c-04823455cf07",
+     "tabela": "ATACADO1",
+     "preco": 15
+    },
+    {
+     "id": "345eb2ac-6991-5438-85c6-5ad0626d1f7f",
+     "tabela": "VAREJO",
+     "preco": 27.9
+    },
+    {
+     "id": "5131557c-22be-56aa-8b72-af1eb42a92ed",
+     "tabela": "ATACADO2",
+     "preco": 21.45
+    }
+   ]
+  },
+  {
+   "id": "63e11c5259a9c815ccd587db",
+   "codigo": "05008",
+   "nome": "GAVETA SAMSUNG J6 J600/J8 J810 DOURADA",
+   "custo": 4,
+   "precoAntes": 27.9,
+   "antes": [
+    {
+     "id": "72c3d7eb-cba7-4800-8e06-b43b27ae6b14",
+     "tabela": "CUSTO",
+     "preco": 4
+    },
+    {
+     "id": "76ee033a-9b47-5056-838b-27855f14f491",
+     "tabela": "ATACADO1",
+     "preco": 15
+    },
+    {
+     "id": "d6f72f40-8e83-5e0c-8da7-1a63be756f13",
+     "tabela": "VAREJO",
+     "preco": 27.9
+    },
+    {
+     "id": "f149c4b1-cf66-5519-8c8e-c6ef9f93baa0",
+     "tabela": "ATACADO2",
+     "preco": 21.45
+    }
+   ]
+  },
+  {
+   "id": "63e11c5159a9c815ccd58445",
+   "codigo": "04866",
+   "nome": "GAVETA MOTOROLA G5 PLUS XT1683 PRETA",
+   "custo": 10,
+   "precoAntes": 27.9,
+   "antes": [
+    {
+     "id": "18a29224-bb28-54c2-8c3d-0b27bece8a21",
+     "tabela": "ATACADO2",
+     "preco": 21.45
+    },
+    {
+     "id": "3a1a1014-fc8d-4519-bd61-55acad44027c",
+     "tabela": "CUSTO",
+     "preco": 10
+    },
+    {
+     "id": "3b45b0d4-521a-5059-8caf-535f1169a0a3",
+     "tabela": "ATACADO1",
+     "preco": 15
+    },
+    {
+     "id": "d57af5db-ca5f-5e05-8a78-7d6252e16146",
+     "tabela": "VAREJO",
+     "preco": 27.9
+    }
+   ]
+  },
+  {
+   "id": "63e11c5259a9c815ccd587c1",
+   "codigo": "04892",
+   "nome": "GAVETA MOTOROLA G7 POWER ROXA",
+   "custo": 5,
+   "precoAntes": 27.9,
+   "antes": [
+    {
+     "id": "c02ebd5e-407a-416a-8047-8263a4727d49",
+     "tabela": "CUSTO",
+     "preco": 5
+    },
+    {
+     "id": "e745e06e-74e8-587c-8c99-123bc053cf84",
+     "tabela": "ATACADO1",
+     "preco": 15
+    },
+    {
+     "id": "e7d5bb22-3001-5815-8783-6967193b8031",
+     "tabela": "VAREJO",
+     "preco": 27.9
+    },
+    {
+     "id": "fc2a5e0b-c373-559c-8ec8-aed44c872ef8",
+     "tabela": "ATACADO2",
+     "preco": 21.45
+    }
+   ]
+  },
+  {
+   "id": "63e11c5359a9c815ccd58887",
+   "codigo": "05001",
+   "nome": "GAVETA SAMSUNG J4/J400 J4 PLUS/J410 PRETA",
+   "custo": 10,
+   "precoAntes": 34.9,
+   "antes": [
+    {
+     "id": "58f8b940-44cf-5383-86f7-e8bfb03c11cb",
+     "tabela": "ATACADO2",
+     "preco": 30
+    },
+    {
+     "id": "8985bc4b-ba06-5a7d-8286-ef6cfbc1d562",
+     "tabela": "ATACADO1",
+     "preco": 15
+    },
+    {
+     "id": "a23be90f-a3e2-5480-8779-7d30f9e90d89",
+     "tabela": "VAREJO",
+     "preco": 34.9
+    },
+    {
+     "id": "e893a611-1b98-4d7e-8fe1-9163dd30ed82",
+     "tabela": "CUSTO",
+     "preco": 10
+    }
+   ]
+  },
+  {
+   "id": "67ae3d707907e414cb82e94c",
+   "codigo": "04824",
+   "nome": "GAVETA MOTOROLA E32 XT2227 DOURADA",
+   "custo": 10,
+   "precoAntes": 34.9,
+   "antes": [
+    {
+     "id": "3ce7ac5e-f1b0-55d7-8bfb-21411a9a4e2b",
+     "tabela": "ATACADO1",
+     "preco": 15
+    },
+    {
+     "id": "5d36a374-f047-4bc5-bd1e-cc9ab5f6f36d",
+     "tabela": "CUSTO",
+     "preco": 10
+    },
+    {
+     "id": "5feb50ae-73c4-54a6-886f-35552619b334",
+     "tabela": "ATACADO2",
+     "preco": 30
+    },
+    {
+     "id": "865f26e6-938e-560d-846d-753eda4efe1e",
+     "tabela": "VAREJO",
+     "preco": 34.9
+    }
+   ]
+  },
+  {
+   "id": "642c518427740d8d3ff8aa2b",
+   "codigo": "04853",
+   "nome": "GAVETA MOTOROLA G20 XT2128-1 ROSA",
+   "custo": 9.07,
+   "precoAntes": 27.9,
+   "antes": [
+    {
+     "id": "0687f0a3-4e52-4b18-8f0a-2f8fd13b1710",
+     "tabela": "CUSTO",
+     "preco": 9.07
+    },
+    {
+     "id": "58595c94-143d-5544-84c2-e9de663cbccf",
+     "tabela": "ATACADO1",
+     "preco": 15
+    },
+    {
+     "id": "ac6478ba-090d-5630-84c9-80c556c06a99",
+     "tabela": "ATACADO2",
+     "preco": 21.45
+    },
+    {
+     "id": "ee9bf16a-c1d0-59b5-8e82-f91db95c49d8",
+     "tabela": "VAREJO",
+     "preco": 27.9
+    }
+   ]
+  },
+  {
+   "id": "63e11c5259a9c815ccd5878d",
+   "codigo": "04890",
+   "nome": "GAVETA MOTOROLA G7 PLUS XT1965 VERMELHA",
+   "custo": 3.5,
+   "precoAntes": 27.9,
+   "antes": [
+    {
+     "id": "1a2df670-718b-596d-88f7-86665cbb9f37",
+     "tabela": "VAREJO",
+     "preco": 27.9
+    },
+    {
+     "id": "3888144d-20e4-5650-84e9-87ada0d895dd",
+     "tabela": "ATACADO2",
+     "preco": 21.45
+    },
+    {
+     "id": "92306710-cf62-457f-a2be-d4db36127a52",
+     "tabela": "CUSTO",
+     "preco": 3.5
+    },
+    {
+     "id": "fdd36935-3812-5961-80ca-99d3518bce73",
+     "tabela": "ATACADO1",
+     "preco": 15
+    }
+   ]
+  },
+  {
+   "id": "63e11c5259a9c815ccd587a3",
+   "codigo": "05004",
+   "nome": "GAVETA SAMSUNG J5 PRIME G570/J7 PRIME G610/J7 PRIME 2 G611 ROSA",
+   "custo": 3.25,
+   "precoAntes": 27.9,
+   "antes": [
+    {
+     "id": "325653b2-beba-5bfe-8a75-a06c6f41b2fe",
+     "tabela": "ATACADO2",
+     "preco": 21.45
+    },
+    {
+     "id": "653ddf74-8e8b-59b7-860d-3654b932850f",
+     "tabela": "ATACADO1",
+     "preco": 15
+    },
+    {
+     "id": "7cfd43ab-5712-5794-81fd-3ed7f828c20d",
+     "tabela": "VAREJO",
+     "preco": 27.9
+    },
+    {
+     "id": "cedfd6be-b156-419b-9ea5-0d2a7ab037b5",
+     "tabela": "CUSTO",
+     "preco": 3.25
+    }
+   ]
+  },
+  {
+   "id": "64a03bb67c5ba8381cbc45c6",
+   "codigo": "04823",
+   "nome": "GAVETA MOTOROLA E22 XT2239 PRETA",
+   "custo": 3,
+   "precoAntes": 27.9,
+   "antes": [
+    {
+     "id": "6d1ce513-fb75-4925-a28f-bdb90e1c92da",
+     "tabela": "CUSTO",
+     "preco": 3
+    },
+    {
+     "id": "aa2ba683-ff15-5a0e-8b00-66526049663e",
+     "tabela": "ATACADO2",
+     "preco": 21.45
+    },
+    {
+     "id": "af67cfea-e664-5c3b-8673-12b61b343f69",
+     "tabela": "ATACADO1",
+     "preco": 15
+    },
+    {
+     "id": "dce161fc-8d9e-5678-8a0b-566a1d953d39",
+     "tabela": "VAREJO",
+     "preco": 27.9
+    }
+   ]
+  },
+  {
+   "id": "6617ed39bc5c77d4493c4291",
+   "codigo": "04862",
+   "nome": "GAVETA MOTOROLA G32 XT2235 PRATA",
+   "custo": 3,
+   "precoAntes": 54.9,
+   "antes": [
+    {
+     "id": "12cc0b33-e5b6-5143-8497-966600c0339e",
+     "tabela": "ATACADO2",
+     "preco": 56
+    },
+    {
+     "id": "60d9b147-f2a7-4b3a-95e4-73099986aa74",
+     "tabela": "CUSTO",
+     "preco": 3
+    },
+    {
+     "id": "d1019505-f96a-534c-8039-2b9667dfa8e1",
+     "tabela": "ATACADO1",
+     "preco": 41
+    },
+    {
+     "id": "ff551da6-299f-552e-8319-987d2431a341",
+     "tabela": "VAREJO",
+     "preco": 54.9
+    }
+   ]
+  },
+  {
+   "id": "63e11c5259a9c815ccd5882f",
+   "codigo": "04805",
+   "nome": "GAVETA IPHONE X PRETA",
+   "custo": 5.67,
+   "precoAntes": 27.9,
+   "antes": [
+    {
+     "id": "014f07e4-17f9-51b5-8295-2b56af577dac",
+     "tabela": "ATACADO2",
+     "preco": 21.45
+    },
+    {
+     "id": "0fc4095a-a1ce-5f9d-8672-483c4dbdd47e",
+     "tabela": "VAREJO",
+     "preco": 27.9
+    },
+    {
+     "id": "bb8434c2-45e1-446f-b196-206449b1a519",
+     "tabela": "CUSTO",
+     "preco": 5.67
+    },
+    {
+     "id": "ccbf6a41-a4e4-5cfb-8002-302d0842653e",
+     "tabela": "ATACADO1",
+     "preco": 15
+    }
+   ]
+  },
+  {
+   "id": "63e11c5259a9c815ccd5882d",
+   "codigo": "04804",
+   "nome": "GAVETA IPHONE X PRATA",
+   "custo": 4.33,
+   "precoAntes": 27.9,
+   "antes": [
+    {
+     "id": "4e8fca7d-e6a6-5432-897e-3f97948f8ab6",
+     "tabela": "ATACADO1",
+     "preco": 15
+    },
+    {
+     "id": "7e393aae-7c25-410b-9b2c-9d1ecea2df55",
+     "tabela": "CUSTO",
+     "preco": 4.33
+    },
+    {
+     "id": "9c1b5327-32c2-5c01-8234-5013c0dfe3cf",
+     "tabela": "VAREJO",
+     "preco": 27.9
+    },
+    {
+     "id": "adc3bc49-3f1b-56cc-81d9-c5e8aa747194",
+     "tabela": "ATACADO2",
+     "preco": 21.45
+    }
+   ]
+  },
+  {
+   "id": "63e11c5259a9c815ccd587d9",
+   "codigo": "05007",
+   "nome": "GAVETA SAMSUNG J6 J600/J8 J810 AZUL",
+   "custo": 3.16,
+   "precoAntes": 27.9,
+   "antes": [
+    {
+     "id": "09e468c7-c091-4db0-8e1e-33616458b595",
+     "tabela": "CUSTO",
+     "preco": 3.16
+    },
+    {
+     "id": "3cbc0a65-8eaf-59b2-8670-ccd9a39ff302",
+     "tabela": "ATACADO1",
+     "preco": 15
+    },
+    {
+     "id": "d525e63b-c55b-59a1-8125-18be1deb8110",
+     "tabela": "VAREJO",
+     "preco": 27.9
+    },
+    {
+     "id": "ff41ca3d-fb92-55bc-858a-bce5e43dbd19",
+     "tabela": "ATACADO2",
+     "preco": 21.45
+    }
+   ]
+  },
+  {
+   "id": "63e11c5259a9c815ccd5877b",
+   "codigo": "04996",
+   "nome": "GAVETA SAMSUNG J4 CORE J410 AZUL",
+   "custo": 1.5,
+   "precoAntes": 27.9,
+   "antes": [
+    {
+     "id": "50aa736b-8c9f-4249-b16d-98d963f69c70",
+     "tabela": "CUSTO",
+     "preco": 1.5
+    },
+    {
+     "id": "8ab4ca33-0644-590b-8c3b-514f372abbd1",
+     "tabela": "ATACADO2",
+     "preco": 21.45
+    },
+    {
+     "id": "9f8f32d8-3df1-5b86-86eb-ca66a9af5c75",
+     "tabela": "VAREJO",
+     "preco": 27.9
+    },
+    {
+     "id": "ef83ef5d-55d2-597f-8ae6-2018b6e7b228",
+     "tabela": "ATACADO1",
+     "preco": 15
+    }
+   ]
+  },
+  {
+   "id": "63e11c5259a9c815ccd587a1",
+   "codigo": "05003",
+   "nome": "GAVETA SAMSUNG J5 PRIME G570/J7 PRIME G610/J7 PRIME 2 G611 PRETA",
+   "custo": 1.73,
+   "precoAntes": 27.9,
+   "antes": [
+    {
+     "id": "858b0d16-ab0d-5e91-83cf-c050d622b8ea",
+     "tabela": "ATACADO1",
+     "preco": 15
+    },
+    {
+     "id": "9613fe06-8c2c-5f1f-81bb-675fde140c53",
+     "tabela": "ATACADO2",
+     "preco": 21.45
+    },
+    {
+     "id": "d37a0c83-87a7-445a-9049-3c61df5f2db4",
+     "tabela": "CUSTO",
+     "preco": 1.73
+    },
+    {
+     "id": "e12ad84d-8fc3-50e6-8c6e-e45a94124065",
+     "tabela": "VAREJO",
+     "preco": 27.9
+    }
+   ]
+  },
+  {
+   "id": "6492f00acb7f33725fc7a031",
+   "codigo": "04799",
+   "nome": "GAVETA IPHONE 5C AZUL",
+   "custo": 0.01,
+   "precoAntes": 27.9,
+   "antes": [
+    {
+     "id": "19ee0067-1df4-5849-8880-8763036db782",
+     "tabela": "VAREJO",
+     "preco": 27.9
+    },
+    {
+     "id": "2477190c-6dff-5a55-8400-ce133143ac36",
+     "tabela": "ATACADO1",
+     "preco": 15
+    },
+    {
+     "id": "465105fc-a2cd-5c88-83c8-170f1073b44d",
+     "tabela": "ATACADO2",
+     "preco": 21.45
+    },
+    {
+     "id": "fc81b0df-90a4-462d-91b7-7da6db5be1c7",
+     "tabela": "CUSTO",
+     "preco": 0.01
+    }
+   ]
+  }
+ ],
+ "DESFAZER": "repor itens_tabela_preco.preco e produtos.preco de \"antes\" e apagar as explicações criadas agora"
+}
