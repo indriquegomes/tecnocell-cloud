@@ -32,6 +32,14 @@ left join (
   group by produto_id
 ) e on e.produto_id = v.produto_id
 where v.ativo
+  -- SERVIÇO NÃO ENTRA NA ESCADA DE PREÇO (taxa de entrega, taxa de aplicação de
+  -- película, recuperação de perda, entrega expressa): não é mercadoria, não tem
+  -- custo de compra nem tabela de atacado. Marcar o produto como serviço no
+  -- cadastro já tira ele daqui — e também dos conferentes de estoque.
+  and not exists (
+    select 1 from public.produtos p
+    where p.id = v.produto_id and coalesce(p.servico, false)
+  )
   and (
     -- tabela 1 no custo ou abaixo dele
     (v.custo is not null and v.custo > 0
