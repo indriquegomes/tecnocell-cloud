@@ -4,6 +4,7 @@ import { IconPackage } from '@/components/icons'
 import { Dica } from '@/components/Dica'
 import { CampoDinheiro } from '@/components/CampoDinheiro'
 import { formatBRL } from '@/lib/utils'
+import { temPermissao } from '@/lib/permissoes'
 import { problemasDaEscada, MOTIVOS_ESCADA } from '@/lib/escada-preco'
 import { explicarPreco, salvarPrecosDoProduto } from './actions'
 
@@ -35,7 +36,9 @@ export default async function PrecosForaDaEscadaPage({
 }) {
   const params = await searchParams
   const supabase = await createServiceClient()
-  const { isMaster } = await permissoesUsuarioAtual()
+  const { permissoes, isMaster } = await permissoesUsuarioAtual()
+  // quem muda preço nesta tela: dono e quem tem a permissão de produtos (a estoquista)
+  const podePreco = temPermissao(permissoes, 'produtos', isMaster)
   const podeCusto = await podeAcao('produto_custo')
   const pagina = Math.max(1, parseInt(params.pagina ?? '1', 10) || 1)
   const busca = (params.busca ?? '').trim()
@@ -233,7 +236,7 @@ export default async function PrecosForaDaEscadaPage({
 
                 <p className="mt-1 text-xs text-amber-700">{it.problemas.map((p) => p.texto).join(' ')}</p>
 
-                {isMaster ? (
+                {podePreco ? (
                   <form action={salvarPrecosDoProduto} className="mt-3 flex flex-wrap items-end gap-3">
                     <input type="hidden" name="produto_id" value={it.produto_id} />
                     <input type="hidden" name="pagina" value={String(pagina)} />
@@ -267,7 +270,7 @@ export default async function PrecosForaDaEscadaPage({
                 ) : (
                   <p className="mt-3 text-xs text-gray-600 tabular-nums">
                     Custo <b>{formatBRL(Number(it.custo ?? 0))}</b> · Tabela 1 <b>{it.atacado1 == null ? '—' : formatBRL(Number(it.atacado1))}</b> · Tabela 2 <b>{it.atacado2 == null ? '—' : formatBRL(Number(it.atacado2))}</b> · Varejo <b>{it.varejo == null ? '—' : formatBRL(Number(it.varejo))}</b>
-                    <span className="ml-2 text-[11px] text-gray-400">(só o dono muda preço nesta tela)</span>
+                    <span className="ml-2 text-[11px] text-gray-400">(seu cargo não muda preço aqui)</span>
                   </p>
                 )}
 

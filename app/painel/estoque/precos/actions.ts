@@ -1,7 +1,7 @@
 'use server'
 
-import { createServiceClient, requirePermissao, podeAcao } from '@/lib/supabase/server'
-import { MOTIVOS_ESCADA, problemasDaEscada } from '@/lib/escada-preco'
+import { createServiceClient, requirePermissao, requirePermissaoAny, permissoesEfetivas, podeAcao } from '@/lib/supabase/server'
+import { MOTIVOS_ESCADA, problemasDaEscada, problemasTexto } from '@/lib/escada-preco'
 import { registrarLiberacaoDaEscada } from '@/lib/escada-preco-trava'
 import { salvarPrecosTabela } from '@/lib/precos-tabela'
 import { logAtividade } from '@/lib/log-atividade'
@@ -64,17 +64,19 @@ export async function explicarPreco(formData: FormData) {
   redirect(voltar)
 }
 
-// EDIÇÃO RÁPIDA DO PREÇO na própria lista da escada: corrige custo, tabela 1,
-// tabela 2 e varejo sem sair da tela, e a peça sai da lista na hora.
+// EDIÇÃO RÁPIDA DO PREÇO na própria lista da escada: quem tem a permissão de
+// produtos (o dono e a estoquista) corrige custo, tabela 1, tabela 2 e varejo sem
+// sair da tela, e a peça sai da lista na hora.
 //
-// SÓ O DONO (master) edita preço aqui — a tela é de correção de catálogo, não do
-// balcão. Por isso NÃO pede a senha de liberação: quem está fazendo é a própria
-// pessoa que a senha protege. Preço salvo que continua fora da escada fica
-// registrado como "liberado pelo dono" (o rastro de que foi o dono que mandou),
-// e a peça sai do aviso. Nas outras telas (cadastro de produto e tabela de preço)
-// a trava com senha continua valendo para todo mundo.
+// Aqui NÃO se pede a senha de liberação (decisão do dono, 30/12): esta tela é a
+// própria fila de correção, e a senha existe para barrar preço fora da escada nas
+// OUTRAS telas (cadastro de produto, edição de produto e tabela de preço).
+// Em troca, a regra da escada continua de pé para quem não é o dono: se o preço
+// novo deixar a escada quebrada, NÃO salva e a linha volta com o motivo. Quem pode
+// salvar preço fora da escada é o dono — e aí fica o rastro "liberado pelo dono".
 export async function salvarPrecosDoProduto(formData: FormData) {
-  const usuario = await requirePermissao('master')
+  const usuario = await requirePermissaoAny(['produtos', 'estoque'])
+  const { isMaster } = await permissoesEfetivas(usuario.id)
   const supabase = await createServiceClient()
 
   const produtoId = String(formData.get('produto_id') ?? '').trim()
@@ -106,6 +108,13 @@ export async function salvarPrecosDoProduto(formData: FormData) {
   const podeCusto = await podeAcao('produto_custo')
   const custo = podeCusto && custoInformado > 0 ? custoInformado : custoAntes
 
+  // A escada continua sendo a régua para quem não é o dono: preço que deixa a
+  // escada quebrada NÃO salva aqui — a linha volta com o motivo e ela corrige.
+  const problemas = problemasDaEscada({ custo, atacado1, atacado2, varejo })
+  if (!isMaster && problemas.length > 0) {
+    redirect(montar({ pendente: produtoId, msg: `${problemasTexto(problemas)} Corrija o valor para a escada ficar em ordem.` }))
+  }
+
   const agora = new Date().toISOString()
   const { error } = await supabase.from('produtos').update({
     preco: varejo,                                  // preço de balcão = varejo (regra do cadastro)
@@ -121,10 +130,9 @@ export async function salvarPrecosDoProduto(formData: FormData) {
       produto_id: produtoId, de: custoAntes, para: custo, origem: 'escada de preço',
     }, usuario)
   }
-  // salvou fora da escada (preço de promoção, de queima, ou decisão dele): fica o
-  // rastro "liberado pelo dono" e a peça sai do aviso — sem isso ela voltaria.
-  const problemas = problemasDaEscada({ custo, atacado1, atacado2, varejo })
-  if (problemas.length > 0) {
+  // O dono salvou fora da escada (preço de promoção, de queima, ou decisão dele):
+  // fica o rastro "liberado pelo dono" e a peça sai do aviso — sem isso ela voltaria.
+  if (isMaster && problemas.length > 0) {
     await registrarLiberacaoDaEscada(supabase, produtoId, usuario)
     await logAtividade('preco.escada_fora_do_dono', { produto_id: produtoId, problemas: problemas.map((p) => p.chave) }, usuario)
   }
