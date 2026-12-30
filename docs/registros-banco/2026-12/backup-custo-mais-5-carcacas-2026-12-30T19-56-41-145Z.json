@@ -1,0 +1,38 @@
+{
+ "pedido": "Carcacas: +R$ 5,00 no custo tambem (as tabelas ja tinham subido 5; a 14 LILAS subiu 10 nas tabelas)",
+ "backup": [
+  {
+   "codigo": "01939",
+   "produto_id": "63dec6bd59a9c82738d5cada",
+   "nome": "CARCAÇA IPHONE 6S PRATA",
+   "custo_antes": 40.01,
+   "custo_depois": 45.01,
+   "custo_tabela_antes": 45.01
+  },
+  {
+   "codigo": "01950",
+   "produto_id": "63dec6bd59a9c82738d5caee",
+   "nome": "CARCAÇA IPHONE 8 PLUS PRETA",
+   "custo_antes": 104.33,
+   "custo_depois": 109.33,
+   "custo_tabela_antes": 109.33
+  },
+  {
+   "codigo": "01949",
+   "produto_id": "63dec6bd59a9c82738d5caec",
+   "nome": "CARCAÇA IPHONE 8 PLUS BRANCA",
+   "custo_antes": 105,
+   "custo_depois": 110,
+   "custo_tabela_antes": 110
+  },
+  {
+   "codigo": "11950",
+   "produto_id": "69ef7b7a8f293484a79ad70d",
+   "nome": "CARCAÇA IPHONE 14 LILÁS *ORIGINAL RETIRADA*",
+   "custo_antes": 110,
+   "custo_depois": 115,
+   "custo_tabela_antes": 115
+  }
+ ],
+ "DESFAZER": "repor produtos.preco_custo e a linha da tabela CUSTO com custo_antes / custo_tabela_antes"
+}
