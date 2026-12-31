@@ -2,6 +2,7 @@
 
 import { useState, useCallback, useEffect, useRef, useMemo } from 'react'
 import { formatBRL, hojeSP } from '@/lib/utils'
+import { imprimirHtml, imprimirNoIframeOculto } from '@/lib/imprimir'
 import { formaFoiEscolhida, labelPrazo, labelTipoPagamento } from '@/lib/formas-pagamento'
 import { createClient } from '@/lib/supabase/client'
 import { carregarPedidoAppPDV } from '../pedidos-app/actions'
@@ -2353,11 +2354,9 @@ export function PDVClient({ produtos: produtosIniciais, formas, pessoas: pessoas
 
   // Popup — 2ª via / reimpressão (é clique direto do usuário, o navegador não bloqueia)
   function abrirCupom(snap: NonNullable<typeof vendaSnapshot>, vendaId: string) {
-    const win = window.open('', '_blank', 'width=420,height=700')
-    if (!win) { imprimirCupomAuto(snap, vendaId); return }  // popup barrado -> cai no iframe
-    win.document.write(montarCupomHTML(snap, vendaId))
-    win.document.close()
-    setTimeout(() => win.print(), 400)
+    // impressão sem depender de window.open: em Chrome do balcão a função pode estar
+    // bloqueada (lib/imprimir.ts) — popup quando dá, iframe oculto quando não dá.
+    imprimirHtml(montarCupomHTML(snap, vendaId), { largura: 420, altura: 700 })
   }
 
   // AUTOMÁTICO logo após finalizar a venda. Antes usava window.open (popup) — mas
@@ -2365,21 +2364,7 @@ export function PDVClient({ produtos: produtosIniciais, formas, pessoas: pessoas
   // BLOQUEIA, então o cupom não saía sozinho. Um iframe oculto não é bloqueado.
   // Pra pular até o diálogo de impressão, rodar o Chrome do balcão com --kiosk-printing.
   function imprimirCupomAuto(snap: NonNullable<typeof vendaSnapshot>, vendaId: string) {
-    const iframe = document.createElement('iframe')
-    Object.assign(iframe.style, { position: 'fixed', right: '0', bottom: '0', width: '0', height: '0', border: '0' })
-    document.body.appendChild(iframe)
-    const doc = iframe.contentWindow?.document
-    if (!doc) { iframe.remove(); return }
-    doc.open(); doc.write(montarCupomHTML(snap, vendaId)); doc.close()
-    let feito = false
-    const imprimir = () => {
-      if (feito) return
-      feito = true
-      try { iframe.contentWindow?.focus(); iframe.contentWindow?.print() } catch { /* ignora */ }
-      setTimeout(() => iframe.remove(), 2000)
-    }
-    iframe.onload = () => setTimeout(imprimir, 300)  // espera o layout + a logo carregar
-    setTimeout(imprimir, 1200)                        // rede: fallback se onload não vier
+    imprimirNoIframeOculto(montarCupomHTML(snap, vendaId))
   }
 
   function imprimirCupom() {

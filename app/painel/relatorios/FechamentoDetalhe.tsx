@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { formatBRL } from '@/lib/utils'
+import { imprimirHtml } from '@/lib/imprimir'
 
 export type MovDetalhe = {
   data: string
@@ -109,10 +110,7 @@ export function FechamentoDetalhe({
       <p class="foot">Caixa ${header.fechou ? `fechado em ${dtFull(header.fechou)}` : 'ainda ABERTO'} com ${money(saldoFinal)}</p>
       <p style="text-align:center;margin-top:6px;font-size:12px;">TecnoCell Cloud PDV</p>
     </body></html>`
-    const w = window.open('', '_blank')
-    if (!w) return
-    w.document.write(html); w.document.close()
-    setTimeout(() => w.print(), 300)
+    imprimirHtml(html)
   }
 
   return (

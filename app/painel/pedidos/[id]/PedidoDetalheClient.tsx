@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation'
 import { adicionarItemPedido, removerItemPedido, atualizarStatusPedido, atualizarInfoPedido, atualizarDescontoFrete, atualizarObservacoesTermos, cancelarComMotivo, faturarPedido } from '../actions'
 import { gerarOSDePedido } from '@/app/painel/os/actions'
 import { formatBRL, formatDate } from '@/lib/utils'
+import { abrirLinkExterno } from '@/lib/imprimir'
 import { CampoDinheiro } from '@/components/CampoDinheiro'
 import { DocumentoPedido, resumoPedidoTexto, cssImpressao, type PedidoImpr } from '@/components/DocumentoPedido'
 
@@ -254,7 +255,7 @@ export function PedidoDetalheClient({
   const copiar = async () => {
     try { await navigator.clipboard.writeText(resumoPedidoTexto(pedidoImpr)); setCopiado(true); setTimeout(() => setCopiado(false), 2000) } catch { /* clipboard bloqueado */ }
   }
-  const enviarWhats = () => window.open(`https://wa.me/?text=${encodeURIComponent(resumoPedidoTexto(pedidoImpr))}`, '_blank')
+  const enviarWhats = () => abrirLinkExterno(`https://wa.me/?text=${encodeURIComponent(resumoPedidoTexto(pedidoImpr))}`)
 
   return (
     <div className="space-y-6">

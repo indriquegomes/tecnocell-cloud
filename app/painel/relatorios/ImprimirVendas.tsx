@@ -1,6 +1,7 @@
 'use client'
 
 import { formatBRL } from '@/lib/utils'
+import { imprimirHtml } from '@/lib/imprimir'
 
 // Botão "Imprimir (PDF)" do relatório de Vendas: abre uma janela limpa
 // com as vendas + devoluções e dispara o print (o dono salva como PDF).
@@ -48,10 +49,7 @@ export function ImprimirVendas({ vendas, de, ate }: { vendas: VendaImpressao[]; 
       </table>
       <p class="foot">Total vendas: <b>${money(total)}</b> · Total devoluções: <b class="dev">${money(devTotal)}</b> · Líquido: <b>${money(total - devTotal)}</b></p>
     </body></html>`
-    const w = window.open('', '_blank')
-    if (!w) return
-    w.document.write(html); w.document.close()
-    setTimeout(() => w.print(), 300)
+    imprimirHtml(html)
   }
 
   return (

@@ -7,6 +7,7 @@ import { deletarPedido, carregarPedidosImpressao, carregarVendasImpressao } from
 import { ConfirmButton } from '@/components/ConfirmButton'
 import { DocumentoPedido, resumoPedidoTexto, cssImpressao, type PedidoImpr } from '@/components/DocumentoPedido'
 import { formatBRL } from '@/lib/utils'
+import { abrirLinkExterno } from '@/lib/imprimir'
 
 const supabaseBrowser = createClient()
 async function authToken(): Promise<string> {
@@ -78,7 +79,7 @@ export function PedidosLista({ lista, sortLinks }: { lista: Linha[]; sortLinks: 
     try {
       const ds = await carregar()
       const texto = ds.map(resumoPedidoTexto).join('\n\n———\n\n')
-      window.open(`https://wa.me/?text=${encodeURIComponent(texto)}`, '_blank')
+      abrirLinkExterno(`https://wa.me/?text=${encodeURIComponent(texto)}`)
     } finally { setOcupado(false) }
   }
 
