@@ -4,6 +4,8 @@ import { createServiceClient, requirePermissao, podeAcessarLoja } from '@/lib/su
 import { logAtividade } from '@/lib/log-atividade'
 import { abaterNaDivida } from '@/lib/abater-divida'
 import { resolverPixDoDia } from '@/lib/pix-do-dia'
+import { lojaAtivaDoCookie } from '@/lib/lojas-usuario'
+import { erroBaixaPixRepetida } from '@/lib/baixa-pix-fornecedor'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { formatBRL } from '@/lib/utils'
@@ -442,6 +444,68 @@ export async function baixarPixDoFornecedor(
 
     const agora = new Date().toISOString()
     let baixado = 0
+
+    // TRAVA DA BAIXA REPETIDA (ver lib/baixa-pix-fornecedor.ts): dois cliques seguidos
+    // em 30/12/2026 abateram R$ 447,00 duas vezes no ZL. O limite agora é o que o PIX
+    // do dia resolveu menos o que já foi abatido NESTA sessão — a mesma conta do
+    // fechamento. A sessão vem do caixa_id da tela (quando vem); sem ele, cai no caixa
+    // aberto da loja ativa. Sem caixa/loja, vale só o limite da dívida, como antes.
+    let caixaDaBaixa: string | null = null
+    try {
+      const caixaDoForm = (formData.get('caixa_id') as string | null) || null
+      let caixa: { id: string; loja_id: string | null; aberto_em: string | null } | null = null
+      if (caixaDoForm) {
+        const { data: cx } = await supabase.from('caixas')
+          .select('id, loja_id, aberto_em').eq('id', caixaDoForm).maybeSingle()
+        const c = cx as { id: string; loja_id: string | null; aberto_em: string | null } | null
+        if (c && await podeAcessarLoja(usuario.id, c.loja_id)) caixa = c
+      } else {
+        const lojaDaBaixa = await lojaAtivaDoCookie()
+        if (lojaDaBaixa) {
+          const { data: cx } = await supabase.from('caixas').select('id, loja_id, aberto_em')
+            .eq('status', 'aberto').eq('loja_id', lojaDaBaixa)
+            .order('aberto_em', { ascending: false }).limit(1).maybeSingle()
+          caixa = (cx as { id: string; loja_id: string | null; aberto_em: string | null } | null) ?? null
+        }
+      }
+      const lojaDaBaixa = caixa?.loja_id ?? null
+      const abertoEm = caixa?.aberto_em ?? null
+      if (lojaDaBaixa && abertoEm && caixa) {
+        caixaDaBaixa = caixa.id
+        const destinos = await resolverPixDoDia(supabase, lojaDaBaixa, abertoEm)
+        // soma TODOS os destinos do fornecedor (ele pode aparecer com dois nomes/chaves
+        // no grupo); pegar só o primeiro subcontava o resolvido e travava baixa boa.
+        const resolvido = Math.round(destinos
+          .filter((d) => !d.propria && d.fornecedorId === pessoaId)
+          .reduce((s, d) => s + Number(d.total ?? 0), 0) * 100) / 100
+        const desdeMs = new Date(abertoEm).getTime()
+        const mesDaSessao = new Date(abertoEm).toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' }).slice(0, 7) + '-01'
+        const { data: notasFor } = await supabase.from('lancamentos')
+          .select('historico_pagamentos')
+          .eq('tipo', 'pagar').eq('pessoa_id', pessoaId).gte('data_vencimento', mesDaSessao)
+        // Mesma régua do fechamento: o carimbo do caixa no histórico manda; pela data só
+        // vale o que foi gravado antes do carimbo existir. Sem isso, o abatimento do
+        // fechamento da OUTRA loja no mesmo dia passaria por "já abatido aqui".
+        const jaAbatido = ((notasFor ?? []) as { historico_pagamentos: unknown }[]).reduce((t, n) => {
+          const hist = Array.isArray(n.historico_pagamentos)
+            ? (n.historico_pagamentos as { valor?: number; forma?: string; data?: string; caixa_id?: string | null }[]) : []
+          return t + hist
+            .filter((hh) => hh.forma === 'PIX do cliente ao fornecedor'
+              && (hh.caixa_id ? hh.caixa_id === caixa.id : hh.data && new Date(hh.data).getTime() >= desdeMs))
+            .reduce((s, hh) => s + Number(hh.valor ?? 0), 0)
+        }, 0)
+        const erroRepetida = erroBaixaPixRepetida({
+          valor,
+          resolvido,
+          jaAbatido,
+          nomeFornecedor: pessoa.nome,
+        })
+        if (erroRepetida) return { ok: false, message: erroRepetida }
+      }
+    } catch (e) {
+      console.error('baixarPixDoFornecedor: trava de baixa repetida não rodou — segue com o limite da dívida', e)
+    }
+
     // Baixa o valor na dívida do fornecedor pela MESMA função que o Financeiro e a troca
     // usam (lib/abater-divida.ts): a nota encolhe e, quando zera, sai dos pendentes.
     // Antes este caminho gravava `valor_pago` e marcava a nota como 'paga', o que fazia
@@ -457,6 +521,8 @@ export async function baixarPixDoFornecedor(
       `Crédito de PIX do cliente — ${pessoa.nome}`,
       'PIX do cliente ao fornecedor',
       pessoaId,
+      null,
+      caixaDaBaixa,
     )
     if (!r.ok) return { ok: false, message: r.erro ?? 'Não deu pra abater na dívida do fornecedor.' }
     baixado = Math.round((valor - r.credito) * 100) / 100

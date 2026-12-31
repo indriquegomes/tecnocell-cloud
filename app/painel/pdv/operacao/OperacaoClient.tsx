@@ -549,10 +549,12 @@ export function PixDoDiaCard({
   destinos,
   pixDoCaixa,
   avisos,
+  caixaId,
 }: {
   destinos: DestinoNaTela[]
   pixDoCaixa?: number
   avisos?: PixAvisos
+  caixaId?: string
 }) {
   const totalGeral = destinos.reduce((s, d) => s + d.total, 0)
   const paraFornecedor = destinos.filter((d) => !d.propria)
@@ -594,6 +596,7 @@ export function PixDoDiaCard({
                 total={d.total}
                 divida={d.divida}
                 comprovantes={d.comprovantes}
+                caixaId={caixaId}
               />
             ) : d.fornecedorId ? (
               <p className="mt-2 border-t border-gray-100 pt-2 text-[11px] text-gray-400">Sem dívida em aberto no app — nada a baixar.</p>
@@ -705,12 +708,14 @@ function BaixaPixForm({
   total,
   divida,
   comprovantes,
+  caixaId,
 }: {
   fornecedorId: string
   fornecedorNome: string
   total: number
   divida: number
   comprovantes: number
+  caixaId?: string
 }) {
   const [state, action, pending] = useActionState<ActionState, FormData>(baixarPixDoFornecedor, null)
   const sugerido = Math.min(total, divida)
@@ -718,6 +723,9 @@ function BaixaPixForm({
     <form action={withToken(action)} className="mt-2.5 border-t border-gray-100 pt-2.5">
       <input type="hidden" name="pessoa_id" value={fornecedorId} />
       <input type="hidden" name="comprovantes" value={comprovantes} />
+      {/* O caixa desta tela: a trava da baixa repetida confere o que ESTA sessão já abateu
+          (e não a sessão da outra loja no mesmo dia). */}
+      {caixaId && <input type="hidden" name="caixa_id" value={caixaId} />}
       <div className="flex flex-wrap items-end gap-2">
         <div className="w-32">
           <label className="mb-1 block text-[11px] font-medium text-gray-500">Valor a baixar</label>
@@ -896,7 +904,7 @@ function FecharCaixaPanel({
           {/* PIX do dia — para onde foi, lido dos comprovantes do Telegram.
               Só aparece quando o bot já leu algum comprovante deste caixa. */}
           {(pixDestinos.length > 0 || (pixAvisos ? (pixAvisos.cruzados + pixAvisos.repetidos + pixAvisos.naoLidos + pixAvisos.semDestino + pixAvisos.naoComprovante + (pixAvisos.daSessaoAnterior ?? 0)) > 0 : false)) && (
-            <PixDoDiaCard destinos={pixDestinos} pixDoCaixa={pixBrutoCaixa ?? porTipo['pix'] ?? 0} avisos={pixAvisos} />
+            <PixDoDiaCard destinos={pixDestinos} pixDoCaixa={pixBrutoCaixa ?? porTipo['pix'] ?? 0} avisos={pixAvisos} caixaId={caixaId} />
           )}
         </div>
 
