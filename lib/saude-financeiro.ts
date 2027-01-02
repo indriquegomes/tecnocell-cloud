@@ -63,9 +63,9 @@ export async function auditarFinanceiro(supabase: SB): Promise<Achado[]> {
   // Pagamentos e movimentos vêm pela janela de created_at, não por lista de ids:
   // .in() com milhares de ids virava dezenas de requisições e a tela demorava.
   const [lancamentos, perdoados, perfis, vendas, caixas, devolucoes, estoque, pagamentos, movimentos, formas] = await Promise.all([
-    fetchAll<Lancamento & { id: string; loja_id: string | null; pessoa_nome: string | null; pessoa_id: string | null; venda_id: string | null; descricao: string | null; categoria: string | null; forma_pagamento: string | null; conta_id: string | null; devolucao_id: string | null; created_at: string | null }>(
+    fetchAll<Lancamento & { id: string; loja_id: string | null; pessoa_nome: string | null; pessoa_id: string | null; venda_id: string | null; descricao: string | null; categoria: string | null; forma_pagamento: string | null; conta_id: string | null; devolucao_id: string | null; created_at: string | null; historico_pagamentos: { forma?: string | null; valor?: number | null }[] | null }>(
       (from, to) => supabase.from('lancamentos')
-        .select('id, tipo, status, valor, valor_pago, data_pagamento, data_vencimento, loja_id, pessoa_nome, pessoa_id, venda_id, descricao, categoria, forma_pagamento, conta_id, devolucao_id, created_at')
+        .select('id, tipo, status, valor, valor_pago, data_pagamento, data_vencimento, loja_id, pessoa_nome, pessoa_id, venda_id, descricao, categoria, forma_pagamento, conta_id, devolucao_id, created_at, historico_pagamentos')
         .order('id').range(from, to)),
     // Dívida PERDOADA por desconto: o app zera o `valor` e guarda o quanto foi
     // perdoado no histórico (RPC aplicar_desconto_fiado). Vem como lista de ids,
@@ -224,12 +224,25 @@ export async function auditarFinanceiro(supabase: SB): Promise<Achado[]> {
       .filter((p) => p.status === 'pago' && tipoDaForma.get(p.forma_pagamento_id ?? '') === 'dinheiro')
       .map((p) => p.venda_id),
   )
+  // FIADO QUE O CLIENTE PAGOU EM DINHEIRO também é dinheiro que entrou pela gaveta —
+  // e a quitação mora na linha A Receber, não em `pagamentos_venda` (que continua
+  // dizendo "fiado"). Sem esta parte a regra acusava devolução legítima: venda no
+  // fiado paga em dinheiro de manhã e devolvida em dinheiro à tarde (dois casos em
+  // 30/12/2026, venda #22060 e #22222). É a mesma régua que a tela de Devoluções já
+  // usa para deixar passar a devolução (REGRA 7 de app/painel/devolucoes/actions.ts).
+  const fiadoPagoEmDinheiro = new Set(
+    lancamentos
+      .filter((l) => l.tipo === 'receber' && l.status === 'pago' && l.venda_id
+        && (ehDinheiro({ tipo: '', valor: 0, forma_pagamento: l.forma_pagamento })
+          || (l.historico_pagamentos ?? []).some((h) => ehDinheiro({ tipo: '', valor: 0, forma_pagamento: h.forma ?? null }))))
+      .map((l) => l.venda_id as string),
+  )
   out.push(achado('devolucao_dinheiro_sem_dinheiro', 'Devolução em dinheiro de venda que não foi paga em dinheiro',
     'A devolução sai pela mesma forma que entrou.',
     'É o padrão de erro que mais tira dinheiro da gaveta sem venda correspondente.',
     'erro',
     devDinheiro
-      .filter((d) => d.venda_id && !vendaPagaEmDinheiro.has(d.venda_id))
+      .filter((d) => d.venda_id && !vendaPagaEmDinheiro.has(d.venda_id) && !fiadoPagoEmDinheiro.has(d.venda_id))
       .map((d) => ({ valor: Number(d.valor_total ?? 0), rotulo: (d.pessoa_nome || d.id).slice(0, 40) }))))
 
   // ── Vendas × pagamentos ──────────────────────────────────────────────────
