@@ -42,6 +42,26 @@ comissão é operação de banco.
 | Nov/26 Petrópolis | 250.000 / 250 · 270.000 / 810 · 295.000 / 1.475 · 320.000 / 3.200 | idem | sim |
 | Nov/26 Teresópolis | 195.000 / 195 · 210.000 / 630 · 225.000 / 1.125 · 245.000 / 2.450 | idem | sim |
 
+## Mês que bate a meta sobe a escada do mês seguinte
+
+Regra do dono: bater a meta empurra o piso do mês seguinte para cima, de propósito,
+para impulsionar a venda. O passo observado no banco é **R$ 10.000,00 em cada um dos
+quatro pisos**, e o prêmio é recalculado pelo mesmo percentual da faixa
+(0,1% · 0,3% · 0,5% · 1% do piso).
+
+| Mês | Escada Petrópolis | Como fechou o mês anterior |
+|---|---|---|
+| set/26 | 230.000 / 250.000 / 275.000 / 300.000 | — |
+| out/26 | 240.000 / 260.000 / 285.000 / 310.000 | set/26 não bateu piso, e ainda assim subiu |
+| nov/26 | 250.000 / 270.000 / 295.000 / 320.000 | out/26 bateu ESMERALDA (282.170,01) |
+| dez/26 | 250.000 / 270.000 / 295.000 / 320.000 | nov/26 bateu só GRANADA (255.028,92) |
+| jan/27 | 260.000 / 280.000 / 305.000 / 330.000 | dez/26 bateu DIAMANTE (301.936,67) |
+
+A escada mora em **dois** lugares, e os dois precisam andar juntos: `metas` +
+`metas_faixas` (tela Metas e Painel) e `configuracoes.metas_comissao:<AAAA-MM>`
+(tela Financeiro → Comissão). Subir só um dos dois faz a tela Metas e a tela
+Comissão mostrarem escadas diferentes para o mesmo mês.
+
 ## Teresópolis NÃO tem meta nem comissão
 
 Regra do dono, repetida várias vezes (a última em 02/01/2027). Teresópolis está

@@ -503,6 +503,19 @@ bater com o total, senão a venda inteira é recusada.
   está em `time_comissao` (chave sem mês), e a Comissão só calcula loja da escada
   do mês. Regra do cálculo em `docs/mapa/metas-e-comissao.md`; a comissão do mês
   sai na tela Financeiro → Comissão.
+- **Meta batida sobe a escada do mês seguinte.** O mês que bate a meta empurra
+  o piso do mês seguinte para cima — é de propósito, para impulsionar a venda.
+  O passo observado no banco é **R$ 10.000,00 em cada um dos quatro pisos**, e
+  o prêmio é recalculado pelo mesmo percentual da faixa (0,1% · 0,3% · 0,5% ·
+  1% do piso). Escada de Petrópolis: set/26 230.000/250.000/275.000/300.000 →
+  out/26 240/260/285/310 (subiu depois de setembro) → nov/26 250/270/295/320
+  (subiu depois de outubro, que bateu ESMERALDA) → dez/26 repetiu 250/270/295/320
+  (novembro bateu só GRANADA) → dez/26 bateu DIAMANTE, então jan/27 subiu para
+  260/280/305/330. Ao criar a meta de um mês, olhar o resultado do mês anterior;
+  escada que fica igual depois de mês que bateu meta é escada errada. A escada
+  mora em DOIS lugares que precisam andar juntos: `metas` + `metas_faixas`
+  (tela Metas e Painel) e `configuracoes.metas_comissao:<AAAA-MM>` (tela
+  Financeiro → Comissão). Teresópolis continua fora (regra acima).
 - **Fechamento do mês:** fecha o mês da loja ativa e congela estoque/caixa.
   Fechar o mês errado congela número errado — conferir antes.
 

@@ -1,0 +1,86 @@
+{
+  "quando": "2027-01-02T14:26:17.384Z",
+  "o_que_e": "Regra do dono: mês que bate a meta sobe a escada do mês seguinte para impulsionar a venda. Dezembro/2026 bateu DIAMANTE, então a meta de janeiro/2027 de Petrópolis subiu R$ 10.000,00 em cada piso, com o prêmio recalculado pelo mesmo percentual (0,1% / 0,3% / 0,5% / 1%).",
+  "antes": {
+    "faixas": [
+      {
+        "id": "68b80cc8-b60d-4352-8472-a737a52144ee",
+        "meta_id": "b1c90a4d-874c-4a86-a0c3-3c5edeb6234c",
+        "nome": "GRANADA",
+        "valor": 250000,
+        "premio": 250,
+        "ordem": 0
+      },
+      {
+        "id": "2148a8fd-8009-46d4-a1a3-28f2fabde44a",
+        "meta_id": "b1c90a4d-874c-4a86-a0c3-3c5edeb6234c",
+        "nome": "ESMERALDA",
+        "valor": 270000,
+        "premio": 810,
+        "ordem": 1
+      },
+      {
+        "id": "32fd9709-d8ed-4022-b38d-9ed111f45d5d",
+        "meta_id": "b1c90a4d-874c-4a86-a0c3-3c5edeb6234c",
+        "nome": "DIAMANTE",
+        "valor": 295000,
+        "premio": 1475,
+        "ordem": 2
+      },
+      {
+        "id": "2976c1d9-fd51-4f09-803c-35a8a4ffa6fa",
+        "meta_id": "b1c90a4d-874c-4a86-a0c3-3c5edeb6234c",
+        "nome": "JOALHERIA",
+        "valor": 320000,
+        "premio": 3200,
+        "ordem": 3
+      }
+    ],
+    "metas_comissao_2027_01": {
+      "lojas": {
+        "e41aa9ea-820d-44d2-a04a-2e4efc8b0946": {
+          "granada": 250000,
+          "diamante": 295000,
+          "esmeralda": 270000,
+          "joalheria": 320000
+        }
+      },
+      "percentuais": {
+        "granada": 0.001,
+        "diamante": 0.005,
+        "esmeralda": 0.003,
+        "joalheria": 0.01
+      },
+      "atualizado_em": "2027-01-02T14:11:58.433Z"
+    }
+  },
+  "depois": {
+    "faixas": [
+      {
+        "id": "68b80cc8-b60d-4352-8472-a737a52144ee",
+        "nome": "GRANADA",
+        "valor": 260000,
+        "premio": 260
+      },
+      {
+        "id": "2148a8fd-8009-46d4-a1a3-28f2fabde44a",
+        "nome": "ESMERALDA",
+        "valor": 280000,
+        "premio": 840
+      },
+      {
+        "id": "32fd9709-d8ed-4022-b38d-9ed111f45d5d",
+        "nome": "DIAMANTE",
+        "valor": 305000,
+        "premio": 1525
+      },
+      {
+        "id": "2976c1d9-fd51-4f09-803c-35a8a4ffa6fa",
+        "nome": "JOALHERIA",
+        "valor": 330000,
+        "premio": 3300
+      }
+    ]
+  },
+  "desfazer": "Gravar de volta os valores de \"antes\" em metas_faixas e em configuracoes.metas_comissao:2027-01."
+}
