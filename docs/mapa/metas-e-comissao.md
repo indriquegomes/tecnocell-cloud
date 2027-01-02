@@ -59,10 +59,13 @@ percentual da faixa (0,1% · 0,3% · 0,5% · 1% do piso).
 | dez/26 | 250.000 / 270.000 / 295.000 / 320.000 | nov/26 bateu GRANADA (255.028,92) — **não subiu por erro de conferência** |
 | jan/27 | 260.000 / 280.000 / 305.000 / 330.000 | dez/26 bateu DIAMANTE (301.936,67), já na escada que ficou em dezembro |
 
-Se dezembro for refeito com a escada que ele deveria ter tido (260/280/305/330),
+Se dezembro fosse refeito com a escada que ele deveria ter tido (260/280/305/330),
 dezembro teria batido ESMERALDA, não DIAMANTE, e a escada de janeiro subiria de
-novo: 270/290/315/340. Enquanto isso não for decidido, janeiro fica nos
-260/280/305/330 que estão no banco.
+novo: 270/290/315/340. **Não se refaz.** Decisão do dono em 02/01/2027: o valor já
+foi mostrado aos funcionários e é o que vai ser pago, então dezembro fica como foi
+comunicado (escada 250/270/295/320, prêmio de DIAMANTE de R$ 1.475,00) e janeiro
+fica em 260/280/305/330. A regra da escada que sobe vale daqui pra frente; mês
+fechado e já comunicado ao time não se recalcula para trás.
 
 A escada mora em **dois** lugares, e os dois precisam andar juntos: `metas` +
 `metas_faixas` (tela Metas e Painel) e `configuracoes.metas_comissao:<AAAA-MM>`

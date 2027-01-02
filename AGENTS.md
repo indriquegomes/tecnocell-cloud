@@ -517,6 +517,15 @@ bater com o total, senão a venda inteira é recusada.
   escada mora em DOIS lugares que precisam andar juntos: `metas` + `metas_faixas`
   (tela Metas e Painel) e `configuracoes.metas_comissao:<AAAA-MM>` (tela
   Financeiro → Comissão). Teresópolis continua fora (regra acima).
+- **Meta já mostrada ao time não se recalcula para trás.** O número que foi
+  apresentado às vendedoras é o número que se paga, mesmo que a escada do mês
+  tenha ficado errada por um erro de conferência. Decisão do dono em 02/01/2027:
+  dezembro/2026 ficou na escada antiga (250/270/295/320) e no prêmio de DIAMANTE
+  de R$ 1.475,00, que já tinha sido mostrado e está lançado, mesmo a escada
+  correta (260/280/305/330) dando ESMERALDA de R$ 840,00. A regra da escada que
+  sobe vale de agora em diante; escada errada em mês fechado e já comunicado não
+  se conserta retroativamente. Corrigir o passado é pior do que conviver com o
+  erro: o time já combinou dinheiro com aquele número.
 - **Fechamento do mês:** fecha o mês da loja ativa e congela estoque/caixa.
   Fechar o mês errado congela número errado — conferir antes.
 
