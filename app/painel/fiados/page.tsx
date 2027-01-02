@@ -1,4 +1,5 @@
-import { createServiceClient, fetchAll, fetchAllIn } from '@/lib/supabase/server'
+import { createServiceClient, fetchAll, fetchAllIn, permissoesUsuarioAtual } from '@/lib/supabase/server'
+import { temPermissao } from '@/lib/permissoes'
 import { hojeSP } from '@/lib/utils'
 import { lojasDoUsuario } from '@/lib/lojas-usuario'
 import { reconciliarItensCobranca } from '@/lib/cobranca-fiado'
@@ -198,6 +199,11 @@ export default async function FiadosPage() {
   // Lista achatada pro export (só nome, valor e data — sem peças)
   const linhasExport = clientes.flatMap((c) => c.notas.map((n) => ({ nome: c.nome, valor: n.valor, vencimento: n.vencimento, loja: n.loja, vendedor: n.vendedor })))
 
+  // Editar a chave PIX da conta por aqui exige a permissão própria `chave_pix`
+  // (dono e gerente). Sem ela o botão nem aparece — e a action também recusa.
+  const efetivas = await permissoesUsuarioAtual().catch(() => ({ permissoes: [] as string[], isMaster: false }))
+  const podeChavePix = temPermissao(efetivas.permissoes ?? [], 'chave_pix', efetivas.isMaster)
+
   return (
     <div className="space-y-4">
       <div className="flex justify-end">
@@ -215,6 +221,7 @@ export default async function FiadosPage() {
         lojas={nomesPermitidos}
         pixPorLoja={pixPorLoja}
         pixContas={pixContas}
+        podeChavePix={podeChavePix}
       />
     </div>
   )

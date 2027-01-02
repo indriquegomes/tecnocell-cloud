@@ -463,6 +463,17 @@ bater com o total, senão a venda inteira é recusada.
   que cobria dois créditos, com backup e DESFAZER) e `buscarSaldoCredito` agora resolve a
   loja do estorno **pelo crédito que ele cancela**, não pela coluna da própria linha.
   Alarmes 4 e 6 do `conferir-estornos-credito.mjs` pegam a recaída.
+- **H2O é STOR ONE LTDA (67.262.680/0001-92) — fornecedor, NUNCA conta nossa.** As
+  nossas chaves de conta são os CNPJs das lojas: Petrópolis 38.216.415/0001-70
+  ("38.216.415 JOAO VITOR MAXIMIANO") e Teresópolis 69.719.272/0001-42 ("J V M FRANCA
+  ELETRONICOS"). Se `contas.chave_pix`/`titular` de uma conta ficar com o CNPJ do H2O,
+  `ehContaPropria` passa a ler **todo** comprovante de cliente pagando o H2O como conta
+  própria: a dívida do fornecedor não abate e o PIX do dia mostra "STOR ONE LTDA —
+  N comprovantes" como se fosse dinheiro nosso. Recaída em 29/12/2026 (191 comprovantes,
+  R$ 27.023,56 sem abater) e antes em 21-23/12 (155 comprovantes, R$ 20.970,30). Ao ver
+  "STOR ONE LTDA" como conta própria, a primeira coisa a olhar é `contas.chave_pix` e
+  `contas.titular`; chave de fornecedor inativo (`pessoa_chaves_pix.ativo = false`) dá o
+  mesmo sintoma. Ver `docs/mapa/contas-e-pix.md`.
 - **Não existe conta bancária por loja — a conta oficial é UMA.** O PIX de cliente das
   duas lojas encosta na **mesma conta** (no app: PagBank, a única ativa), e dela saem
   fornecedor, folha e contas fixas — é dinheiro de passagem, não saldo parado. Fonte:

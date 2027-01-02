@@ -60,6 +60,7 @@ export function FiadosClient({
   lojas,
   pixPorLoja = {},
   pixContas = [],
+  podeChavePix = false,
 }: {
   clientes: Cliente[]
   totalReceber: number
@@ -70,6 +71,8 @@ export function FiadosClient({
   pixPorLoja?: Record<string, Pix>
   /** Contas com chave Pix (id + loja + chave) pra edição rápida na tela */
   pixContas?: { id: string; nome: string; loja: string; chave: string; titular: string | null }[]
+  /** Só quem tem a permissão `chave_pix` (dono e gerente) vê o botão de editar a chave */
+  podeChavePix?: boolean
 }) {
   const [busca, setBusca] = useState('')
   const [vendedorSel, setVendedorSel] = useState('')   // '' = todos
@@ -193,10 +196,12 @@ export function FiadosClient({
                     <span className="font-medium text-gray-400">{px.loja}</span>
                     <span className="font-semibold text-gray-800 tabular-nums">{px.chave}</span>
                     {px.titular && <span className="text-gray-400">· {px.titular}</span>}
-                    <button type="button" onClick={() => abrirPix(px)}
-                      className="ml-1 rounded-lg border border-gray-200 px-2 py-0.5 text-xs font-semibold text-[#1B6CA8] hover:bg-blue-50 transition">
-                      ✏️ Editar
-                    </button>
+                    {podeChavePix && (
+                      <button type="button" onClick={() => abrirPix(px)}
+                        className="ml-1 rounded-lg border border-gray-200 px-2 py-0.5 text-xs font-semibold text-[#1B6CA8] hover:bg-blue-50 transition">
+                        ✏️ Editar
+                      </button>
+                    )}
                   </div>
                 ))}
               </div>
@@ -204,7 +209,7 @@ export function FiadosClient({
           </div>
         </div>
 
-        {pixEdit && (
+        {podeChavePix && pixEdit && (
           <div className="mt-3 space-y-2 border-t border-gray-100 pt-3">
             <div className="flex flex-wrap items-end gap-2">
               <div className="flex-1 min-w-48">

@@ -61,6 +61,9 @@ export default async function ContasPage({
   // (master sempre pode). Sem ela o cartão nem aparece — e a action também recusa.
   const efetivas = await permissoesEfetivas((await requireAuth()).id).catch(() => ({ permissoes: [] as string[], isMaster: false }))
   const podeTrocarPix = temPermissao(efetivas.permissoes ?? [], 'pix_do_dia', efetivas.isMaster)
+  // Trocar a chave PIX da conta é permissão própria (`chave_pix`): o campo nem aparece
+  // para quem não tem — e a action também recusa.
+  const podeChavePix = temPermissao(efetivas.permissoes ?? [], 'chave_pix', efetivas.isMaster)
   const nomeLoja = (id?: string | null) => (lojas ?? []).find((l) => l.id === id)?.nome ?? null
   const editando = editar ? contas.find((c) => c.id === editar) : undefined
   const arquivadasN = contas.filter((c) => !c.ativa).length
@@ -197,15 +200,30 @@ export default async function ContasPage({
           </div>
           {/* Pix da conta: sai na cobrança de fiado pelo WhatsApp. Fica aqui, e
               não em Configurações, porque conta já é por loja — cliente de
-              Teresópolis recebe a chave de Teresópolis sem ninguém escolher. */}
-          <div className="flex-1 min-w-48">
-            <label className="mb-1.5 block text-xs font-medium text-gray-600">Chave Pix</label>
-            <input name="chave_pix" defaultValue={editando?.chave_pix ?? ''} className="field" placeholder="CPF/CNPJ, telefone, e-mail ou aleatória" />
-          </div>
-          <div className="flex-1 min-w-48">
-            <label className="mb-1.5 block text-xs font-medium text-gray-600">Titular do Pix</label>
-            <input name="titular" defaultValue={editando?.titular ?? ''} className="field" placeholder="Nome que o cliente vê ao pagar" />
-          </div>
+              Teresópolis recebe a chave de Teresópolis sem ninguém escolher.
+              Trocar a chave exige a permissão própria `chave_pix` (dono e gerente):
+              sem ela os campos nem aparecem e a chave atual fica intocada. */}
+          {podeChavePix ? (
+            <>
+              <input type="hidden" name="chave_tocada" value="1" />
+              <div className="flex-1 min-w-48">
+                <label className="mb-1.5 block text-xs font-medium text-gray-600">Chave Pix</label>
+                <input name="chave_pix" defaultValue={editando?.chave_pix ?? ''} className="field" placeholder="CPF/CNPJ, telefone, e-mail ou aleatória" />
+              </div>
+              <div className="flex-1 min-w-48">
+                <label className="mb-1.5 block text-xs font-medium text-gray-600">Titular do Pix</label>
+                <input name="titular" defaultValue={editando?.titular ?? ''} className="field" placeholder="Nome que o cliente vê ao pagar" />
+              </div>
+            </>
+          ) : editando ? (
+            <div className="flex-1 min-w-48">
+              <p className="mb-1.5 text-xs font-medium text-gray-600">Chave Pix</p>
+              <p className="text-sm text-gray-500">
+                {editando.chave_pix ?? '—'}{editando.titular ? ` · ${editando.titular}` : ''}
+              </p>
+              <p className="mt-0.5 text-[11px] text-gray-400">Só o dono ou a gerente troca esta chave.</p>
+            </div>
+          ) : null}
           {/* Dados bancários: é o que amarra o saldo do app ao extrato do banco. */}
           <div className="flex-1 min-w-52">
             <label className="mb-1.5 block text-xs font-medium text-gray-600">Banco</label>

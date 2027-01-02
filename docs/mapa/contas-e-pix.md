@@ -100,3 +100,52 @@ Duas travas, as duas obrigatórias:
 O fechamento do caixa **não lê essa configuração**: ele classifica o comprovante por quem
 recebeu (`pix-destinos`), então trocar o PIX do dia não mexe em abatimento nem em rastro já
 gravado.
+
+## A chave PIX da CONTA da loja (`contas.chave_pix`)
+
+É a chave que sai na cobrança do cliente e que o fechamento de caixa lê para decidir o que é
+conta nossa — `ehContaPropria` (`lib/pix-destinos.ts`) usa a chave de **todas** as contas, e
+por isso chave errada numa loja atrapalha o abatimento das duas.
+
+Quem troca: permissão própria **`chave_pix`** (catálogo em `lib/permissoes.ts`, grupo
+Limites), só de quem o dono liberar — master sempre pode. Ter `financeiro` ou `fiados` não dá
+mais o direito de trocar a chave; o resto da conta (nome, banco, saldo, status) continua
+sendo do Financeiro.
+
+Duas portas, e as duas com a mesma régua:
+
+- **tela Contas** (`criarConta`/`editarConta`): sem a permissão os campos de chave e titular
+  nem aparecem, e a action não toca nesses dois campos — a chave atual fica intocada;
+- **tela Fiados** (`atualizarChavePix`, edição rápida da chave da cobrança): exige `chave_pix`
+  e passa pela porteira `chaveDeFornecedor` (`lib/chave-conta.ts`), a mesma da tela Contas —
+  chave de fornecedor ativo não entra em conta da loja.
+
+Toda troca grava `conta.chave_pix` em `logs_atividade`: quem, de qual chave para qual, o
+titular e por qual tela. Antes não havia rastro nenhum, e as trocas de 29/12/2026 ficaram
+sem autor porque foram feitas fora do app (SQL/script). Verificação:
+`test/chave-pix-permissao.test.ts`.
+
+### CHAVE DE FORNECEDOR NA CONTA = DÍVIDA DO FORNECEDOR QUE NÃO ABAIXA
+
+**H2O é STOR ONE LTDA, CNPJ 67.262.680/0001-92 (Itaú). É FORNECEDOR, nunca conta nossa.**
+As chaves das nossas contas são os CNPJs das lojas:
+
+| Conta | Chave (`chave_pix`) | Titular |
+|---|---|---|
+| Conta Principal Petrópolis (PagBank) `24bff81f` | 38.216.415/0001-70 | 38.216.415 JOAO VITOR MAXIMIANO |
+| Conta Principal Teresópolis (PagBank) `46f729d4` | 69.719.272/0001-42 | J V M FRANCA ELETRONICOS |
+
+`ehContaPropria` (`lib/pix-destinos.ts`) usa `contas.chave_pix` **e** `contas.titular`
+para decidir o que é conta nossa. Quando a chave do H2O (67.262.680/0001-92, "STOR ONE
+LTDA") fica numa conta, **todo comprovante de cliente pagando o H2O** passa a ser lido
+como "conta própria" em vez de fornecedor: a dívida do H2O não abate, o PIX do dia mostra
+uma linha "STOR ONE LTDA — N comprovantes" que não é nossa, e o fechamento não gera
+abatimento nenhum. Aconteceu de novo em 29/12/2026 (as duas contas ficaram com a chave do
+H2O; de 29/12 a 02/01/2027 foram 191 comprovantes, R$ 27.023,56, que não abateram) e o
+sintoma já tinha aparecido em 21-23/12 pelo mesmo motivo (155 comprovantes, R$ 20.970,30).
+Quando o PIX do dia mostrar "STOR ONE LTDA" como conta própria, a primeira coisa a olhar
+é `contas.chave_pix` e `contas.titular` — não é o comprovante que está errado.
+
+A chave de fornecedor inativa dá o mesmo sintoma por outro caminho: em 22-23/12/2026 a
+chave do H2O (`pessoa_chaves_pix` `64ee28c7`) estava desativada e o H2O não aparecia no PIX
+do dia de nenhuma loja.

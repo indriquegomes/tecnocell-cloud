@@ -1,46 +1,24 @@
 'use server'
 
-import { createServiceClient, requirePermissao } from '@/lib/supabase/server'
+import { createServiceClient, requirePermissao, permissoesEfetivas } from '@/lib/supabase/server'
+import { temPermissao } from '@/lib/permissoes'
+import { logAtividade } from '@/lib/log-atividade'
 import { opcoesPixDoDia, lerPixDoDia, conflitoPixDoDia } from '@/lib/pix-do-dia-bot'
-import { erroChaveDeFornecedor, fornecedorDonoDaChave, type ChaveCadastrada } from '@/lib/chave-conta'
+import { chaveDeFornecedor } from '@/lib/chave-conta'
 import { hojeSP } from '@/lib/utils'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 
-// Chave de fornecedor não vai na conta da loja: quem paga fornecedor é o "PIX do
-// dia". Devolve a mensagem de erro quando a chave pertence a um fornecedor
-// cadastrado, ou null quando pode gravar. Compara normalizado — a mesma chave vive
-// em formatos diferentes (com e sem pontuação) e foi assim que se misturou.
-// Só olha chave ATIVA do fornecedor: chave desligada é justamente a que foi movida
-// para uma conta (é o caso da chave da STOR ONE, onde a loja recebe de cliente).
-async function chaveDeFornecedor(
-  supabase: Awaited<ReturnType<typeof createServiceClient>>,
-  chave: string | null,
-): Promise<string | null> {
-  if (!chave) return null
-  const [{ data: chaves }, { data: pessoas }, { data: lojas }] = await Promise.all([
-    supabase.from('pessoa_chaves_pix')
-      .select('chave, pessoas(nome, tipo)')
-      .eq('ativo', true)
-      .not('chave', 'is', null),
-    supabase.from('pessoas')
-      .select('nome, chave_pix')
-      .not('chave_pix', 'is', null)
-      .in('tipo', ['fornecedor', 'ambos']),
-    supabase.from('lojas').select('cnpj'),
-  ])
-  const cadastradas: ChaveCadastrada[] = []
-  for (const k of (chaves ?? []) as { chave: string | null; pessoas: { nome: string; tipo: string } | { nome: string; tipo: string }[] | null }[]) {
-    const p = Array.isArray(k.pessoas) ? k.pessoas[0] : k.pessoas
-    if (!p) continue
-    if (p.tipo !== 'fornecedor' && p.tipo !== 'ambos') continue
-    cadastradas.push({ chave: k.chave, nome: p.nome })
-  }
-  for (const p of (pessoas ?? []) as { nome: string; chave_pix: string | null }[]) {
-    cadastradas.push({ chave: p.chave_pix, nome: p.nome })
-  }
-  const dono = fornecedorDonoDaChave(chave, cadastradas, (lojas ?? []).map((l) => (l as { cnpj: string | null }).cnpj))
-  return dono ? erroChaveDeFornecedor(chave, dono) : null
+// A chave PIX da conta decide para onde vai o dinheiro do cliente e é lida no fechamento
+// de caixa para saber o que é conta nossa. Trocar a chave (e o titular) exige a permissão
+// própria `chave_pix` — ter o Financeiro não basta. O resto da conta continua editável
+// por quem tem o Financeiro: sem a permissão, a chave simplesmente não é tocada.
+const ERRO_CHAVE_SEM_PERMISSAO =
+  'Trocar a chave PIX da conta é só com o dono ou a gerente. A conta não foi alterada.'
+
+async function podeTrocarChavePix(usuarioId: string): Promise<boolean> {
+  const { permissoes, isMaster } = await permissoesEfetivas(usuarioId)
+  return temPermissao(permissoes ?? [], 'chave_pix', isMaster)
 }
 
 function campos(formData: FormData) {
@@ -66,28 +44,73 @@ function campos(formData: FormData) {
 // jogava a pessoa noutra aba e o registro recém-criado sumia da frente — quem
 // cadastra acha que não salvou e cadastra de novo. (Achado no check-up de 27/08.)
 export async function criarConta(formData: FormData) {
-  await requirePermissao('financeiro')
+  const usuario = await requirePermissao('financeiro')
   const supabase = await createServiceClient()
   const dados = campos(formData)
+  if (dados.chave_pix || dados.titular) {
+    if (!(await podeTrocarChavePix(usuario.id))) {
+      redirect(`/painel/contas?aba=contas&erro=${encodeURIComponent(ERRO_CHAVE_SEM_PERMISSAO)}`)
+    }
+  }
   const erroChave = await chaveDeFornecedor(supabase, dados.chave_pix)
   if (erroChave) redirect(`/painel/contas?aba=contas&erro=${encodeURIComponent(erroChave)}`)
   const { error } = await supabase.from('contas').insert({ ...dados, ativa: true })
   if (error) redirect(`/painel/contas?aba=contas&erro=${encodeURIComponent(error.message)}`)
+  if (dados.chave_pix) {
+    await logAtividade('conta.chave_pix', { conta: dados.nome, de: null, para: dados.chave_pix, titular: dados.titular, origem: 'contas.nova' }, usuario, '/painel/contas')
+  }
   revalidatePath('/painel/contas')
   revalidatePath('/painel/formas-pagamento')
   redirect(`/painel/contas?aba=contas&ok=${Date.now()}`)
 }
 
 export async function editarConta(id: string, formData: FormData) {
-  await requirePermissao('financeiro')
+  const usuario = await requirePermissao('financeiro')
   const supabase = await createServiceClient()
   const dados = campos(formData)
-  const erroChave = await chaveDeFornecedor(supabase, dados.chave_pix)
-  if (erroChave) redirect(`/painel/contas?editar=${id}&erro=${encodeURIComponent(erroChave)}`)
+  const { data: antes } = await supabase.from('contas').select('nome, chave_pix, titular').eq('id', id).maybeSingle()
+  // Os campos de chave só vão no formulário de quem tem a permissão própria; a marca
+  // `chave_tocada` é o que diz que vieram. Sem ela, a edição da conta (nome, banco,
+  // saldo, status) segue normal e a chave atual fica intocada — nunca vira nula por
+  // ausência de campo.
+  const tocouChave = formData.get('chave_tocada') === '1'
+  const mudouChave = tocouChave && (
+    (antes?.chave_pix ?? null) !== (dados.chave_pix ?? null) ||
+    (antes?.titular ?? null) !== (dados.titular ?? null)
+  )
+  if (mudouChave) {
+    if (!(await podeTrocarChavePix(usuario.id))) {
+      redirect(`/painel/contas?editar=${id}&erro=${encodeURIComponent(ERRO_CHAVE_SEM_PERMISSAO)}`)
+    }
+    const erroChave = await chaveDeFornecedor(supabase, dados.chave_pix)
+    if (erroChave) redirect(`/painel/contas?editar=${id}&erro=${encodeURIComponent(erroChave)}`)
+  }
+  const atualizacao = {
+    nome: dados.nome,
+    tipo: dados.tipo,
+    saldo_inicial: dados.saldo_inicial,
+    loja_id: dados.loja_id,
+    banco: dados.banco,
+    agencia: dados.agencia,
+    numero_conta: dados.numero_conta,
+    ...(tocouChave ? { chave_pix: dados.chave_pix, titular: dados.titular } : {}),
+    ativa: formData.get('ativa') === 'true',
+  }
   const { error } = await supabase.from('contas')
-    .update({ ...dados, ativa: formData.get('ativa') === 'true' })
+    .update(atualizacao)
     .eq('id', id)
   if (error) redirect(`/painel/contas?editar=${id}&erro=${encodeURIComponent(error.message)}`)
+  if (mudouChave) {
+    await logAtividade('conta.chave_pix', {
+      conta_id: id,
+      conta: antes?.nome ?? dados.nome,
+      de: antes?.chave_pix ?? null,
+      para: dados.chave_pix ?? null,
+      titular_de: antes?.titular ?? null,
+      titular_para: dados.titular ?? null,
+      origem: 'contas.editar',
+    }, usuario, '/painel/contas')
+  }
   revalidatePath('/painel/contas')
   revalidatePath('/painel/formas-pagamento')
   redirect(`/painel/contas?aba=contas&ok=${Date.now()}`)

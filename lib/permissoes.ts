@@ -96,6 +96,12 @@ export const TODAS_PERMISSOES = [
   // clique errado manda o PIX da loja para a conta de outra pessoa. Por isso não vem de
   // graça com o módulo Financeiro — é permissão própria, só de quem o dono liberar.
   { grupo: 'Limites',  key: 'pix_do_dia', label: 'Trocar o PIX do dia', desc: 'Escolher a chave PIX que o bot do WhatsApp manda ao cliente (tela Contas e Financeiro)' },
+  // Trocar a chave PIX de uma CONTA da loja (contas.chave_pix e o titular), pela tela
+  // Contas ou pela tela Fiados. É a chave que aparece na cobrança do cliente e que o
+  // fechamento de caixa lê para saber o que é conta nossa: chave errada manda o dinheiro
+  // do cliente para outra pessoa e faz o abatimento do fornecedor não acontecer. Por isso
+  // é permissão própria — ter o Financeiro inteiro não dá o direito de trocar a chave.
+  { grupo: 'Limites',  key: 'chave_pix', label: 'Trocar a chave PIX da conta', desc: 'Alterar a chave e o titular do PIX nas contas da loja (telas Contas e Fiados)' },
 ] as const
 
 export type PermissaoKey = typeof TODAS_PERMISSOES[number]['key']
