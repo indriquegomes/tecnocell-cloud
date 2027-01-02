@@ -1,0 +1,37 @@
+{
+  "quando": "2027-01-02T19:52:52.549Z",
+  "o_que_e": "Tres comprovantes de Teresopolis de 31/12/2026 (STOR ONE) marcados como apagado: eles nao estao mais no grupo do Telegram (a pasta baixada pelo dono tem 23 comprovantes + 1 foto que nao e comprovante, e os 23 batem 1 a 1 pelo ID de transacao). Continuam contando no fechamento, como o app ja faz com apagado.",
+  "antes": [
+    {
+      "id": "3a097ee5-5a93-4576-b67a-589cf1f040ed",
+      "telegram_message_id": 10731,
+      "recebido_em": "2026-12-31T15:44:12+00:00",
+      "valor": 78.93,
+      "pagador": "LUCAS MAIA DE SOUZA",
+      "status": "extraido",
+      "transacao_id": "E08561701202612311537QBPDIYWXM2C",
+      "telegram_chat_id": -5518480222
+    },
+    {
+      "id": "3afadd62-fa54-43ce-a08b-ab26bfb2554d",
+      "telegram_message_id": 10736,
+      "recebido_em": "2026-12-31T15:45:14+00:00",
+      "valor": 296,
+      "pagador": "GUILHERME DE JESUS SIQUEIRA",
+      "status": "extraido",
+      "transacao_id": "E228964312026123115432tXb7c96f3b",
+      "telegram_chat_id": -5518480222
+    },
+    {
+      "id": "e83f68ec-b72b-49f6-ba1d-810aa1087a6c",
+      "telegram_message_id": 10738,
+      "recebido_em": "2026-12-31T15:47:37+00:00",
+      "valor": 65,
+      "pagador": "Messias Soares Cardozo",
+      "status": "extraido",
+      "transacao_id": "E18236120202612311533s0652005a4c",
+      "telegram_chat_id": -5518480222
+    }
+  ],
+  "desfazer": "update comprovantes_pix set status = 'extraido' where telegram_chat_id = -5518480222 and telegram_message_id in (10731, 10736, 10738);"
+}
