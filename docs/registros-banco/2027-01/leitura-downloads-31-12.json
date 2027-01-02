@@ -1,0 +1,308 @@
+[
+ {
+  "arquivo": "1798726857738.pdf",
+  "bytes": 5855,
+  "dados": {
+   "eh_comprovante": true,
+   "valor": 15.37,
+   "data": "2026-12-31",
+   "cliente": "Andre Guimaraes De Souza",
+   "destinatario": "Stor One Ltda",
+   "destinatario_doc": "67262680000192",
+   "transacao_id": "E9040088820261231142077551528548"
+  }
+ },
+ {
+  "arquivo": "ComprovanteSantander-1798718393.900368.pdf",
+  "bytes": 5859,
+  "dados": {
+   "eh_comprovante": true,
+   "valor": 56,
+   "data": "2026-12-31",
+   "cliente": "Paulo Henrique Da Silva Machado",
+   "destinatario": "Stor One Ltda",
+   "destinatario_doc": "67262680000192",
+   "transacao_id": "E9040088820261231115977541396216"
+  }
+ },
+ {
+  "arquivo": "ComprovanteSantander-1798733998.8876882.pdf",
+  "bytes": 5858,
+  "dados": {
+   "eh_comprovante": true,
+   "valor": 19.37,
+   "data": "2026-12-31",
+   "cliente": "Paulo Henrique Da Silva Machado",
+   "destinatario": "Stor One Ltda",
+   "destinatario_doc": "67262680000192",
+   "transacao_id": "E9040088820261231161977561255595"
+  }
+ },
+ {
+  "arquivo": "bradesco (9).pdf",
+  "bytes": 28436,
+  "dados": {
+   "eh_comprovante": true,
+   "valor": 535.21,
+   "data": "2026-12-31",
+   "cliente": "ANTONIO ALEXANDRE O. R. 13503876",
+   "destinatario": "STOR ONE LTDA",
+   "destinatario_doc": "67262680000192",
+   "transacao_id": "E60746948202612311642W0542CE4V74"
+  }
+ },
+ {
+  "arquivo": "comprovante_picpay_PIX_31122026102821.pdf",
+  "bytes": 91858,
+  "dados": {
+   "eh_comprovante": true,
+   "valor": 120.95,
+   "data": "2026-12-31",
+   "cliente": "JAMILSON DE FRANCA SILVA",
+   "destinatario": "STOR ONE LTDA",
+   "destinatario_doc": "67262680000192",
+   "transacao_id": "E228964312026123113273jP2a2bdc01"
+  }
+ },
+ {
+  "arquivo": "comprovante_picpay_PXJ_31122026083505.pdf",
+  "bytes": 107028,
+  "dados": {
+   "eh_comprovante": true,
+   "valor": 83.8,
+   "data": "2026-12-31",
+   "cliente": "SIDNEY LEITE DE FREITAS 03015332708",
+   "destinatario": "STOR ONE LTDA",
+   "destinatario_doc": "67262680000192",
+   "transacao_id": "E22896431202612311134XBEW6Y0U884"
+  }
+ },
+ {
+  "arquivo": "comprovante_picpay_pix_31-12-2026-11-57-00.pdf",
+  "bytes": 32014,
+  "dados": {
+   "eh_comprovante": true,
+   "valor": 66.63,
+   "data": "2026-12-31",
+   "cliente": "PHILIPE MEDEIROS DE CARVALHO JACOB",
+   "destinatario": "STOR ONE LTDA",
+   "destinatario_doc": "67262680000192",
+   "transacao_id": "E22896431202612311456hDU80bd7ca3"
+  }
+ },
+ {
+  "arquivo": "photo_5024076980374146220_y.jpg",
+  "bytes": 46132,
+  "dados": {
+   "eh_comprovante": true,
+   "valor": 37,
+   "data": "2026-12-31",
+   "cliente": "Marcel Eduardo de Azevedo Zampini",
+   "destinatario": "Stor One Ltda",
+   "destinatario_doc": "67262680000192",
+   "transacao_id": "E105735212026123111174s3YnJKuOuu"
+  }
+ },
+ {
+  "arquivo": "photo_5024076980374146221_y.jpg",
+  "bytes": 49848,
+  "dados": {
+   "eh_comprovante": true,
+   "valor": 204,
+   "data": "2026-12-31",
+   "cliente": "Sergio Luis Ribeiro Titara",
+   "destinatario": "Stor One Ltda",
+   "destinatario_doc": "67262680000192",
+   "transacao_id": "E31872495202612311133m3URA9cBU1r"
+  }
+ },
+ {
+  "arquivo": "photo_5024076980374146223_y.jpg",
+  "bytes": 58681,
+  "dados": {
+   "eh_comprovante": true,
+   "valor": 99,
+   "data": "2026-12-31",
+   "cliente": "Izabela Pacheco de Siqueira",
+   "destinatario": "Stor One Ltda",
+   "destinatario_doc": "67262680000192",
+   "transacao_id": "E10573521202612311143srxar5faxOZ"
+  }
+ },
+ {
+  "arquivo": "photo_5024076980374146224_y.jpg",
+  "bytes": 64336,
+  "dados": {
+   "eh_comprovante": true,
+   "valor": 91,
+   "data": "2026-12-31",
+   "cliente": "DENILSON DOS SANTOS SILVA",
+   "destinatario": "STOR ONE LTDA",
+   "destinatario_doc": "67262680000192",
+   "transacao_id": "E60701190202612311225DY5PW4GIJW1"
+  }
+ },
+ {
+  "arquivo": "photo_5024076980374146225_y.jpg",
+  "bytes": 43230,
+  "dados": {
+   "eh_comprovante": true,
+   "valor": 216,
+   "data": "2026-12-31",
+   "cliente": "Carlos Heitor Cortes Lopes",
+   "destinatario": "STOR ONE LTDA",
+   "destinatario_doc": "67262680000192",
+   "transacao_id": "E18236120202612311253s110a5dd208"
+  }
+ },
+ {
+  "arquivo": "photo_5024076980374146228_y.jpg",
+  "bytes": 106594,
+  "dados": {
+   "eh_comprovante": true,
+   "valor": 193.5,
+   "data": "2026-12-31",
+   "cliente": "CARLOS EDUARDO DE OLIVEIRA",
+   "destinatario": "STOR ONE LTDA",
+   "destinatario_doc": "67262680000192",
+   "transacao_id": "E18189547202612311308mRm7pUs8GxN"
+  }
+ },
+ {
+  "arquivo": "photo_5024076980374146229_y.jpg",
+  "bytes": 102548,
+  "dados": {
+   "eh_comprovante": true,
+   "valor": 80.7,
+   "data": "2026-12-31",
+   "cliente": "CARLOS EDUARDO DE OLIVEIRA",
+   "destinatario": "STOR ONE LTDA",
+   "destinatario_doc": "67262680000192",
+   "transacao_id": "E18189547202612311311hpF5gfvXkgw"
+  }
+ },
+ {
+  "arquivo": "photo_5024076980374146231_y.jpg",
+  "bytes": 64631,
+  "dados": {
+   "eh_comprovante": true,
+   "valor": 2600,
+   "data": "2026-12-31",
+   "cliente": "CARIOCAS CELULAR COMERCIO E ACESSORIOS LTDA",
+   "destinatario": "STOR ONE LTDA",
+   "destinatario_doc": "67262680000192",
+   "transacao_id": "E60701190202612311417DY5GSV3KC5G"
+  }
+ },
+ {
+  "arquivo": "photo_5024076980374146232_y.jpg",
+  "bytes": 59187,
+  "dados": {
+   "eh_comprovante": true,
+   "valor": 480,
+   "data": "2026-12-31",
+   "cliente": "WILLIAM FERNANDES DE MORAES",
+   "destinatario": "STOR ONE LTDA",
+   "destinatario_doc": "67262680000192",
+   "transacao_id": "E08561701202612311452P0YKULUL1K8"
+  }
+ },
+ {
+  "arquivo": "photo_5024076980374146233_y.jpg",
+  "bytes": 42961,
+  "dados": {
+   "eh_comprovante": true,
+   "valor": 73.8,
+   "data": "2026-12-31",
+   "cliente": "ANGELINA DE FRANCA SILVA DE OLIVEIRA",
+   "destinatario": "STOR ONE LTDA",
+   "destinatario_doc": "67262680000192",
+   "transacao_id": "E085617012026123114566NRMDB75LHY"
+  }
+ },
+ {
+  "arquivo": "photo_5024076980374146235_y.jpg",
+  "bytes": 38920,
+  "dados": {
+   "eh_comprovante": true,
+   "valor": 50,
+   "data": "2026-12-31",
+   "cliente": "PAULO HENRIQUE FAGUNDES DA SILVA",
+   "destinatario": "Stor One LTDA",
+   "destinatario_doc": "67262680000192",
+   "transacao_id": "E00416968202612311505g5lvMzUsYGi"
+  }
+ },
+ {
+  "arquivo": "photo_5024076980374146237_y.jpg",
+  "bytes": 46663,
+  "dados": {
+   "eh_comprovante": true,
+   "valor": 39.9,
+   "data": "2026-12-31",
+   "cliente": "Marcel Eduardo de Azevedo Zampini",
+   "destinatario": "Stor One Ltda",
+   "destinatario_doc": "67262680000192",
+   "transacao_id": "E10573521202612311505G1ZWXTrM4nK"
+  }
+ },
+ {
+  "arquivo": "photo_5024076980374146238_y.jpg",
+  "bytes": 64479,
+  "dados": {
+   "eh_comprovante": true,
+   "valor": 651,
+   "data": "2026-12-31",
+   "cliente": "DENILSON DOS SANTOS SILVA",
+   "destinatario": "STOR ONE LTDA",
+   "destinatario_doc": "67262680000192",
+   "transacao_id": "E60701190202612311519DY5IZ95XS2D"
+  }
+ },
+ {
+  "arquivo": "photo_5024076980374146240_y.jpg",
+  "bytes": 57228,
+  "dados": {
+   "eh_comprovante": true,
+   "valor": 136,
+   "data": "2026-12-31",
+   "cliente": "53.659.759 JOAZ DUARTE ROCHA .-",
+   "destinatario": "Stor One Ltda",
+   "destinatario_doc": "67262680000192",
+   "transacao_id": "E10573521202612311534VTfwfNY5m4h"
+  }
+ },
+ {
+  "arquivo": "photo_5024076980374146253_y.jpg",
+  "bytes": 48625,
+  "dados": {
+   "eh_comprovante": true,
+   "valor": 144.93,
+   "data": "2026-12-31",
+   "cliente": "WALLACE MELO SILVA 11207496707",
+   "destinatario": "STOR ONE LTDA",
+   "destinatario_doc": "67262680000192",
+   "transacao_id": "E085617012026123116328YEGEC2NZJT"
+  }
+ },
+ {
+  "arquivo": "photo_5024076980374146254_y.jpg",
+  "bytes": 46218,
+  "dados": {
+   "eh_comprovante": true,
+   "valor": 44.6,
+   "data": "2026-12-31",
+   "cliente": "Messias Soares Cardozo",
+   "destinatario": "STOR ONE LTDA",
+   "destinatario_doc": "67262680000192",
+   "transacao_id": "E18236120202612311652s06202889e9"
+  }
+ },
+ {
+  "arquivo": "photo_5024233042305813955_x.jpg",
+  "bytes": 39966,
+  "dados": {
+   "eh_comprovante": false
+  }
+ }
+]
