@@ -2,6 +2,7 @@
 
 import { createServiceClient, requirePermissao } from '@/lib/supabase/server'
 import { revalidatePath } from 'next/cache'
+import { datasDePagamento } from '@/lib/comissao-calculo'
 
 // Lança a META e a COMISSÃO do mês como contas a pagar (uma por vendedora).
 // Idempotente: se já existe lançamento da mesma pessoa/loja/vencimento, pula —
@@ -17,11 +18,12 @@ export async function lancarComissaoDoMes(formData: FormData): Promise<void> {
 
   const [ano, mm] = mes.split('-').map(Number)
   const proxMes = mm === 12 ? `${ano + 1}-01` : `${ano}-${String(mm + 1).padStart(2, '0')}`
-  // Sem data no formulário: meta no último dia do próprio mês (regra do dono) e
-  // comissão no dia 20 do mês seguinte, que é depois das trocas.
-  const ultimoDiaDoMes = new Date(ano, mm, 0).getDate()
-  const vencMeta = String(formData.get('venc_meta') ?? `${mes}-${String(ultimoDiaDoMes).padStart(2, '0')}`)
-  const vencComissao = String(formData.get('venc_comissao') ?? `${proxMes}-20`)
+  // Sem data no formulário: meta até o dia 5 do mês seguinte e comissão no dia 20 do
+  // mês seguinte, que é depois das trocas. A régua das datas mora em
+  // lib/comissao-calculo.ts (datasDePagamento) — aqui é só reserva.
+  const datas = datasDePagamento(mes, proxMes)
+  const vencMeta = String(formData.get('venc_meta') ?? datas.meta)
+  const vencComissao = String(formData.get('venc_comissao') ?? datas.dia20)
 
   const nomes = String(formData.get('vendedoras') ?? '').split('|').map((n) => n.trim()).filter(Boolean)
   const metaCada = Number(formData.get('meta_cada') ?? 0)

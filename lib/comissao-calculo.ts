@@ -37,12 +37,16 @@ export type LinhaLoja = {
 const dois = (n: number) => String(n).padStart(2, '0')
 const centavos = (v: number) => Math.round(v * 100) / 100
 
-// A META é paga no ÚLTIMO DIA DO PRÓPRIO MÊS da meta (dezembro fecha e é pago em 31/12).
-// Se cair em domingo ou feriado fica assim mesmo: o dono paga antes quando quer.
+// A META do mês é paga ATÉ O DIA 5 do mês seguinte (regra do dono: "a meta é paga até o
+// dia 5 ou antes"). Se o dia 5 cair em domingo ou feriado, vence no último dia útil
+// antes dele — a loja não abre no domingo e a data não pode cair num dia sem expediente.
+// Antes desta data o vencimento era o último dia do próprio mês (31/12); o dono corrigiu
+// em 02/01/2027: o mês fecha e a meta é paga no começo do mês seguinte.
+// A DESPESA é do MÊS DA META (competência), não do mês do pagamento: a meta de dezembro
+// sai do resultado de dezembro mesmo sendo paga em janeiro.
 // A COMISSÃO vence no dia 20 do mês seguinte (ou no dia útil anterior) porque só é
 // definitiva depois das trocas: em 2026 o dia 20/11 é feriado (Consciência Negra).
 export function datasDePagamento(mes: string, mesSeguinte: string) {
-  const [ano, m] = mes.split('-').map(Number)
   const [proxAno, proxMes] = mesSeguinte.split('-').map(Number)
   const feriados = new Set([`${proxAno}-11-02`, `${proxAno}-11-15`, `${proxAno}-11-20`, `${proxAno}-12-25`, `${proxAno}-01-01`])
   const ehUtil = (iso: string) => {
@@ -50,13 +54,17 @@ export function datasDePagamento(mes: string, mesSeguinte: string) {
     if (d.getUTCDay() === 0) return false
     return !feriados.has(iso)
   }
-  const ultimoDiaDoMes = new Date(ano, m, 0).getDate()
+  let dia5 = `${proxAno}-${dois(proxMes)}-05`
+  for (let dia = 5; dia >= 1; dia--) {
+    const iso = `${proxAno}-${dois(proxMes)}-${dois(dia)}`
+    if (ehUtil(iso)) { dia5 = iso; break }
+  }
   let dia20 = `${proxAno}-${dois(proxMes)}-20`
   for (let dia = 20; dia >= 15; dia--) {
     const iso = `${proxAno}-${dois(proxMes)}-${dois(dia)}`
     if (ehUtil(iso)) { dia20 = iso; break }
   }
-  return { meta: `${mes}-${dois(ultimoDiaDoMes)}`, dia20 }
+  return { meta: dia5, dia20 }
 }
 
 export type EntradaDaLoja = {

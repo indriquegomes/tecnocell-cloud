@@ -68,15 +68,20 @@ const emDiamante = linhasDoMes({ ...base, vendas: [{ id: 'v1', total: 295000, de
 assert.equal(emDiamante[0].batida?.[0], 'Diamante')
 assert.equal(emDiamante[0].valorMeta, 1475)
 
-// Datas: a meta cai no ÚLTIMO DIA DO PRÓPRIO MÊS (dezembro → 31/12) e a comissão no dia 20
-// do mês seguinte (ou no dia útil anterior, nunca domingo).
+// Datas: a META vence no dia 5 do mês seguinte (ou no último dia útil antes dele) e a
+// COMISSÃO no dia 20 do mês seguinte (ou no dia útil anterior, nunca domingo). As duas
+// são despesa do mês da meta — ver o comentário de datasDePagamento.
 const dez = datasDePagamento('2026-12', '2027-01')
-assert.equal(dez.meta, '2026-12-31')
+assert.equal(dez.meta, '2027-01-05', 'meta de dezembro vence em 05/01')
 assert.equal(dez.dia20, '2027-01-20')
 const fev = datasDePagamento('2027-01', '2027-02')
-assert.equal(fev.meta, '2027-01-31', 'janeiro tem 31 dias')
+assert.equal(fev.meta, '2027-02-05', 'meta de janeiro vence em 05/02')
+// 05/07/2026 é domingo: a meta tem que vencer no sábado anterior, nunca no domingo.
+const jul = datasDePagamento('2026-06', '2026-07')
+assert.ok(!jul.meta.endsWith('-05'), 'dia 5 caindo em domingo anda para trás')
+assert.equal(new Date(`${jul.meta}T12:00:00Z`).getUTCDay(), 6, 'vence no sábado')
 const nov = datasDePagamento('2026-11', '2026-12')
-assert.equal(nov.meta, '2026-11-30')
+assert.equal(nov.meta, '2026-12-05')
 assert.ok(!nov.dia20.endsWith('-22'), 'dia 20 não pode cair em domingo')
 
 console.log('comissao-mes: ok')

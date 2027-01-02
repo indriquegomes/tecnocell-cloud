@@ -1,0 +1,238 @@
+{
+  "quando": "2027-01-02T14:36:48.881Z",
+  "o_que_e": "Vencimento das 4 linhas de META de dezembro/2026 (Petrópolis) passa de 31/12/2026 para 05/01/2027, a regra do dono: a meta é paga até o dia 5 do mês seguinte. A competência continua 31/12/2026, para a despesa sair do mês 12. A comissão já vencia 20/01/2027 e não foi tocada.",
+  "antes": [
+    {
+      "id": "ef99afd8-c0ff-4621-83d9-0806b7c6fb99",
+      "descricao": "Comissão, meta e adicional — trabalho extra em Teresópolis — Brunna Furtado Gonçalves — R$ 239,00",
+      "valor": 239,
+      "status": "pago",
+      "data_competencia": null,
+      "data_vencimento": "2026-12-19T00:00:00+00:00",
+      "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946"
+    },
+    {
+      "id": "3a977214-9e1f-4a0e-a3e2-5e396773b9d7",
+      "descricao": "Comissão, meta e adicional — trabalho extra em Teresópolis — Mariana Vila Real Castelli — R$ 239,00",
+      "valor": 239,
+      "status": "pago",
+      "data_competencia": null,
+      "data_vencimento": "2026-12-19T00:00:00+00:00",
+      "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946"
+    },
+    {
+      "id": "9f3fff45-6ded-4da4-953a-d2726a215bdd",
+      "descricao": "Comissão, meta e adicional — trabalho extra em Teresópolis — Maria Eduarda Kappler da Silva — R$ 239,00",
+      "valor": 239,
+      "status": "pago",
+      "data_competencia": null,
+      "data_vencimento": "2026-12-19T00:00:00+00:00",
+      "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946"
+    },
+    {
+      "id": "6edbd816-8f9c-480a-b89c-d8504d0c56ad",
+      "descricao": "Comissão, meta e adicional — trabalho extra em Teresópolis — Isabella Beatriz Ferreira de Assumpcao — R$ 198,69",
+      "valor": 198.69,
+      "status": "pago",
+      "data_competencia": null,
+      "data_vencimento": "2026-12-19T00:00:00+00:00",
+      "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946"
+    },
+    {
+      "id": "02309fac-2de2-4deb-bd28-aba075fcbb30",
+      "descricao": "Comissão 0,5% — outubro/2026 — Rodrigo Carvalho de Rezende Junior (em aberto: será reprecificada após as devoluções; pagamento em 20/12)",
+      "valor": 278.61,
+      "status": "cancelado",
+      "data_competencia": "2026-10-31T00:00:00+00:00",
+      "data_vencimento": "2026-12-20T00:00:00+00:00",
+      "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c"
+    },
+    {
+      "id": "aa82d88f-c7c1-4450-bdcd-9da53220a22b",
+      "descricao": "Meta Diamante — 2026-12 — Brunna Furtado Gonçalves",
+      "valor": 368.75,
+      "status": "pendente",
+      "data_competencia": "2026-12-31T00:00:00+00:00",
+      "data_vencimento": "2026-12-31T00:00:00+00:00",
+      "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946"
+    },
+    {
+      "id": "c08595f6-0740-4cef-8b6e-ff4ac2f47577",
+      "descricao": "Meta Diamante — 2026-12 — Maria Eduarda Kappler da Silva",
+      "valor": 368.75,
+      "status": "pendente",
+      "data_competencia": "2026-12-31T00:00:00+00:00",
+      "data_vencimento": "2026-12-31T00:00:00+00:00",
+      "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946"
+    },
+    {
+      "id": "385acd63-759e-4564-bb24-48a11bfe1515",
+      "descricao": "Meta Diamante — 2026-12 — Mariana Vila Real Castelli",
+      "valor": 368.75,
+      "status": "pendente",
+      "data_competencia": "2026-12-31T00:00:00+00:00",
+      "data_vencimento": "2026-12-31T00:00:00+00:00",
+      "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946"
+    },
+    {
+      "id": "732b4afd-d7b2-4570-8059-34ef10ca6bed",
+      "descricao": "Meta Diamante — 2026-12 — Isabella Beatriz Ferreira de Assumpcao",
+      "valor": 368.75,
+      "status": "pendente",
+      "data_competencia": "2026-12-31T00:00:00+00:00",
+      "data_vencimento": "2026-12-31T00:00:00+00:00",
+      "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946"
+    }
+  ],
+  "depois": [
+    {
+      "id": "aa82d88f-c7c1-4450-bdcd-9da53220a22b",
+      "descricao": "Meta Diamante — 2026-12 — Brunna Furtado Gonçalves",
+      "valor": 368.75,
+      "status": "pendente",
+      "data_competencia": "2026-12-31T00:00:00+00:00",
+      "data_vencimento": "2027-01-05T00:00:00+00:00"
+    },
+    {
+      "id": "385acd63-759e-4564-bb24-48a11bfe1515",
+      "descricao": "Meta Diamante — 2026-12 — Mariana Vila Real Castelli",
+      "valor": 368.75,
+      "status": "pendente",
+      "data_competencia": "2026-12-31T00:00:00+00:00",
+      "data_vencimento": "2027-01-05T00:00:00+00:00"
+    },
+    {
+      "id": "732b4afd-d7b2-4570-8059-34ef10ca6bed",
+      "descricao": "Meta Diamante — 2026-12 — Isabella Beatriz Ferreira de Assumpcao",
+      "valor": 368.75,
+      "status": "pendente",
+      "data_competencia": "2026-12-31T00:00:00+00:00",
+      "data_vencimento": "2027-01-05T00:00:00+00:00"
+    },
+    {
+      "id": "c08595f6-0740-4cef-8b6e-ff4ac2f47577",
+      "descricao": "Meta Diamante — 2026-12 — Maria Eduarda Kappler da Silva",
+      "valor": 368.75,
+      "status": "pendente",
+      "data_competencia": "2026-12-31T00:00:00+00:00",
+      "data_vencimento": "2027-01-05T00:00:00+00:00"
+    },
+    {
+      "id": "f3f7b852-fcfb-4888-a0ef-644261a1dfc8",
+      "descricao": "Comissão 0,5% — 2026-12 — Mariana Vila Real Castelli (ajustar no dia 20)",
+      "valor": 296.05,
+      "status": "pendente",
+      "data_competencia": "2026-12-31T00:00:00+00:00",
+      "data_vencimento": "2027-01-20T00:00:00+00:00"
+    },
+    {
+      "id": "12edef62-7b89-444e-bf30-8d0b255fdba4",
+      "descricao": "Comissão 0,5% — 2026-12 — Brunna Furtado Gonçalves (ajustar no dia 20)",
+      "valor": 296.05,
+      "status": "pendente",
+      "data_competencia": "2026-12-31T00:00:00+00:00",
+      "data_vencimento": "2027-01-20T00:00:00+00:00"
+    },
+    {
+      "id": "4a1930dc-b7a1-4c84-8468-aaf6a0a9d799",
+      "descricao": "Comissão 0,5% — 2026-12 — Maria Eduarda Kappler da Silva (ajustar no dia 20)",
+      "valor": 296.05,
+      "status": "pendente",
+      "data_competencia": "2026-12-31T00:00:00+00:00",
+      "data_vencimento": "2027-01-20T00:00:00+00:00"
+    },
+    {
+      "id": "8cb0c74c-670f-476a-af26-ca32be451f5e",
+      "descricao": "Comissão 0,5% — 2026-12 — Isabella Beatriz Ferreira de Assumpcao (ajustar no dia 20)",
+      "valor": 296.05,
+      "status": "pendente",
+      "data_competencia": "2026-12-31T00:00:00+00:00",
+      "data_vencimento": "2027-01-20T00:00:00+00:00"
+    }
+  ],
+  "desfazer": "Gravar data_vencimento = 2026-12-31 nas linhas listadas em \"antes\".",
+  "correcao": "O filtro pegou 9 linhas em vez de 4. As outras 5 (4 linhas de comissao extra de Teresopolis ja pagas, vencimento 19/12/2026, e 1 comissao de outubro cancelada, vencimento 20/12/2026) foram devolvidas para a data original no mesmo minuto. Ficaram em 05/01/2027 so as 4 linhas Meta Diamante - 2026-12.",
+  "depois_final": [
+    {
+      "id": "ef99afd8-c0ff-4621-83d9-0806b7c6fb99",
+      "descricao": "Comissão, meta e adicional — trabalho extra em Teresópolis — Brunna Furtado Gonçalves — R$ 239,00",
+      "valor": 239,
+      "status": "pago",
+      "data_competencia": null,
+      "data_vencimento": "2026-12-19T00:00:00+00:00",
+      "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946"
+    },
+    {
+      "id": "3a977214-9e1f-4a0e-a3e2-5e396773b9d7",
+      "descricao": "Comissão, meta e adicional — trabalho extra em Teresópolis — Mariana Vila Real Castelli — R$ 239,00",
+      "valor": 239,
+      "status": "pago",
+      "data_competencia": null,
+      "data_vencimento": "2026-12-19T00:00:00+00:00",
+      "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946"
+    },
+    {
+      "id": "9f3fff45-6ded-4da4-953a-d2726a215bdd",
+      "descricao": "Comissão, meta e adicional — trabalho extra em Teresópolis — Maria Eduarda Kappler da Silva — R$ 239,00",
+      "valor": 239,
+      "status": "pago",
+      "data_competencia": null,
+      "data_vencimento": "2026-12-19T00:00:00+00:00",
+      "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946"
+    },
+    {
+      "id": "6edbd816-8f9c-480a-b89c-d8504d0c56ad",
+      "descricao": "Comissão, meta e adicional — trabalho extra em Teresópolis — Isabella Beatriz Ferreira de Assumpcao — R$ 198,69",
+      "valor": 198.69,
+      "status": "pago",
+      "data_competencia": null,
+      "data_vencimento": "2026-12-19T00:00:00+00:00",
+      "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946"
+    },
+    {
+      "id": "02309fac-2de2-4deb-bd28-aba075fcbb30",
+      "descricao": "Comissão 0,5% — outubro/2026 — Rodrigo Carvalho de Rezende Junior (em aberto: será reprecificada após as devoluções; pagamento em 20/12)",
+      "valor": 278.61,
+      "status": "cancelado",
+      "data_competencia": "2026-10-31T00:00:00+00:00",
+      "data_vencimento": "2026-12-20T00:00:00+00:00",
+      "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c"
+    },
+    {
+      "id": "aa82d88f-c7c1-4450-bdcd-9da53220a22b",
+      "descricao": "Meta Diamante — 2026-12 — Brunna Furtado Gonçalves",
+      "valor": 368.75,
+      "status": "pendente",
+      "data_competencia": "2026-12-31T00:00:00+00:00",
+      "data_vencimento": "2027-01-05T00:00:00+00:00",
+      "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946"
+    },
+    {
+      "id": "c08595f6-0740-4cef-8b6e-ff4ac2f47577",
+      "descricao": "Meta Diamante — 2026-12 — Maria Eduarda Kappler da Silva",
+      "valor": 368.75,
+      "status": "pendente",
+      "data_competencia": "2026-12-31T00:00:00+00:00",
+      "data_vencimento": "2027-01-05T00:00:00+00:00",
+      "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946"
+    },
+    {
+      "id": "385acd63-759e-4564-bb24-48a11bfe1515",
+      "descricao": "Meta Diamante — 2026-12 — Mariana Vila Real Castelli",
+      "valor": 368.75,
+      "status": "pendente",
+      "data_competencia": "2026-12-31T00:00:00+00:00",
+      "data_vencimento": "2027-01-05T00:00:00+00:00",
+      "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946"
+    },
+    {
+      "id": "732b4afd-d7b2-4570-8059-34ef10ca6bed",
+      "descricao": "Meta Diamante — 2026-12 — Isabella Beatriz Ferreira de Assumpcao",
+      "valor": 368.75,
+      "status": "pendente",
+      "data_competencia": "2026-12-31T00:00:00+00:00",
+      "data_vencimento": "2027-01-05T00:00:00+00:00",
+      "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946"
+    }
+  ]
+}

@@ -30,8 +30,20 @@ comissão é operação de banco.
 6. Comissão = percentual de Configurações × (venda bruta − devoluções).
 7. Divide prêmio e comissão por igual entre as vendedoras de `time_comissao[loja]`.
 8. O botão de lançar cria uma conta a pagar por vendedora, categoria `Comissão`:
-   meta vence no 5º dia útil do mês seguinte, comissão no dia 20 (ou no último dia
-   útil antes dele).
+   **meta vence no dia 5 do mês seguinte** (o dono paga até o dia 5 ou antes; se o
+   dia 5 cair em domingo ou feriado, vence no último dia útil antes dele) e
+   **comissão vence no dia 20 do mês seguinte** (ou no último dia útil antes dele,
+   porque em 20/11 é feriado). Antes de 02/01/2027 a meta vencia no último dia do
+   próprio mês; o dono corrigiu a regra.
+9. **A despesa é do MÊS DA META, não do mês do pagamento.** O lançamento nasce com
+   `data_competencia` no último dia do mês da meta (a meta de dezembro tem
+   competência 31/12/2026) e `data_vencimento` no mês seguinte (05/01 para a meta,
+   20/01 para a comissão). É isso que faz a meta e a comissão de dezembro saírem do
+   resultado de dezembro mesmo sendo pagas em janeiro.
+   Atenção: a tela **Contabilidade** monta o DRE somando despesa por
+   `data_pagamento` (regime de caixa) — então, no dia em que a conta for paga em
+   janeiro, ela cai no DRE de janeiro. Para ver por competência, o Financeiro tem o
+   filtro "campo = Competência".
 
 ## Coerência entre as fontes (conferida em 09/11/2026)
 

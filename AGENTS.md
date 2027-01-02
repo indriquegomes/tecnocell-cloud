@@ -526,6 +526,15 @@ bater com o total, senão a venda inteira é recusada.
   sobe vale de agora em diante; escada errada em mês fechado e já comunicado não
   se conserta retroativamente. Corrigir o passado é pior do que conviver com o
   erro: o time já combinou dinheiro com aquele número.
+- **Meta e comissão: data de pagamento em janeiro, despesa no mês da meta.** A
+  conta a pagar do prêmio da meta vence **no dia 5 do mês seguinte** (o dono paga
+  até o dia 5 ou antes; caindo em domingo ou feriado, vence no último dia útil
+  antes) e a da comissão vence no **dia 20 do mês seguinte** (regra que já
+  existia). As duas nascem com `data_competencia` no mês da meta, porque a despesa
+  é daquele mês, não do mês em que a conta foi paga. Exemplo: meta e comissão de
+  dezembro/2026 têm competência 31/12/2026, vencimento 05/01/2027 (meta) e
+  20/01/2027 (comissão). Régua única em `lib/comissao-calculo.ts`
+  (`datasDePagamento`), com teste em `test/comissao-mes.test.ts`.
 - **Fechamento do mês:** fecha o mês da loja ativa e congela estoque/caixa.
   Fechar o mês errado congela número errado — conferir antes.
 
