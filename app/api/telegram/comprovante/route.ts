@@ -802,8 +802,23 @@ async function fechar(loja: Loja, p: any, quem: string | null) {
   const { count: apagadosNoPeriodo } = await sb().from('comprovantes_pix')
     .select('id', { count: 'exact', head: true })
     .eq('telegram_chat_id', loja.grupo).gte('recebido_em', p.aberto_em).eq('status', 'apagado')
-  if ((apagadosNoPeriodo ?? 0) > 0) {
-    resumo += '\n🗑 ' + apagadosNoPeriodo + ' comprovante' + (apagadosNoPeriodo === 1 ? '' : 's') + ' com a mensagem já apagada do grupo — seguem contando no total porque o bot leu antes de apagar.'
+  // Só conta o apagado que ENTRA no total: o reenvio do mesmo PIX (mesmo ID de transação
+  // de um comprovante vivo) não é um comprovante a mais — ficaria 4 onde são 3.
+  let apagadosQueContam = apagadosNoPeriodo ?? 0
+  if (apagadosQueContam > 0) {
+    const { data: todas } = await sb().from('comprovantes_pix').select('status, transacao_id')
+      .eq('telegram_chat_id', loja.grupo).gte('recebido_em', p.aberto_em).order('recebido_em')
+    const vistos = new Set<string>()
+    apagadosQueContam = 0
+    for (const c of (todas ?? []) as { status: string | null; transacao_id: string | null }[]) {
+      if (['nao_comprovante', 'furo', 'duplicado'].includes(c.status ?? '')) continue
+      const tx = String(c.transacao_id ?? '').trim()
+      if (tx) { if (vistos.has(tx)) continue; vistos.add(tx) }
+      if (c.status === 'apagado') apagadosQueContam++
+    }
+  }
+  if (apagadosQueContam > 0) {
+    resumo += '\n🗑 ' + apagadosQueContam + ' comprovante' + (apagadosQueContam === 1 ? '' : 's') + ' com a mensagem já apagada do grupo — seguem contando no total porque o bot leu antes de apagar.'
   }
   await tgSend(loja.token, loja.grupo, resumo)
   // fecha o período e ENFILEIRA o arquivo agrupado (fotos+pdfs+links). Reenviar 30+ de uma

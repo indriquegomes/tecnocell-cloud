@@ -1,0 +1,120 @@
+{
+  "quando": "2027-01-02T20:02:18.296Z",
+  "o_que_e": "Rastro do caixa d7f16c22 (Teresópolis, 31/12/2026) ganha apagadosNoGrupo e o detalhe dos 3 comprovantes apagados do grupo (R$ 439,93), para a tela mostrar a linha \"Fora do grupo\". Nada mais do rastro mudou: contaPropria continua 26 comprovantes / R$ 6.478,69.",
+  "antes": {
+    "janela": {
+      "de": "2026-12-31T11:03:14.991341+00:00",
+      "ate": "2026-12-31T16:55:44.184Z"
+    },
+    "naoAbatido": 0,
+    "contaPropria": [
+      {
+        "nome": "STOR ONE LTDA",
+        "total": 6478.69,
+        "comprovantes": 26
+      }
+    ],
+    "fornecedores": [],
+    "naoIdentificado": {
+      "total": 0,
+      "comprovantes": 0
+    }
+  },
+  "depois": {
+    "janela": {
+      "de": "2026-12-31T11:03:14.991341+00:00",
+      "ate": "2026-12-31T16:55:44.184Z"
+    },
+    "naoAbatido": 0,
+    "contaPropria": [
+      {
+        "nome": "STOR ONE LTDA",
+        "total": 6478.69,
+        "comprovantes": 26
+      }
+    ],
+    "fornecedores": [],
+    "naoIdentificado": {
+      "total": 0,
+      "comprovantes": 0
+    },
+    "apagadosNoGrupo": {
+      "comprovantes": 4,
+      "total": 560.88
+    },
+    "apagadosDetalhe": [
+      {
+        "hora": "11:54",
+        "valor": 120.95,
+        "pagador": "JAMILSON DE FRANCA SILVA",
+        "transacao_id": "E228964312026123113273jP2a2bdc01"
+      },
+      {
+        "hora": "12:44",
+        "valor": 78.93,
+        "pagador": "LUCAS MAIA DE SOUZA",
+        "transacao_id": "E08561701202612311537QBPDIYWXM2C"
+      },
+      {
+        "hora": "12:45",
+        "valor": 296,
+        "pagador": "GUILHERME DE JESUS SIQUEIRA",
+        "transacao_id": "E228964312026123115432tXb7c96f3b"
+      },
+      {
+        "hora": "12:47",
+        "valor": 65,
+        "pagador": "Messias Soares Cardozo",
+        "transacao_id": "E18236120202612311533s0652005a4c"
+      }
+    ]
+  },
+  "desfazer": "voltar pix_resolucao para o objeto em \"antes\" (remover apagadosNoGrupo e apagadosDetalhe).",
+  "corrigido": {
+    "quando": "2027-01-02T20:02:31.095Z",
+    "motivo": "A primeira gravação contou 4 apagados (R$ 560,88) porque pegou pelo status; um deles, o de R$ 120,95 do JAMILSON (11:54), é o reenvio do mesmo PIX do comprovante das 10:30 e não conta (mesmo ID de transação). A régua certa é a do fechamento: 3 apagados, R$ 439,93.",
+    "depois": {
+      "janela": {
+        "de": "2026-12-31T11:03:14.991341+00:00",
+        "ate": "2026-12-31T16:55:44.184Z"
+      },
+      "naoAbatido": 0,
+      "contaPropria": [
+        {
+          "nome": "STOR ONE LTDA",
+          "total": 6478.69,
+          "comprovantes": 26
+        }
+      ],
+      "fornecedores": [],
+      "apagadosDetalhe": [
+        {
+          "hora": "12:44",
+          "valor": 78.93,
+          "pagador": "LUCAS MAIA DE SOUZA",
+          "transacao_id": "E08561701202612311537QBPDIYWXM2C"
+        },
+        {
+          "hora": "12:45",
+          "valor": 296,
+          "pagador": "GUILHERME DE JESUS SIQUEIRA",
+          "transacao_id": "E228964312026123115432tXb7c96f3b"
+        },
+        {
+          "hora": "12:47",
+          "valor": 65,
+          "pagador": "Messias Soares Cardozo",
+          "transacao_id": "E18236120202612311533s0652005a4c"
+        }
+      ],
+      "apagadosNoGrupo": {
+        "comprovantes": 3,
+        "total": 439.93
+      },
+      "naoIdentificado": {
+        "total": 0,
+        "comprovantes": 0
+      }
+    }
+  }
+}

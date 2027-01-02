@@ -231,13 +231,25 @@ async function baixarPixDoDiaAutomatico(
       const { data: lojaApag } = await supabase.from('lojas').select('nome').eq('id', lojaId).maybeSingle()
       const chat = await grupoDoTelegram(supabase, (lojaApag as { nome?: string } | null)?.nome ?? '')
       if (chat) {
-        const { data: apag } = await supabase.from('comprovantes_pix')
-          .select('valor').eq('telegram_chat_id', chat).eq('status', 'apagado').gte('recebido_em', abertoEm)
-        const lista = (apag ?? []) as { valor: number | null }[]
-        if (lista.length) {
+        // Mesma régua do fechamento: duplicado e nao_comprovante fora, e o MESMO ID de
+        // transação conta uma vez só (na primeira vez que chegou). Sem isso, o reenvio de
+        // um PIX apagado entrava como se fosse outro apagado — contou 4 em vez de 3.
+        const { data: compsJanela } = await supabase.from('comprovantes_pix')
+          .select('valor, status, transacao_id, recebido_em')
+          .eq('telegram_chat_id', chat).gte('recebido_em', abertoEm).order('recebido_em')
+        const vistos = new Set<string>()
+        const apagados = ((compsJanela ?? []) as { valor: number | null; status: string | null; transacao_id: string | null }[])
+          .filter((c) => {
+            if (['nao_comprovante', 'furo', 'duplicado'].includes(c.status ?? '')) return false
+            const tx = String(c.transacao_id ?? '').trim()
+            if (tx) { if (vistos.has(tx)) return false; vistos.add(tx) }
+            return true
+          })
+          .filter((c) => c.status === 'apagado')
+        if (apagados.length) {
           registro.apagadosNoGrupo = {
-            comprovantes: lista.length,
-            total: Math.round(lista.reduce((s, c) => s + (Number(c.valor) || 0), 0) * 100) / 100,
+            comprovantes: apagados.length,
+            total: Math.round(apagados.reduce((s, c) => s + (Number(c.valor) || 0), 0) * 100) / 100,
           }
         }
       }
