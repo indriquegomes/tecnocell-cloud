@@ -491,8 +491,18 @@ bater com o total, senão a venda inteira é recusada.
   no `handleFinalizar` (tira as linhas de vale de `p_pagamentos` e manda a soma
   como crédito). Mandar nos dois lugares conta em dobro; mandar só como
   pagamento não debita o saldo.
-- **Metas e comissão:** regra oficial em `docs/registros/2026-10/`; a comissão
-  do mês sai na tela Financeiro → Comissão.
+- **Metas e comissão: SÓ Petrópolis. Teresópolis não tem meta nem comissão.**
+  Decisão do dono, repetida várias vezes (a última em 02/01/2027, depois de eu
+  ter criado meta de janeiro para Teresópolis: "não terá mais metas e comissão em
+  Tere e eu já falei isso várias vezes, grava isso aí pra não retornar"). Não
+  criar `metas` nem `metas_faixas` para Teresópolis, não pôr Teresópolis em
+  `time_comissao` nem em `metas_comissao:<AAAA-MM>`, e não "trazer Teresópolis de
+  volta" por conta própria, nem para "fechar o mês". As metas de outubro e
+  novembro de Teresópolis que estão no banco são histórico de quando existia:
+  ficam inativas, não apagar. A trava é o time: a tela Metas só lista loja que
+  está em `time_comissao` (chave sem mês), e a Comissão só calcula loja da escada
+  do mês. Regra do cálculo em `docs/mapa/metas-e-comissao.md`; a comissão do mês
+  sai na tela Financeiro → Comissão.
 - **Fechamento do mês:** fecha o mês da loja ativa e congela estoque/caixa.
   Fechar o mês errado congela número errado — conferir antes.
 

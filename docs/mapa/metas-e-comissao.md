@@ -42,6 +42,25 @@ comissão é operação de banco.
 | Nov/26 Petrópolis | 250.000 / 250 · 270.000 / 810 · 295.000 / 1.475 · 320.000 / 3.200 | idem | sim |
 | Nov/26 Teresópolis | 195.000 / 195 · 210.000 / 630 · 225.000 / 1.125 · 245.000 / 2.450 | idem | sim |
 
+## Teresópolis NÃO tem meta nem comissão
+
+Regra do dono, repetida várias vezes (a última em 02/01/2027). Teresópolis está
+fora das metas e da comissão desde dezembro/2026 e **não volta**:
+
+- não criar `metas` nem `metas_faixas` para Teresópolis;
+- não pôr Teresópolis em `configuracoes.time_comissao` (chave sem mês) nem em
+  `time_comissao:<AAAA-MM>` nem em `metas_comissao:<AAAA-MM>`;
+- as metas de outubro e novembro/2026 de Teresópolis que estão no banco são
+  histórico de quando existia: ficam inativas e não se apagam;
+- não "trazer Teresópolis de volta" por conta própria, nem para fechar o mês.
+
+O que segura isso no código é o time: a tela **Metas** só lista loja que está em
+`time_comissao` (chave sem mês) e a tela **Comissão** só calcula loja que está na
+escada do mês (`metas_comissao:<AAAA-MM>`). Ou seja, a ausência de Teresópolis
+naquelas duas chaves é o que faz a regra valer — mexer nelas é mexer na regra.
+Recaída: em 02/01/2027 a meta de janeiro e o time de Teresópolis foram criados
+por engano e desfeitos no mesmo dia (`docs/registros-banco/2027-01/teresopolis-sem-meta-nem-comissao.json`).
+
 ## As fragilidades conhecidas
 
 | # | Fragilidade | Consequência |

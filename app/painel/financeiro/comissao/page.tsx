@@ -11,7 +11,8 @@ import { BotaoLancarComissao } from './BotaoLancarComissao'
 //   COMISSÃO = % de Configurações (pdv.comissao_percentual, 0,5) sobre a venda bruta
 //              MENOS as devoluções do mês. Paga no dia 20 do mês seguinte, depois das trocas.
 // Cada loja divide com as vendedoras dela, em partes iguais. Loja fora da escada do mês
-// (ou sem time cadastrado) não aparece — Teresópolis está fora desde 12/2026.
+// (ou sem time cadastrado) não aparece — Teresópolis não tem meta nem comissão, e isso
+// é regra do dono, não ausência de cadastro: ver AGENTS.md seção 10.
 
 function nomeMes(mes: string) {
   const [ano, m] = mes.split('-').map(Number)

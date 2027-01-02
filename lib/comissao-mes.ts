@@ -14,6 +14,10 @@ import {
 // `time_comissao:<AAAA-MM>`, caindo para `time_comissao`. O percentual é UM só, o de
 // Configurações (`pdv.comissao_percentual`, 0,5 = meio por cento) — o campo `comissao`
 // dentro do JSON de metas é reserva de mês antigo, gravado antes dessa unificação.
+//
+// A loja que aparece na escada do mês é a loja que tem meta e comissão. Teresópolis
+// não entra nessas chaves (regra do dono, AGENTS.md seção 10): acrescentar a loja
+// aqui é criar meta e comissão onde não deve existir.
 
 export type { Escada, Faixa, LancadoComissao, LinhaLoja, Metas } from '@/lib/comissao-calculo'
 export { datasDePagamento } from '@/lib/comissao-calculo'

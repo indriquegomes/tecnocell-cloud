@@ -1,0 +1,168 @@
+{
+  "quando": "2027-01-02T14:14:34.105Z",
+  "o_que_e": "Teresópolis não tem meta nem comissão (regra do dono). Desfeito o que criei em 02/01/2027 para Teresópolis: meta de janeiro com as faixas, o time de Teresópolis nas chaves de comissão e a escada do mês.",
+  "antes": {
+    "metas_teresopolis_janeiro": [
+      {
+        "id": "419a6e99-f5f9-41ef-98d6-681ff998a22d",
+        "loja_id": "81791d01-dc4a-485c-bbb8-f2b4cda6731c",
+        "rotulo": "Metas de Janeiro",
+        "data_inicio": "2027-01-01",
+        "data_fim": "2027-01-31",
+        "dias_uteis": 25,
+        "ativo": true,
+        "created_at": "2027-01-02T14:11:58.341563+00:00",
+        "pessoas": 2
+      }
+    ],
+    "faixas_teresopolis_janeiro": [
+      {
+        "id": "2de6c284-00a8-4221-8e20-b0a8b0a476b2",
+        "meta_id": "419a6e99-f5f9-41ef-98d6-681ff998a22d",
+        "nome": "GRANADA",
+        "valor": 195000,
+        "premio": 195,
+        "ordem": 0
+      },
+      {
+        "id": "f6be148e-506e-4850-acf1-a0bde96fbb21",
+        "meta_id": "419a6e99-f5f9-41ef-98d6-681ff998a22d",
+        "nome": "ESMERALDA",
+        "valor": 210000,
+        "premio": 630,
+        "ordem": 1
+      },
+      {
+        "id": "5d0e5876-072f-4263-a6ab-fd2a79295d9b",
+        "meta_id": "419a6e99-f5f9-41ef-98d6-681ff998a22d",
+        "nome": "DIAMANTE",
+        "valor": 225000,
+        "premio": 1125,
+        "ordem": 2
+      },
+      {
+        "id": "66fb0de3-92c5-421d-b6ec-fdabf6fd080b",
+        "meta_id": "419a6e99-f5f9-41ef-98d6-681ff998a22d",
+        "nome": "JOALHERIA",
+        "valor": 245000,
+        "premio": 2450,
+        "ordem": 3
+      }
+    ],
+    "configs": [
+      {
+        "chave": "time_comissao",
+        "valor": {
+          "81791d01-dc4a-485c-bbb8-f2b4cda6731c": [
+            "Rodrigo Carvalho de Rezende Junior",
+            "Marcel Eduardo De Azevedo Zampini"
+          ],
+          "e41aa9ea-820d-44d2-a04a-2e4efc8b0946": [
+            "Brunna Furtado Gonçalves",
+            "Maria Eduarda Kappler da Silva",
+            "Mariana Vila Real Castelli",
+            "Isabella Beatriz Ferreira de Assumpcao"
+          ]
+        }
+      },
+      {
+        "chave": "metas_comissao:2027-01",
+        "valor": {
+          "lojas": {
+            "81791d01-dc4a-485c-bbb8-f2b4cda6731c": {
+              "granada": 195000,
+              "diamante": 225000,
+              "esmeralda": 210000,
+              "joalheria": 245000
+            },
+            "e41aa9ea-820d-44d2-a04a-2e4efc8b0946": {
+              "granada": 250000,
+              "diamante": 295000,
+              "esmeralda": 270000,
+              "joalheria": 320000
+            }
+          },
+          "percentuais": {
+            "granada": 0.001,
+            "diamante": 0.005,
+            "esmeralda": 0.003,
+            "joalheria": 0.01
+          },
+          "atualizado_em": "2027-01-02T14:11:58.433Z"
+        }
+      },
+      {
+        "chave": "time_comissao:2027-01",
+        "valor": {
+          "81791d01-dc4a-485c-bbb8-f2b4cda6731c": [
+            "Rodrigo Carvalho de Rezende Junior",
+            "Marcel Eduardo De Azevedo Zampini"
+          ],
+          "e41aa9ea-820d-44d2-a04a-2e4efc8b0946": [
+            "Brunna Furtado Gonçalves",
+            "Maria Eduarda Kappler da Silva",
+            "Mariana Vila Real Castelli",
+            "Isabella Beatriz Ferreira de Assumpcao"
+          ]
+        }
+      }
+    ]
+  },
+  "depois": {
+    "configs": [
+      {
+        "chave": "time_comissao",
+        "valor": {
+          "e41aa9ea-820d-44d2-a04a-2e4efc8b0946": [
+            "Brunna Furtado Gonçalves",
+            "Maria Eduarda Kappler da Silva",
+            "Mariana Vila Real Castelli",
+            "Isabella Beatriz Ferreira de Assumpcao"
+          ]
+        }
+      },
+      {
+        "chave": "metas_comissao:2027-01",
+        "valor": {
+          "lojas": {
+            "e41aa9ea-820d-44d2-a04a-2e4efc8b0946": {
+              "granada": 250000,
+              "diamante": 295000,
+              "esmeralda": 270000,
+              "joalheria": 320000
+            }
+          },
+          "percentuais": {
+            "granada": 0.001,
+            "diamante": 0.005,
+            "esmeralda": 0.003,
+            "joalheria": 0.01
+          },
+          "atualizado_em": "2027-01-02T14:11:58.433Z"
+        }
+      },
+      {
+        "chave": "time_comissao:2027-01",
+        "valor": {
+          "e41aa9ea-820d-44d2-a04a-2e4efc8b0946": [
+            "Brunna Furtado Gonçalves",
+            "Maria Eduarda Kappler da Silva",
+            "Mariana Vila Real Castelli",
+            "Isabella Beatriz Ferreira de Assumpcao"
+          ]
+        }
+      }
+    ],
+    "metas_janeiro": [
+      {
+        "id": "b1c90a4d-874c-4a86-a0c3-3c5edeb6234c",
+        "loja_id": "e41aa9ea-820d-44d2-a04a-2e4efc8b0946",
+        "rotulo": "Metas de Janeiro",
+        "data_inicio": "2027-01-01",
+        "data_fim": "2027-01-31",
+        "ativo": true
+      }
+    ]
+  },
+  "desfazer": "Nada a fazer: isto é o desfazer. A regra está em AGENTS.md (seção 10) e em docs/mapa/metas-e-comissao.md."
+}
