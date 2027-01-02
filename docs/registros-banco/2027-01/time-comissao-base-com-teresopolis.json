@@ -1,0 +1,25 @@
+{
+  "quando": "2027-01-02T14:12:29.241Z",
+  "o_que_e": "Time atual (chave time_comissao, sem mês) passa a listar também o time de Teresópolis, para a tela Metas mostrar a meta de janeiro de Teresópolis.",
+  "antes": {
+    "e41aa9ea-820d-44d2-a04a-2e4efc8b0946": [
+      "Brunna Furtado Gonçalves",
+      "Maria Eduarda Kappler da Silva",
+      "Mariana Vila Real Castelli",
+      "Isabella Beatriz Ferreira de Assumpcao"
+    ]
+  },
+  "depois": {
+    "e41aa9ea-820d-44d2-a04a-2e4efc8b0946": [
+      "Brunna Furtado Gonçalves",
+      "Maria Eduarda Kappler da Silva",
+      "Mariana Vila Real Castelli",
+      "Isabella Beatriz Ferreira de Assumpcao"
+    ],
+    "81791d01-dc4a-485c-bbb8-f2b4cda6731c": [
+      "Rodrigo Carvalho de Rezende Junior",
+      "Marcel Eduardo De Azevedo Zampini"
+    ]
+  },
+  "desfazer": "Gravar de volta o valor de \"antes\" na chave time_comissao de configuracoes."
+}
