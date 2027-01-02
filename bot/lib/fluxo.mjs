@@ -297,11 +297,16 @@ export async function reenvioArquivo(loja) {
       if (!bons.length) continue
       fila.push({ t: 'h', nome: g.nome, n: bons.length, soma: bons.reduce((s, c) => s + (Number(c.valor) || 0), 0) })
       for (const c of bons) {
-        if (c.formato === 'link' && c.url) fila.push({ t: 'link', url: c.url })
-        else if (c.file_id) fila.push({ t: c.formato, fid: c.file_id })
+        const ref = { valor: Number(c.valor) || 0, pagador: c.pagador || null, hora: c.recebido_em || null }
+        if (c.formato === 'link' && c.url) fila.push({ t: 'link', url: c.url, ...ref })
+        else if (c.file_id) fila.push({ t: c.formato, fid: c.file_id, ...ref })
       }
     }
     let cur = Number(est.cursor) || 0
+    // Arquivo que o Telegram recusa = a mensagem foi apagada do grupo depois de lida. O
+    // cabeçalho conta 26 e o grupo recebe 23: sem este aviso o dono fica sem saber quais 3
+    // faltaram (31/12/2026, Teresópolis: R$ 439,93).
+    const falhas = []
     while (cur < fila.length) {
       const it = fila[cur]
       try {
@@ -309,13 +314,24 @@ export async function reenvioArquivo(loja) {
         else if (it.t === 'foto') await enviaFoto(loja.token, loja.grupo, it.fid)
         else if (it.t === 'pdf') await enviaDoc(loja.token, loja.grupo, it.fid)
         else if (it.t === 'link') await enviaTexto(loja.token, loja.grupo, '🔗 ' + it.url)
-      } catch (e) { console.error('[reenvio item]', String(e?.message || e)) }
+      } catch (e) {
+        console.error('[reenvio item]', String(e?.message || e))
+        if (it.t === 'foto' || it.t === 'pdf') falhas.push(it)
+      }
       cur++
       db.setEstado(`reenvio:${loja.grupo}`, JSON.stringify({ ...est, cursor: cur, ativo: 1 }))
       if (cur < fila.length) await dorme(3000) // ~20/min: abaixo do flood-control do Telegram
     }
     db.setEstado(`reenvio:${loja.grupo}`, JSON.stringify({ ...est, cursor: cur, ativo: 0 }))
     await enviaTexto(loja.token, loja.grupo, `✅ Arquivo do fechamento completo — ${fila.length} itens enviados.`)
+    if (falhas.length) {
+      const soma = falhas.reduce((s, f) => s + (Number(f.valor) || 0), 0)
+      const linhas = falhas.map((f) => `• ${f.hora ? new Date(f.hora).toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit' }) : '?'} — R$ ${money(f.valor)} — ${f.pagador || 'sem pagador'}`)
+      await enviaTexto(loja.token, loja.grupo,
+        `⚠️ ${falhas.length} comprovante${falhas.length === 1 ? '' : 's'} do fechamento NÃO estão mais no grupo (mensagem apagada) e por isso não vieram abaixo:\n`
+        + linhas.join('\n')
+        + `\n\nSomam R$ ${money(soma)} e CONTINUAM contando no total — o bot já tinha lido antes de a mensagem ser apagada.`)
+    }
   } finally {
     reenviando.delete(loja.grupo)
   }

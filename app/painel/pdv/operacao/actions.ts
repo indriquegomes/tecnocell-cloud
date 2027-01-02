@@ -3,7 +3,7 @@
 import { createServiceClient, requirePermissao, podeAcessarLoja } from '@/lib/supabase/server'
 import { logAtividade } from '@/lib/log-atividade'
 import { abaterNaDivida } from '@/lib/abater-divida'
-import { resolverPixDoDia } from '@/lib/pix-do-dia'
+import { grupoDoTelegram, resolverPixDoDia } from '@/lib/pix-do-dia'
 import { lojaAtivaDoCookie } from '@/lib/lojas-usuario'
 import { erroBaixaPixRepetida } from '@/lib/baixa-pix-fornecedor'
 import { revalidatePath } from 'next/cache'
@@ -203,6 +203,8 @@ async function baixarPixDoDiaAutomatico(
       contaPropria: { nome: string; total: number; comprovantes: number }[]
       naoIdentificado: { total: number; comprovantes: number }
       naoAbatido: number
+      /** comprovantes cuja mensagem já foi apagada do grupo — contam, mas não estão lá */
+      apagadosNoGrupo?: { comprovantes: number; total: number }
     } = {
       janela: { de: abertoEm, ate: new Date().toISOString() },
       fornecedores: [],
@@ -218,6 +220,26 @@ async function baixarPixDoDiaAutomatico(
       if (!d.fornecedorId) {
         registro.naoIdentificado.total = Math.round((registro.naoIdentificado.total + d.total) * 100) / 100
         registro.naoIdentificado.comprovantes += d.comprovantes
+      }
+    }
+    // POR QUE ESTE CAMPO EXISTE: comprovante lido cuja foto foi apagada do grupo continua
+    // valendo (o PIX existiu), mas quem confere no Telegram não o encontra e o total do app
+    // parece maior do que o grupo mostra — 31/12/2026 em Teresópolis: 26 no app, 23 no
+    // grupo, R$ 439,93 de diferença. Guardar quantos são e quanto somam deixa a conta
+    // explicada na própria tela.
+    {
+      const { data: lojaApag } = await supabase.from('lojas').select('nome').eq('id', lojaId).maybeSingle()
+      const chat = await grupoDoTelegram(supabase, (lojaApag as { nome?: string } | null)?.nome ?? '')
+      if (chat) {
+        const { data: apag } = await supabase.from('comprovantes_pix')
+          .select('valor').eq('telegram_chat_id', chat).eq('status', 'apagado').gte('recebido_em', abertoEm)
+        const lista = (apag ?? []) as { valor: number | null }[]
+        if (lista.length) {
+          registro.apagadosNoGrupo = {
+            comprovantes: lista.length,
+            total: Math.round(lista.reduce((s, c) => s + (Number(c.valor) || 0), 0) * 100) / 100,
+          }
+        }
       }
     }
 

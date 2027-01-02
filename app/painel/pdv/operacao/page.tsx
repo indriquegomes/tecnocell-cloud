@@ -70,6 +70,8 @@ export default async function OperacaoPDVPage({
     contaPropria?: { nome: string; total: number; comprovantes: number }[]
     naoIdentificado?: { total: number; comprovantes: number }
     naoAbatido?: number
+    /** comprovantes cuja mensagem já foi apagada do grupo: contam, mas não estão no Telegram */
+    apagadosNoGrupo?: { comprovantes: number; total: number }
   }
   const ultimoFechado = (historico as { id: string; fechado_em?: string | null; pix_resolucao?: ResolucaoPix | null }[])
     .find((c) => c.pix_resolucao)
@@ -714,6 +716,11 @@ let estornosPixOutroDia = 0
         {!!resolucao.naoIdentificado?.total && (
           <p className="text-rose-700">
             <b>Não identificado</b> · {formatBRL(resolucao.naoIdentificado.total)} · {resolucao.naoIdentificado.comprovantes} comprovante(s)
+          </p>
+        )}
+        {!!resolucao.apagadosNoGrupo?.comprovantes && (
+          <p className="text-amber-700">
+            <b>Fora do grupo</b> · {formatBRL(resolucao.apagadosNoGrupo.total)} · {resolucao.apagadosNoGrupo.comprovantes} comprovante(s) com a mensagem já apagada do Telegram — contam no total porque o bot leu antes de apagar
           </p>
         )}
         {!!resolucao.naoAbatido && <p className="text-rose-700"><b>Ficou sem abater</b> · {formatBRL(resolucao.naoAbatido)}</p>}

@@ -796,6 +796,15 @@ async function fechar(loja: Loja, p: any, quem: string | null) {
   resumo += '(' + new Date(p.aberto_em).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', dateStyle: 'short', timeStyle: 'short' }) + ' → agora)\n\n'
   for (const k of keys) { const g = groups[k]; const soma = g.itens.reduce((s, c) => s + (Number(c.valor) || 0), 0); geral += soma; resumo += '• ' + g.itens.length + ' imagens — ' + nomeGrupo(g) + ' — R$ ' + money(soma) + '\n' }
   resumo += '\n💰 TOTAL: R$ ' + money(geral) + ' · ' + (cs || []).length + ' comprovantes'
+  // Comprovante cuja mensagem foi apagada do grupo continua na soma (o PIX existiu), mas
+  // o número no grupo fica menor que o do fechamento. Dizer isso AQUI tira a dúvida do
+  // "o bot fala 26 e eu só acho 23".
+  const { count: apagadosNoPeriodo } = await sb().from('comprovantes_pix')
+    .select('id', { count: 'exact', head: true })
+    .eq('telegram_chat_id', loja.grupo).gte('recebido_em', p.aberto_em).eq('status', 'apagado')
+  if ((apagadosNoPeriodo ?? 0) > 0) {
+    resumo += '\n🗑 ' + apagadosNoPeriodo + ' comprovante' + (apagadosNoPeriodo === 1 ? '' : 's') + ' com a mensagem já apagada do grupo — seguem contando no total porque o bot leu antes de apagar.'
+  }
   await tgSend(loja.token, loja.grupo, resumo)
   // fecha o período e ENFILEIRA o arquivo agrupado (fotos+pdfs+links). Reenviar 30+ de uma
   // vez estoura os 60s e o flood-control do Telegram (o álbum de foto é o 1º a ser barrado —
@@ -835,10 +844,11 @@ async function retomaReenvioPendente(loja: Loja) {
 // Imagem enviada COMO ARQUIVO vira 'document' no Telegram, mas o bot marca 'foto' — aí o
 // sendPhoto recusa ("can't use file of type Document as Photo") e a imagem sumia do arquivo.
 // Tenta como foto; se recusar, manda como documento (sempre funciona pra imagem).
-async function enviaFoto(loja: Loja, fid: string) {
+async function enviaFoto(loja: Loja, fid: string): Promise<boolean> {
   const r = await tgPost(loja.token, 'sendPhoto', { chat_id: loja.grupo, photo: fid })
-  if (r && (r as { ok?: boolean }).ok) return
-  await tgPost(loja.token, 'sendDocument', { chat_id: loja.grupo, document: fid })
+  if (r && (r as { ok?: boolean }).ok) return true
+  const r2 = await tgPost(loja.token, 'sendDocument', { chat_id: loja.grupo, document: fid })
+  return Boolean(r2 && (r2 as { ok?: boolean }).ok)
 }
 async function itensReenvio(loja: Loja, p: { aberto_em: string; fechado_em: string | null }): Promise<Array<Record<string, unknown>>> {
   const ate = p.fechado_em || new Date().toISOString()
@@ -852,9 +862,12 @@ async function itensReenvio(loja: Loja, p: { aberto_em: string; fechado_em: stri
     const g = groups[k]; const soma = g.itens.reduce((s, c) => s + (Number(c.valor) || 0), 0)
     itens.push({ t: 'h', nome: g.nome, n: g.itens.length, soma })
     for (const c of g.itens) {
-      if (c.formato === 'foto' && c.arquivo_file_id) itens.push({ t: 'foto', fid: c.arquivo_file_id })
-      else if (c.formato === 'pdf' && c.arquivo_file_id) itens.push({ t: 'pdf', fid: c.arquivo_file_id })
-      else if (c.formato === 'link' && c.arquivo_url) itens.push({ t: 'link', url: c.arquivo_url })
+      // O comprovante vai junto do item: quando o Telegram não aceita mais o arquivo
+      // (mensagem apagada do grupo), é AQUI que dá para saber qual comprovante é.
+      const ref = { cid: c.id ?? null, valor: Number(c.valor) || 0, pagador: c.pagador ?? null, hora: c.recebido_em ?? null }
+      if (c.formato === 'foto' && c.arquivo_file_id) itens.push({ t: 'foto', fid: c.arquivo_file_id, ...ref })
+      else if (c.formato === 'pdf' && c.arquivo_file_id) itens.push({ t: 'pdf', fid: c.arquivo_file_id, ...ref })
+      else if (c.formato === 'link' && c.arquivo_url) itens.push({ t: 'link', url: c.arquivo_url, ...ref })
     }
   }
   return itens
@@ -865,6 +878,12 @@ async function processaReenvio(loja: Loja) {
   const itens = await itensReenvio(loja, p)
   let cur = Number(p.reenvio_cursor) || 0
   const t0 = Date.now()
+  // Arquivo que o Telegram recusa no reenvio = a mensagem foi apagada do grupo depois
+  // que o bot leu. Antes isso passava em silêncio: o cabeçalho anunciava "26 comprovantes"
+  // e o grupo recebia 23 fotos, sem ninguém saber quais 3 faltaram (caso real de 31/12/2026,
+  // Teresópolis: 26 no total, 23 no grupo, R$ 439,93 de diferença). Agora marca o
+  // comprovante como 'apagado' e avisa no grupo, com valor e pagador de cada um.
+  const falhas: Array<{ cid: string | null; valor: number; pagador: string | null; hora: string | null }> = []
   // Janela longa (4min) + reivindicação atômica: um dia típico (<60 itens) sai numa chamada
   // só, sem auto-chamada no meio — que era o ponto que quebrava a corrente. Dois workers
   // acordando juntos não duplicam: a trava do cursor manda a MESMA foto só uma vez.
@@ -879,12 +898,17 @@ async function processaReenvio(loja: Loja) {
       continue
     }
     const it = itens[cur]
+    let ok = true
     try {
       if (it.t === 'h') await tgSend(loja.token, loja.grupo, '📎 ' + it.nome + ' — ' + it.n + ' comprovantes — R$ ' + money(it.soma as number))
-      else if (it.t === 'foto') await enviaFoto(loja, it.fid as string)
-      else if (it.t === 'pdf') await tgPost(loja.token, 'sendDocument', { chat_id: loja.grupo, document: it.fid })
+      else if (it.t === 'foto') ok = await enviaFoto(loja, it.fid as string)
+      else if (it.t === 'pdf') ok = Boolean(await tgPost(loja.token, 'sendDocument', { chat_id: loja.grupo, document: it.fid }))
       else if (it.t === 'link') await tgSend(loja.token, loja.grupo, '🔗 ' + it.url)
-    } catch { /* um item ruim não trava a fila */ }
+    } catch (e) { ok = false; console.error('[reenvio item]', String((e as Error)?.message || e)) }
+    if (!ok && (it.t === 'foto' || it.t === 'pdf')) {
+      falhas.push({ cid: (it.cid as string) ?? null, valor: Number(it.valor) || 0, pagador: (it.pagador as string) ?? null, hora: (it.hora as string) ?? null })
+      if (it.cid) await sb().from('comprovantes_pix').update({ status: 'apagado' }).eq('id', it.cid as string)
+    }
     cur++
     if (cur < itens.length && Date.now() - t0 < 240000) await new Promise((r) => setTimeout(r, 4000))
   }
@@ -893,6 +917,16 @@ async function processaReenvio(loja: Loja) {
     const { data: finalizou } = await sb().from('pix_periodos').update({ reenvio_ativo: false }).eq('id', p.id).eq('reenvio_ativo', true).select('id')
     if (finalizou && finalizou.length) {
       await tgSend(loja.token, loja.grupo, '✅ Arquivo do fechamento completo — ' + itens.length + ' itens enviados.')
+      if (falhas.length) {
+        const soma = falhas.reduce((s, f) => s + f.valor, 0)
+        const linhas = falhas
+          .sort((a, b) => String(a.hora ?? '').localeCompare(String(b.hora ?? '')))
+          .map((f) => '• ' + (f.hora ? new Date(f.hora).toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit' }) : '?') + ' — R$ ' + money(f.valor) + ' — ' + (f.pagador || 'sem pagador'))
+        await tgSend(loja.token, loja.grupo,
+          '⚠️ ' + falhas.length + ' comprovante' + (falhas.length === 1 ? '' : 's') + ' do fechamento NÃO estão mais no grupo (mensagem apagada) e por isso não vieram abaixo:\n'
+          + linhas.join('\n')
+          + '\n\nSomam R$ ' + money(soma) + ' e CONTINUAM contando no total — o bot já tinha lido antes de a mensagem ser apagada.')
+      }
     }
   } else {
     await disparaReenvio(loja) // continua numa próxima chamada (fora dos 60s)

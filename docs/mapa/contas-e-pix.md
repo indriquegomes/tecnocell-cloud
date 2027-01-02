@@ -67,6 +67,33 @@ conferência (não erro): aquele dinheiro entrou no caixa do dia do Pix. Caso re
 19/12/2026 — o comprovante de R$ 232,00 do PH CELL era um Pix de 18/12 já baixado no caixa de
 18/12 às 18:57 (`#19943` R$ 214,00 + `#19374` R$ 14,00 + `#19305` R$ 4,00).
 
+## "O bot fala 26 e no grupo eu só acho 23"
+
+A API do Telegram **não avisa o bot quando alguém apaga uma mensagem do grupo**. Então o
+comprovante lido continua na base, e o fechamento continua contando — o PIX existiu de
+verdade —, mas quem confere no grupo não encontra a foto. O que denuncia é o reenvio do
+arquivo no `/fechar`: quando o Telegram recusa o `file_id` da foto ou do PDF, aquela
+mensagem foi apagada.
+
+Desde 02/01/2027 o bot usa esse recusado como detector: marca o comprovante como
+`status = 'apagado'` e manda no grupo, logo depois do arquivo, a lista do que não veio
+("⚠️ N comprovantes do fechamento NÃO estão mais no grupo…"), com hora, valor e pagador,
+dizendo que continuam contando. O fechamento (`fechar`) também avisa quantos comprovantes
+do período já estão apagados. O rastro do caixa (`caixas.pix_resolucao`) guarda
+`apagadosNoGrupo: { comprovantes, total }` e a tela de Operação mostra a linha "Fora do
+grupo".
+
+Caso real que gerou isso: Teresópolis 31/12/2026 — fechamento com 26 comprovantes de
+STOR ONE (R$ 6.478,69) e 23 fotos no grupo. Os três que faltavam eram 12:44 R$ 78,93
+(LUCAS MAIA DE SOUZA), 12:45 R$ 296,00 (GUILHERME DE JESUS SIQUEIRA, PDF) e 12:47 R$ 65,00
+(Messias Soares Cardozo), R$ 439,93 somados — apagados do grupo depois de lidos. A
+conferência que provou: ler as 24 imagens baixadas do grupo com a mesma leitura do bot
+(23 comprovantes + 1 foto que não era comprovante) e cruzar pelo `transacao_id`.
+
+A reconciliação por conta logada (`reconcilaApagados`, GramJS) existe no código mas está
+**desligada**: precisa de `TELEGRAM_SESSION`, `TELEGRAM_API_ID` e `TELEGRAM_API_HASH`,
+que não estão configurados na Vercel.
+
 Nada é escondido e nada é removido da soma: comprovante que não for explicado continua
 aparecendo como diferença para o dono conferir no Telegram.
 
