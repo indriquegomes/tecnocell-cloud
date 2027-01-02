@@ -3,7 +3,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 
-import { contaFixaDoTitulo, competenciaDoPagamento, descricaoDoPagamento } from '@/lib/conta-fixa'
+import { contaFixaDoTitulo, competenciaDoPagamento, descricaoDoPagamento, lojaDoTitulo } from '@/lib/conta-fixa'
 
 test('título de salário continua salário (comportamento antigo não muda)', () => {
   const c = contaFixaDoTitulo('MARIA EDUARDA KAPPLER DA SILVA')
@@ -44,6 +44,20 @@ test('advogado e recarga de celular são conta fixa, cada um na sua categoria', 
   assert.equal(rec.fixa, true)
   assert.equal(rec.categoria, 'Outras despesas')
   assert.equal(contaFixaDoTitulo('Internet — Vivo Fibra').categoria, 'Internet/Telefone')
+})
+
+test('loja da conta fixa sai do título do lembrete', () => {
+  const lojas = [
+    { id: 'loja-petropolis', nome: 'Petrópolis' },
+    { id: 'loja-teresopolis', nome: 'Teresópolis' },
+  ]
+  assert.equal(lojaDoTitulo('Aluguel — loja Petrópolis', lojas), 'loja-petropolis')
+  assert.equal(lojaDoTitulo('Aluguel + luz + net — loja Teresópolis', lojas), 'loja-teresopolis')
+  assert.equal(lojaDoTitulo('Pró-labore — loja Teresópolis', lojas), 'loja-teresopolis')
+  // Título sem loja e título que cita as duas: nenhuma resposta única, não chuta.
+  assert.equal(lojaDoTitulo('Contabilidade — escritório', lojas), null)
+  assert.equal(lojaDoTitulo('Aluguel Petrópolis x Teresópolis', lojas), null)
+  assert.equal(lojaDoTitulo('', lojas), null)
 })
 
 test('descrição do lançamento: conta fixa traz categoria, nome e mês', () => {

@@ -50,6 +50,27 @@ export function competenciaDoPagamento(data: string, fixa: boolean): string {
   return `${mes}/${data.slice(0, 4)}`
 }
 
+const semAcento = (s: string) =>
+  (s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim()
+
+/**
+ * Loja da conta fixa: o nome da loja está escrito no próprio título do lembrete
+ * ("Aluguel — loja Petrópolis", "Aluguel + luz + net — loja Teresópolis") e o
+ * lembrete não tem coluna de loja. Sem isto o pagamento nascia sem loja e não
+ * aparecia no relatório de nenhuma das duas.
+ * Devolve null quando nenhuma loja casa OU quando o título cita mais de uma (aí não
+ * há resposta única) — lançamento sem loja é menos ruim do que loja chutada.
+ */
+export function lojaDoTitulo(titulo: string, lojas: { id: string; nome: string }[]): string | null {
+  const t = semAcento(titulo)
+  if (!t) return null
+  const achadas = (lojas ?? []).filter((l) => {
+    const n = semAcento(l.nome)
+    return n.length > 2 && t.includes(n)
+  })
+  return achadas.length === 1 ? achadas[0].id : null
+}
+
 /** Descrição do lançamento que o pagamento recorrente gera no Financeiro. */
 export function descricaoDoPagamento(tituloLimpo: string, data: string, conta: ContaFixa): string {
   const competencia = competenciaDoPagamento(data, conta.fixa)

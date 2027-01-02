@@ -6,7 +6,8 @@ import { pessoaIdPorNome } from '@/lib/pessoa-por-nome'
 import { vinculoEncerrado } from '@/lib/vinculo'
 import { hojeSP } from '@/lib/lembretes'
 import { dataEmMesFechado } from '@/lib/fechamento'
-import { contaFixaDoTitulo, competenciaDoPagamento, descricaoDoPagamento } from '@/lib/conta-fixa'
+import { contaFixaDoTitulo, competenciaDoPagamento, descricaoDoPagamento, lojaDoTitulo } from '@/lib/conta-fixa'
+import { contaDaForma } from '@/lib/conta-da-forma'
 
 export type ActionState = { ok: boolean; message: string } | null
 
@@ -139,6 +140,20 @@ async function lancarPagamentoRecorrente(
   const competencia = competenciaDoPagamento(data, conta.fixa)
   const descricao = descricaoDoPagamento(conta.fixa ? pessoa : nome, data, conta)
 
+  // LOJA do lançamento: a do cadastro (salário) ou a escrita no título da conta fixa
+  // — o lembrete não tem coluna de loja. Pagamento sem loja não entra no relatório de
+  // nenhuma das duas lojas (foi o que a conferência do Saúde acusou nos dois
+  // Pró-labore de 31/12/2026, criados aqui).
+  let lojaId = p?.pdv_loja_id ?? null
+  if (!lojaId && conta.fixa) {
+    const { data: lojas } = await supabase.from('lojas').select('id, nome')
+    lojaId = lojaDoTitulo(nome, (lojas ?? []) as { id: string; nome: string }[])
+  }
+  // CONTA de onde o dinheiro saiu: 'PIX' é a forma deste caminho, e a régua de
+  // forma → conta é a mesma do Financeiro (`lib/conta-da-forma.ts`). Sem conta o
+  // valor não baixa em conta nenhuma e o saldo do banco fica inflado.
+  const contaId = await contaDaForma(supabase, 'PIX', lojaId)
+
   // TRAVA DE DUPLICATA: esta rotina já gerou duas linhas para a MESMA semana (uma pela
   // geração em lote, outra por este lembrete), e o mês fechou com o salário pago duas
   // vezes. Antes de inserir, procura a linha da mesma pessoa na mesma semana: se
@@ -158,8 +173,12 @@ async function lancarPagamentoRecorrente(
     const { error: erroUp } = await supabase.from('lancamentos').update({
       status: 'pago',
       valor_pago: Number(existente.valor ?? 0) || valor,
-      data_pagamento: data,
+      // Instante (now), não a data pura: `data_pagamento` é momento, e data pura
+      // gravada em coluna timestamptz vira 21h do dia ANTERIOR em São Paulo.
+      data_pagamento: new Date().toISOString(),
       forma_pagamento: 'PIX',
+      ...(contaId ? { conta_id: contaId } : {}),
+      ...(lojaId ? { loja_id: lojaId } : {}),
       updated_at: new Date().toISOString(),
     }).eq('id', existente.id)
     if (erroUp) console.error('lancarPagamentoRecorrente: baixa do lançamento existente:', erroUp.message)
@@ -175,13 +194,14 @@ async function lancarPagamentoRecorrente(
     pessoa_nome: pessoa,
     // vínculo com a ficha: sem ele o salário fica sem dono na tela da pessoa
     pessoa_id: await pessoaIdPorNome(supabase, pessoa),
-    loja_id: p?.pdv_loja_id ?? null,
+    loja_id: lojaId,
     data_competencia: data,
     data_vencimento: data,
-    data_pagamento: data,
+    data_pagamento: new Date().toISOString(),
     status: 'pago',
     valor_pago: valor,
     forma_pagamento: 'PIX',
+    ...(contaId ? { conta_id: contaId } : {}),
     updated_at: new Date().toISOString(),
   })
   // 23505 = já lançado para este lembrete nesta data. Não é erro.

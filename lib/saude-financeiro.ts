@@ -1,6 +1,7 @@
 import { createServiceClient, fetchAll, fetchAllIn } from '@/lib/supabase/server'
 import { hojeSP, formatBRL, normalizarUsuario } from '@/lib/utils'
 import { dinheiroNaGaveta, ehDinheiro, faltaPagarOuReceber, pagoReal, type Lancamento } from '@/lib/financeiro-regras'
+import { ehCompensacao } from '@/lib/formas-pagamento'
 
 // O CONFERENTE AUTOMÁTICO.
 //
@@ -143,7 +144,11 @@ export async function auditarFinanceiro(supabase: SB): Promise<Achado[]> {
     'Data de pagamento só existe em lançamento pago.',
     'Contradição: ou falta marcar pago, ou a data está sobrando.',
     'erro',
-    lancamentos.filter((l) => l.status !== 'pago' && !!l.data_pagamento)
+    // Só PENDENTE. `cancelado` com data de pagamento é o histórico de um pagamento
+    // que foi desfeito (nota cancelada, duplicata anulada): o valor não entra em
+    // conta nenhuma porque o status já o exclui, e a data é a prova do que houve.
+    // Contar isso acusava como erro 5 linhas canceladas em novembro/dezembro.
+    lancamentos.filter((l) => l.status === 'pendente' && !!l.data_pagamento)
       .map((l) => ({ valor: Number(l.valor ?? 0), rotulo: nome(l) }))))
 
   // Valor zero ou negativo tem DUAS exceções que são o padrão do próprio app, não
@@ -359,6 +364,10 @@ export async function auditarFinanceiro(supabase: SB): Promise<Achado[]> {
         // estoque (baixa por movimentar_estoque) ou dívida perdoada. Nascem sem conta e
         // sem forma de propósito — acusar isso enchia a regra de falso positivo.
         && !CATEGORIAS_SEM_DINHEIRO.has(((l as { categoria?: string | null }).categoria ?? '').trim().toLowerCase())
+        // COMPENSAÇÃO é dívida que se anula, não dinheiro saindo: nasce sem conta e
+        // sem banco de propósito (`lib/conta-da-forma.ts`). Acusar isso era a regra
+        // brigando com a convenção do app — caso do frete de 190,00 do entregador.
+        && !ehCompensacao(l.forma_pagamento)
         && (l.created_at ?? '') >= corte48h)
       .map((l) => ({ valor: Number(l.valor ?? 0), rotulo: nome(l) }))))
 
