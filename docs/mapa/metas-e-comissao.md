@@ -45,17 +45,24 @@ comissão é operação de banco.
 ## Mês que bate a meta sobe a escada do mês seguinte
 
 Regra do dono: bater a meta empurra o piso do mês seguinte para cima, de propósito,
-para impulsionar a venda. O passo observado no banco é **R$ 10.000,00 em cada um dos
-quatro pisos**, e o prêmio é recalculado pelo mesmo percentual da faixa
-(0,1% · 0,3% · 0,5% · 1% do piso).
+para impulsionar a venda. **Qualquer faixa, sempre** — não há exceção para mês que
+bateu só a faixa mais baixa (o dono confirmou em 02/01/2027 que dez/26 ter ficado
+igual a nov/26 foi erro dele na conferência, não regra). O passo é
+**R$ 10.000,00 em cada um dos quatro pisos**, e o prêmio é recalculado pelo mesmo
+percentual da faixa (0,1% · 0,3% · 0,5% · 1% do piso).
 
 | Mês | Escada Petrópolis | Como fechou o mês anterior |
 |---|---|---|
 | set/26 | 230.000 / 250.000 / 275.000 / 300.000 | — |
 | out/26 | 240.000 / 260.000 / 285.000 / 310.000 | set/26 não bateu piso, e ainda assim subiu |
 | nov/26 | 250.000 / 270.000 / 295.000 / 320.000 | out/26 bateu ESMERALDA (282.170,01) |
-| dez/26 | 250.000 / 270.000 / 295.000 / 320.000 | nov/26 bateu só GRANADA (255.028,92) |
-| jan/27 | 260.000 / 280.000 / 305.000 / 330.000 | dez/26 bateu DIAMANTE (301.936,67) |
+| dez/26 | 250.000 / 270.000 / 295.000 / 320.000 | nov/26 bateu GRANADA (255.028,92) — **não subiu por erro de conferência** |
+| jan/27 | 260.000 / 280.000 / 305.000 / 330.000 | dez/26 bateu DIAMANTE (301.936,67), já na escada que ficou em dezembro |
+
+Se dezembro for refeito com a escada que ele deveria ter tido (260/280/305/330),
+dezembro teria batido ESMERALDA, não DIAMANTE, e a escada de janeiro subiria de
+novo: 270/290/315/340. Enquanto isso não for decidido, janeiro fica nos
+260/280/305/330 que estão no banco.
 
 A escada mora em **dois** lugares, e os dois precisam andar juntos: `metas` +
 `metas_faixas` (tela Metas e Painel) e `configuracoes.metas_comissao:<AAAA-MM>`
